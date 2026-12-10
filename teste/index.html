@@ -1996,6 +1996,114 @@
             .ag-alcoa { grid-template-columns: 1fr; }
         }
 
+        /* ================= 3.4.0 ================= */
+        /* narração da história */
+        .hc-bar { position: relative; }
+        .hc-bar em { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #6ccaf0; transition: width .25s linear; }
+        .hc-bot .hc-voice { display: inline-flex; align-items: center; gap: 6px; opacity: .7; }
+        .hc-bot .hc-voice.is-on { opacity: 1; background: rgba(244,194,79,.16); }
+        .hc-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+        .hc-eq i { width: 3px; height: 4px; border-radius: 2px; background: #f4c24f; }
+        .hc-voice:not(.is-on) .hc-eq i { background: rgba(243,236,220,.45); }
+        .hc-voice.is-talk .hc-eq i { animation: hcEq .9s ease-in-out infinite; }
+        .hc-voice.is-talk .hc-eq i:nth-child(2) { animation-delay: .15s; }
+        .hc-voice.is-talk .hc-eq i:nth-child(3) { animation-delay: .3s; }
+        @keyframes hcEq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+        body.reduce-motion .hc-voice.is-talk .hc-eq i { animation: none; height: 8px; }
+        @media (max-width: 640px) { .hc-bot { flex-wrap: wrap; } .hc-bar { order: 5; flex-basis: 100%; } .hc-voice span:last-child { display: none; } }
+
+        /* cartões de memória explicados */
+        .srs-how { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; padding: 0; }
+        .srs-how li { counter-increment: how; position: relative; padding: 14px 14px 14px 52px; border-radius: 16px; background: var(--bg-panel); border: 1px solid var(--border-color); display: grid; gap: 2px; }
+        .srs-how li::before { content: counter(how); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem; color: #1a1408; background: var(--gold-alchemy); }
+        .srs-how b { color: var(--text-main); font-size: .92rem; }
+        .srs-how span { color: var(--text-muted); font-size: .82rem; line-height: 1.45; }
+        .srs-wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+        .srs-prog { display: grid; gap: 6px; margin-bottom: 10px; font-size: .82rem; color: var(--text-muted); }
+        .srs-prog b { color: var(--text-main); }
+        .srs-prog div { height: 5px; border-radius: 5px; background: rgba(243,236,220,.08); overflow: hidden; }
+        .srs-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-alchemy), #4dbdb0); transition: width .4s ease; }
+        #srs-card { height: 300px; }
+        .srs-front em { font-style: normal; font-size: .7rem; letter-spacing: .04em; color: var(--gold-alchemy); border: 1px solid rgba(224,165,38,.45); border-radius: 999px; padding: 2px 10px; }
+        .srs-front p { color: var(--text-main); font-size: .95rem; }
+        .srs-front small, .srs-back small { color: var(--text-muted); font-size: .75rem; }
+        #srs-card:not(.is-flip) .srs-front { animation: srsBreath 3.2s ease-in-out infinite; }
+        @keyframes srsBreath { 0%, 100% { box-shadow: 0 0 0 0 rgba(224,165,38,0); } 50% { box-shadow: 0 0 0 6px rgba(224,165,38,.12); } }
+        body.reduce-motion #srs-card .srs-front { animation: none; }
+        .srs-rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-6px); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
+        .srs-rate.is-open { max-height: 140px; opacity: 1; transform: none; }
+        .srs-rate.is-open + .srs-wait { display: none; }
+        .srs-wait { margin-top: 12px; text-align: center; color: var(--text-muted); font-size: .8rem; }
+        .srs-btn { display: grid; gap: 2px; padding: 10px 8px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--bg-panel); color: var(--text-main); text-align: center; transition: transform .15s, background .2s; }
+        .srs-btn:hover { transform: translateY(-2px); }
+        .srs-btn b { font-size: .95rem; }
+        .srs-btn small { font-size: .7rem; color: var(--text-muted); line-height: 1.3; }
+        .srs-btn.r0 { border-color: rgba(227,112,127,.6); } .srs-btn.r0 b { color: #e3707f; }
+        .srs-btn.r1 b { color: var(--gold-alchemy); }
+        .srs-btn.r2 { border-color: rgba(77,189,176,.7); } .srs-btn.r2 b { color: #4dbdb0; }
+        .srs-flash { min-height: 1.4em; margin-top: 8px; text-align: center; font-size: .85rem; color: var(--text-main); opacity: 0; }
+        .srs-flash.is-in { animation: srsFlash 2.6s ease both; }
+        @keyframes srsFlash { 0% { opacity: 0; transform: translateY(4px); } 12%, 80% { opacity: 1; transform: none; } 100% { opacity: .55; } }
+        .srs-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 8px; }
+        .srs-tools .nv-check { font-size: .8rem; color: var(--text-muted); display: inline-flex; gap: 6px; align-items: center; }
+        #srs-boxes { display: block; }
+        .srs-stairs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; }
+        .srs-step { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-panel); text-align: center; transition: border-color .3s; }
+        .srs-step:nth-child(1) { min-height: 120px; } .srs-step:nth-child(2) { min-height: 135px; } .srs-step:nth-child(3) { min-height: 150px; }
+        .srs-step:nth-child(4) { min-height: 165px; } .srs-step:nth-child(5) { min-height: 180px; } .srs-step:nth-child(6) { min-height: 195px; }
+        .srs-step.is-cur { border-color: var(--gold-alchemy); box-shadow: 0 0 0 2px rgba(224,165,38,.2); }
+        .srs-step.is-hit { animation: srsHit .7s ease; }
+        @keyframes srsHit { 0% { transform: none; } 30% { transform: translateY(-8px) scale(1.04); } 100% { transform: none; } }
+        .srs-pile { position: relative; width: 34px; height: calc(10px + var(--n) * 7px); margin-top: auto; }
+        .srs-pile i { position: absolute; left: 0; right: 0; height: 9px; border-radius: 3px; background: var(--gold-alchemy); border: 1px solid rgba(0,0,0,.35); }
+        .srs-step.s0 .srs-pile i { background: #8a8fa8; } .srs-step.s5 .srs-pile i { background: #4dbdb0; }
+        .srs-pile i:nth-child(1) { bottom: 0; } .srs-pile i:nth-child(2) { bottom: 7px; } .srs-pile i:nth-child(3) { bottom: 14px; } .srs-pile i:nth-child(4) { bottom: 21px; } .srs-pile i:nth-child(5) { bottom: 28px; }
+        .srs-pile[style*="--n:1"] i:nth-child(n+2), .srs-pile[style*="--n:2"] i:nth-child(n+3), .srs-pile[style*="--n:3"] i:nth-child(n+4), .srs-pile[style*="--n:4"] i:nth-child(n+5) { display: none; }
+        .srs-step b { color: var(--text-main); font-size: 1.05rem; }
+        .srs-step strong { color: var(--text-main); font-size: .74rem; font-weight: 600; }
+        .srs-step small { color: var(--text-muted); font-size: .64rem; line-height: 1.25; }
+        .srs-legend { margin-top: 10px; color: var(--text-muted); font-size: .8rem; line-height: 1.5; }
+        .srs-done .lang-btn { margin-top: 10px; }
+        @media (max-width: 1023px) { .srs-wrap { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 760px) { .srs-how { grid-template-columns: 1fr; } .srs-step strong { font-size: .66rem; } .srs-stairs { gap: 4px; } .srs-step { padding: 8px 2px 6px; } .srs-step small { font-size: .58rem; } #srs-card { height: 270px; } }
+
+        /* água: bloco resumido no Clima */
+        .ag-mini { --wat: #4fb6e0; --wat2: #2a7fb8; display: grid; gap: 26px; margin-top: 46px; padding: 28px; border-radius: 26px; border: 1px solid rgba(79,182,224,.3); background: radial-gradient(70% 60% at 90% 0%, rgba(79,182,224,.10), transparent 70%), var(--bg-panel); overflow: hidden; }
+        .ag-mini > * { min-width: 0; }
+        .agm-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 26px; align-items: center; }
+        .agm-head h2 { font-family: 'Amiri', serif; font-size: clamp(1.8rem, 3.4vw, 2.5rem); color: var(--text-main); line-height: 1.1; }
+        .agm-head h2 span { color: var(--wat); font-weight: 400; margin-inline-start: 8px; }
+        .agm-head p { color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+        .agm-head .ag-tank { max-width: 220px; }
+        .agm-block h3 { font-family: 'Amiri', serif; font-size: 1.45rem; color: var(--text-main); margin-bottom: 4px; }
+        .agm-src summary { cursor: pointer; color: var(--text-muted); font-size: .85rem; }
+        .agm-src ol { margin-top: 10px; }
+        @media (max-width: 760px) { .ag-mini { padding: 18px; } .agm-head { grid-template-columns: 1fr; } .agm-head .ag-tank { max-width: 170px; } }
+
+        /* cinema: Cinemamed 2026 */
+        .cmed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+        .cmed-card { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: 16px; overflow: hidden; background: #0b0d14; border: 1px solid var(--border-color); color: inherit; text-decoration: none; transition: transform .25s ease, border-color .25s; animation: cmedIn .5s ease both; animation-delay: calc(var(--i) * 50ms); }
+        @keyframes cmedIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        body.reduce-motion .cmed-card { animation: none; }
+        .cmed-card:hover, .cmed-card:focus-visible { transform: translateY(-4px); border-color: var(--gold-alchemy); }
+        .cmed-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: repeating-linear-gradient(90deg, #14161f 0 14px, #0b0d14 14px 28px); }
+        .cmed-img::before, .cmed-img::after { content: ''; position: absolute; left: 0; right: 0; height: 9px; z-index: 2; background: radial-gradient(circle, rgba(243,236,220,.55) 2px, transparent 2.5px) 0 50% / 14px 9px repeat-x, rgba(5,6,10,.85); }
+        .cmed-img::before { top: 0; } .cmed-img::after { bottom: 0; }
+        .cmed-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .4s; filter: saturate(.9); }
+        .cmed-card:hover .cmed-img img { transform: scale(1.06); filter: saturate(1.1); }
+        .cmed-img.is-noimg img { display: none; }
+        .cmed-ttl { display: none; }
+        .cmed-img.is-noimg .cmed-ttl { display: grid; position: absolute; inset: 0; place-items: center; padding: 20px; text-align: center; font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--gold-alchemy); }
+        .cmed-tag { position: absolute; z-index: 3; left: 10px; top: 16px; font-size: .68rem; padding: 2px 9px; border-radius: 999px; background: rgba(5,6,10,.8); color: #f3ecdc; border: 1px solid rgba(244,194,79,.5); }
+        .cmed-body { display: grid; gap: 4px; align-content: start; padding: 12px 14px 14px; background: var(--bg-panel); }
+        .cmed-body h4 { color: var(--text-main); font-size: 1rem; font-weight: 700; line-height: 1.25; }
+        .cmed-body h4 small { font-weight: 400; color: var(--text-muted); font-size: .8em; }
+        .cmed-dir { color: var(--gold-alchemy); font-size: .82rem; }
+        .cmed-f { color: var(--text-muted); font-size: .74rem; }
+        .cmed-s { color: var(--text-main); opacity: .85; font-size: .82rem; line-height: 1.5; margin-top: 4px; }
+        .cmed-go { margin-top: 6px; font-size: .76rem; color: var(--gold-alchemy); }
+        .cmed-note { margin: 14px 0 8px; color: var(--text-muted); font-size: .85rem; line-height: 1.5; }
+
         /* rodapé */
         .atlas-footer { border-top: 1px solid var(--border-color); margin-top: 48px; padding: 22px 16px 30px; color: var(--text-muted); font-size: 0.85rem; }
         .atlas-footer button { color: var(--gold-alchemy); font-family: 'Amiri', serif; font-style: italic; font-size: 1rem; }
@@ -2113,7 +2221,6 @@
                 <button onclick="switchTab('artes')" id="tabbtn-artes" class="atlas-tab tab-nav-btn" title="Cinema, música e ateliê">Artes</button>
                 <button onclick="switchTab('clemesha')" id="tabbtn-clemesha" class="atlas-tab tab-nav-btn" title="Arlene Clemesha agora">Clemesha</button>
                 <button onclick="switchTab('clima')" id="tabbtn-clima" class="atlas-tab tab-nav-btn">Clima</button>
-                <button onclick="switchTab('agua')" id="tabbtn-agua" class="atlas-tab tab-nav-btn" title="Água e inteligência artificial">Água</button>
                 <button onclick="switchTab('biblioteca')" id="tabbtn-biblioteca" class="atlas-tab tab-nav-btn">Grimório</button>
             </nav>
             <span id="global-sync-badge" class="sync-note hidden xl:inline" title="Clima, mar, El Niño e notícias se atualizam sozinhos a cada 5 minutos">sincronizando…</span>
@@ -2741,6 +2848,44 @@
                     </div>
                 </div>
             </div>
+
+            <section id="ag-mini" class="ag-mini" aria-labelledby="ag-mini-h">
+                <header class="agm-head">
+                    <div>
+                        <h2 id="ag-mini-h">Água e IA, em resumo <span lang="ar">الماء</span></h2>
+                        <p>Em janeiro de 2026 a ONU disse que o mundo passou da crise para a "falência hídrica": perdas de água que já não voltam. E a inteligência artificial, quanto pesa nisso?</p>
+                        <div data-src="unnews"></div>
+                        <div class="ag-answer"><b>Resposta curta.</b> No total do planeta, pouco: a agricultura usa a maior parte da água doce, e a IA fica abaixo de 0,2% mesmo nas projeções altas para 2027. Mas os data centers se concentram em lugares que já têm pouca água, e ali o impacto é real. As duas coisas são verdade ao mesmo tempo.</div>
+                    </div>
+                    <div class="ag-tank" aria-hidden="true">
+                        <div class="ag-level"><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w2" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="#2a7fb8"/></svg><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w1" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="rgba(108,202,240,.85)"/></svg></div>
+                        <div class="ag-tank-label"><b>−7%</b><small>de água renovável por pessoa no mundo em uma década (FAO, 2025)</small></div>
+                    </div>
+                </header>
+                <div class="ag-stats agm-stats">
+                    <div class="ag-stat" data-src="aquastat"><span class="ag-count" data-to="69" data-suf="%">0%</span><p>das retiradas de água doce do mundo vão para a agricultura. As casas ficam com 12%.</p></div>
+                    <div class="ag-stat" data-src="li" data-srcx="dividido pelo total da FAO: cálculo nosso"><span class="ag-count" data-to="0.17" data-dec="2" data-suf="%">0%</span><p>é o peso da IA projetado para 2027 (até 6,6 bilhões de m³) sobre toda a água retirada no mundo.</p></div>
+                    <div class="ag-stat" data-src="lbnl"><span class="ag-count" data-to="12" data-suf="×">0</span><p>A água das usinas que geram a energia dos data centers é cerca de 12 vezes a do resfriamento direto (EUA, 2023).</p></div>
+                    <div class="ag-stat" data-src="wef"><span class="ag-count-static">¼</span><p>dos data centers do mundo já está em áreas com estresse hídrico.</p></div>
+                </div>
+                <div class="agm-block">
+                    <h3>A régua das escalas</h3>
+                    <p class="lang-muted">Da gota de uma pergunta à água do planeta. A régua é logarítmica: cada degrau multiplica por 100. Toque nos pontos para ver o número e a fonte.</p>
+                    <div id="ag-scale" role="group" aria-label="Régua das escalas de uso de água"></div>
+                    <div id="ag-scale-info" aria-live="polite"></div>
+                </div>
+                <div class="agm-block">
+                    <h3>Enquanto isso, em Gaza</h3>
+                    <div class="ag-gaza" id="ag-gaza">
+                        <div class="ag-can is-gaza"><div class="ag-jar"><i style="--h:2.4%"></i></div><b>3 a 5 L</b><span>por pessoa por dia em Gaza, para tudo (agosto de 2025, Oxfam)</span></div>
+                        <div class="ag-can"><div class="ag-jar"><i style="--h:9.1%"></i></div><b>15 L</b><span>mínimo de emergência da ONU para beber, cozinhar e se lavar</span></div>
+                        <div class="ag-can"><div class="ag-jar"><i style="--h:100%"></i></div><b>165 L</b><span>uso doméstico médio por pessoa por dia em Israel</span></div>
+                        <p class="ag-scalehint">Os três galões estão na mesma escala.</p>
+                    </div>
+                    <div data-src="reuters"></div>
+                </div>
+                <details class="agm-src"><summary>Fontes deste bloco, conferidas em 10/12/2026</summary><ol id="ag-sources"></ol></details>
+            </section>
         </section>
 
         <!-- ================================================================= -->
@@ -2890,149 +3035,28 @@
             </section>
 
             <section id="lang-cartoes" class="lang-sec" data-wm="ذاكرة">
-                <div class="lang-h"><div><h2>Cartões de memória <span lang="ar">بطاقات</span></h2><p>Revisão espaçada: o que você erra volta logo, o que acerta sobe de caixa e demora mais a voltar. O progresso fica salvo neste aparelho e entra no backup dos Ajustes.</p></div>
+                <div class="lang-h"><div><h2>Cartões de memória <span lang="ar">بطاقات</span></h2><p>Um jeito de decorar que gasta pouco tempo: você revê mais o que erra e menos o que já sabe. Cada rodada tem até 12 cartões. O progresso fica salvo neste aparelho e entra no backup dos Ajustes.</p></div>
                     <div class="lang-seg"><button data-srs-deck="letras" class="is-on" onclick="srsDeck('letras')">Letras</button><button data-srs-deck="palavras" onclick="srsDeck('palavras')">Palavras</button></div></div>
+                <ol class="srs-how">
+                    <li><b>Olhe e tente lembrar</b><span>o nome e o som da letra, ou o sentido da palavra.</span></li>
+                    <li><b>Vire o cartão</b><span>tocando nele. A resposta aparece e a pronúncia toca.</span></li>
+                    <li><b>Diga como foi</b><span>Errou: o cartão volta logo. Acertou: sobe uma caixa e demora mais a voltar.</span></li>
+                </ol>
                 <div class="srs-wrap">
-                    <div id="srs-boxes"></div>
                     <div>
+                        <div id="srs-prog" class="srs-prog"></div>
                         <div id="srs-card" onclick="srsFlip()" role="button" tabindex="0" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();srsFlip()}" aria-label="Cartão: toque para virar"></div>
-                        <div class="srs-rate">
-                            <button class="lang-btn r0" onclick="srsRate(0)">Não sabia</button><button class="lang-btn" onclick="srsRate(1)">Mais ou menos</button><button class="lang-btn r2" onclick="srsRate(2)">Sabia</button>
-                            <button class="lang-btn" onclick="srsSay()">▶ Ouvir</button><button class="lang-btn" onclick="srsReset()">Zerar</button>
+                        <div id="srs-rate" class="srs-rate">
+                            <button class="srs-btn r0" onclick="srsRate(0)"><b>Errei</b><small id="srs-r0"></small></button>
+                            <button class="srs-btn r1" onclick="srsRate(1)"><b>Quase</b><small id="srs-r1"></small></button>
+                            <button class="srs-btn r2" onclick="srsRate(2)"><b>Acertei</b><small id="srs-r2"></small></button>
                         </div>
+                        <p class="srs-wait">Os botões de resposta aparecem depois que você vira o cartão.</p>
+                        <p id="srs-flash" class="srs-flash" aria-live="polite"></p>
+                        <div class="srs-tools"><button class="lang-btn" onclick="srsSay()">▶ Ouvir</button><label class="nv-check"><input type="checkbox" checked onchange="srsSayToggle(this.checked)"> Tocar o som ao virar</label><button class="lang-btn" onclick="srsReset()">Recomeçar do zero</button></div>
                     </div>
+                    <div id="srs-boxes"></div>
                 </div>
-            </section>
-        </section>
-
-        <section id="sec-agua" class="tab-section">
-            <header class="ag-hero">
-                <div>
-                    <h1>Água e IA <span lang="ar">الماء والذكاء الاصطناعي</span></h1>
-                    <p>Em janeiro de 2026 a ONU declarou que o mundo entrou numa era de "falência hídrica". Ao mesmo tempo, os data centers da inteligência artificial crescem depressa. Aqui estão os números, cada um com a sua fonte e a sua data, para separar o que é fato do que é impressão.</p>
-                    <div class="ag-answer"><b>A IA é uma grande parte do problema?</b> No total do planeta, não: a agricultura usa a maior parte da água doce retirada, e a IA fica abaixo de 0,2% mesmo nas projeções altas para 2027. Mas ela cresce rápido, e os data centers se concentram em lugares que já têm pouca água, onde o impacto é local e real. As duas coisas são verdade ao mesmo tempo.</div>
-                </div>
-                <div class="ag-tank" aria-hidden="true">
-                    <div class="ag-level"><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w2" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="#2a7fb8"/></svg><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w1" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="rgba(108,202,240,.85)"/></svg></div>
-                    <div class="ag-tank-label"><b>−7%</b><small>de água renovável por pessoa no mundo em uma década (FAO, 2025)</small></div>
-                </div>
-            </header>
-
-            <section class="ag-sec">
-                <header><h2>Falência hídrica: o que a ONU disse</h2><p>O relatório da Universidade das Nações Unidas propõe trocar "crise" por "falência": não se trata mais de um aperto passageiro, mas de perdas que não voltam.</p></header>
-                <div class="ag-def">
-                    <div><b>Insolvência</b><p>Retirar e poluir água além do que se renova e dos limites seguros de esgotamento.</p></div>
-                    <div><b>Irreversibilidade</b><p>Danos ao "capital natural" da água (aquíferos compactados, lagos e áreas úmidas perdidas) que já não permitem voltar ao nível de antes.</p></div>
-                </div>
-                <div data-src="madani"></div>
-                <div class="ag-stats">
-                    <div class="ag-stat" data-src="unnews"><span class="ag-count" data-to="35" data-suf="%">0%</span><p>das áreas úmidas naturais do planeta foram perdidas desde 1970.</p></div>
-                    <div class="ag-stat" data-src="unnews"><span class="ag-count" data-to="4" data-suf=" bilhões">0</span><p>de pessoas vivem escassez severa de água pelo menos um mês por ano.</p></div>
-                    <div class="ag-stat" data-src="unnews"><span class="ag-count" data-to="307" data-suf=" bi US$">0</span><p>é o custo estimado das secas por ano.</p></div>
-                    <div class="ag-stat" data-src="unnews"><span class="ag-count-static">quase ¾</span><p>Quase três quartos da população mundial vivem em países classificados como inseguros ou criticamente inseguros em água.</p></div>
-                </div>
-                <p class="lang-muted">O relatório destaca o Oriente Médio e o Norte da África, onde a vulnerabilidade climática, a queda da produtividade agrícola e as tempestades de areia agravam a situação.</p>
-                <div data-src="unu"></div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>Quem usa a água doce do mundo</h2><p>Proporção global das retiradas de água doce, segundo a FAO. Os números variam muito de país para país.</p></header>
-                <div class="ag-split">
-                    <div class="ag-donut" id="ag-donut">
-                        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" stroke="rgba(255,255,255,.06)"/><circle cx="50" cy="50" r="38" stroke="#9cc46a" stroke-dasharray="0 239" id="ag-d1"/><circle cx="50" cy="50" r="38" stroke="#e0a526" stroke-dasharray="0 239" id="ag-d2"/><circle cx="50" cy="50" r="38" stroke="#4fb6e0" stroke-dasharray="0 239" id="ag-d3"/></svg>
-                        <div class="ag-dc"><b>69%</b><small>agricultura</small></div>
-                    </div>
-                    <div class="ag-legend">
-                        <div><i style="background:#9cc46a"></i>Agricultura (irrigação, animais, aquicultura)<b>69%</b><small>Em dezembro de 2025 a FAO reafirmou que a agricultura é o maior setor; o comunicado cita 72% das retiradas.</small></div>
-                        <div><i style="background:#e0a526"></i>Indústria (inclui o resfriamento de usinas e de data centers)<b>19%</b></div>
-                        <div><i style="background:#4fb6e0"></i>Municipal (casas, comércio, serviços públicos)<b>12%</b><small>O uso doméstico, o "nosso" uso, é a menor fatia.</small></div>
-                        <div data-src="aquastat"></div><div data-src="fao25"></div>
-                    </div>
-                </div>
-                <p class="lang-muted">Outra medida, a pegada hídrica, conta toda a água consumida e poluída, inclusive a chuva usada pelas plantações. Nela a agricultura responde por 92% da pegada da humanidade, e quase um terço disso vem de produtos animais.</p>
-                <div data-src="pnas"></div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>A régua das escalas</h2><p>Da gota de uma pergunta à água do planeta: cada ponto é um número com fonte. A régua é logarítmica, então cada degrau multiplica por 100. Toque nos pontos.</p></header>
-                <div id="ag-scale" role="group" aria-label="Régua das escalas de uso de água"></div>
-                <div id="ag-scale-info" aria-live="polite"></div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>Quanto pesa o seu uso</h2><p>Arraste para o número de perguntas de texto que você faz por dia a uma IA. A conta usa o dado publicado pelo Google para o Gemini.</p></header>
-                <div class="ag-calc">
-                    <div>
-                        <label>Perguntas por dia <span id="ag-calc-n">20</span><input type="range" min="0" max="300" value="20" oninput="agCalc(this.value)" aria-label="Perguntas por dia"></label>
-                        <label class="nv-check" style="margin-top:14px;font-weight:400"><input type="checkbox" onchange="agCalcInd(this.checked)"> Somar a água gasta pelas usinas de energia</label>
-                        <div data-src="gem"></div>
-                    </div>
-                    <div id="ag-calc-out" aria-live="polite"></div>
-                </div>
-                <p class="lang-muted">Limites honestos: o número do Google é a mediana de uma pergunta de texto, conta só a água de resfriamento e foi calculado pela própria empresa; pesquisadores como Shaolei Ren e Alex de Vries-Gao criticaram a comparação de medianas com médias. O volume de cada pergunta é pequeno; o problema é a escala e o lugar.</p>
-                <div data-src="techradar"></div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>Onde a água sai faz diferença</h2><p>Os totais globais escondem o principal: data centers puxam muita água num só ponto, e mais nos dias mais quentes.</p></header>
-                <div class="ag-stats">
-                    <div class="ag-stat" data-src="wef"><span class="ag-count-static">¼</span><p>Cerca de um quarto dos data centers do mundo já está em áreas com estresse hídrico.</p></div>
-                    <div class="ag-stat" data-src="pacinst"><span class="ag-count-static">local</span><p>Pequenos no total, mas o impacto é local: retiram mais água que a maioria dos usuários comerciais, concentram o uso nos períodos mais quentes e consomem (evaporam) uma parte maior do que retiram.</p></div>
-                    <div class="ag-stat" data-src="lbnl"><span class="ag-count" data-to="12" data-suf="×">0</span><p>A água das usinas que geram a eletricidade é cerca de 12 vezes a do resfriamento direto (EUA, 2023).</p></div>
-                    <div class="ag-stat" data-src="li"><span class="ag-count" data-to="6.6" data-dec="1" data-suf=" bi m³">0</span><p>Retirada de água da IA no mundo projetada para 2027 (4,2 a 6,6 bilhões de m³): mais que 4 a 6 Dinamarcas.</p></div>
-                </div>
-                <p class="lang-muted">Para ter a medida: 6,6 bilhões de m³ divididos pelos 3 941 km³ retirados no mundo em 2005 dão 0,17% (cálculo nosso, com o último total global publicado pela FAO). A eletricidade de todos os data centers era cerca de 1,5% da eletricidade mundial em 2024.</p>
-                <div data-src="iea"></div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>Água na Palestina</h2><p>Enquanto se discute a água das máquinas, em Gaza a água de beber virou arma de guerra.</p></header>
-                <div class="ag-gaza" id="ag-gaza">
-                    <div class="ag-can is-gaza"><div class="ag-jar"><i style="--h:2.4%"></i></div><b>3 a 5 L</b><span>por pessoa por dia em Gaza, para tudo (agosto de 2025, Oxfam)</span></div>
-                    <div class="ag-can"><div class="ag-jar"><i style="--h:9.1%"></i></div><b>15 L</b><span>mínimo de emergência da ONU para beber, cozinhar e se lavar</span></div>
-                    <div class="ag-can"><div class="ag-jar"><i style="--h:100%"></i></div><b>165 L</b><span>uso doméstico médio por pessoa por dia em Israel</span></div>
-                    <p class="ag-scalehint">Os três galões estão na mesma escala.</p>
-                </div>
-                <div data-src="reuters"></div>
-                <p class="lang-muted">Em 9 de outubro de 2023, Israel cortou a água encanada que entrava em Gaza, cerca de 12% do abastecimento total e mais da metade da água potável, segundo a Human Rights Watch.</p>
-                <div data-src="hrw"></div>
-                <div class="ag-sec" style="margin-top:10px">
-                    <header><h2 style="font-size:1.5rem">Estresse hídrico por país</h2><p>Dado oficial ao vivo, do Banco Mundial com base na FAO.</p></header>
-                    <div id="ag-wb"></div>
-                </div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>Notícias do último mês</h2><p>Busca automática em jornais do mundo todo. Datas e fontes ficam visíveis em cada cartão.</p></header>
-                <div class="ag-tabs"><button data-agq="ia" class="is-on" onclick="agNews('ia')">IA e data centers</button><button data-agq="falencia" onclick="agNews('falencia')">Falência e escassez</button><button data-agq="gaza" onclick="agNews('gaza')">Água na Palestina</button></div>
-                <div id="ag-news" aria-live="polite"></div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>Pesquisar estudos</h2><p>Busca em centenas de milhões de trabalhos científicos no OpenAlex, um catálogo aberto. Filtre por ano e por acesso aberto, leia o resumo, copie a referência ou guarde no grimório.</p></header>
-                <div class="ag-research">
-                    <div class="ag-qrow"><input id="ag-q" type="search" placeholder="Ex.: water footprint artificial intelligence" onkeydown="if(event.key==='Enter')agSearch()" aria-label="Tema da pesquisa"><button class="nv-btn is-main" onclick="agSearch()">Pesquisar</button></div>
-                    <div id="ag-presets"></div>
-                    <div class="ag-filters">
-                        <label>Desde <select id="ag-year"><option>2023</option><option>2020</option><option selected>2018</option><option>2010</option><option>1990</option></select></label>
-                        <label>Ordenar <select id="ag-sort"><option value="relevance_score:desc">Mais relevantes</option><option value="cited_by_count:desc">Mais citados</option><option value="publication_date:desc">Mais recentes</option></select></label>
-                        <label><input type="checkbox" id="ag-oa"> Só acesso aberto</label>
-                    </div>
-                    <div id="ag-results"><p class="lang-muted">Dica: escreva em inglês para achar mais estudos. Os atalhos acima já trazem buscas prontas.</p></div>
-                </div>
-            </section>
-
-            <section class="ag-sec">
-                <header><h2>Como esta aba trata os dados: ALCOA</h2><p>O padrão de integridade de dados usado em laboratórios e na indústria farmacêutica, aplicado aqui para que nenhum número errado vire bola de neve.</p></header>
-                <div class="ag-alcoa">
-                    <div><b>A</b><strong>Atribuível</strong><p>Cada número diz de quem é: o selo "fonte" leva direto ao autor.</p></div>
-                    <div><b>L</b><strong>Legível</strong><p>Unidades em português e contas mostradas por extenso.</p></div>
-                    <div><b>C</b><strong>Contemporâneo</strong><p>Data de publicação em cada fonte; dados ao vivo trazem a hora da consulta.</p></div>
-                    <div><b>O</b><strong>Original</strong><p>Links para o relatório ou o artigo primário, não para resumos.</p></div>
-                    <div><b>A</b><strong>Exato</strong><p>Conferido contra a fonte em 10/12/2026; cálculos nossos aparecem marcados como tal.</p></div>
-                </div>
-                <h3 class="qz-title">Todas as fontes desta aba</h3>
-                <ol id="ag-sources"></ol>
             </section>
         </section>
 
@@ -3051,6 +3075,13 @@
             </header>
 
             <div id="arts-cinema" class="arts-side">
+                <section class="cmed">
+                    <div class="arts-sec-h"><div><h2>Em cartaz: Palestina no Cinemamed 2026</h2><p>O Palestine Film Institute levou ao festival Cinemamed, em Bruxelas, quatro documentários em andamento de cineastas mulheres que vivem e trabalham em Gaza, com mentoria de Michel Khleifi e apresentação em 1º de dezembro. O festival exibiu ainda seis filmes palestinos e da região. Toque num cartaz para abrir a página do filme.</p></div>
+                        <div class="lang-seg"><button data-cmed="todos" class="is-on" onclick="cineRender('todos')">Todos</button><button data-cmed="gaza" onclick="cineRender('gaza')">Feitos em Gaza</button><button data-cmed="fest" onclick="cineRender('fest')">No festival</button></div></div>
+                    <div id="cmed-grid" class="cmed-grid"></div>
+                    <p class="cmed-note">Também na programação: Abu Levant in Town, festa do instituto com Rashid Abdelhamid, um dos fundadores do Palestine Film Institute e programador do Pavilhão da Palestina em Cannes desde 2018.</p>
+                    <a class="ag-src" href="https://www.palestinefilminstitute.org/en/cinemamed-2026" target="_blank" rel="noopener noreferrer"><b>Palestine Film Institute e Cinemamed</b> · páginas de cada filme · conferido em 10/12/2026</a>
+                </section>
                 <section>
                     <div class="arts-sec-h"><div><h2>Cem anos de cinema palestino</h2><p>Sete tempos, da primeira imagem filmada em 1935 ao cinema feito sob bombardeio. Escolha um período.</p></div></div>
                     <div id="arts-eras" class="arts-eras"></div>
@@ -3512,7 +3543,7 @@
                 </section>
                 <section id="pref-estudo" class="pref-sec" hidden>
                     <h4>Língua árabe</h4>
-                    <div class="pref-row"><div><b>Voz</b><small>No Android, a voz online costuma ser a que funciona.</small></div><select id="pref-arvoice" onchange="prefSet('arVoice', this.value)"><option value="auto">Do aparelho, se houver</option><option value="online">Sempre a voz online</option></select></div>
+                    <div class="pref-row"><div><b>Voz</b><small>Vale só para o texto digitado na oficina: as letras e palavras do site usam gravações próprias.</small></div><select id="pref-arvoice" onchange="prefSet('arVoice', this.value)"><option value="auto">Do aparelho, se houver</option><option value="online">Sempre a voz online</option></select></div>
                     <div class="pref-row"><div><b>Velocidade da fala</b></div><div><input type="range" id="pref-arrate" min="0.5" max="1.2" step="0.05" oninput="prefSet('arRate', +this.value)"><output id="pref-arrate-l"></output></div></div>
                     <div class="pref-row"><div><b>Mostrar transliteração</b><small>Desligue para treinar a leitura só pelas letras.</small></div><label class="pref-sw"><input type="checkbox" id="pref-translit" onchange="prefSet('translit', this.checked)"><span></span></label></div>
                     <h4>Mapas</h4>
@@ -7596,8 +7627,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.3.0';
+        const APP_VERSION = '3.4.0';
         const APP_CHANGELOG = [
+            ['3.4.0', '10/12/2026', 'Pronúncia gravada para todas as letras e palavras do árabe, que toca em qualquer aparelho. Narração em voz feminina na história do mapa de Território. Cartões de memória explicados passo a passo, com rodadas de 12 e escada de caixas. Mostra Palestina no Cinemamed 2026 na aba Artes. A aba Água e IA virou um bloco resumido dentro do Clima.'],
             ['3.3.0', '10/12/2026', 'Aba Água e IA: falência hídrica da ONU, quem usa a água do mundo, régua das escalas da gota ao planeta, calculadora do próprio uso, água na Palestina, estresse hídrico ao vivo do Banco Mundial, notícias do mês e pesquisa de estudos no OpenAlex. Cada número com fonte, data e link (padrão ALCOA), explicado também nos Ajustes.'],
             ['3.2.0', '10/12/2026', 'Abas com nomes curtos e menu que rola com setas, sempre mostrando a aba aberta; fotos das notícias tiradas da própria matéria; jogo de perguntas novo, com instrução, barra de progresso, explicação e botão de próxima; aba Pensamento nova: linha do tempo de mil anos, fichas animadas, rede de quem conversa com quem, cartões de conceitos e desafio "quem pensou isso?".'],
             ['3.1.0', '10/12/2026', 'Mapas e fotos voltam a carregar mesmo quando o app de arquivos bloqueia imagens; voz online para o árabe no Android; Território no tempo com história contada pelos lugares, cortina para comparar duas fases e teste rápido; Notícias e arquivo redesenhados (ao vivo e meu arquivo, busca, filtros, desfazer); Ajustes novos em seis seções; cinco temas novos (Oliveira, Tatreez, Mar de Gaza, Romã, Areia); fundo vivo, cartões que inclinam, ondinha nos botões e controle de velocidade das animações; GDELT em fila para não ser bloqueado.'],
@@ -8437,7 +8469,7 @@
             if (!ARTS.inited) {
                 ARTS.inited = true;
                 artsIqaPreset(0);
-                artsRenderEras(); artsRenderCountries(); artsRenderFilms(); artsToday();
+                cineRender(); artsRenderEras(); artsRenderCountries(); artsRenderFilms(); artsToday();
                 artsRenderMaqam(); artsRenderInstr(); artsRenderArtists(); artsRenderGloss();
                 document.addEventListener('keydown', e => {
                     if (!document.getElementById('sec-artes')?.classList.contains('active') || ARTS.side !== 'cinema') return;
@@ -8782,8 +8814,8 @@
             const el = document.getElementById('lang-voice');
             if (!el) return;
             const v = langVoice();
-            el.innerHTML = v ? `<span class="lang-dot is-on"></span>Voz árabe do aparelho: ${esc(v.name)}` :
-                `<span class="lang-dot is-mid"></span>Este aparelho não tem voz árabe instalada, então os botões ▶ usam uma voz online (precisa de internet). Se ela falhar, abrimos o Wikcionário, que tem gravações.`;
+            el.innerHTML = v ? `<span class="lang-dot is-on"></span>Letras e palavras do site: gravação própria em voz neural árabe. Texto digitado na oficina: voz do aparelho (${esc(v.name)}).` :
+                `<span class="lang-dot is-on"></span>As letras e palavras do site têm gravação própria, com voz neural árabe: funcionam em qualquer aparelho com internet. Só o que você digitar na oficina usa a voz do aparelho ou a voz online.`;
         }
         function langRate() { return Math.max(.5, Math.min(1.2, +(typeof appSettings !== 'undefined' && appSettings.arRate) || .8)); }
         function langSpeakOnline(text, fallbackWord) {
@@ -8801,7 +8833,7 @@
             const p = a.play();
             if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError') showToast('Toque de novo no ▶ para liberar o som.'); else fail(); });
         }
-        function langSpeak(text, fallbackWord) {
+        function langSpeakTTS(text, fallbackWord) {
             const v = langVoice();
             if (!v || (typeof appSettings !== 'undefined' && appSettings.arVoice === 'online')) { langSpeakOnline(text, fallbackWord); return; }
             speechSynthesis.cancel();
@@ -9135,44 +9167,6 @@
         }
         function srsInit() { LANG.srs = srsLoad(); LANG.srs.box = LANG.srs.box || {}; srsStart(); }
         function srsDeck(d) { LANG.srsDeck = d; document.querySelectorAll('[data-srs-deck]').forEach(b => b.classList.toggle('is-on', b.dataset.srsDeck === d)); srsStart(); }
-        function srsStart() {
-            const now = Date.now();
-            const cards = srsDeckCards();
-            LANG.srsQ = cards.filter(c => { const s = LANG.srs.box[c.id]; return !s || s.due <= now; }).sort(() => Math.random() - .5);
-            srsRenderBoxes(cards);
-            srsNext();
-        }
-        function srsRenderBoxes(cards) {
-            const el = document.getElementById('srs-boxes'); if (!el) return;
-            cards = cards || srsDeckCards();
-            const cnt = [0, 0, 0, 0, 0, 0];
-            cards.forEach(c => { const s = LANG.srs.box[c.id]; cnt[s ? s.b : 0]++; });
-            const lab = ['novas', 'caixa 1', 'caixa 2', 'caixa 3', 'caixa 4', 'caixa 5'];
-            el.innerHTML = cnt.map((n, k) => `<div class="srs-box b${k}"><i style="--h:${cards.length ? Math.max(4, n / cards.length * 100) : 4}%"></i><b>${n}</b><small>${lab[k]}</small></div>`).join('') +
-                `<p class="lang-muted">Hoje: <b>${cards.filter(c => { const s = LANG.srs.box[c.id]; return !s || s.due <= Date.now(); }).length}</b> para revisar. Quem acerta sobe de caixa e volta em ${SRS_DAYS.slice(1).join(', ')} dias.</p>`;
-        }
-        function srsNext() {
-            const el = document.getElementById('srs-card'); if (!el) return;
-            const c = LANG.srsQ.shift();
-            LANG.srsCard = c;
-            if (!c) { el.innerHTML = `<div class="srs-done"><span lang="ar">أحسنتِ</span><b>aḥsanti</b><p>"Muito bem" (no feminino). Nada para revisar agora neste baralho.</p></div>`; el.classList.remove('is-flip'); return; }
-            el.classList.remove('is-flip');
-            el.innerHTML = `<div class="srs-in">
-                <div class="srs-face srs-front"><span lang="ar" dir="rtl">${esc(c.f)}</span><small>toque para virar</small></div>
-                <div class="srs-face srs-back"><span lang="ar" dir="rtl">${esc(c.f)}</span><b>${esc(c.b)}</b><p>${esc(c.s)}</p></div></div>`;
-        }
-        function srsFlip() { const el = document.getElementById('srs-card'); if (el && LANG.srsCard) { el.classList.toggle('is-flip'); } }
-        function srsRate(r) {
-            const c = LANG.srsCard; if (!c) return;
-            const el = document.getElementById('srs-card');
-            if (el && !el.classList.contains('is-flip')) { el.classList.add('is-flip'); return; }
-            const s = LANG.srs.box[c.id] || { b: 0, due: 0 };
-            if (r === 0) { s.b = 1; s.due = Date.now() + 10 * 60 * 1000; LANG.srsQ.splice(Math.min(3, LANG.srsQ.length), 0, c); }
-            else if (r === 1) { s.b = Math.max(1, s.b); s.due = Date.now() + 864e5; }
-            else { s.b = Math.min(5, s.b + 1); s.due = Date.now() + SRS_DAYS[s.b - 1] * 864e5 + (s.b === 1 ? 6 * 36e5 : 0); }
-            LANG.srs.box[c.id] = s; srsSave();
-            srsRenderBoxes(); srsNext();
-        }
         function srsSay() { if (LANG.srsCard) langSpeak(LANG.srsCard.say, LANG.srsCard.f); }
         function srsAddWord(w, t, pt) {
             LANG.srs.own = LANG.srs.own || [];
@@ -9661,7 +9655,7 @@
             histStoryGo(0);
         }
         function histStoryStop() {
-            HSTORY.on = false; clearTimeout(HSTORY.timer);
+            HSTORY.on = false; clearTimeout(HSTORY.timer); narrHalt();
             if (HSTORY.pin) { HIST.map.removeLayer(HSTORY.pin); HSTORY.pin = null; }
             const c = document.getElementById('hist-cap'); if (c) c.remove();
             const b = document.getElementById('hist-story-btn'); if (b) { b.textContent = 'Contar a história'; b.classList.remove('is-on'); }
@@ -9691,18 +9685,18 @@
             cap.innerHTML = `<div class="hc-top"><b>${H_ERAS[s.era].year}</b><span>${esc(H_ERAS[s.era].short)} · ${s.k + 1} de ${s.n}</span><button onclick="histStoryStop()" aria-label="Fechar a história">×</button></div>
                 <p>${esc(s.t)}</p>
                 <div class="hc-bot"><button onclick="histStoryGo(${i - 1})" ${i ? '' : 'disabled'} aria-label="Passo anterior">‹</button>
-                <div class="hc-bar"><i style="width:${((i + 1) / HSTORY.flat.length * 100).toFixed(1)}%"></i></div>
+                <div class="hc-bar"><i style="width:${((i + 1) / HSTORY.flat.length * 100).toFixed(1)}%"></i><em id="hist-cap-vbar"></em></div>
+                <button onclick="narrToggle()" id="hist-cap-voice" class="hc-voice" aria-pressed="false"><span class="hc-eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Narração</span></button>
                 <button onclick="histStoryPause()" id="hist-cap-pause">${HSTORY.paused ? 'Continuar' : 'Pausar'}</button>
                 <button onclick="histStoryGo(${i + 1})" aria-label="Próximo passo">›</button></div>`;
             cap.classList.remove('is-in'); void cap.offsetWidth; cap.classList.add('is-in');
-            clearTimeout(HSTORY.timer);
-            if (!HSTORY.paused) HSTORY.timer = setTimeout(() => histStoryGo(HSTORY.i + 1), Math.max(6500, s.t.length * 70));
+            histNarrate(s);
         }
         function histStoryPause() {
             HSTORY.paused = !HSTORY.paused;
             const b = document.getElementById('hist-cap-pause'); if (b) b.textContent = HSTORY.paused ? 'Continuar' : 'Pausar';
             clearTimeout(HSTORY.timer);
-            if (!HSTORY.paused) HSTORY.timer = setTimeout(() => histStoryGo(HSTORY.i + 1), 4000);
+            if (HSTORY.paused) narrHalt(); else histNarrate(HSTORY.flat[HSTORY.i]);
         }
 
         // ---------- comparar duas fases (cortina) ----------
@@ -9925,7 +9919,7 @@
             ['witch', 'Witchcore (antigo)', ['#090411', '#1b0e30', '#a3e635', '#f3e8ff']]
         ];
         const PREF_ACCENTS = [['', 'Do tema'], ['#e0a526', 'Ouro'], ['#4dbdb0', 'Turquesa'], ['#e3707f', 'Coral'], ['#b99cf0', 'Lilás'], ['#9cc46a', 'Oliva'], ['#f08a4b', 'Laranja'], ['#6fa8ff', 'Azul']];
-        const PREF_TABS = [['agua', 'Água e IA'], ['hoje', 'Hoje'], ['mapa', 'Atlas'], ['territorio', 'Território no tempo'], ['timemachine', 'Notícias e arquivo'], ['economia', 'Economia'], ['capital', 'Capital'], ['filosofia', 'Pensamento'], ['arabe', 'Árabe'], ['artes', 'Artes'], ['clemesha', 'Clemesha'], ['clima', 'Clima'], ['biblioteca', 'Grimório']];
+        const PREF_TABS = [['hoje', 'Hoje'], ['mapa', 'Atlas'], ['territorio', 'Território no tempo'], ['timemachine', 'Notícias e arquivo'], ['economia', 'Economia'], ['capital', 'Capital'], ['filosofia', 'Pensamento'], ['arabe', 'Árabe'], ['artes', 'Artes'], ['clemesha', 'Clemesha'], ['clima', 'Clima'], ['biblioteca', 'Grimório']];
         const PREF_EXTRA_THEMES = ['oliveira-theme', 'tatreez-theme', 'mediterraneo-theme', 'roma-theme', 'areia-theme'];
 
         function prefRenderPanel() {
@@ -10447,17 +10441,13 @@
             AG.inited = true;
             agRenderSources();
             agScale();
-            agCalc(AG.calcN);
             agCounters();
-            agNews('ia');
-            agWB();
-            agResearchPresets();
-            document.querySelectorAll('#sec-agua [data-src]').forEach(el => { el.insertAdjacentHTML('beforeend', agSrc(el.dataset.src, el.dataset.srcx)); });
+            document.querySelectorAll('#ag-mini [data-src]').forEach(el => { el.insertAdjacentHTML('beforeend', agSrc(el.dataset.src, el.dataset.srcx)); });
         }
 
         // ---------- contadores da falência hídrica ----------
         function agCounters() {
-            const els = document.querySelectorAll('#sec-agua .ag-count');
+            const els = document.querySelectorAll('#ag-mini .ag-count');
             const run = el => {
                 const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '';
                 if (motionOff()) { el.textContent = to.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; return; }
@@ -10646,7 +10636,8 @@
         // ---------- lista de fontes ----------
         function agRenderSources() {
             const box = document.getElementById('ag-sources'); if (!box) return;
-            box.innerHTML = Object.values(AG_SRC).map((s, k) => `<li style="--i:${k}"><a href="${s.u}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><span>${esc(s.a)} · publicado: ${esc(s.d)} · conferido em ${AG_CHECKED}</span></li>`).join('');
+            const used = new Set([...document.querySelectorAll('#ag-mini [data-src]')].map(e => e.dataset.src).concat(AG_SCALE.map(x => x.s)));
+            box.innerHTML = Object.keys(AG_SRC).filter(k => used.has(k)).map(k => AG_SRC[k]).map((s, k) => `<li style="--i:${k}"><a href="${s.u}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><span>${esc(s.a)} · publicado: ${esc(s.d)} · conferido em ${AG_CHECKED}</span></li>`).join('');
         }
 
         // anima o gráfico de rosca e os galões quando a aba abre
@@ -10659,13 +10650,230 @@
             else if (g) g.classList.add('is-on');
         }
 
+        // ================= 3.4.0: áudio gravado, narração, cartões, cinema =================
+        // Gravações em MP3 feitas com vozes neurais (árabe: ar-SA-Zariyah; português: pt-BR-Francisca),
+        // hospedadas no próprio site. Funcionam em qualquer aparelho com internet, sem voz instalada.
+        const AUDIO_BASE = 'https://demoyl.github.io/al_mizan/audio/';
+        const AUDIO_MAP = {"أَلِف": "ar/cc810578151c", "أَرْض": "ar/fb62b10cdf7b", "بَاء": "ar/ba13b0f8ad6a", "بَيْت": "ar/8af01f585a2d", "تَاء": "ar/69171989adbf", "تِين": "ar/efc57ba41059", "ثَاء": "ar/ba84c565afaf", "ثَوْرَة": "ar/bca8ddcf8df3", "جِيم": "ar/99ef7f98b34d", "جَبَل": "ar/adbdd000ab7d", "حَاء": "ar/73f724dcc674", "حُرِّيَّة": "ar/98537ac35c72", "خَاء": "ar/c38c24514397", "خُبْز": "ar/5d6bdcb54c0c", "دَال": "ar/21153ab95fc8", "دَار": "ar/9e435cb232e6", "ذَال": "ar/6b212eae2b53", "ذَاكِرَة": "ar/d48b68f5f65a", "رَاء": "ar/185dfb4ff646", "رُمَّان": "ar/ddeee03d3050", "زَاي": "ar/2dcf2343a377", "زَيْتُون": "ar/308c3755bd58", "سِين": "ar/d6d2992d2838", "سَلَام": "ar/3dc971ab22c0", "شِين": "ar/ef877713f61f", "شَمْس": "ar/a4631752ea08", "صَاد": "ar/2a46ee17a3ad", "صُمُود": "ar/4db78185d64a", "ضَاد": "ar/a2b742b5609a", "ضَوْء": "ar/b417bf67e64b", "طَاء": "ar/dd4742d108c5", "طَرِيق": "ar/6d3d3b178443", "ظَاء": "ar/e5a36b506e2b", "ظِلّ": "ar/b0e581fd7cc4", "عَيْن": "ar/965143345867", "غَيْن": "ar/9b95b48cee18", "غَزَّة": "ar/1530d7de9b75", "فَاء": "ar/727ba51a1214", "فِلَسْطِين": "ar/675c135f49d7", "قَاف": "ar/ac0acdb056ea", "قُدْس": "ar/1618accbd2b9", "كَاف": "ar/b5f21763f1a5", "كِتَاب": "ar/6a1dbd2b6617", "لَام": "ar/738b3a0066fc", "لَيْمُون": "ar/45a5bd12479c", "مِيم": "ar/ccac3fc47ac2", "مَاء": "ar/c3daec4c69c0", "نُون": "ar/65beecb0197f", "نَخْلَة": "ar/adc741788769", "هَاء": "ar/fb14b28122a2", "هُوِيَّة": "ar/babc1ca573b2", "وَاو": "ar/bc4941befc5e", "وَطَن": "ar/37d51a406fff", "يَاء": "ar/249ad34274e9", "يَافَا": "ar/5683e5729545", "نَكْبَة": "ar/0075711940b1", "مَنْكُوب": "ar/62c62753d88e", "مَنْكِب": "ar/81b619b3f914", "صَامِد": "ar/ef7fbba9a3a7", "الصَّمَد": "ar/60fff9b7020f", "اِنْتِفَاضَة": "ar/670b2e3d079d", "نَفَضَ": "ar/2a7cd9e9664a", "نَفْض": "ar/aa5bf9ba6f5e", "عَوْدَة": "ar/29f13491653d", "عَادَ": "ar/7e025f631008", "عِيد": "ar/4688632e1716", "عَادَة": "ar/fe0f09360d79", "مُوَاطِن": "ar/f61319f2fa8e", "مُسْتَوْطَنَة": "ar/9f6a44f7d56c", "اِسْتِيطَان": "ar/ad4f56813f10", "اِحْتِلَال": "ar/141b3eaae249", "حَلّ": "ar/61e464225857", "مَحَلّ": "ar/816ccf43eda4", "حَلَال": "ar/40312f887310", "خَيْمَة": "ar/bbad3a9deb11", "مُخَيَّم": "ar/eb5c5c94ab41", "غُرْبَة": "ar/045c2dacfeb7", "غَرِيب": "ar/993cae5024ba", "غَرْب": "ar/ffbad917cfaa", "مَغْرِب": "ar/468ea857b4b2", "قِيمَة": "ar/161e358f877d", "مُقَاوَمَة": "ar/8ac6c0f6ddd9", "قَوْم": "ar/b4bc20bc6598", "إِقَامَة": "ar/23b08cc8c0b4", "عَمَل": "ar/f32d74a1c474", "عَامِل": "ar/bddaf54d4905", "عُمْلَة": "ar/b5432dd89821", "مَعْمَل": "ar/8fb55c048df9", "نَقْد": "ar/266651745f55", "نَاقِد": "ar/a358efb4df13", "نُقُود": "ar/89a9a2000a7a", "سِلْعَة": "ar/8771d33bcb4c", "سِلَع": "ar/765f431d2836", "رَأْس": "ar/e9c9e0467d4e", "رَأْسُمَالِيَّة": "ar/af701fcda320", "رَئِيس": "ar/6583d109a5be", "كَاتِب": "ar/f582f4c16b43", "مَكْتَبَة": "ar/a3aa3e45f3f0", "مَكْتُوب": "ar/45186edade7a", "القدس": "ar/86b7d5a8c121", "بيت لحم": "ar/4d31afab64d7", "رام الله": "ar/5a8db81de957", "نابلس": "ar/455346bb8da7", "الخليل": "ar/a0948fcdda80", "أريحا": "ar/262c21de21f2", "طولكرم": "ar/c33ba78ac02d", "جنين": "ar/b897d812fb5a", "غزة": "ar/6d66dcb4c151", "خان يونس": "ar/dea00db09134", "دير البلح": "ar/c377e67293d0", "رفح": "ar/05db434ac885", "بئر السبع": "ar/da2d34cc9677", "الرملة": "ar/293a9fb8b1cf", "يافا": "ar/62011f793a64", "عكا": "ar/7398cfd60476", "بيت": "ar/61922e933789", "بئر": "ar/ec962bded132", "عين": "ar/255340755850", "دير": "ar/2692f57cff01", "خربة": "ar/1c43f2ad4308", "تل": "ar/ff0c86253176", "جبل": "ar/aed3c1df39ba", "وادي": "ar/704c2ac5c288", "كفر": "ar/10808053fb89", "مجدل": "ar/606da014a163", "رأس": "ar/fbca81f53916", "مرج": "ar/0481ebb516e7", "خان": "ar/aedbed257ddd", "طور": "ar/73b377761190", "نهر": "ar/dcf37e2e9bc5", "قلعة": "ar/7c99502201d7", "حرف": "ar/430b4133be15", "صمود": "ar/914fda71bb34", "زيتون": "ar/9d9ca114980b", "ذاكرة": "ar/d1aa35a66708", "عودة": "ar/43987f9b5140", "حرية": "ar/1b792478d171", "قيمة": "ar/a4bafa950576", "صفر": "ar/2e87e10e7fc2", "واحد": "ar/85f2587df988", "اثنان": "ar/9750da6e3814", "ثلاثة": "ar/5a212cb534bd", "أربعة": "ar/5bf05f9581cf", "خمسة": "ar/983f215904d7", "ستة": "ar/c56504fbb296", "سبعة": "ar/7c67be66b8f1", "ثمانية": "ar/92b51e1ddce4", "تسعة": "ar/b03f60c0d524", "Em 1945 viviam na Palestina cerca de 1,8 milhão de pessoas; dois terços eram árabes palestinos, muçulmanos e cristãos.": "pt/3db57f96170e", "Yafa era a maior cidade árabe da Palestina e o porto da laranja de Jaffa, exportada para a Europa.": "pt/0b27b62c3677", "No vale de Marj Ibn Amer (Jezreel), terras vendidas nos anos 1920 por proprietários ausentes, como a família Sursock, de Beirute, levaram à expulsão dos camponeses arrendatários.": "pt/ded6bb4af244", "Em 29 de novembro de 1947, a Assembleia Geral da ONU aprova a Resolução 181, por 33 votos a 13, com 10 abstenções.": "pt/1144c6d72cb9", "Yafa ficaria como um enclave do Estado árabe, cercado pelo território proposto para o Estado judeu.": "pt/f67bcb3db7ff", "Jerusalém e Belém formariam um corpus separatum, sob regime internacional.": "pt/e9c91d1282b4", "Em 9 de abril de 1948, o massacre de Deir Yassin, nos arredores de Jerusalém, espalha o medo pelas aldeias.": "pt/ff2dfcb8417f", "Em julho de 1948, dezenas de milhares de moradores de al-Lidd e al-Ramla são expulsos e obrigados a partir a pé, em pleno verão.": "pt/62d80a771fae", "A pequena Faixa de Gaza recebe cerca de 200 mil refugiados, e sua população mais que triplica.": "pt/2330a127d2db", "Junho de 1967: em seis dias, Israel ocupa a Cisjordânia, Jerusalém Oriental e Gaza, além do Golã e do Sinai.": "pt/aa6891af32b0", "Em Jerusalém, dias depois da conquista, o Bairro Magrebino, junto ao Muro das Lamentações, é demolido e seus moradores expulsos.": "pt/f6e19047dbda", "Imwas, Yalu e Bayt Nuba, no saliente de Latrun, são destruídas; sobre elas é criado o Parque Canadá.": "pt/fb9c6260dfb2", "Em novembro, a Resolução 242 do Conselho de Segurança pede a retirada de territórios ocupados no conflito.": "pt/43898c16d379", "Em setembro de 1995, Oslo II divide a Cisjordânia em Áreas A, B e C. A divisão deveria durar só cinco anos.": "pt/0bc55054d472", "Em Hebron, o protocolo de 1997 divide a cidade em H1, sob a Autoridade Palestina, e H2, sob controle israelense, com colonos no centro histórico.": "pt/b1a9275ae8c3", "A Área C, 60% da Cisjordânia, concentra a maior parte das terras agrícolas, das pastagens e da água.": "pt/9f4559582b08", "Em 2002 começa a construção do Muro. Em 2004, a Corte Internacional de Justiça conclui que o trecho dentro da Cisjordânia é contrário ao direito internacional.": "pt/b4ce71a72942", "Em 2005, Israel retira cerca de 8 mil colonos de Gaza (Gush Katif), mas mantém o controle das fronteiras, do mar e do espaço aéreo.": "pt/9ae1dfcb77df", "A partir de 2007, o bloqueio restringe a entrada de bens e a saída de pessoas de Gaza.": "pt/5f2f7aa78b1d", "Em julho de 2024, a Corte Internacional de Justiça declara ilegal a ocupação dos territórios palestinos e pede seu fim o mais rápido possível.": "pt/abb9c984a1b2", "O cessar-fogo de outubro de 2025 traça a Linha Amarela; a população se espreme na faixa a oeste da linha.": "pt/516fc60e50a8"};
+        const AUDIO_BARE = {};
+        Object.keys(AUDIO_MAP).forEach(k => { if (AUDIO_MAP[k].startsWith('ar/')) { const b = k.replace(/[ً-ْٰـ]/g, ''); if (!(b in AUDIO_BARE)) AUDIO_BARE[b] = AUDIO_MAP[k]; else if (AUDIO_BARE[b] !== AUDIO_MAP[k]) AUDIO_BARE[b] = null; } });
+        const AUD = { a: null };
+        function audioFile(text) {
+            const t = String(text || '').normalize('NFC').trim();
+            if (AUDIO_MAP[t]) return AUDIO_MAP[t];
+            const b = t.replace(/[ً-ْٰـ]/g, '');
+            return AUDIO_BARE[b] || null;
+        }
+        // toca a gravação; devolve false se não houver gravação para o texto
+        function audioPlay(text, opts) {
+            opts = opts || {};
+            const f = audioFile(text); if (!f) return false;
+            audioStop();
+            const a = new Audio(AUDIO_BASE + f + '.mp3');
+            a.preload = 'auto';
+            if (opts.rate) a.playbackRate = opts.rate;
+            AUD.a = a;
+            let failed = false;
+            const fail = () => { if (failed || AUD.a !== a) return; failed = true; if (opts.onfail) opts.onfail(); };
+            a.addEventListener('error', fail, { once: true });
+            if (opts.onend) a.addEventListener('ended', () => { if (AUD.a === a) opts.onend(); }, { once: true });
+            if (opts.ontime) a.addEventListener('timeupdate', () => { if (a.duration) opts.ontime(a.currentTime / a.duration); });
+            const p = a.play();
+            if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError') { showToast('Toque de novo para liberar o som.'); if (opts.onblock) opts.onblock(); } else fail(); });
+            return true;
+        }
+        function audioStop() { if (AUD.a) { try { AUD.a.pause(); } catch (e) {} AUD.a = null; } }
+
+        // árabe: gravação do site primeiro; depois a voz do aparelho; depois a voz online
+        function langSpeak(text, fallbackWord) {
+            if ('speechSynthesis' in window) speechSynthesis.cancel();
+            if (audioPlay(text, { rate: langRate() / .8, onfail: () => langSpeakTTS(text, fallbackWord) })) return;
+            langSpeakTTS(text, fallbackWord);
+        }
+
+        // ---------- narração da história (voz feminina em português) ----------
+        const NARR = { on: SafeStorage.get('almizan_narr') !== '0', tok: 0 };
+        function narrPtVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const vs = (speechSynthesis.getVoices() || []).filter(v => /^pt/i.test(v.lang));
+            const fem = /francisca|maria|luciana|vit[oó]ria|thalita|helo[ií]sa|fernanda|female|feminina|joana|raquel/i;
+            return vs.find(v => /pt[-_]BR/i.test(v.lang) && fem.test(v.name)) || vs.find(v => fem.test(v.name)) || vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs[0] || null;
+        }
+        function narrUI(state) {
+            const b = document.getElementById('hist-cap-voice'); if (!b) return;
+            b.classList.toggle('is-on', NARR.on);
+            b.classList.toggle('is-talk', state === 'talk');
+            b.setAttribute('aria-pressed', NARR.on ? 'true' : 'false');
+            b.title = NARR.on ? 'Narração ligada: toque para desligar' : 'Narração desligada: toque para ligar';
+        }
+        function narrProg(k) { const i = document.getElementById('hist-cap-vbar'); if (i) i.style.width = (k * 100).toFixed(1) + '%'; }
+        function histNarrate(s) {
+            clearTimeout(HSTORY.timer); audioStop();
+            if ('speechSynthesis' in window) speechSynthesis.cancel();
+            const tok = ++NARR.tok;
+            narrProg(0);
+            if (HSTORY.paused || !HSTORY.on) { narrUI(); return; }
+            const timed = () => { HSTORY.timer = setTimeout(() => { if (tok === NARR.tok) histStoryGo(HSTORY.i + 1); }, Math.max(6500, s.t.length * 70)); };
+            if (!NARR.on) { narrUI(); timed(); return; }
+            const next = () => { if (tok !== NARR.tok || !HSTORY.on || HSTORY.paused) return; narrUI(); narrProg(1); HSTORY.timer = setTimeout(() => { if (tok === NARR.tok) histStoryGo(HSTORY.i + 1); }, 1200); };
+            const tts = () => {
+                if (tok !== NARR.tok) return;
+                const v = narrPtVoice();
+                if (!v) { narrUI(); timed(); return; }
+                const u = new SpeechSynthesisUtterance(s.t); u.voice = v; u.lang = v.lang; u.rate = 1;
+                u.onend = next; u.onerror = () => { if (tok === NARR.tok) { narrUI(); timed(); } };
+                speechSynthesis.speak(u);
+            };
+            narrUI('talk');
+            if (!audioPlay(s.t, { onend: next, onfail: tts, ontime: narrProg, onblock: () => { narrUI(); timed(); } })) tts();
+            // rede de segurança: se o áudio travar, a história continua sozinha
+            HSTORY.timer = setTimeout(() => { if (tok === NARR.tok && HSTORY.on && !HSTORY.paused) histStoryGo(HSTORY.i + 1); }, Math.max(14000, s.t.length * 120));
+        }
+        function narrToggle() {
+            NARR.on = !NARR.on; SafeStorage.set('almizan_narr', NARR.on ? '1' : '0');
+            if (HSTORY.on) histNarrate(HSTORY.flat[HSTORY.i]); else narrUI();
+            showToast(NARR.on ? 'Narração ligada.' : 'Narração desligada: os passos avançam sozinhos.');
+        }
+        function narrHalt() { NARR.tok++; audioStop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); narrUI(); }
+
+        // ---------- cartões de memória: versão explicada ----------
+        const SRS_BOXES = [
+            { n: 'Novas', w: 'ainda não vistas' },
+            { n: 'Caixa 1', w: 'volta em 6 horas' },
+            { n: 'Caixa 2', w: 'volta em 1 dia' },
+            { n: 'Caixa 3', w: 'volta em 3 dias' },
+            { n: 'Caixa 4', w: 'volta em 7 dias' },
+            { n: 'Caixa 5', w: 'volta em 16 dias' }
+        ];
+        const SRS_ROUND = 12;
+        function srsDue(c) { const s = LANG.srs.box[c.id]; return !s || s.due <= Date.now(); }
+        function srsStart() {
+            const cards = srsDeckCards();
+            const due = cards.filter(c => LANG.srs.box[c.id] && srsDue(c)).sort(() => Math.random() - .5);
+            const fresh = cards.filter(c => !LANG.srs.box[c.id]);
+            LANG.srsQ = due.concat(fresh).slice(0, SRS_ROUND);
+            LANG.srsRound = { total: LANG.srsQ.length, done: 0, ok: 0 };
+            srsRenderBoxes(cards);
+            srsNext();
+        }
+        function srsRenderBoxes(cards) {
+            const el = document.getElementById('srs-boxes'); if (!el) return;
+            cards = cards || srsDeckCards();
+            const cnt = [0, 0, 0, 0, 0, 0];
+            cards.forEach(c => { const s = LANG.srs.box[c.id]; cnt[s ? s.b : 0]++; });
+            const max = Math.max(1, ...cnt);
+            const cur = LANG.srsCard ? (LANG.srs.box[LANG.srsCard.id] || { b: 0 }).b : -1;
+            el.innerHTML = `<div class="srs-stairs">${cnt.map((n, k) => `<div class="srs-step s${k}${k === cur ? ' is-cur' : ''}" id="srs-step-${k}">
+                    <div class="srs-pile" style="--n:${Math.min(5, Math.ceil(n / max * 5))}">${n ? '<i></i><i></i><i></i><i></i><i></i>' : ''}</div>
+                    <b>${n}</b><strong>${SRS_BOXES[k].n}</strong><small>${SRS_BOXES[k].w}</small></div>`).join('')}</div>
+                <p class="srs-legend">Cada acerto empurra o cartão um degrau para a direita, e ele demora mais a voltar. Cada erro devolve o cartão para a caixa 1.</p>`;
+        }
+        function srsProgress() {
+            const r = LANG.srsRound || { total: 0, done: 0 };
+            const p = document.getElementById('srs-prog'); if (!p) return;
+            p.innerHTML = r.total ? `<span>Rodada: cartão <b>${Math.min(r.done + 1, r.total)}</b> de <b>${r.total}</b></span><div><i style="width:${(r.done / r.total * 100).toFixed(1)}%"></i></div>` : '';
+        }
+        function srsNext() {
+            const el = document.getElementById('srs-card'); if (!el) return;
+            const c = LANG.srsQ.shift();
+            LANG.srsCard = c;
+            el.classList.remove('is-flip');
+            srsRateUI(false);
+            srsProgress();
+            if (!c) {
+                const r = LANG.srsRound || { total: 0, ok: 0 };
+                const more = srsDeckCards().some(srsDue);
+                el.innerHTML = `<div class="srs-done"><span lang="ar">أحسنتِ</span><b>aḥsanti, "muito bem"</b>
+                    <p>${r.total ? `Rodada concluída: ${r.ok} de ${r.total} você já sabia.` : 'Nada para revisar agora neste baralho.'} ${more ? 'Ainda há cartões esperando.' : 'Os próximos voltam no dia marcado em cada caixa.'}</p>
+                    ${more ? '<button class="lang-btn is-main" onclick="event.stopPropagation();srsStart()">Fazer outra rodada</button>' : ''}</div>`;
+                return;
+            }
+            const box = (LANG.srs.box[c.id] || { b: 0 }).b;
+            const ask = LANG.srsDeck === 'letras' ? 'Qual é o nome desta letra e que som ela tem?' : 'O que esta palavra quer dizer e como se lê?';
+            el.innerHTML = `<div class="srs-in">
+                <div class="srs-face srs-front"><em>${SRS_BOXES[box].n}</em><span lang="ar" dir="rtl">${esc(c.f)}</span><p>${ask}</p><small>Pense na resposta e toque no cartão para conferir.</small></div>
+                <div class="srs-face srs-back"><span lang="ar" dir="rtl">${esc(c.f)}</span><b>${esc(c.b)}</b><p>${esc(c.s)}</p><small>Agora diga com sinceridade como foi, nos botões abaixo.</small></div></div>`;
+            srsRenderBoxes();
+        }
+        function srsRateUI(on) {
+            const w = document.getElementById('srs-rate'); if (!w) return;
+            w.classList.toggle('is-open', !!on);
+            const c = LANG.srsCard; if (!c) return;
+            const b = (LANG.srs.box[c.id] || { b: 0 }).b, up = Math.min(5, b + 1);
+            const t = (id, s) => { const e = document.getElementById(id); if (e) e.textContent = s; };
+            t('srs-r0', 'volta nesta rodada');
+            t('srs-r1', 'fica na caixa ' + Math.max(1, b) + ', volta amanhã');
+            t('srs-r2', b >= 5 ? 'fica na caixa 5, volta em 16 dias' : 'sobe para a caixa ' + up + ', ' + SRS_BOXES[up].w);
+        }
+        function srsFlip() {
+            const el = document.getElementById('srs-card'); if (!el || !LANG.srsCard) return;
+            const on = !el.classList.contains('is-flip');
+            el.classList.toggle('is-flip', on);
+            srsRateUI(on);
+            if (on && SafeStorage.get('almizan_srs_say') !== '0') srsSay();
+        }
+        function srsRate(r) {
+            const c = LANG.srsCard; if (!c) return;
+            const el = document.getElementById('srs-card');
+            if (el && !el.classList.contains('is-flip')) { srsFlip(); return; }
+            const s = LANG.srs.box[c.id] || { b: 0, due: 0 };
+            let msg;
+            if (r === 0) { s.b = 1; s.due = Date.now() + 10 * 60 * 1000; LANG.srsQ.splice(Math.min(3, LANG.srsQ.length), 0, c); LANG.srsRound.total++; msg = 'Volta daqui a pouco, nesta mesma rodada.'; }
+            else if (r === 1) { s.b = Math.max(1, s.b); s.due = Date.now() + 864e5; msg = `Fica na caixa ${s.b} e volta amanhã.`; }
+            else { s.b = Math.min(5, s.b + 1); s.due = Date.now() + SRS_DAYS[s.b - 1] * 864e5 + (s.b === 1 ? 6 * 36e5 : 0); msg = `Foi para a caixa ${s.b}: ${SRS_BOXES[s.b].w}.`; LANG.srsRound.ok++; }
+            LANG.srs.box[c.id] = s; srsSave();
+            LANG.srsRound.done++;
+            const f = document.getElementById('srs-flash'); if (f) { f.textContent = msg; f.classList.remove('is-in'); void f.offsetWidth; f.classList.add('is-in'); }
+            srsRenderBoxes();
+            const st = document.getElementById('srs-step-' + s.b); if (st) { st.classList.remove('is-hit'); void st.offsetWidth; st.classList.add('is-hit'); }
+            srsNext();
+        }
+        function srsSayToggle(on) { SafeStorage.set('almizan_srs_say', on ? '1' : '0'); }
+
+        // ---------- cinema: Palestina no Cinemamed 2026 ----------
+        const CMED_SRC = 'https://www.palestinefilminstitute.org/en/cinemamed-2026';
+        const CMED_IMG = 'https://images.squarespace-cdn.com/content/v1/5ae96502f793926d929a527e/';
+        const CMED = [
+            { g: 'gaza', t: 'On the Sea Road', d: 'Fitnat Waked', f: 'Documentário longo · 75 min · em pós-produção', i: '66c428ea-ad50-49fc-8f2e-15abb0624dd4/ON+THE+SEA+ROAD+STILL2+-+Fitnat+Waked.jpg', u: CMED_SRC + '/on-the-sea-road',
+              s: 'Durante a guerra, uma palestina com cidadania israelense, em Yafa, e Nour, em Khan Yunis, viram amigas num programa online de jornalismo cidadão. As duas filmam a própria vida e trocam tudo pelo WhatsApp; com o cansaço, as conversas vão ficando mais curtas.' },
+            { g: 'gaza', t: '+477 Nights', d: 'Aisha Adle', f: 'Documentário longo · 90 min · em pós-produção', i: '0d8a6317-804c-455c-9f66-d65cd85a0719/%2B477Nights_projectstil.png', u: CMED_SRC + '/477-nights',
+              s: 'A diretora registra os próprios três anos de deslocamento, desde outubro de 2023, num filme rodado só à noite. Quatro mulheres, Ghalia, Faiza, Farah e Hadeel, contam a guerra ao lado dela.' },
+            { g: 'gaza', t: 'Where the Light Rests', d: 'Islam Tuaima', f: 'Documentário curto · 15 min · em pós-produção', i: 'dcc23b47-45b8-43ef-9442-e465e9a3816b/%D8%AD%D9%8A%D8%AB+%D9%8A%D9%86%D8%A7%D9%85+%D8%A7%D9%84%D9%86%D9%88%D8%B1+2+-+%D8%A7%D9%95%D8%B3%D9%84%D8%A7%D9%85+%D8%B7%D8%B9%D9%8A%D9%85%D8%A9Where+TheLightRests_IslamTuaima.jpg', u: CMED_SRC + '/where-the-light-rests',
+              s: 'Acompanha a rotina de Asmaa El-Masri, entre leitura, escrita, dança sufi e boxe, e a sua recuperação depois de uma crise de saúde mental, com imagens de arquivo e vozes de crianças.' },
+            { g: 'gaza', t: 'Zanana', d: 'Bisan Owda', f: 'Documentário longo · 60 min · em pós-produção', i: '1795476832828-QA5INO4W5SF7MMSZ5E18/Still_Zanana.png', u: CMED_SRC + '/zanana',
+              s: 'Famílias deslocadas em Gaza vivem sob o zumbido constante do drone que dá nome ao filme. Um dia inteiro, que inclui o ataque a um carro num campo de deslocados e o enterro das vítimas.' },
+            { g: 'fest', t: 'Citizen Osama', d: 'Ahmed Hassouna', f: 'Documentário · Palestina, 2026 · 69 min', i: '1793591770833-81TNDGX3BSC1GBVDH5ZS/citizen+osama.webp', u: 'https://cinemamed.be/film/citizen-osama/',
+              s: 'No norte de Gaza, o ex-fotógrafo Osama vira documentarista da guerra enquanto tenta proteger a mulher e o filho recém-nascido, filmando a destruição em meio à fome e ao luto.' },
+            { g: 'fest', t: 'Coyotes', d: 'Said Zagha', f: 'Ficção, curta · Jordânia e Palestina, 2025 · 20 min', i: '1795535868422-2D1OHQ72CLEUZKVUC6XP/COYOTES_Still-1.jpg', u: 'https://cinemamed.be/film/coyotes/',
+              s: 'Uma cirurgiã palestina volta para casa de madrugada, depois de um plantão, por uma estrada isolada da Cisjordânia, e o que acontece no caminho vira a sua vida do avesso.' },
+            { g: 'fest', t: 'Summer Meadow', o: "L'estive", d: 'Naël Khleifi e Lisa Debauche', f: 'Entre ficção e documentário · França, 2026 · 65 min', i: '1795535910932-8BOUN833A98AW4I97HWO/Screenshot+2026-11-24+at+10.58.23%E2%80%AFAM.png', u: 'https://cinemamed.be/film/lestive/',
+              s: 'Hana, aprendiz de pastora isolada nos Alpes, longe do Líbano onde nasceu, é tirada da solidão por Lisa, que chega para ajudar com os animais e a leva a reencontrar a própria história.' },
+            { g: 'fest', t: 'Revolutionaries Never Die', d: 'Mohanad Yaqubi', f: 'Documentário · Bélgica, Líbano e Palestina, 2026 · 81 min', i: '1793591481973-86RHT0EK968PUEH2Z51A/rnd.webp', u: 'https://cinemamed.be/film/les-revolutionnaires-ne-meurent-jamais/',
+              s: 'Um cineasta tenta entender o convite que a diretora libanesa Jocelyne Saab lhe fez dois meses antes de morrer, e que ele nunca respondeu. O filme vira um retrato da vida, da política e da arte dela.' },
+            { g: 'fest', t: 'Survive', o: 'Survivre', d: 'Delphine Noels, com Ahmed Almoghrabi', f: 'Documentário · 2026 · 102 min', i: '1795535999958-K9X8BEWXUFYVC9U4JJ0Y/Screenshot+2026-11-24+at+10.59.51%E2%80%AFAM.png', u: 'https://cinemamed.be/film/survivre/',
+              s: 'Ao saber que tem uma doença terminal, a cineasta decide deixar um registro para as filhas. O filme conta o encontro dela com Ahmed Almoghrabi, chefe de cirurgia do Hospital Nasser, em Gaza, durante os bombardeios.' },
+            { g: 'fest', t: "Yesterday the Eye Didn't Sleep", o: 'Une disparition', d: 'Rakan Mayasi', f: 'Ficção · Líbano, 2026 · 100 min', i: '1795535700656-KHBXF7PY0AYF2A30FLCE/Yesterday-The-Eye-Did-Not-Sleep.jpg', u: 'https://cinemamed.be/film/une-disparition/',
+              s: 'Uma jovem desaparece numa aldeia beduína do vale do Bekaa, perto da fronteira síria. Na busca, o primo Yasser mata sem querer um homem de um clã rival, e as irmãs dele são oferecidas como reparação para evitar a vingança.' }
+        ];
+        const CINE = { g: 'todos' };
+        function cineRender(g) {
+            if (g) CINE.g = g;
+            const box = document.getElementById('cmed-grid'); if (!box) return;
+            document.querySelectorAll('[data-cmed]').forEach(b => b.classList.toggle('is-on', b.dataset.cmed === CINE.g));
+            const list = CMED.filter(m => CINE.g === 'todos' || m.g === CINE.g);
+            box.innerHTML = list.map((m, k) => `<a class="cmed-card" href="${m.u}" target="_blank" rel="noopener noreferrer" style="--i:${k}">
+                    <div class="cmed-img"><img src="${CMED_IMG + m.i}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-noimg')"><span class="cmed-tag">${m.g === 'gaza' ? 'Feito em Gaza' : 'No festival'}</span><span class="cmed-ttl">${esc(m.t)}</span></div>
+                    <div class="cmed-body"><h4>${esc(m.t)}${m.o ? ` <small>(${esc(m.o)})</small>` : ''}</h4><p class="cmed-dir">${esc(m.d)}</p><p class="cmed-f">${esc(m.f)}</p><p class="cmed-s">${esc(m.s)}</p><span class="cmed-go">Abrir a página do filme</span></div></a>`).join('');
+        }
+
         function switchTabInner(tabKey) {
+            if (tabKey === 'agua') tabKey = 'clima';
             setTimeout(() => { if (typeof navShowActive === 'function') navShowActive(); }, 30);
             document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
             const targetSec = document.getElementById('sec-' + tabKey);
             if (targetSec) targetSec.classList.add('active');
 
-            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'clemesha', 'clima', 'agua', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
+            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
                 const btn = document.getElementById('tabbtn-' + k);
                 if (!btn) return;
                 btn.classList.toggle('is-active', k === tabKey);
@@ -10678,7 +10886,7 @@
             if (tabKey === 'clemesha') setTimeout(clemInit, 40);
             if (tabKey === 'arabe') setTimeout(langInit, 40);
             if (tabKey === 'filosofia') setTimeout(thInit, 40);
-            if (tabKey === 'agua') setTimeout(() => { agInit(); setTimeout(agFill, 300); }, 40);
+            if (tabKey === 'clima') setTimeout(() => { agInit(); setTimeout(agFill, 300); }, 60);
             else if (typeof LANG !== 'undefined') { clearInterval(LANG.formTimer); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
             if (tabKey === 'artes') setTimeout(artsInit, 40);
             else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
@@ -12044,6 +12252,7 @@
             switchTab,
             setBasemap,
             toggleMapLayer,
+            narrToggle, cineRender, srsSayToggle,
             agInit, agScalePick, agCalc, agCalcInd, agNews, agNewsSave, agPreset, agSearch, agCite, agToGrim,
             qzStart, qzAns, qzNext, thPick, thWeb, thToAtlas, thToGrim, nvImgFail,
             histStoryToggle, histStoryStop, histStoryGo, histStoryPause, histCompareToggle, histCmpSetB, histQuizAns,
