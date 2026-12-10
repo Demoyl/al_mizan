@@ -7342,7 +7342,7 @@
             const current = document.querySelector('.tab-section.active');
             if (current && current.id === 'sec-' + tabKey) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
             const run = () => { switchTabInner(tabKey); window.scrollTo({ top: 0 }); };
-            if (document.startViewTransition && !reduce) document.startViewTransition(run);
+            if (document.startViewTransition && !reduce) { const vt = document.startViewTransition(run); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {})); }
             else run();
         }
 
@@ -7627,8 +7627,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.4.0';
+        const APP_VERSION = '3.4.1';
         const APP_CHANGELOG = [
+            ['3.4.1', '10/12/2026', 'Revisão geral: a narração para ao trocar de aba, o mapa rola até a vista quando a história começa no celular, e correções achadas no teste de todos os botões.'],
             ['3.4.0', '10/12/2026', 'Pronúncia gravada para todas as letras e palavras do árabe, que toca em qualquer aparelho. Narração em voz feminina na história do mapa de Território. Cartões de memória explicados passo a passo, com rodadas de 12 e escada de caixas. Mostra Palestina no Cinemamed 2026 na aba Artes. A aba Água e IA virou um bloco resumido dentro do Clima.'],
             ['3.3.0', '10/12/2026', 'Aba Água e IA: falência hídrica da ONU, quem usa a água do mundo, régua das escalas da gota ao planeta, calculadora do próprio uso, água na Palestina, estresse hídrico ao vivo do Banco Mundial, notícias do mês e pesquisa de estudos no OpenAlex. Cada número com fonte, data e link (padrão ALCOA), explicado também nos Ajustes.'],
             ['3.2.0', '10/12/2026', 'Abas com nomes curtos e menu que rola com setas, sempre mostrando a aba aberta; fotos das notícias tiradas da própria matéria; jogo de perguntas novo, com instrução, barra de progresso, explicação e botão de próxima; aba Pensamento nova: linha do tempo de mil anos, fichas animadas, rede de quem conversa com quem, cartões de conceitos e desafio "quem pensou isso?".'],
@@ -9651,7 +9652,8 @@
             H_STORY.forEach((steps, era) => steps.forEach((s, k) => HSTORY.flat.push(Object.assign({ era, k, n: steps.length }, s))));
             HSTORY.on = true; HSTORY.i = 0; HSTORY.paused = false;
             const b = document.getElementById('hist-story-btn'); if (b) { b.textContent = 'Parar a história'; b.classList.add('is-on'); }
-            document.querySelector('.hist-mapwrap').classList.add('is-story');
+            const mw = document.querySelector('.hist-mapwrap'); mw.classList.add('is-story');
+            const r = mw.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) mw.scrollIntoView({ behavior: histReduce() ? 'auto' : 'smooth', block: 'center' });
             histStoryGo(0);
         }
         function histStoryStop() {
@@ -10868,6 +10870,8 @@
 
         function switchTabInner(tabKey) {
             if (tabKey === 'agua') tabKey = 'clima';
+            if (tabKey !== 'territorio' && typeof HSTORY !== 'undefined' && HSTORY.on) histStoryStop();
+            if (typeof audioStop === 'function') audioStop();
             setTimeout(() => { if (typeof navShowActive === 'function') navShowActive(); }, 30);
             document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
             const targetSec = document.getElementById('sec-' + tabKey);
