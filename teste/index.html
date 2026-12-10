@@ -1313,7 +1313,7 @@
         .tp-part span { font-size: 1.6rem; color: var(--gold-alchemy); line-height: 1.3; }
         .tp-part b { font-size: .8rem; color: var(--text-main); font-weight: 600; }
         .tp-part small { font-size: .74rem; color: var(--text-muted); line-height: 1.3; }
-        #lang-quiz { margin-top: 16px; padding: 18px; border-radius: 18px; background: linear-gradient(150deg, rgba(77,189,176,.14), transparent 60%), var(--bg-panel); border: 1px solid var(--border-strong); display: grid; gap: 12px; }
+        .qz-title { font-family: 'Amiri', serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin: 22px 0 10px; }
         .qz-q { display: flex; align-items: baseline; gap: 12px; }
         .qz-q span { font-size: 2.6rem; color: var(--text-main); line-height: 1.2; }
         .qz-q small { color: var(--text-muted); }
@@ -1517,6 +1517,7 @@
         @keyframes ambDrift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8vw, 6vh) scale(1.12); } 100% { transform: translate(-6vw, 10vh) scale(.92); } }
         body.light-theme #ambient i { opacity: .1; }
         body.reduce-motion #ambient { display: none; }
+        .ripple-box { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
         .ripple { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .22; transform: scale(0); animation: rip .6s ease-out forwards; }
         @keyframes rip { to { transform: scale(1); opacity: 0; } }
         .hoje-stat, .tp-place, .root-word, .eco-card, .book-card, .nv-card, .nv-item, .num-k, .pref-theme { transition: transform .25s ease, border-color .25s, box-shadow .25s; will-change: transform; }
@@ -1713,6 +1714,288 @@
             .pref-top h3 { font-size: 1.5rem; }
         }
 
+
+        /* ================= 3.2.0: menu de abas ================= */
+        .nav-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
+        .nav-wrap .nav-scroll { flex: 1; min-width: 0; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
+        .nav-wrap.can-l .nav-scroll { --fl: 44px; }
+        .nav-wrap.can-r .nav-scroll { --fr: 44px; }
+        .nav-scroll::-webkit-scrollbar { display: none; height: 0; }
+        .nav-scroll .atlas-tab { flex: none; }
+        .nav-arrow { position: absolute; top: 50%; z-index: 2; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; line-height: 1; color: var(--text-main); background: var(--bg-panel); border: 1px solid var(--border-strong); opacity: 0; pointer-events: none; transition: opacity .25s; }
+        .nav-l { left: 0; } .nav-r { right: 0; }
+        .nav-wrap.can-l .nav-l, .nav-wrap.can-r .nav-r { opacity: 1; pointer-events: auto; }
+        @media (hover: none) { .nav-arrow { display: none; } }
+        @media (max-width: 760px) {
+            .atlas-header > div { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
+            .atlas-header .atlas-logo { margin-right: auto; }
+            .atlas-header .nav-wrap { order: 3; flex: 1 0 100%; margin: 0 -16px; }
+            .atlas-header .nav-wrap .nav-scroll { padding: 0 10px; }
+            .atlas-header .atlas-tab { padding: 12px 10px 12px; }
+        }
+
+        /* fotos das notícias carregando */
+        .nv-thumb.is-wait { background: linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.03) 70%) 0 0 / 300% 100%, var(--bg-card); animation: shimmer 1.4s linear infinite; }
+        @keyframes shimmer { from { background-position: 100% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
+        .nv-thumb img:not([src]) { visibility: hidden; }
+
+        /* ================= 3.2.0: jogo de perguntas ================= */
+        .qz-box { padding: 22px; border-radius: 22px; background: linear-gradient(150deg, rgba(77,189,176,.12), transparent 55%), var(--bg-panel); border: 1px solid var(--border-strong); display: grid; gap: 14px; }
+        .qz-box.is-in > * { animation: rvIn .45s cubic-bezier(.2,.7,.2,1) both; }
+        .qz-head { display: flex; align-items: center; gap: 12px; font-size: .8rem; color: var(--text-muted); }
+        .qz-dots { flex: 1; display: flex; gap: 5px; }
+        .qz-dots i { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.1); transition: background .3s; }
+        .qz-dots i.is-now { background: var(--gold-alchemy); }
+        .qz-dots i.is-ok { background: #4dbdb0; } .qz-dots i.is-bad { background: #e3707f; }
+        .qz-ask { font-size: 1rem; color: var(--text-main); font-weight: 600; line-height: 1.45; }
+        .qz-prompt { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 6px 0; }
+        .qz-big { font-size: 3.4rem; line-height: 1.2; color: var(--gold-alchemy); }
+        .qz-prompt small { font-size: 1rem; color: var(--text-muted); }
+        .qz-idea { font-family: 'Amiri', serif; font-size: 1.45rem; line-height: 1.4; color: var(--text-main); }
+        .qz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .qz-options button { display: flex; gap: 10px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border-color); background: rgba(0,0,0,.12); color: var(--text-main); font-size: .92rem; line-height: 1.35; transition: border-color .2s, background .2s, transform .2s; }
+        .qz-options button span { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 700; background: rgba(255,255,255,.08); color: var(--text-muted); }
+        .qz-options button:not(:disabled):hover { border-color: var(--gold-alchemy); transform: translateY(-2px); }
+        .qz-options button.is-ok { background: rgba(77,189,176,.22); border-color: #4dbdb0; }
+        .qz-options button.is-ok span { background: #4dbdb0; color: #06231f; }
+        .qz-options button.is-bad { background: rgba(227,112,127,.2); border-color: #e3707f; animation: qzShake .35s; }
+        .qz-options button:disabled:not(.is-ok):not(.is-bad) { opacity: .5; }
+        .qz-fb { display: none; gap: 10px; padding: 14px 16px; border-radius: 14px; }
+        .qz-fb.is-ok, .qz-fb.is-bad { display: grid; justify-items: start; animation: rvIn .4s cubic-bezier(.2,.7,.2,1) both; }
+        .qz-fb.is-ok { background: rgba(77,189,176,.12); } .qz-fb.is-bad { background: rgba(227,112,127,.12); }
+        .qz-fb p { font-size: .92rem; line-height: 1.55; color: var(--text-main); }
+        .qz-end { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 12px 0; }
+        .qz-stars { font-size: 2.2rem; color: var(--gold-alchemy); letter-spacing: 4px; }
+        .qz-stars span { color: rgba(255,255,255,.15); }
+        .qz-end b { font-size: 1.2rem; color: var(--text-main); }
+        .qz-end p { color: var(--text-muted); font-size: .9rem; }
+        #lang-quiz { background: linear-gradient(150deg, rgba(77,189,176,.12), transparent 55%), var(--bg-panel); }
+        @media (max-width: 640px) { .qz-options { grid-template-columns: 1fr; } .qz-box { padding: 16px; } }
+
+        /* ================= 3.2.0: Pensamento ================= */
+        #sec-filosofia.active { display: grid; gap: 80px; }
+        .th-hero h1 { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1; color: var(--text-main); }
+        .th-hero h1 span { display: block; width: fit-content; direction: rtl; font-size: .55em; color: var(--gold-alchemy); font-weight: 400; margin-top: 10px; }
+        .th-hero p { color: var(--text-muted); max-width: 62ch; line-height: 1.65; margin-top: 14px; }
+        .th-sec { display: grid; gap: 18px; }
+        .th-sec > header h2 { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: var(--text-main); line-height: 1.05; }
+        .th-sec > header p { color: var(--text-muted); font-size: .95rem; max-width: 64ch; line-height: 1.6; margin-top: 8px; }
+        #th-line { position: relative; height: 262px; border-radius: 20px; background: var(--bg-panel); border: 1px solid var(--border-color); overflow-x: auto; overflow-y: hidden; }
+        .tl-axis { position: absolute; left: 0; right: 0; top: 0; height: 26px; border-bottom: 1px solid var(--border-color); }
+        .tl-axis span { position: absolute; top: 6px; transform: translateX(-50%); font-size: .72rem; color: var(--text-muted); }
+        .tl-axis .tl-gap { color: var(--gold-alchemy); font-size: 1rem; top: 2px; }
+        .tl-life { position: absolute; height: 24px; border-radius: 999px; padding: 0 10px; display: flex; align-items: center; min-width: 30px; white-space: nowrap; font-size: .78rem; font-weight: 600; color: #101a3f; transition: transform .25s, box-shadow .25s; animation: tlIn .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms); transform-origin: left center; }
+        .tl-life.c-f { background: linear-gradient(90deg, #f4c24f, #e0a526); }
+        .tl-life.c-l { background: linear-gradient(90deg, #7fd9cd, #4dbdb0); }
+        .tl-life span { overflow: visible; }
+        .tl-life.is-out span { position: absolute; left: calc(100% + 8px); color: var(--text-main); }
+        .tl-life:hover { transform: translateY(-2px); }
+        .tl-life.is-on { box-shadow: 0 0 0 3px var(--bg-main), 0 0 0 5px var(--text-main); }
+        @keyframes tlIn { from { opacity: 0; transform: scaleX(.2); } to { opacity: 1; transform: none; } }
+        .tl-in { position: relative; min-width: 720px; height: 100%; }
+        #th-panel { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; padding: 24px; border-radius: 22px; border: 1px solid var(--border-strong); background: linear-gradient(150deg, rgba(224,165,38,.1), transparent 55%), var(--bg-panel); }
+        #th-panel.is-anim > * { animation: rvIn .5s cubic-bezier(.2,.7,.2,1) both; }
+        #th-panel.is-anim .thp-pts li { animation: rvIn .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.15s + var(--i) * 90ms); }
+        .thp-mono { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 1.7rem; line-height: 1.25; padding: 14px; color: var(--gold-alchemy); background: radial-gradient(circle, rgba(224,165,38,.16), transparent 70%); border: 1px solid var(--border-strong); }
+        .thp-years { font-size: .8rem; color: var(--text-muted); }
+        #th-panel h3 { font-family: 'Amiri', serif; font-size: 2rem; font-weight: 700; color: var(--text-main); line-height: 1.05; margin: 4px 0; }
+        .thp-k { display: inline-block; padding: 3px 12px; border-radius: 999px; background: rgba(224,165,38,.16); color: var(--gold-alchemy); font-size: .85rem; }
+        .thp-pts { margin: 14px 0; display: grid; gap: 8px; counter-reset: p; }
+        .thp-pts li { position: relative; padding-left: 34px; color: var(--text-main); line-height: 1.55; font-size: .95rem; counter-increment: p; }
+        .thp-pts li::before { content: counter(p); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 700; background: var(--gold-alchemy); color: #101a3f; }
+        .thp-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; font-size: .82rem; color: var(--text-muted); }
+        .thp-links b { font-weight: 600; margin-right: 4px; }
+        .thp-links button { padding: 3px 11px; border-radius: 999px; border: 1px dashed var(--border-strong); color: var(--text-main); font-size: .8rem; }
+        .thp-act { display: flex; flex-wrap: wrap; gap: 6px; }
+        .th-web-wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+        #th-web { width: 100%; height: auto; border-radius: 22px; background: var(--bg-panel); border: 1px solid var(--border-color); }
+        .thw-era { font-size: 13px; fill: var(--text-muted); text-anchor: middle; }
+        .thw-link { fill: none; stroke: var(--border-strong); stroke-width: 1.6; stroke-dasharray: 600; stroke-dashoffset: 600; animation: thwDraw 1.4s ease forwards; animation-delay: calc(.4s + var(--i) * 140ms); transition: stroke .3s, stroke-width .3s; }
+        .thw-link.is-on { stroke: var(--gold-alchemy); stroke-width: 3; }
+        @keyframes thwDraw { to { stroke-dashoffset: 0; } }
+        .th-node { cursor: pointer; transition: opacity .3s; animation: rvIn .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 80ms); }
+        .th-node circle { fill: var(--bg-main); stroke-width: 2; transition: r .3s; }
+        .th-node.c-f circle { stroke: #f4c24f; } .th-node.c-l circle { stroke: #4dbdb0; }
+        .th-node:hover circle, .th-node:focus circle, .th-node.is-on circle { fill: rgba(224,165,38,.18); }
+        .th-node.is-dim { opacity: .3; }
+        .th-node:focus { outline: none; }
+        .thw-ar { font-family: 'Amiri', serif; font-size: 17px; fill: var(--text-main); text-anchor: middle; }
+        .thw-n { font-size: 12px; fill: var(--text-muted); text-anchor: middle; }
+        #th-web-cap { padding: 18px; border-radius: 18px; background: var(--bg-panel); border: 1px solid var(--border-color); display: grid; gap: 10px; justify-items: start; color: var(--text-muted); font-size: .9rem; line-height: 1.55; }
+        #th-web-cap b { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--text-main); }
+        #th-web-cap ul { display: grid; gap: 8px; } #th-web-cap li { padding-left: 14px; border-left: 2px solid var(--gold-alchemy); color: var(--text-main); }
+        #th-concepts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+        .th-card { position: relative; height: 190px; perspective: 900px; background: none; border: 0; padding: 0; text-align: center; animation: rvIn .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 60ms); }
+        .th-face { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; padding: 16px; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--border-color); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+        .th-front { background: radial-gradient(90% 80% at 50% 30%, rgba(224,165,38,.14), transparent 70%), var(--bg-panel); }
+        .th-front span { font-size: 2.3rem; color: var(--gold-alchemy); line-height: 1.3; }
+        .th-front b { color: var(--text-main); font-size: 1.05rem; }
+        .th-face small { font-size: .72rem; color: var(--text-muted); }
+        .th-back { background: var(--bg-card); transform: rotateY(180deg); text-align: left; place-content: start; }
+        .th-back b { color: var(--gold-alchemy); font-size: 1rem; }
+        .th-back span { color: var(--text-main); font-size: .85rem; line-height: 1.45; }
+        .th-card.is-flip .th-front { transform: rotateY(-180deg); }
+        .th-card.is-flip .th-back { transform: rotateY(0); }
+        .th-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+        body.reduce-motion .tl-life, body.reduce-motion .thw-link, body.reduce-motion .th-node, body.reduce-motion .th-card { animation: none !important; stroke-dashoffset: 0; }
+        @media (max-width: 1023px) { .th-web-wrap { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) {
+            #sec-filosofia.active { gap: 60px; }
+            #th-panel { grid-template-columns: 1fr; padding: 18px; }
+            .thp-mono { width: 96px; height: 96px; font-size: 1.15rem; }
+        }
+
+
+        /* ================= 3.3.0: aba Água e IA ================= */
+        #sec-agua.active { display: grid; gap: 84px; overflow-x: clip; }
+        #sec-agua { --wat: #4fb6e0; --wat2: #2a7fb8; }
+        #sec-agua > *, .ag-hero > *, .ag-sec > * { min-width: 0; }
+        @media (max-width: 1023px) { .ag-hero { grid-template-columns: minmax(0, 1fr); } }
+        .ag-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 34px; align-items: center; }
+        .ag-hero h1 { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1; color: var(--text-main); }
+        .ag-hero h1 span { display: block; width: fit-content; direction: rtl; font-size: .5em; color: var(--wat); font-weight: 400; margin-top: 12px; }
+        .ag-hero p { color: var(--text-muted); line-height: 1.65; max-width: 60ch; margin-top: 14px; }
+        .ag-answer { margin-top: 18px; padding: 16px 18px; border-radius: 16px; border-left: 3px solid var(--wat); background: rgba(79,182,224,.08); color: var(--text-main); line-height: 1.6; font-size: .95rem; }
+        .ag-tank { position: relative; aspect-ratio: 1; max-width: 360px; width: 100%; justify-self: center; border-radius: 50%; overflow: hidden; border: 2px solid rgba(79,182,224,.5); background: radial-gradient(circle at 50% 30%, rgba(79,182,224,.08), transparent 70%), var(--bg-panel); box-shadow: inset 0 0 40px rgba(0,0,0,.5), 0 30px 60px -30px rgba(0,0,0,.8); }
+        .ag-tank svg { position: absolute; left: 0; width: 200%; height: 100%; bottom: 0; animation: agWave 7s linear infinite; }
+        .ag-tank svg.w2 { animation-duration: 11s; opacity: .55; }
+        .ag-tank .ag-level { position: absolute; inset: 0; animation: agDrain 9s ease-in-out infinite alternate; }
+        @keyframes agWave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes agDrain { from { transform: translateY(18%); } to { transform: translateY(52%); } }
+        .ag-tank-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; z-index: 2; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+        .ag-tank-label b { font-family: 'Amiri', serif; font-size: 3rem; line-height: 1; }
+        .ag-tank-label small { font-size: .8rem; max-width: 200px; margin: 6px auto 0; line-height: 1.4; }
+        .ag-sec { display: grid; gap: 18px; }
+        .ag-sec > header h2 { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: var(--text-main); line-height: 1.05; }
+        .ag-sec > header p { color: var(--text-muted); font-size: .95rem; max-width: 66ch; line-height: 1.6; margin-top: 8px; }
+        .ag-src { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: baseline; margin-top: 10px; padding: 4px 10px; border-radius: 12px; max-width: 100%; font-size: .72rem; line-height: 1.4; color: var(--text-muted); border: 1px solid var(--border-color); transition: border-color .2s, color .2s; }
+        .ag-src::before { content: 'fonte'; padding: 0 6px; border-radius: 999px; background: rgba(79,182,224,.18); color: var(--wat); font-weight: 600; }
+        .ag-src b { color: var(--text-main); font-weight: 600; }
+        .ag-src:hover { border-color: var(--wat); color: var(--text-main); }
+        .ag-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .ag-stat { padding: 18px; border-radius: 18px; background: var(--bg-panel); border: 1px solid var(--border-color); display: grid; gap: 6px; align-content: start; }
+        .ag-stat .ag-count, .ag-stat .ag-count-static { font-family: 'Amiri', serif; font-size: 2.6rem; line-height: 1; color: var(--wat); font-weight: 700; }
+        .ag-stat p { color: var(--text-main); font-size: .9rem; line-height: 1.5; }
+        .ag-def { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .ag-def div { padding: 16px 18px; border-radius: 16px; border: 1px dashed var(--border-strong); }
+        .ag-def b { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--text-main); display: block; }
+        .ag-def p { color: var(--text-muted); font-size: .9rem; line-height: 1.55; }
+        .ag-split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 26px; align-items: center; }
+        .ag-donut { position: relative; width: min(100%, 300px); aspect-ratio: 1; justify-self: center; }
+        .ag-donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .ag-donut circle { fill: none; stroke-width: 22; stroke-linecap: butt; transition: stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1); }
+        .ag-donut .ag-dc { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+        .ag-donut .ag-dc b { font-family: 'Amiri', serif; font-size: 2.6rem; color: var(--text-main); line-height: 1; }
+        .ag-donut .ag-dc small { color: var(--text-muted); font-size: .78rem; }
+        .ag-legend { display: grid; gap: 10px; }
+        .ag-legend div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; color: var(--text-main); font-size: .95rem; }
+        .ag-legend i { width: 14px; height: 14px; border-radius: 4px; }
+        .ag-legend b { font-size: 1.2rem; }
+        .ag-legend > [data-src] { display: block; }
+        .ag-legend small { grid-column: 2 / -1; color: var(--text-muted); font-size: .8rem; line-height: 1.45; margin-top: -6px; }
+        #ag-scale { position: relative; height: 260px; border-radius: 20px; background: linear-gradient(180deg, rgba(79,182,224,.06), transparent), var(--bg-panel); border: 1px solid var(--border-color); overflow-x: auto; overflow-y: hidden; }
+        .ags-in { position: relative; min-width: 900px; height: 100%; }
+        .ags-track { position: absolute; left: 5%; right: 5%; top: 0; bottom: 0; }
+        .ags-axis { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: linear-gradient(90deg, var(--wat), var(--gold-alchemy), #e3707f); }
+        .ags-axis span { position: absolute; top: 8px; transform: translateX(-50%); font-size: .68rem; color: var(--text-muted); }
+        .ags-dot { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 0; background: none; padding: 0; border-radius: 50%; }
+        .ags-dot i { position: absolute; inset: 2px; border-radius: 50%; background: var(--wat); box-shadow: 0 0 0 4px rgba(79,182,224,.2); transition: transform .25s; animation: agPop .6s cubic-bezier(.2,.7,.2,1.4) both; animation-delay: calc(var(--i) * 90ms); }
+        .ags-dot.is-tech i { background: var(--gold-alchemy); box-shadow: 0 0 0 4px rgba(224,165,38,.2); }
+        .ags-dot.is-ai i { background: #e3707f; box-shadow: 0 0 0 4px rgba(227,112,127,.25); }
+        .ags-dot span { position: absolute; left: 50%; transform: translateX(-50%); width: 120px; font-size: .7rem; line-height: 1.25; color: var(--text-main); text-align: center; }
+        .ags-dot.lv-un span { bottom: 26px; } .ags-dot.lv-uf span { bottom: 66px; } .ags-dot.lv-dn span { top: 32px; } .ags-dot.lv-df span { top: 72px; }
+        .ags-dot.lv-uf::before, .ags-dot.lv-df::before { content: ''; position: absolute; left: 9px; width: 1px; height: 38px; background: var(--border-strong); }
+        .ags-dot.lv-uf::before { bottom: 22px; } .ags-dot.lv-df::before { top: 22px; }
+        .ags-dot:hover i, .ags-dot.is-on i { transform: scale(1.45); }
+        .ags-dot.is-on span { color: var(--gold-alchemy); font-weight: 700; }
+        @keyframes agPop { from { transform: scale(0); } to { transform: scale(1); } }
+        #ag-scale-info { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 18px 20px; border-radius: 18px; background: var(--bg-panel); border: 1px solid var(--border-strong); }
+        #ag-scale-info.is-in > * { animation: rvIn .45s cubic-bezier(.2,.7,.2,1) both; }
+        .agsi-v { font-family: 'Amiri', serif; font-size: 2.2rem; font-weight: 700; color: var(--wat); line-height: 1.05; max-width: 260px; }
+        #ag-scale-info b { color: var(--text-main); }
+        #ag-scale-info p { color: var(--text-muted); font-size: .9rem; line-height: 1.5; margin-top: 4px; }
+        .agsi-x { color: var(--text-main) !important; }
+        .agsi-x small { color: var(--text-muted); }
+        .ag-calc { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; padding: 22px; border-radius: 22px; background: linear-gradient(150deg, rgba(79,182,224,.12), transparent 55%), var(--bg-panel); border: 1px solid var(--border-strong); }
+        .ag-calc label { display: grid; gap: 8px; color: var(--text-main); font-weight: 600; }
+        .ag-calc input[type=range] { accent-color: var(--wat); width: 100%; }
+        #ag-calc-n { font-family: 'Amiri', serif; font-size: 2.4rem; color: var(--wat); }
+        .agc-big { font-family: 'Amiri', serif; font-size: 2.6rem; color: var(--text-main); font-weight: 700; line-height: 1; }
+        .agc-big small { font-size: .45em; color: var(--text-muted); font-weight: 400; }
+        .agc-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+        .agc-cmp div { padding: 12px; border-radius: 14px; background: rgba(0,0,0,.15); display: grid; gap: 4px; }
+        .agc-cmp b { font-size: 1.5rem; color: var(--wat); }
+        .agc-cmp span { font-size: .8rem; color: var(--text-muted); line-height: 1.4; }
+        .agc-how { font-size: .78rem; color: var(--text-muted); line-height: 1.5; }
+        .ag-gaza { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
+        .ag-can { display: grid; justify-items: center; gap: 8px; text-align: center; }
+        .ag-can .ag-jar { position: relative; width: 70%; max-width: 150px; height: 220px; border-radius: 18px 18px 14px 14px; border: 2px solid rgba(79,182,224,.55); overflow: hidden; background: rgba(0,0,0,.15); }
+        .ag-can .ag-jar i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(180deg, #6ccaf0, #2a7fb8); transition: height 1.8s cubic-bezier(.2,.7,.2,1); }
+        .ag-gaza.is-on .ag-jar i { height: var(--h); }
+        .ag-can b { font-family: 'Amiri', serif; font-size: 2rem; color: var(--text-main); line-height: 1; }
+        .ag-can span { font-size: .85rem; color: var(--text-muted); line-height: 1.4; max-width: 220px; }
+        .ag-can.is-gaza b { color: #e3707f; }
+        .ag-scalehint { grid-column: 1 / -1; font-size: .78rem; color: var(--text-muted); text-align: center; }
+        #ag-wb { display: grid; gap: 8px; }
+        .agw-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 70px 46px; gap: 10px; align-items: center; font-size: .88rem; color: var(--text-main); animation: rvIn .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 60ms); }
+        .agw-row small { color: var(--text-muted); font-size: .72rem; }
+        .agw-row b { text-align: right; }
+        .agw-bar { position: relative; height: 14px; border-radius: 8px; background: rgba(255,255,255,.06); }
+        .agw-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); border-radius: 8px; background: linear-gradient(90deg, var(--wat2), var(--wat)); animation: agBar 1.2s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.2s + var(--i) * 60ms); }
+        .agw-row.is-pse .agw-bar i { background: linear-gradient(90deg, #b83b52, #e3707f); }
+        .agw-row.is-pse span { color: #f19aa6; font-weight: 700; }
+        .agw-100 { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text-main); opacity: .6; }
+        @keyframes agBar { from { width: 0; } }
+        .agw-note { font-size: .8rem; color: var(--text-muted); line-height: 1.5; margin-top: 6px; }
+        .ag-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+        .ag-tabs button { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted); font-size: .85rem; }
+        .ag-tabs button.is-on { background: var(--wat); color: #06222f; border-color: var(--wat); font-weight: 600; }
+        #ag-news { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+        .ag-ncard { display: grid; grid-template-rows: 140px auto; border-radius: 16px; overflow: hidden; background: var(--bg-panel); border: 1px solid var(--border-color); animation: rvIn .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
+        .ag-nskel { height: 220px; border-radius: 16px; background: linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.08) 50%, rgba(255,255,255,.03) 70%) 0 0 / 300% 100%, var(--bg-panel); animation: shimmer 1.4s linear infinite; }
+        .ag-ncap, .ag-rcap { grid-column: 1 / -1; font-size: .78rem; color: var(--text-muted); }
+        .ag-research { display: grid; gap: 14px; padding: 22px; border-radius: 22px; border: 1px solid var(--border-strong); background: var(--bg-panel); }
+        .ag-qrow { display: flex; flex-wrap: wrap; gap: 8px; }
+        #ag-q { flex: 1; min-width: 240px; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-main); color: var(--text-main); }
+        #ag-q:focus { outline: 2px solid var(--wat); outline-offset: 2px; }
+        .ag-filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: .85rem; color: var(--text-muted); }
+        .ag-filters select { padding: 6px 10px; border-radius: 10px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); }
+        .ag-filters input[type=checkbox] { accent-color: var(--wat); }
+        #ag-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+        #ag-results { display: grid; gap: 10px; }
+        .ag-work { padding: 14px 16px; border-radius: 16px; background: rgba(0,0,0,.14); border: 1px solid var(--border-color); display: grid; gap: 6px; animation: rvIn .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 40ms); }
+        .agw-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .74rem; color: var(--text-muted); }
+        .agw-meta span:first-child { color: var(--wat); font-weight: 700; }
+        .ag-oa { color: #7fd9cd; }
+        .ag-work h4 { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--text-main); }
+        .ag-work h4 a:hover { color: var(--wat); }
+        .agw-au { font-size: .82rem; color: var(--text-muted); }
+        .ag-work details summary { cursor: pointer; font-size: .82rem; color: var(--wat); }
+        .ag-work details p { font-size: .86rem; line-height: 1.55; color: var(--text-main); margin-top: 6px; }
+        .ag-alcoa { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+        .ag-alcoa div { padding: 14px; border-radius: 16px; background: var(--bg-panel); border: 1px solid var(--border-color); }
+        .ag-alcoa b { display: block; font-family: 'Amiri', serif; font-size: 2rem; color: var(--wat); line-height: 1; }
+        .ag-alcoa strong { display: block; color: var(--text-main); font-size: .9rem; margin: 6px 0 4px; }
+        .ag-alcoa p { color: var(--text-muted); font-size: .8rem; line-height: 1.45; }
+        #ag-sources { display: grid; gap: 8px; counter-reset: s; }
+        #ag-sources li { position: relative; padding-left: 34px; counter-increment: s; display: grid; gap: 2px; }
+        #ag-sources li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; background: rgba(79,182,224,.18); color: var(--wat); }
+        #ag-sources a { color: var(--text-main); font-size: .9rem; }
+        #ag-sources a:hover { color: var(--wat); text-decoration: underline; }
+        #ag-sources span { color: var(--text-muted); font-size: .76rem; }
+        body.reduce-motion .ag-tank svg, body.reduce-motion .ag-tank .ag-level, body.reduce-motion .ags-dot i, body.reduce-motion .agw-bar i { animation: none !important; }
+        @media (max-width: 1023px) { .ag-hero, .ag-split, .ag-calc { grid-template-columns: 1fr; } .ag-alcoa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            #sec-agua.active { gap: 60px; }
+            .ag-def, .agc-cmp { grid-template-columns: 1fr; }
+            .ag-gaza { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+            .ag-can .ag-jar { height: 160px; width: 85%; }
+            .ag-can b { font-size: 1.5rem; } .ag-can span { font-size: .72rem; }
+            .agw-row { grid-template-columns: 92px minmax(0, 1fr) 58px; } .agw-row small { display: none; }
+            #ag-scale-info { grid-template-columns: 1fr; }
+            .ag-alcoa { grid-template-columns: 1fr; }
+        }
+
         /* rodapé */
         .atlas-footer { border-top: 1px solid var(--border-color); margin-top: 48px; padding: 22px 16px 30px; color: var(--text-muted); font-size: 0.85rem; }
         .atlas-footer button { color: var(--gold-alchemy); font-family: 'Amiri', serif; font-style: italic; font-size: 1rem; }
@@ -1821,8 +2104,8 @@
             <nav class="nav-scroll flex-1 flex items-center gap-0.5 overflow-x-auto" aria-label="Seções">
                 <button onclick="switchTab('hoje')" id="tabbtn-hoje" class="atlas-tab tab-nav-btn is-active" aria-current="page">Hoje</button>
                 <button onclick="switchTab('mapa')" id="tabbtn-mapa" class="atlas-tab tab-nav-btn">Atlas</button>
-                <button onclick="switchTab('territorio')" id="tabbtn-territorio" class="atlas-tab tab-nav-btn">Território no tempo</button>
-                <button onclick="switchTab('timemachine')" id="tabbtn-timemachine" class="atlas-tab tab-nav-btn">Notícias e arquivo</button>
+                <button onclick="switchTab('territorio')" id="tabbtn-territorio" class="atlas-tab tab-nav-btn" title="A Palestina no tempo">Território</button>
+                <button onclick="switchTab('timemachine')" id="tabbtn-timemachine" class="atlas-tab tab-nav-btn" title="Notícias e arquivo">Notícias</button>
                 <button onclick="switchTab('economia')" id="tabbtn-economia" class="atlas-tab tab-nav-btn">Economia</button>
                 <button onclick="switchTab('capital')" id="tabbtn-capital" class="atlas-tab tab-nav-btn">Capital</button>
                 <button onclick="switchTab('filosofia')" id="tabbtn-filosofia" class="atlas-tab tab-nav-btn">Pensamento</button>
@@ -1830,6 +2113,7 @@
                 <button onclick="switchTab('artes')" id="tabbtn-artes" class="atlas-tab tab-nav-btn" title="Cinema, música e ateliê">Artes</button>
                 <button onclick="switchTab('clemesha')" id="tabbtn-clemesha" class="atlas-tab tab-nav-btn" title="Arlene Clemesha agora">Clemesha</button>
                 <button onclick="switchTab('clima')" id="tabbtn-clima" class="atlas-tab tab-nav-btn">Clima</button>
+                <button onclick="switchTab('agua')" id="tabbtn-agua" class="atlas-tab tab-nav-btn" title="Água e inteligência artificial">Água</button>
                 <button onclick="switchTab('biblioteca')" id="tabbtn-biblioteca" class="atlas-tab tab-nav-btn">Grimório</button>
             </nav>
             <span id="global-sync-badge" class="sync-note hidden xl:inline" title="Clima, mar, El Niño e notícias se atualizam sozinhos a cada 5 minutos">sincronizando…</span>
@@ -2153,20 +2437,38 @@
         <!-- ================================================================= -->
         <!-- ABA 3: FILOSOFIA (IBN SINA, IBN KHALDUN) & LITERATURA ÁRABE       -->
         <!-- ================================================================= -->
-        <section id="sec-filosofia" class="tab-section space-y-6">
-            <div class="witch-card p-5 space-y-4">
-                <div class="border-b border-purple-800 pb-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-mono-custom text-gold">FALSAFA CLÁSSICA (SÉC. IX–XI), EPISTEMOLOGIA & ADAB AL-MUQAWAMA</span>
-                        <h2 class="text-2xl font-witch font-bold text-white">Filosofia árabe e poética palestina</h2>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button onclick="filterThinkers('all')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-acid">Todos (8)</button>
-                        <button onclick="filterThinkers('falsafa')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-gold">Falsafa & História (Ibn Sina / Khaldun)</button>
-                        <button onclick="filterThinkers('literatura')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-pixie">Literatura & Crítica (Said / Darwish / Kanafani)</button>
-                    </div>
+        <section id="sec-filosofia" class="tab-section">
+            <header class="th-hero">
+                <h1>Pensamento <span lang="ar">فكر</span></h1>
+                <p>Mil anos de pensamento em árabe: da falsafa de Bagdá e Bukhara à ciência da sociedade de Ibn Khaldun, e daí à crítica e à poesia palestinas do século XX. Explore a linha do tempo, veja quem conversa com quem, vire os cartões de conceitos e teste o que aprendeu.</p>
+            </header>
+            <section class="th-sec" id="th-tempo">
+                <header><h2>Mil anos numa linha</h2><p>Cada barra é uma vida. Em dourado, a filosofia clássica; em verde-água, a literatura e a crítica palestinas. Toque num nome para abrir a ficha.</p></header>
+                <div id="th-line"></div>
+                <div id="th-panel" aria-live="polite"></div>
+            </section>
+            <section class="th-sec">
+                <header><h2>Quem conversa com quem</h2><p>As linhas mostram leituras, críticas, amizades e trabalho em comum. Toque num círculo para acender as ligações e ler o que as une.</p></header>
+                <div class="th-web-wrap">
+                    <svg id="th-web" viewBox="0 0 960 340" role="img" aria-label="Rede de ligações entre pensadores e escritores"></svg>
+                    <div id="th-web-cap"><b>Escolha um nome</b><p>Comece por Darwish: ele tem ligação com Kanafani, Habibi e Said.</p></div>
                 </div>
-
+            </section>
+            <section class="th-sec">
+                <header><h2>Conceitos-chave</h2><p>Oito palavras para ler esses autores. Toque no cartão para virar.</p></header>
+                <div id="th-concepts"></div>
+            </section>
+            <section class="th-sec">
+                <header><h2>Desafio: quem pensou isso?</h2><p>Oito perguntas sorteadas a cada rodada. Depois de responder, aparece a explicação e o botão para a próxima.</p></header>
+                <div id="th-game" class="qz-box"></div>
+            </section>
+            <section class="th-sec witch-card p-5">
+                <header><h2>Estudos completos</h2><p>Os textos longos de cada autor, com as obras e a fonte para ir além.</p></header>
+                <div class="th-filters">
+                    <button onclick="filterThinkers('all')" class="nv-btn">Todos</button>
+                    <button onclick="filterThinkers('falsafa')" class="nv-btn">Falsafa e história</button>
+                    <button onclick="filterThinkers('literatura')" class="nv-btn">Literatura e crítica</button>
+                </div>
                 <!-- Nota Metodológica sobre Ibn Sina e Ibn Khaldun -->
                 <details class="witch-panel p-4 border-l-4 border-yellow-400 space-y-1 atlas-details">
                     <summary class="text-sm font-bold text-gold cursor-pointer">Nota metodológica: contra o anacronismo e a ontologização do trabalho</summary>
@@ -2176,9 +2478,8 @@
                     </p>
                 </details>
 
-                <!-- Grid de Pensadores e Escritores -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="thinkers-grid"></div>
-            </div>
+            </section>
 
             <!-- Motor de Descoberta Viva (CrossRef) -->
             <div class="witch-card p-5 space-y-4">
@@ -2565,7 +2866,7 @@
             <section id="lang-lugares" class="lang-sec" data-wm="مكان">
                 <div class="lang-h"><div><h2>Ler o mapa em árabe <span lang="ar">أسماء الأماكن</span></h2><p>Bayt, ʿayn, khirbet, tell: os nomes de lugar da Palestina guardam camadas de cananeu, aramaico, grego e árabe. Aprenda as peças e leia os nomes; cada um tem um botão para abrir no Atlas.</p></div></div>
                 <div class="lang-topo">
-                    <div><div id="lang-topo-parts"></div><div id="lang-quiz"></div></div>
+                    <div><div id="lang-topo-parts"></div><h3 class="qz-title">Desafio: leia o mapa</h3><div id="lang-quiz" class="qz-box"></div></div>
                     <div id="lang-topo-places"></div>
                 </div>
             </section>
@@ -2601,6 +2902,137 @@
                         </div>
                     </div>
                 </div>
+            </section>
+        </section>
+
+        <section id="sec-agua" class="tab-section">
+            <header class="ag-hero">
+                <div>
+                    <h1>Água e IA <span lang="ar">الماء والذكاء الاصطناعي</span></h1>
+                    <p>Em janeiro de 2026 a ONU declarou que o mundo entrou numa era de "falência hídrica". Ao mesmo tempo, os data centers da inteligência artificial crescem depressa. Aqui estão os números, cada um com a sua fonte e a sua data, para separar o que é fato do que é impressão.</p>
+                    <div class="ag-answer"><b>A IA é uma grande parte do problema?</b> No total do planeta, não: a agricultura usa a maior parte da água doce retirada, e a IA fica abaixo de 0,2% mesmo nas projeções altas para 2027. Mas ela cresce rápido, e os data centers se concentram em lugares que já têm pouca água, onde o impacto é local e real. As duas coisas são verdade ao mesmo tempo.</div>
+                </div>
+                <div class="ag-tank" aria-hidden="true">
+                    <div class="ag-level"><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w2" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="#2a7fb8"/></svg><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w1" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="rgba(108,202,240,.85)"/></svg></div>
+                    <div class="ag-tank-label"><b>−7%</b><small>de água renovável por pessoa no mundo em uma década (FAO, 2025)</small></div>
+                </div>
+            </header>
+
+            <section class="ag-sec">
+                <header><h2>Falência hídrica: o que a ONU disse</h2><p>O relatório da Universidade das Nações Unidas propõe trocar "crise" por "falência": não se trata mais de um aperto passageiro, mas de perdas que não voltam.</p></header>
+                <div class="ag-def">
+                    <div><b>Insolvência</b><p>Retirar e poluir água além do que se renova e dos limites seguros de esgotamento.</p></div>
+                    <div><b>Irreversibilidade</b><p>Danos ao "capital natural" da água (aquíferos compactados, lagos e áreas úmidas perdidas) que já não permitem voltar ao nível de antes.</p></div>
+                </div>
+                <div data-src="madani"></div>
+                <div class="ag-stats">
+                    <div class="ag-stat" data-src="unnews"><span class="ag-count" data-to="35" data-suf="%">0%</span><p>das áreas úmidas naturais do planeta foram perdidas desde 1970.</p></div>
+                    <div class="ag-stat" data-src="unnews"><span class="ag-count" data-to="4" data-suf=" bilhões">0</span><p>de pessoas vivem escassez severa de água pelo menos um mês por ano.</p></div>
+                    <div class="ag-stat" data-src="unnews"><span class="ag-count" data-to="307" data-suf=" bi US$">0</span><p>é o custo estimado das secas por ano.</p></div>
+                    <div class="ag-stat" data-src="unnews"><span class="ag-count-static">quase ¾</span><p>Quase três quartos da população mundial vivem em países classificados como inseguros ou criticamente inseguros em água.</p></div>
+                </div>
+                <p class="lang-muted">O relatório destaca o Oriente Médio e o Norte da África, onde a vulnerabilidade climática, a queda da produtividade agrícola e as tempestades de areia agravam a situação.</p>
+                <div data-src="unu"></div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>Quem usa a água doce do mundo</h2><p>Proporção global das retiradas de água doce, segundo a FAO. Os números variam muito de país para país.</p></header>
+                <div class="ag-split">
+                    <div class="ag-donut" id="ag-donut">
+                        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" stroke="rgba(255,255,255,.06)"/><circle cx="50" cy="50" r="38" stroke="#9cc46a" stroke-dasharray="0 239" id="ag-d1"/><circle cx="50" cy="50" r="38" stroke="#e0a526" stroke-dasharray="0 239" id="ag-d2"/><circle cx="50" cy="50" r="38" stroke="#4fb6e0" stroke-dasharray="0 239" id="ag-d3"/></svg>
+                        <div class="ag-dc"><b>69%</b><small>agricultura</small></div>
+                    </div>
+                    <div class="ag-legend">
+                        <div><i style="background:#9cc46a"></i>Agricultura (irrigação, animais, aquicultura)<b>69%</b><small>Em dezembro de 2025 a FAO reafirmou que a agricultura é o maior setor; o comunicado cita 72% das retiradas.</small></div>
+                        <div><i style="background:#e0a526"></i>Indústria (inclui o resfriamento de usinas e de data centers)<b>19%</b></div>
+                        <div><i style="background:#4fb6e0"></i>Municipal (casas, comércio, serviços públicos)<b>12%</b><small>O uso doméstico, o "nosso" uso, é a menor fatia.</small></div>
+                        <div data-src="aquastat"></div><div data-src="fao25"></div>
+                    </div>
+                </div>
+                <p class="lang-muted">Outra medida, a pegada hídrica, conta toda a água consumida e poluída, inclusive a chuva usada pelas plantações. Nela a agricultura responde por 92% da pegada da humanidade, e quase um terço disso vem de produtos animais.</p>
+                <div data-src="pnas"></div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>A régua das escalas</h2><p>Da gota de uma pergunta à água do planeta: cada ponto é um número com fonte. A régua é logarítmica, então cada degrau multiplica por 100. Toque nos pontos.</p></header>
+                <div id="ag-scale" role="group" aria-label="Régua das escalas de uso de água"></div>
+                <div id="ag-scale-info" aria-live="polite"></div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>Quanto pesa o seu uso</h2><p>Arraste para o número de perguntas de texto que você faz por dia a uma IA. A conta usa o dado publicado pelo Google para o Gemini.</p></header>
+                <div class="ag-calc">
+                    <div>
+                        <label>Perguntas por dia <span id="ag-calc-n">20</span><input type="range" min="0" max="300" value="20" oninput="agCalc(this.value)" aria-label="Perguntas por dia"></label>
+                        <label class="nv-check" style="margin-top:14px;font-weight:400"><input type="checkbox" onchange="agCalcInd(this.checked)"> Somar a água gasta pelas usinas de energia</label>
+                        <div data-src="gem"></div>
+                    </div>
+                    <div id="ag-calc-out" aria-live="polite"></div>
+                </div>
+                <p class="lang-muted">Limites honestos: o número do Google é a mediana de uma pergunta de texto, conta só a água de resfriamento e foi calculado pela própria empresa; pesquisadores como Shaolei Ren e Alex de Vries-Gao criticaram a comparação de medianas com médias. O volume de cada pergunta é pequeno; o problema é a escala e o lugar.</p>
+                <div data-src="techradar"></div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>Onde a água sai faz diferença</h2><p>Os totais globais escondem o principal: data centers puxam muita água num só ponto, e mais nos dias mais quentes.</p></header>
+                <div class="ag-stats">
+                    <div class="ag-stat" data-src="wef"><span class="ag-count-static">¼</span><p>Cerca de um quarto dos data centers do mundo já está em áreas com estresse hídrico.</p></div>
+                    <div class="ag-stat" data-src="pacinst"><span class="ag-count-static">local</span><p>Pequenos no total, mas o impacto é local: retiram mais água que a maioria dos usuários comerciais, concentram o uso nos períodos mais quentes e consomem (evaporam) uma parte maior do que retiram.</p></div>
+                    <div class="ag-stat" data-src="lbnl"><span class="ag-count" data-to="12" data-suf="×">0</span><p>A água das usinas que geram a eletricidade é cerca de 12 vezes a do resfriamento direto (EUA, 2023).</p></div>
+                    <div class="ag-stat" data-src="li"><span class="ag-count" data-to="6.6" data-dec="1" data-suf=" bi m³">0</span><p>Retirada de água da IA no mundo projetada para 2027 (4,2 a 6,6 bilhões de m³): mais que 4 a 6 Dinamarcas.</p></div>
+                </div>
+                <p class="lang-muted">Para ter a medida: 6,6 bilhões de m³ divididos pelos 3 941 km³ retirados no mundo em 2005 dão 0,17% (cálculo nosso, com o último total global publicado pela FAO). A eletricidade de todos os data centers era cerca de 1,5% da eletricidade mundial em 2024.</p>
+                <div data-src="iea"></div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>Água na Palestina</h2><p>Enquanto se discute a água das máquinas, em Gaza a água de beber virou arma de guerra.</p></header>
+                <div class="ag-gaza" id="ag-gaza">
+                    <div class="ag-can is-gaza"><div class="ag-jar"><i style="--h:2.4%"></i></div><b>3 a 5 L</b><span>por pessoa por dia em Gaza, para tudo (agosto de 2025, Oxfam)</span></div>
+                    <div class="ag-can"><div class="ag-jar"><i style="--h:9.1%"></i></div><b>15 L</b><span>mínimo de emergência da ONU para beber, cozinhar e se lavar</span></div>
+                    <div class="ag-can"><div class="ag-jar"><i style="--h:100%"></i></div><b>165 L</b><span>uso doméstico médio por pessoa por dia em Israel</span></div>
+                    <p class="ag-scalehint">Os três galões estão na mesma escala.</p>
+                </div>
+                <div data-src="reuters"></div>
+                <p class="lang-muted">Em 9 de outubro de 2023, Israel cortou a água encanada que entrava em Gaza, cerca de 12% do abastecimento total e mais da metade da água potável, segundo a Human Rights Watch.</p>
+                <div data-src="hrw"></div>
+                <div class="ag-sec" style="margin-top:10px">
+                    <header><h2 style="font-size:1.5rem">Estresse hídrico por país</h2><p>Dado oficial ao vivo, do Banco Mundial com base na FAO.</p></header>
+                    <div id="ag-wb"></div>
+                </div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>Notícias do último mês</h2><p>Busca automática em jornais do mundo todo. Datas e fontes ficam visíveis em cada cartão.</p></header>
+                <div class="ag-tabs"><button data-agq="ia" class="is-on" onclick="agNews('ia')">IA e data centers</button><button data-agq="falencia" onclick="agNews('falencia')">Falência e escassez</button><button data-agq="gaza" onclick="agNews('gaza')">Água na Palestina</button></div>
+                <div id="ag-news" aria-live="polite"></div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>Pesquisar estudos</h2><p>Busca em centenas de milhões de trabalhos científicos no OpenAlex, um catálogo aberto. Filtre por ano e por acesso aberto, leia o resumo, copie a referência ou guarde no grimório.</p></header>
+                <div class="ag-research">
+                    <div class="ag-qrow"><input id="ag-q" type="search" placeholder="Ex.: water footprint artificial intelligence" onkeydown="if(event.key==='Enter')agSearch()" aria-label="Tema da pesquisa"><button class="nv-btn is-main" onclick="agSearch()">Pesquisar</button></div>
+                    <div id="ag-presets"></div>
+                    <div class="ag-filters">
+                        <label>Desde <select id="ag-year"><option>2023</option><option>2020</option><option selected>2018</option><option>2010</option><option>1990</option></select></label>
+                        <label>Ordenar <select id="ag-sort"><option value="relevance_score:desc">Mais relevantes</option><option value="cited_by_count:desc">Mais citados</option><option value="publication_date:desc">Mais recentes</option></select></label>
+                        <label><input type="checkbox" id="ag-oa"> Só acesso aberto</label>
+                    </div>
+                    <div id="ag-results"><p class="lang-muted">Dica: escreva em inglês para achar mais estudos. Os atalhos acima já trazem buscas prontas.</p></div>
+                </div>
+            </section>
+
+            <section class="ag-sec">
+                <header><h2>Como esta aba trata os dados: ALCOA</h2><p>O padrão de integridade de dados usado em laboratórios e na indústria farmacêutica, aplicado aqui para que nenhum número errado vire bola de neve.</p></header>
+                <div class="ag-alcoa">
+                    <div><b>A</b><strong>Atribuível</strong><p>Cada número diz de quem é: o selo "fonte" leva direto ao autor.</p></div>
+                    <div><b>L</b><strong>Legível</strong><p>Unidades em português e contas mostradas por extenso.</p></div>
+                    <div><b>C</b><strong>Contemporâneo</strong><p>Data de publicação em cada fonte; dados ao vivo trazem a hora da consulta.</p></div>
+                    <div><b>O</b><strong>Original</strong><p>Links para o relatório ou o artigo primário, não para resumos.</p></div>
+                    <div><b>A</b><strong>Exato</strong><p>Conferido contra a fonte em 10/12/2026; cálculos nossos aparecem marcados como tal.</p></div>
+                </div>
+                <h3 class="qz-title">Todas as fontes desta aba</h3>
+                <ol id="ag-sources"></ol>
             </section>
         </section>
 
@@ -3101,6 +3533,8 @@
                     <div class="pref-row"><div><b>Backup completo</b><small>Grimório, arquivo de notícias, cartões de árabe, bordado e ajustes. Tudo fica só neste navegador: guarde o arquivo no Drive de vez em quando.</small><small id="backup-status"></small></div>
                         <div class="pref-actions"><button class="nv-btn is-main" onclick="exportFullBackup()">Baixar</button><label class="nv-btn" style="cursor:pointer">Restaurar<input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden"></label></div></div>
                     <div class="pref-row"><div><b>Voltar ao padrão</b><small>Só os ajustes; seus estudos ficam.</small></div><button class="nv-btn is-del" onclick="prefReset()">Restaurar ajustes</button></div>
+                    <h4>Padrão ALCOA</h4>
+                    <div class="pref-row"><div><b>Como o site trata as informações</b><small>Atribuível (toda informação tem autor e link), Legível (sem jargão solto), Contemporâneo (data de publicação e de consulta), Original (fonte primária) e Exato (conferido; cálculos próprios marcados). Os selos "fonte" e "ao vivo" em cada aba seguem esse padrão. Se achar algo sem fonte ou errado, anote no grimório com #corrigir.</small></div></div>
                     <h4>Versão</h4>
                     <div class="ver-card" id="ver-card"></div>
                 </section>
@@ -6166,7 +6600,7 @@
 
         function updateNewsTabBadge() {
             const btn = document.getElementById('tabbtn-timemachine');
-            if (btn) btn.innerHTML = `Notícias e arquivo${unseenNewsCount ? `<span class="new-pill">${unseenNewsCount}</span>` : ''}`;
+            if (btn) btn.innerHTML = `Notícias${unseenNewsCount ? `<span class="new-pill">${unseenNewsCount}</span>` : ''}`;
             document.title = (unseenNewsCount ? `(${unseenNewsCount}) ` : '') + 'Al-Mizan — Atlas de Estudos';
         }
 
@@ -7162,8 +7596,10 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.1.0';
+        const APP_VERSION = '3.3.0';
         const APP_CHANGELOG = [
+            ['3.3.0', '10/12/2026', 'Aba Água e IA: falência hídrica da ONU, quem usa a água do mundo, régua das escalas da gota ao planeta, calculadora do próprio uso, água na Palestina, estresse hídrico ao vivo do Banco Mundial, notícias do mês e pesquisa de estudos no OpenAlex. Cada número com fonte, data e link (padrão ALCOA), explicado também nos Ajustes.'],
+            ['3.2.0', '10/12/2026', 'Abas com nomes curtos e menu que rola com setas, sempre mostrando a aba aberta; fotos das notícias tiradas da própria matéria; jogo de perguntas novo, com instrução, barra de progresso, explicação e botão de próxima; aba Pensamento nova: linha do tempo de mil anos, fichas animadas, rede de quem conversa com quem, cartões de conceitos e desafio "quem pensou isso?".'],
             ['3.1.0', '10/12/2026', 'Mapas e fotos voltam a carregar mesmo quando o app de arquivos bloqueia imagens; voz online para o árabe no Android; Território no tempo com história contada pelos lugares, cortina para comparar duas fases e teste rápido; Notícias e arquivo redesenhados (ao vivo e meu arquivo, busca, filtros, desfazer); Ajustes novos em seis seções; cinco temas novos (Oliveira, Tatreez, Mar de Gaza, Romã, Areia); fundo vivo, cartões que inclinam, ondinha nos botões e controle de velocidade das animações; GDELT em fila para não ser bloqueado.'],
             ['3.0.0', '10/12/2026', 'Aba Língua árabe: alfabeto vivo com as quatro formas e voz, treino de traço, oficina de palavras com valor abjad, raízes (pátria e colônia, valor e resistência), nomes de lugar da Palestina com quiz e atalho para o Atlas, caligrafia em seis estilos, números e cartões de memória. Ateliê na aba Artes: tatreez em ponto cruz com espelho e motivos, e gerador de estrelas geométricas pelo método de Hankin. Abertura animada; Chart.js 4.6.3.'],
             ['2.8.3', '05/12/2026', 'Cinema: cartazes reais carregados ao vivo da Wikipédia (com o cartaz tipográfico como reserva).'],
@@ -7203,7 +7639,7 @@
         // Tudo desliga com Ajustes > 6 (ou com a preferência do sistema).
         // =====================================================================
         const MOTION = { io: null, batch: 0, batchTimer: null };
-        const RV_SEL = '.root-word, .tp-place, .tat-notes > div, .lang-trace-box, #lang-quiz, .witch-card, .witch-panel, .book-card, .hoje-stat, .hist-stat, .grim-hero, .clem-hero, .grim-shelf-head, .hoje-block, .eco-card, .ver-card, .hoje-news li, .hoje-otd li';
+        const RV_SEL = '.ag-stat, .ag-def > div, .root-word, .tp-place, .tat-notes > div, .lang-trace-box, #lang-quiz, .witch-card, .witch-panel, .book-card, .hoje-stat, .hist-stat, .grim-hero, .clem-hero, .grim-shelf-head, .hoje-block, .eco-card, .ver-card, .hoje-news li, .hoje-otd li';
         const RV_SKIP = 'details, .leaflet-container, #deep-dive-modal, #settings-modal, #clem-feed, .tarot-card, .tarot-3d-spin, [class*="tarot"], #grim-book, .mapx-search, .heat-ctrl, .night-ctrl';
 
         function motionOff() { return document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -8632,25 +9068,6 @@
                 } catch (e) { if (typeof map !== 'undefined' && map) map.setView([P.lat, P.lng], 12); }
             }, 450);
         }
-        function langQuizNew() {
-            const box = document.getElementById('lang-quiz'); if (!box) return;
-            const pick = AR_TOPO_PARTS[Math.floor(Math.random() * AR_TOPO_PARTS.length)];
-            const others = AR_TOPO_PARTS.filter(p => p !== pick).sort(() => Math.random() - .5).slice(0, 3);
-            const opts = [pick, ...others].sort(() => Math.random() - .5);
-            LANG.quiz = LANG.quiz || { ok: 0, n: 0 };
-            box.innerHTML = `<div class="qz-q"><span lang="ar">${pick[0]}</span><small>${esc(pick[1])}</small></div>
-                <div class="qz-opts">${opts.map(o => `<button onclick="langQuizAns(this, ${o === pick})">${esc(o[2])}</button>`).join('')}</div>
-                <div class="qz-score">${LANG.quiz.n ? `${LANG.quiz.ok} de ${LANG.quiz.n} certas` : 'O que esta palavra quer dizer num nome de lugar?'}</div>`;
-        }
-        function langQuizAns(btn, ok) {
-            const box = document.getElementById('lang-quiz'); if (!box || box.dataset.lock === '1') return;
-            box.dataset.lock = '1';
-            LANG.quiz.n++; if (ok) LANG.quiz.ok++;
-            btn.classList.add(ok ? 'is-ok' : 'is-bad');
-            if (!ok) box.querySelectorAll('.qz-opts button').forEach(b => { if (b.getAttribute('onclick').endsWith('true)')) b.classList.add('is-ok'); });
-            setTimeout(() => { box.dataset.lock = ''; langQuizNew(); }, ok ? 900 : 1700);
-        }
-
         // ---------- caligrafia ----------
         function langCalliInit() {
             langLoadFonts();
@@ -9384,11 +9801,9 @@
             const n = document.getElementById('nv-live-n'); if (n) n.textContent = liveNewsItems.length || '';
             if (!liveNewsItems.length) { el.innerHTML = `<div class="nv-empty"><p>Nenhuma notícia carregada ainda.</p><button class="nv-btn is-main" onclick="fetchLiveNewsFeed()">Buscar agora</button></div>`; return; }
             el.innerHTML = liveNewsItems.map((it, idx) => {
-                const img = safeUrl(it.articlePhotoUrl || it.imageUrl || getLiveWebsiteScreenshotUrl(it.url));
-                const alt = safeUrl(it.webPagePrintUrl || getLiveWebsiteScreenshotUrl(it.url));
                 const saved = nvSaved(it.title);
                 return `<article class="nv-card" style="--i:${Math.min(idx, 12)}">
-                    <div class="nv-thumb"><img src="${img}" loading="lazy" alt="" onerror="this.onerror=function(){this.parentElement.classList.add('is-empty')};this.src='${alt}';"></div>
+                    ${nvThumbHtml(it.articlePhotoUrl || it.imageUrl, it.url, 'div')}
                     <div class="nv-body">
                         <div class="nv-meta"><span>${esc(it.source)}</span><span>${esc(it.date)}</span>${it.isNew ? '<span class="nv-new">nova</span>' : ''}</div>
                         <h4><a href="${safeUrl(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h4>
@@ -9400,6 +9815,14 @@
                         </div>
                     </div></article>`;
             }).join('');
+            nvOgObserve(el);
+        }
+        function nvGoodPhoto(u) { return u && /^https?:/.test(u) && !/thum\.io|microlink|screenshot|data:image\/svg/.test(u); }
+        function nvThumbHtml(photo, url, tag, click) {
+            const a = click ? ` onclick="${click}" aria-label="Ver detalhes"` : '';
+            if (nvGoodPhoto(photo)) return `<${tag} class="nv-thumb"${a}><img src="${safeUrl(photo)}" data-src="${safeUrl(url || '')}" loading="lazy" alt="" onerror="nvImgFail(this)"></${tag}>`;
+            if (url && /^https?:/.test(url)) return `<${tag} class="nv-thumb is-wait"${a}><img data-og="${safeUrl(url)}" alt=""></${tag}>`;
+            return `<${tag} class="nv-thumb is-empty"${a}></${tag}>`;
         }
         function nvArchive(idx, btn) {
             archiveNewsToTimeMachine(idx);
@@ -9438,10 +9861,8 @@
                 const ts = nvTs(v);
                 const grp = sort === 'source' ? v.source : ts ? `${NV_MONTHS[new Date(ts).getMonth()].replace(/^./, c => c.toUpperCase())} de ${new Date(ts).getFullYear()}` : 'Arquivo inicial';
                 if (grp !== last) { html += `<h4 class="nv-group">${esc(grp)}</h4>`; last = grp; }
-                const print = safeUrl(v.webPagePrintUrl || getLiveWebsiteScreenshotUrl(v.url));
-                const img = safeUrl((v.articlePhotoUrl && !String(v.articlePhotoUrl).startsWith('data:image/svg')) ? v.articlePhotoUrl : print);
                 html += `<article class="nv-item" style="--i:${Math.min(k, 12)}">
-                    <button class="nv-thumb" onclick="openVaultSnapshotModal('${esc(v.id)}')" aria-label="Ver detalhes"><img src="${img}" loading="lazy" alt="" onerror="this.onerror=function(){this.parentElement.classList.add('is-empty')};this.src='${print}';"></button>
+                    ${nvThumbHtml(v.articlePhotoUrl, v.url, 'button', `openVaultSnapshotModal('${esc(v.id)}')`)}
                     <div class="nv-body">
                         <div class="nv-meta"><span>${esc(v.source)}</span><span>${esc(ts ? new Date(ts).toLocaleDateString('pt-BR') : v.savedAt)}</span><span class="nv-tag ${v.autoSaved ? 'is-auto' : 'is-mine'}">${v.autoSaved ? 'automática' : 'guardada por você'}</span>${v.archivedAt ? '<span class="nv-tag is-wb">no Wayback</span>' : ''}</div>
                         <h4><button onclick="openVaultSnapshotModal('${esc(v.id)}')">${esc(v.title)}</button></h4>
@@ -9456,6 +9877,7 @@
                     </div></article>`;
             });
             el.innerHTML = html;
+            nvOgObserve(el);
         }
 
         function nvDelete(id) {
@@ -9503,7 +9925,7 @@
             ['witch', 'Witchcore (antigo)', ['#090411', '#1b0e30', '#a3e635', '#f3e8ff']]
         ];
         const PREF_ACCENTS = [['', 'Do tema'], ['#e0a526', 'Ouro'], ['#4dbdb0', 'Turquesa'], ['#e3707f', 'Coral'], ['#b99cf0', 'Lilás'], ['#9cc46a', 'Oliva'], ['#f08a4b', 'Laranja'], ['#6fa8ff', 'Azul']];
-        const PREF_TABS = [['hoje', 'Hoje'], ['mapa', 'Atlas'], ['territorio', 'Território no tempo'], ['timemachine', 'Notícias e arquivo'], ['economia', 'Economia'], ['capital', 'Capital'], ['filosofia', 'Pensamento'], ['arabe', 'Árabe'], ['artes', 'Artes'], ['clemesha', 'Clemesha'], ['clima', 'Clima'], ['biblioteca', 'Grimório']];
+        const PREF_TABS = [['agua', 'Água e IA'], ['hoje', 'Hoje'], ['mapa', 'Atlas'], ['territorio', 'Território no tempo'], ['timemachine', 'Notícias e arquivo'], ['economia', 'Economia'], ['capital', 'Capital'], ['filosofia', 'Pensamento'], ['arabe', 'Árabe'], ['artes', 'Artes'], ['clemesha', 'Clemesha'], ['clima', 'Clima'], ['biblioteca', 'Grimório']];
         const PREF_EXTRA_THEMES = ['oliveira-theme', 'tatreez-theme', 'mediterraneo-theme', 'roma-theme', 'areia-theme'];
 
         function prefRenderPanel() {
@@ -9637,12 +10059,12 @@
             const btn = ev.target.closest && ev.target.closest('button, .nv-btn, .lang-btn');
             if (!btn || btn.closest('.leaflet-container') || btn.disabled) return;
             const r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+            const box = document.createElement('span'); box.className = 'ripple-box';
             const w = document.createElement('span'); w.className = 'ripple';
             w.style.cssText = `width:${d}px;height:${d}px;left:${ev.clientX - r.left - d / 2}px;top:${ev.clientY - r.top - d / 2}px`;
             if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
-            btn.style.overflow = 'hidden';
-            btn.appendChild(w);
-            setTimeout(() => w.remove(), 650);
+            box.appendChild(w); btn.appendChild(box);
+            setTimeout(() => box.remove(), 650);
         }, { passive: true });
 
         function prefBoot() {
@@ -9652,12 +10074,598 @@
         }
         document.addEventListener('DOMContentLoaded', () => setTimeout(prefBoot, 30));
 
+        // ================= 3.2.0: fotos das notícias e menu de abas =================
+        // As fontes RSS raramente trazem foto. A foto vem da própria página da matéria (og:image),
+        // lida por um intermediário, uma de cada vez, só quando o cartão aparece na tela.
+        const NV_OG_KEY = 'almizan_og_v1';
+        const NVOG = { map: (() => { try { return JSON.parse(localStorage.getItem(NV_OG_KEY) || '{}'); } catch (e) { return {}; } })(), q: [], busy: 0, io: null };
+        const NV_PROXIES = [
+            u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+            u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+            u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+        ];
+        function nvOgSave() {
+            const keys = Object.keys(NVOG.map);
+            if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete NVOG.map[k]);
+            try { localStorage.setItem(NV_OG_KEY, JSON.stringify(NVOG.map)); } catch (e) {}
+        }
+        async function nvOgFetch(url) {
+            if (NVOG.map[url] !== undefined) return NVOG.map[url];
+            for (const px of NV_PROXIES) {
+                try {
+                    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 9000);
+                    const r = await fetch(px(url), { signal: ctl.signal }); clearTimeout(to);
+                    if (!r.ok) continue;
+                    const html = (await r.text()).slice(0, 250000);
+                    const m = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["'][^>]*content=["']([^"']+)["']/i)
+                        || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i);
+                    let img = m ? m[1].replace(/&amp;/g, '&').trim() : '';
+                    if (img) { try { img = new URL(img, url).href; } catch (e) { img = ''; } }
+                    if (img && !/^https?:/.test(img)) img = '';
+                    NVOG.map[url] = img; nvOgSave();
+                    return img;
+                } catch (e) { /* tenta o próximo intermediário */ }
+            }
+            return '';
+        }
+        function nvOgPump() {
+            while (NVOG.busy < 3 && NVOG.q.length) {
+                const img = NVOG.q.shift(), url = img.dataset.og;
+                if (!url || !img.isConnected) continue;
+                NVOG.busy++;
+                nvOgFetch(url).then(src => {
+                    if (src && img.isConnected) {
+                        img.onerror = () => img.parentElement.classList.add('is-empty');
+                        img.src = src;
+                        img.parentElement.classList.remove('is-empty', 'is-wait');
+                        const it = (typeof liveNewsItems !== 'undefined') && liveNewsItems.find(n => n.url === url);
+                        if (it && !it.articlePhotoUrl) it.articlePhotoUrl = src;
+                        const v = timeMachineVault.find(x => x.url === url);
+                        if (v && (!v.articlePhotoUrl || /thum\.io|microlink|data:image\/svg/.test(v.articlePhotoUrl))) { v.articlePhotoUrl = src; v.snapshotImage = src; saveTimeMachineToStorage(); }
+                    } else if (img.isConnected) { img.parentElement.classList.remove('is-wait'); img.parentElement.classList.add('is-empty'); }
+                }).finally(() => { NVOG.busy--; nvOgPump(); });
+            }
+        }
+        function nvOgObserve(root) {
+            if (!('IntersectionObserver' in window)) { root.querySelectorAll('img[data-og]').forEach(i => NVOG.q.push(i)); nvOgPump(); return; }
+            if (!NVOG.io) NVOG.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { NVOG.io.unobserve(e.target); NVOG.q.push(e.target); nvOgPump(); } }), { rootMargin: '300px' });
+            root.querySelectorAll('img[data-og]').forEach(i => {
+                const known = NVOG.map[i.dataset.og];
+                if (known) { i.src = known; i.parentElement.classList.remove('is-wait'); i.onerror = () => i.parentElement.classList.add('is-empty'); }
+                else if (known === '') i.parentElement.classList.add('is-empty');
+                else NVOG.io.observe(i);
+            });
+        }
+        // usada pelos cartões quando a foto salva falha
+        function nvImgFail(img) {
+            const url = img.dataset.src || '';
+            img.onerror = null;
+            if (!url || img.dataset.tried) { img.parentElement.classList.add('is-empty'); return; }
+            img.dataset.tried = '1'; img.dataset.og = url; img.removeAttribute('src');
+            img.parentElement.classList.add('is-wait');
+            nvOgObserve(img.parentElement);
+        }
+
+        // ---------- menu de abas: rolagem com setas e aba ativa sempre à vista ----------
+        function navSetup() {
+            const nav = document.querySelector('.nav-scroll'); if (!nav || nav.dataset.ready) return;
+            nav.dataset.ready = '1';
+            const wrap = document.createElement('div'); wrap.className = 'nav-wrap';
+            nav.parentNode.insertBefore(wrap, nav); wrap.appendChild(nav);
+            const mk = (dir, lbl) => { const b = document.createElement('button'); b.className = 'nav-arrow nav-' + dir; b.setAttribute('aria-label', lbl); b.textContent = dir === 'l' ? '‹' : '›'; b.onclick = () => nav.scrollBy({ left: (dir === 'l' ? -1 : 1) * nav.clientWidth * .7, behavior: 'smooth' }); return b; };
+            wrap.appendChild(mk('l', 'Abas anteriores')); wrap.appendChild(mk('r', 'Mais abas'));
+            const upd = () => {
+                const max = nav.scrollWidth - nav.clientWidth - 2;
+                wrap.classList.toggle('can-l', nav.scrollLeft > 2);
+                wrap.classList.toggle('can-r', nav.scrollLeft < max);
+            };
+            nav.addEventListener('scroll', upd, { passive: true });
+            window.addEventListener('resize', upd);
+            nav.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+            setTimeout(upd, 100); setTimeout(upd, 1200);
+            navShowActive(true);
+        }
+        function navShowActive(instant) {
+            const nav = document.querySelector('.nav-scroll'), b = nav && nav.querySelector('.atlas-tab.is-active');
+            if (!nav || !b) return;
+            const target = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2;
+            nav.scrollTo({ left: Math.max(0, target), behavior: instant || motionOff() ? 'auto' : 'smooth' });
+        }
+        document.addEventListener('DOMContentLoaded', () => setTimeout(navSetup, 20));
+
+        // ================= 3.2.0: jogo de perguntas reutilizável =================
+        const QZ = {};
+        function qzRegister(id, cfg) { QZ[id] = Object.assign({ i: 0, ok: 0, qs: [], lock: false }, cfg); }
+        function qzStart(id) {
+            const c = QZ[id]; if (!c) return;
+            c.qs = c.make(); c.i = 0; c.ok = 0; c.lock = false;
+            qzShow(id);
+        }
+        function qzShow(id) {
+            const c = QZ[id], box = document.getElementById(id); if (!c || !box) return;
+            const q = c.qs[c.i];
+            if (!q) {
+                const n = c.qs.length, st = c.ok >= n * .85 ? 3 : c.ok >= n * .6 ? 2 : c.ok >= n * .35 ? 1 : 0;
+                box.innerHTML = `<div class="qz-end"><div class="qz-stars">${'★'.repeat(st)}<span>${'★'.repeat(3 - st)}</span></div>
+                    <b>${c.ok} de ${n} certas</b><p>${esc(['Vale jogar de novo: cada rodada sorteia outras perguntas.', 'Bom começo! Mais uma rodada fixa o que faltou.', 'Muito bem, quase tudo certo.', 'Perfeito. Pode passar para a próxima matéria.'][st])}</p>
+                    <button class="nv-btn is-main" onclick="qzStart('${id}')">Jogar de novo</button></div>`;
+                return;
+            }
+            c.lock = false;
+            box.innerHTML = `<div class="qz-head"><span>Pergunta ${c.i + 1} de ${c.qs.length}</span>
+                    <div class="qz-dots">${c.qs.map((x, k) => `<i class="${k < c.i ? (x.right ? 'is-ok' : 'is-bad') : k === c.i ? 'is-now' : ''}"></i>`).join('')}</div>
+                    <span>${c.ok} certa${c.ok === 1 ? '' : 's'}</span></div>
+                <p class="qz-ask">${esc(c.ask)}</p>
+                <div class="qz-prompt">${q.prompt}</div>
+                <div class="qz-options">${q.opts.map((o, k) => `<button onclick="qzAns('${id}', ${k})"><span>${String.fromCharCode(65 + k)}</span>${esc(o)}</button>`).join('')}</div>
+                <div class="qz-fb" aria-live="polite"></div>`;
+            box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in');
+        }
+        function qzAns(id, k) {
+            const c = QZ[id], box = document.getElementById(id); if (!c || !box || c.lock) return;
+            c.lock = true;
+            const q = c.qs[c.i], right = k === q.a;
+            q.right = right; if (right) c.ok++;
+            const bs = box.querySelectorAll('.qz-options button');
+            bs.forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('is-ok'); else if (j === k) b.classList.add('is-bad'); });
+            const fb = box.querySelector('.qz-fb');
+            fb.className = 'qz-fb ' + (right ? 'is-ok' : 'is-bad');
+            fb.innerHTML = `<p><b>${right ? 'Certo!' : 'Não é essa.'}</b> ${q.explain}</p><button class="nv-btn is-main" onclick="qzNext('${id}')">${c.i + 1 < c.qs.length ? 'Próxima pergunta' : 'Ver resultado'}</button>`;
+            const nb = fb.querySelector('button'); if (nb) nb.focus({ preventScroll: true });
+        }
+        function qzNext(id) { const c = QZ[id]; if (!c) return; c.i++; qzShow(id); }
+        function qzShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        function qzBuild(items, n, nOpts, get) {
+            return qzShuffle(items).slice(0, n).map(it => {
+                const right = get.answer(it);
+                const wrong = qzShuffle(items.filter(x => get.answer(x) !== right)).slice(0, nOpts - 1).map(get.answer);
+                const opts = qzShuffle([right, ...wrong]);
+                return { prompt: get.prompt(it), opts, a: opts.indexOf(right), explain: get.explain(it) };
+            });
+        }
+
+        // exemplos reais para cada palavra dos nomes de lugar
+        const AR_TOPO_EX = { 'بيت': 'Bayt Laḥm (Belém)', 'بئر': 'Biʾr as-Sabʿ (Beersheba)', 'عين': 'ʿAyn Kārim, perto de Jerusalém', 'دير': 'Dayr al-Balaḥ, em Gaza', 'خربة': 'Khirbat al-Mafjar, o palácio de Hisham em Jericó',
+            'تل': 'Tall as-Sulṭān, o sítio da Jericó antiga', 'جبل': 'Jabal al-Mukabbir, em Jerusalém', 'وادي': 'Wādī ʿĀra, na Galileia', 'كفر': 'Kafr Qāsim', 'مجدل': 'al-Majdal (Asqalan)', 'رأس': 'Raʾs al-ʿAmūd, em Jerusalém',
+            'مرج': 'Marj Ibn ʿĀmir, o vale de Jezreel', 'خان': 'Khān Yūnis', 'طور': 'aṭ-Ṭūr, no Monte das Oliveiras', 'نهر': 'Nahr al-ʿAwjā (Yarkon)', 'قلعة': 'as fortalezas das cidades antigas' };
+        function langQuizNew() {
+            if (!QZ['lang-quiz']) qzRegister('lang-quiz', {
+                ask: 'Num nome de lugar da Palestina, o que quer dizer esta palavra? Toque na resposta.',
+                make: () => qzBuild(AR_TOPO_PARTS, 8, 4, {
+                    answer: p => p[2],
+                    prompt: p => `<span lang="ar" class="qz-big">${p[0]}</span><small>${esc(p[1])}</small>`,
+                    explain: p => `<b lang="ar">${p[0]}</b> (${esc(p[1])}) quer dizer <b>${esc(p[2])}</b>.${AR_TOPO_EX[p[0]] ? ' Exemplo: ' + esc(AR_TOPO_EX[p[0]]) + '.' : ''}`
+                })
+            });
+            qzStart('lang-quiz');
+        }
+        function langQuizAns() {}
+
+        // ================= 3.2.0: aba Pensamento viva =================
+        const TH_PEOPLE = [
+            { id: 'alfarabi', db: 'alfarabi', n: 'Al-Farabi', ar: 'الفارابي', b: 870, d: 950, c: 'f', born: 'Farab, na Ásia Central (c. 870)', k: 'A cidade virtuosa',
+              p: ['Chamado de "o Segundo Mestre", depois de Aristóteles.', 'Imaginou a cidade virtuosa: uma comunidade organizada para alcançar a felicidade, guiada por quem conhece o bem.', 'Buscou mostrar que Platão e Aristóteles concordavam no essencial.'] },
+            { id: 'ibnsina', db: 'ibnsina', n: 'Ibn Sina (Avicena)', ar: 'ابن سينا', b: 980, d: 1037, c: 'f', born: 'Afshana, perto de Bukhara', k: 'Essência e existência',
+              p: ['Separou o que uma coisa é (essência, māhiyya) do fato de ela existir (wujūd).', 'Propôs o "homem voador": alguém suspenso no ar, sem sentir nada, ainda saberia que existe.', 'Seu Cânone da Medicina foi manual nas universidades europeias até o século XVII.'] },
+            { id: 'ibnkhaldun', db: 'ibnkhaldun', n: 'Ibn Khaldun', ar: 'ابن خلدون', b: 1332, d: 1406, c: 'f', born: 'Túnis', k: 'ʿAṣabiyya e ʿumrān',
+              p: ['Criou uma ciência da sociedade humana, o ʿilm al-ʿumrān.', 'A ʿaṣabiyya, a coesão do grupo, explica a subida e a queda das dinastias, que duravam cerca de três gerações.', 'Opôs a vida do campo e do deserto (badāwa) à vida da cidade (ḥaḍāra).'] },
+            { id: 'tuqan', db: 'tuqan', n: 'Fadwa Tuqan', ar: 'فدوى طوقان', b: 1917, d: 2003, c: 'l', born: 'Nablus', ll: [32.22, 35.26], k: 'A poeta da Palestina',
+              p: ['Aprendeu poesia com o irmão, o poeta Ibrahim Tuqan, numa casa que mantinha as mulheres fechadas.', 'Contou essa história na autobiografia "Uma jornada na montanha, uma jornada difícil" (1985).', 'Depois de 1967 escreveu sobre a vida sob ocupação em Nablus.'] },
+            { id: 'habibi', db: 'habibi_shibli', n: 'Emile Habibi', ar: 'إميل حبيبي', b: 1922, d: 1996, c: 'l', born: 'Haifa', ll: [32.80, 34.99], k: 'O riso amargo',
+              p: ['Escreveu "O Pessotimista" (1974), sátira sobre um palestino que ficou em Israel depois de 1948.', 'Editou o jornal al-Ittihad, em Haifa, e foi deputado pelo Partido Comunista.', 'Recebeu o Prêmio Jerusalém da OLP (1990) e o Prêmio Israel (1992).'] },
+            { id: 'said', db: 'said', n: 'Edward Said', ar: 'إدوارد سعيد', b: 1935, d: 2003, c: 'l', born: 'Jerusalém', ll: [31.78, 35.23], k: 'Orientalismo',
+              p: ['Em "Orientalismo" (1978) mostrou como o Ocidente construiu uma imagem do Oriente que servia à dominação.', 'Escreveu "A Questão da Palestina" (1979).', 'Foi professor de literatura na Universidade Columbia, em Nova York.'] },
+            { id: 'kanafani', db: 'kanafani', n: 'Ghassan Kanafani', ar: 'غسان كنفاني', b: 1936, d: 1972, c: 'l', born: 'Akka', ll: [32.92, 35.07], k: 'Literatura de resistência',
+              p: ['Em "Homens ao sol" (1963), três refugiados morrem num tanque de água na fronteira.', 'Em 1966 deu o nome de "literatura de resistência" à poesia escrita pelos palestinos sob domínio israelense.', 'Porta-voz da FPLP, foi morto num atentado a bomba em Beirute em 1972.'] },
+            { id: 'darwish', db: 'darwish', n: 'Mahmoud Darwish', ar: 'محمود درويش', b: 1941, d: 2008, c: 'l', born: 'Al-Birwa, aldeia despovoada em 1948', ll: [32.905, 35.18], k: 'A memória e o exílio',
+              p: ['Escreveu "Carteira de identidade" (1964), um dos poemas mais conhecidos da Palestina.', 'Redigiu a Declaração de Independência palestina de 1988.', 'Sua aldeia natal, Al-Birwa, foi despovoada em 1948.'] },
+            { id: 'barghouti', db: 'tuqan', n: 'Mourid Barghouti', ar: 'مريد البرغوثي', b: 1944, d: 2021, c: 'l', born: 'Dayr Ghassana, perto de Ramallah', k: 'A volta depois de trinta anos',
+              p: ['Em "Eu vi Ramallah" (1997) conta a volta à Palestina depois de 30 anos de exílio.', 'O livro recebeu a Medalha Naguib Mahfouz e saiu em inglês com prefácio de Edward Said.', 'Foi casado com a escritora egípcia Radwa Ashour.'] },
+            { id: 'shibli', db: 'habibi_shibli', n: 'Adania Shibli', ar: 'عدنية شبلي', b: 1974, d: null, c: 'l', born: 'Palestina (1974)', k: 'O detalhe menor',
+              p: ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'O livro entrou na lista do International Booker de 2021.', 'Sua escrita trabalha o silêncio e os detalhes que o arquivo apagou.'] }
+        ];
+        const TH_LINKS = [
+            ['alfarabi', 'ibnsina', 'Ibn Sina contou que só entendeu a Metafísica de Aristóteles depois de ler um tratado de Al-Farabi.'],
+            ['ibnsina', 'ibnkhaldun', 'Na Muqaddima, Ibn Khaldun dedica capítulos a criticar os filósofos, Ibn Sina e Al-Farabi entre eles.'],
+            ['alfarabi', 'ibnkhaldun', 'Ibn Khaldun conhece e critica a cidade virtuosa de Al-Farabi ao pensar o Estado real.'],
+            ['kanafani', 'darwish', 'Em 1966 Kanafani apresentou Darwish ao mundo árabe no livro sobre a literatura de resistência.'],
+            ['habibi', 'darwish', 'Darwish trabalhou no jornal al-Ittihad, de Haifa, editado por Habibi.'],
+            ['said', 'darwish', 'Amigos de uma vida; Darwish escreveu o poema "Contraponto" em homenagem a Said.'],
+            ['said', 'barghouti', 'Said escreveu o prefácio da edição em inglês de "Eu vi Ramallah".'],
+            ['habibi', 'shibli', 'Os dois escrevem sobre os palestinos que ficaram dentro de Israel depois de 1948.']
+        ];
+        const TH_CONCEPTS = [
+            ['فلسفة', 'falsafa', 'filosofia', 'A filosofia de tradição grega escrita em árabe, de Al-Kindi a Ibn Rushd.', 'alfarabi'],
+            ['عقل', 'ʿaql', 'intelecto, razão', 'A faculdade de conhecer. Para Al-Farabi e Ibn Sina, o intelecto humano se liga a um intelecto agente.', 'ibnsina'],
+            ['وجود', 'wujūd', 'existência', 'Ibn Sina separa a existência da essência (māhiyya): saber o que algo é não prova que exista.', 'ibnsina'],
+            ['عصبية', 'ʿaṣabiyya', 'coesão do grupo', 'A solidariedade que dá força a um grupo para tomar o poder; ela se gasta com o luxo da cidade.', 'ibnkhaldun'],
+            ['عمران', 'ʿumrān', 'civilização, vida social', 'O objeto da ciência de Ibn Khaldun: como as pessoas vivem juntas, do deserto à cidade.', 'ibnkhaldun'],
+            ['استشراق', 'istishrāq', 'orientalismo', 'O saber ocidental sobre o "Oriente" que, segundo Said, inventa o que diz descrever.', 'said'],
+            ['أدب المقاومة', 'adab al-muqāwama', 'literatura de resistência', 'Nome dado por Kanafani em 1966 à literatura dos palestinos sob domínio israelense.', 'kanafani'],
+            ['منفى', 'manfā', 'exílio', 'Lugar de quem não pode voltar. Tema central de Darwish, Said e Barghouti.', 'darwish']
+        ];
+        const TH_GAME = [
+            ['A cidade virtuosa: uma comunidade organizada para alcançar a felicidade.', 'alfarabi'],
+            ['Chamado de "o Segundo Mestre", depois de Aristóteles.', 'alfarabi'],
+            ['O "homem voador": alguém suspenso no ar, sem sentir nada, ainda saberia que existe.', 'ibnsina'],
+            ['O que uma coisa é (a essência) não garante que ela exista.', 'ibnsina'],
+            ['A coesão do grupo, a ʿaṣabiyya, faz e desfaz dinastias em cerca de três gerações.', 'ibnkhaldun'],
+            ['Fundou uma ciência da sociedade humana, o ʿilm al-ʿumrān.', 'ibnkhaldun'],
+            ['Escreveu a autobiografia "Uma jornada na montanha, uma jornada difícil" (1985).', 'tuqan'],
+            ['Escreveu "O Pessotimista" (1974), sátira sobre um palestino que ficou em Israel.', 'habibi'],
+            ['Em "Orientalismo" (1978), o Oriente aparece como invenção do saber ocidental.', 'said'],
+            ['Em "Homens ao sol" (1963), três refugiados morrem num tanque de água na fronteira.', 'kanafani'],
+            ['Em 1966 deu o nome de "literatura de resistência" à poesia palestina sob domínio israelense.', 'kanafani'],
+            ['Escreveu o poema "Carteira de identidade" (1964).', 'darwish'],
+            ['Redigiu a Declaração de Independência palestina de 1988.', 'darwish'],
+            ['Em "Eu vi Ramallah" (1997) conta a volta depois de 30 anos de exílio.', 'barghouti'],
+            ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'shibli']
+        ];
+        const TH = { cur: null, inited: false };
+
+        function thInit() {
+            if (TH.inited) return;
+            TH.inited = true;
+            thRenderLine(); thRenderWeb(); thRenderConcepts();
+            qzRegister('th-game', {
+                ask: 'Leia a ideia e toque em quem a escreveu ou a pensou.',
+                make: () => qzShuffle(TH_GAME).slice(0, 8).map(([t, id]) => {
+                    const p = TH_PEOPLE.find(x => x.id === id);
+                    const wrong = qzShuffle(TH_PEOPLE.filter(x => x !== p)).slice(0, 3).map(x => x.n);
+                    const opts = qzShuffle([p.n, ...wrong]);
+                    return { prompt: `<p class="qz-idea">${esc(t)}</p>`, opts, a: opts.indexOf(p.n), explain: `É <b>${esc(p.n)}</b> (${p.b}–${p.d || 'hoje'}), nascido em ${esc(p.born)}. Tema: ${esc(p.k.toLowerCase())}.` };
+                })
+            });
+            qzStart('th-game');
+            thPick('darwish', true);
+        }
+        function thX(y) { return y < 1500 ? 4 + (y - 850) / (1450 - 850) * 38 : 52 + (y - 1900) / (2030 - 1900) * 44; }
+        function thRenderLine() {
+            const box = document.getElementById('th-line'); if (!box) return;
+            const now = new Date().getFullYear();
+            const rows = { f: 0, l: 0 };
+            box.innerHTML = `<div class="tl-in"><div class="tl-axis"><span style="left:4%">850</span><span style="left:23%">1150</span><span style="left:42%">1450</span><span class="tl-gap" style="left:47%">≈</span><span style="left:52%">1900</span><span style="left:74%">1965</span><span style="left:96%">2030</span></div>` +
+                TH_PEOPLE.map((p, k) => {
+                    const x1 = thX(p.b), x2 = thX(p.d || now), row = p.c === 'f' ? rows.f++ : rows.l++;
+                    return `<button class="tl-life c-${p.c}${x2 - x1 < 11 ? ' is-out' : ''}" data-id="${p.id}" style="left:${x1}%;width:${Math.max(2.5, x2 - x1)}%;top:${36 + row * 30}px;--i:${k}" onclick="thPick('${p.id}')" aria-label="${esc(p.n)}, ${p.b} a ${p.d || 'hoje'}"><span>${esc(p.n)}</span></button>`;
+                }).join('') + '</div>';
+        }
+        function thPick(id, silent) {
+            const p = TH_PEOPLE.find(x => x.id === id); if (!p) return;
+            TH.cur = id;
+            document.querySelectorAll('.tl-life, .th-node').forEach(b => b.classList.toggle('is-on', b.dataset.id === id));
+            const box = document.getElementById('th-panel'); if (!box) return;
+            const links = TH_LINKS.filter(l => l[0] === id || l[1] === id);
+            box.innerHTML = `<div class="thp-mono" lang="ar">${p.ar}</div>
+                <div class="thp-body">
+                    <div class="thp-years">${p.b}–${p.d || 'hoje'} · ${esc(p.born)}</div>
+                    <h3>${esc(p.n)}</h3>
+                    <div class="thp-k">${esc(p.k)}</div>
+                    <ol class="thp-pts">${p.p.map((t, k) => `<li style="--i:${k}">${esc(t)}</li>`).join('')}</ol>
+                    ${links.length ? `<div class="thp-links"><b>Conversa com</b>${links.map(l => { const o = TH_PEOPLE.find(x => x.id === (l[0] === id ? l[1] : l[0])); return `<button onclick="thPick('${o.id}')" title="${esc(l[2])}">${esc(o.n)}</button>`; }).join('')}</div>` : ''}
+                    <div class="thp-act"><button class="nv-btn is-main" onclick="openThinkerModal('${p.db}')">Ler o estudo completo</button>
+                        ${p.ll ? `<button class="nv-btn" onclick="thToAtlas('${p.id}')">Ver ${esc(p.born.split(',')[0])} no Atlas</button>` : ''}
+                        <button class="nv-btn" onclick="thToGrim('${p.id}')">Guardar no grimório</button></div>
+                </div>`;
+            if (!silent) { box.classList.remove('is-anim'); void box.offsetWidth; box.classList.add('is-anim'); }
+        }
+        function thToAtlas(id) {
+            const p = TH_PEOPLE.find(x => x.id === id); if (!p || !p.ll) return;
+            switchTab('mapa');
+            setTimeout(() => { try { if (typeof mapxGoTo === 'function' && MAPX.ctrl.get(map)) mapxGoTo(map, { lat: p.ll[0], lng: p.ll[1], name: p.born.split(',')[0], ar: p.ar, kind: 'Onde nasceu ' + p.n, desc: p.k }); else map.flyTo(p.ll, 11); } catch (e) { map.setView(p.ll, 11); } }, 450);
+        }
+        function thToGrim(id) {
+            const p = TH_PEOPLE.find(x => x.id === id), n = document.getElementById('grimoire-notes'); if (!p || !n) return;
+            n.value += `\n\n=== Pensamento: ${p.n} (${p.b}–${p.d || 'hoje'}) ===\n• ${p.k}\n${p.p.map(t => '• ' + t).join('\n')}\n• Minha leitura: \n#pensamento\n`;
+            saveGrimoireNotes(); showToast(`${p.n} guardado no grimório.`);
+        }
+        function thRenderWeb() {
+            const svg = document.getElementById('th-web'); if (!svg) return;
+            const pos = { alfarabi: [110, 90], ibnsina: [250, 60], ibnkhaldun: [200, 220], tuqan: [470, 70], habibi: [560, 190], said: [700, 80], kanafani: [640, 290], darwish: [800, 210], barghouti: [880, 70], shibli: [460, 280] };
+            svg.innerHTML = `<text x="180" y="300" class="thw-era">séculos IX–XV</text><text x="720" y="320" class="thw-era">séculos XX–XXI</text>` +
+                TH_LINKS.map(([a, b, t], k) => `<path d="M${pos[a][0]} ${pos[a][1]} Q ${(pos[a][0] + pos[b][0]) / 2} ${(pos[a][1] + pos[b][1]) / 2 - 40} ${pos[b][0]} ${pos[b][1]}" class="thw-link" style="--i:${k}" data-a="${a}" data-b="${b}"><title>${esc(t)}</title></path>`).join('') +
+                TH_PEOPLE.map((p, k) => `<g transform="translate(${pos[p.id][0]} ${pos[p.id][1]})"><g class="th-node c-${p.c}" data-id="${p.id}" style="--i:${k}" tabindex="0" role="button" aria-label="${esc(p.n)}" onclick="thWeb('${p.id}')" onkeydown="if(event.key==='Enter')thWeb('${p.id}')">
+                    <circle r="30"/><text class="thw-ar" y="6" lang="ar">${p.ar.split(' ').slice(-1)[0]}</text><text class="thw-n" y="48">${esc(p.n.replace(/ \(.*\)/, ''))}</text></g></g>`).join('');
+        }
+        function thWeb(id) {
+            document.querySelectorAll('.thw-link').forEach(l => l.classList.toggle('is-on', l.dataset.a === id || l.dataset.b === id));
+            document.querySelectorAll('.th-node').forEach(n => n.classList.toggle('is-dim', n.dataset.id !== id && !TH_LINKS.some(l => (l[0] === id && l[1] === n.dataset.id) || (l[1] === id && l[0] === n.dataset.id))));
+            const cap = document.getElementById('th-web-cap');
+            const ls = TH_LINKS.filter(l => l[0] === id || l[1] === id);
+            const p = TH_PEOPLE.find(x => x.id === id);
+            if (cap) cap.innerHTML = `<b>${esc(p.n)}</b>` + (ls.length ? `<ul>${ls.map(l => `<li>${esc(l[2])}</li>`).join('')}</ul>` : '<p>Sem ligação direta registrada aqui com os outros nomes.</p>') + `<button class="nv-btn" onclick="thPick('${id}');document.getElementById('th-tempo').scrollIntoView({behavior:'smooth'})">Abrir a ficha</button>`;
+        }
+        function thRenderConcepts() {
+            const box = document.getElementById('th-concepts'); if (!box) return;
+            box.innerHTML = TH_CONCEPTS.map(([ar, t, pt, d, who], k) => {
+                const p = TH_PEOPLE.find(x => x.id === who);
+                return `<button class="th-card" style="--i:${k}" onclick="this.classList.toggle('is-flip')" aria-label="Conceito ${esc(t)}: toque para virar">
+                    <span class="th-face th-front"><span lang="ar">${ar}</span><b>${esc(t)}</b><small>toque para ver</small></span>
+                    <span class="th-face th-back"><b>${esc(pt)}</b><span>${esc(d)}</span><small>pense em ${esc(p ? p.n : '')}</small></span></button>`;
+            }).join('');
+        }
+
+        // ================= aba Água e IA (3.3.0) — padrão ALCOA =================
+        // Cada número tem fonte (Atribuível), texto claro (Legível), data de publicação e de consulta
+        // (Contemporâneo), link para a fonte primária (Original) e conferência contra ela (Exato).
+        const AG_CHECKED = '10/12/2026';
+        const AG_SRC = {
+            unu: { a: 'UNU-INWEH, Kaveh Madani', t: 'Global Water Bankruptcy: Living Beyond Our Hydrological Means in the Post-Crisis Era', d: '20/01/2026', u: 'https://unu.edu/inweh/collection/global-water-bankruptcy' },
+            unnews: { a: 'ONU News', t: 'World enters era of "global water bankruptcy"', d: '20/01/2026', u: 'https://news.un.org/en/story/2026/01/1166800' },
+            madani: { a: 'Madani, K., Water Resources Management 40', t: 'Water Bankruptcy: The Formal Definition (artigo revisado por pares)', d: '2026', u: 'https://doi.org/10.1007/s11269-025-04484-0' },
+            aquastat: { a: 'FAO AQUASTAT', t: 'Water use: metodologia e proporções globais de retirada', d: 'página de metodologia, sem data', u: 'https://www.fao.org/aquastat/ar/overview/methodology/water-use/index.html' },
+            fao12: { a: 'FAO, Anuário Estatístico 2012', t: 'Water withdrawal: 3 941 km³ retirados em 2005', d: '2012', u: 'https://fao.org/4/i2490e/i2490e04b.pdf' },
+            fao25: { a: 'FAO', t: 'Renewable water availability per person plunges 7 percent in a decade (AQUASTAT 2025)', d: '12/12/2025', u: 'https://www.fao.org/newsroom/detail/renewable-water-availability-per-person-plunges-7-percent-in-a-decade-as-global-scarcity-deepens--fao-data-shows/en' },
+            li: { a: 'Li, Yang, Islam e Ren, Communications of the ACM', t: 'Making AI Less "Thirsty": Uncovering and Addressing the Secret Water Footprint of AI Models', d: '2025 (preprint desde 2023)', u: 'https://arxiv.org/abs/2304.03271' },
+            lbnl: { a: 'Lawrence Berkeley National Laboratory (Shehabi et al.)', t: '2024 United States Data Center Energy Usage Report', d: '19/12/2024', u: 'https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report' },
+            gem: { a: 'Google (relatório técnico, arXiv 2508.15734)', t: 'Measuring the environmental impact of delivering AI at Google scale', d: '21/08/2025', u: 'https://arxiv.org/abs/2508.15734' },
+            g26: { a: 'Google', t: '2026 Environmental Report (ano fiscal de 2025)', d: '30/06/2026', u: 'https://sustainability.google/reports/google-2026-environmental-report/' },
+            axios: { a: 'Axios', t: "Google's AI boom sends emissions, power use soaring", d: '30/06/2026', u: 'https://www.axios.com/2026/06/30/google-ai-boom-emissions-power-use' },
+            iea: { a: 'Agência Internacional de Energia (IEA)', t: 'Energy and AI', d: '10/04/2025', u: 'https://www.iea.org/reports/energy-and-ai' },
+            pacinst: { a: 'Pacific Institute (Cooley e Shimabuku)', t: 'How Much Water Do Data Centers Use? And Why Does It Matter?', d: 'setembro de 2026', u: 'https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf' },
+            wef: { a: 'Fórum Econômico Mundial', t: 'A quarter of all data centres are now in water-stressed areas', d: '2026', u: 'https://www.weforum.org/stories/climate-action-and-waste-reduction/research-data-centres-water-scarcity-understanding-risk' },
+            mek: { a: 'Mekonnen e Hoekstra, Ecosystems 15', t: 'A Global Assessment of the Water Footprint of Farm Animal Products', d: '2012', u: 'https://doi.org/10.1007/s10021-011-9517-8' },
+            pnas: { a: 'Hoekstra e Mekonnen, PNAS 109(9)', t: 'The water footprint of humanity', d: '13/02/2012', u: 'https://doi.org/10.1073/pnas.1109936109' },
+            reuters: { a: 'Reuters (Ramadan Abed e Nidal al-Mughrabi), republicado pela RNZ', t: 'Terrible thirst hits Gaza with polluted aquifers and broken pipelines', d: '06/08/2025', u: 'https://www.rnz.co.nz/news/world/569209/terrible-thirst-hits-gaza-with-polluted-aquifers-and-broken-pipelines' },
+            hrw: { a: 'Human Rights Watch', t: 'Extermination and Acts of Genocide: Israel Deliberately Depriving Palestinians in Gaza of Water', d: '19/12/2024', u: 'https://www.hrw.org/report/2024/12/19/extermination-and-acts-genocide/israel-deliberately-depriving-palestinians-gaza' },
+            techradar: { a: 'TechRadar', t: "Today I learned a single Google Gemini query uses about five drops of water, but that's not the whole truth", d: '2026', u: 'https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth' },
+            wb: { a: 'Banco Mundial (dados da FAO AQUASTAT)', t: 'Indicador ER.H2O.FWST.ZS: nível de estresse hídrico', d: 'consulta ao vivo', u: 'https://data.worldbank.org/indicator/ER.H2O.FWST.ZS' }
+        };
+        // valores em litros, para a régua das escalas
+        const AG_SCALE = [
+            { v: 0.00026, n: '1 pergunta ao Gemini', lv: 'dn', s: 'gem', note: 'Mediana de um texto no app Gemini: 0,26 mL, só a água de resfriamento no data center.' },
+            { v: 4, n: '1 pessoa em Gaza, 1 dia', lv: 'un', s: 'reuters', note: 'Consumo médio de 3 a 5 litros por pessoa por dia em agosto de 2025, segundo a Oxfam.' },
+            { v: 15, n: 'Mínimo de emergência por dia', lv: 'dn', s: 'reuters', note: 'Padrão humanitário da ONU: 15 litros por pessoa por dia para beber, cozinhar e se lavar.' },
+            { v: 165, n: 'Uso doméstico em Israel, 1 dia', lv: 'uf', s: 'reuters', note: 'Média diária por pessoa segundo o Escritório Central de Estatísticas de Israel.' },
+            { v: 550, n: '1 kg de carne bovina (água azul)', lv: 'df', s: 'mek', note: 'Só a água de rios e aquíferos usada na produção (média global).' },
+            { v: 15415, n: '1 kg de carne bovina (pegada total)', lv: 'un', s: 'mek', note: 'Inclui a chuva que regou pasto e ração (água verde) e a água para diluir poluição (cinza).' },
+            { v: 41.26e9, n: 'Google, consumo total de 2025', lv: 'uf', s: 'axios', note: '10,9 bilhões de galões, alta de 34% sobre 2024, segundo o relatório ambiental de 2026 da empresa; a maior parte do aumento veio dos data centers.' },
+            { v: 66e9, n: 'Data centers dos EUA, resfriamento, 2023', lv: 'dn', s: 'lbnl', note: 'Cerca de 17,4 bilhões de galões consumidos diretamente no local.' },
+            { v: 800e9, n: 'Data centers dos EUA, água da eletricidade, 2023', lv: 'un', s: 'lbnl', note: 'Cerca de 211 bilhões de galões consumidos pelas usinas que geram a energia dos data centers: uns 12 vezes o resfriamento direto.' },
+            { v: 4.2e12, n: 'IA no mundo, retirada projetada para 2027', lv: 'df', s: 'li', note: 'Estimativa mínima: 4,2 a 6,6 bilhões de m³ de retirada (resfriamento e eletricidade).' },
+            { v: 3.941e15, n: 'Toda a retirada de água do mundo', lv: 'uf', s: 'fao12', note: '3 941 km³ em 2005, último total global publicado pela FAO no anuário de 2012.' }
+        ];
+        const AG = { inited: false, newsQ: 'ia', calcN: 20, ind: false };
+
+        function agSrc(k, extra) {
+            const s = AG_SRC[k]; if (!s) return '';
+            return `<a class="ag-src" href="${s.u}" target="_blank" rel="noopener noreferrer" title="${esc(s.t)}"><b>${esc(s.a)}</b> · ${esc(s.d)}${extra ? ' · ' + esc(extra) : ''}</a>`;
+        }
+        function agFmtL(v) {
+            if (v < 0.001) return (v * 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' µL';
+            if (v < 1) return (v * 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' mL';
+            if (v < 1e3) return v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' L';
+            if (v < 1e6) return (v / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil L';
+            if (v < 1e9) return (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' milhões de L';
+            if (v < 1e12) return (v / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' bilhões de L';
+            if (v < 1e15) return (v / 1e12).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' trilhões de L';
+            return (v / 1e15).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' quatrilhões de L';
+        }
+
+        function agInit() {
+            if (AG.inited) return;
+            AG.inited = true;
+            agRenderSources();
+            agScale();
+            agCalc(AG.calcN);
+            agCounters();
+            agNews('ia');
+            agWB();
+            agResearchPresets();
+            document.querySelectorAll('#sec-agua [data-src]').forEach(el => { el.insertAdjacentHTML('beforeend', agSrc(el.dataset.src, el.dataset.srcx)); });
+        }
+
+        // ---------- contadores da falência hídrica ----------
+        function agCounters() {
+            const els = document.querySelectorAll('#sec-agua .ag-count');
+            const run = el => {
+                const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '';
+                if (motionOff()) { el.textContent = to.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; return; }
+                const t0 = performance.now();
+                const st = now => { const k = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; if (k < 1) requestAnimationFrame(st); };
+                requestAnimationFrame(st);
+            };
+            if (!('IntersectionObserver' in window)) { els.forEach(run); return; }
+            const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: .4 });
+            els.forEach(el => io.observe(el));
+        }
+
+        // ---------- régua das escalas (logarítmica) ----------
+        function agScale() {
+            const box = document.getElementById('ag-scale'); if (!box) return;
+            const lo = -4, hi = 16;
+            const x = v => ((Math.log10(v) - lo) / (hi - lo) * 100);
+            let ticks = '';
+            for (let p = lo; p <= hi; p += 2) ticks += `<span style="left:${x(Math.pow(10, p))}%">10<sup>${p}</sup></span>`;
+            box.innerHTML = `<div class="ags-in"><div class="ags-track"><div class="ags-axis">${ticks}</div>` + AG_SCALE.map((it, k) => `<button class="ags-dot lv-${it.lv}${it.s === 'gem' ? ' is-ai' : ''}${/IA|Google|data centers/.test(it.n) ? ' is-tech' : ''}" style="left:${x(it.v).toFixed(2)}%;--i:${k}" onclick="agScalePick(${k})" aria-label="${esc(it.n)}: ${agFmtL(it.v)}"><i></i><span>${esc(it.n)}</span></button>`).join('') + '</div></div>';
+            agScalePick(0);
+        }
+        function agScalePick(k) {
+            const it = AG_SCALE[k], out = document.getElementById('ag-scale-info'); if (!it || !out) return;
+            document.querySelectorAll('.ags-dot').forEach((d, j) => d.classList.toggle('is-on', j === k));
+            const ref = AG_SCALE[0].v;
+            out.innerHTML = `<div class="agsi-v">${agFmtL(it.v)}</div><div><b>${esc(it.n)}</b><p>${esc(it.note)}</p>
+                ${k ? `<p class="agsi-x">É o mesmo que cerca de <b>${Math.round(it.v / ref).toLocaleString('pt-BR')}</b> perguntas medianas ao Gemini <small>(cálculo nosso: ${agFmtL(it.v)} ÷ 0,26 mL)</small>.</p>` : '<p class="agsi-x">Cada degrau da régua multiplica por 100. A ponta direita é 15 quatrilhões de vezes a esquerda.</p>'}
+                ${agSrc(it.s)}</div>`;
+            out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
+        }
+
+        // ---------- calculadora pessoal ----------
+        function agCalc(n) {
+            AG.calcN = Math.max(0, Math.min(500, +n || 0));
+            const box = document.getElementById('ag-calc-out'); if (!box) return;
+            const lab = document.getElementById('ag-calc-n'); if (lab) lab.textContent = AG.calcN;
+            const ind = AG.ind ? 800 / 66 : 0;
+            const perYear = AG.calcN * 0.26e-3 * 365 * (1 + ind);
+            const burger = 0.15 * 15415, gazaDay = 4;
+            box.innerHTML = `<div class="agc-big">${agFmtL(perYear)} <small>por ano</small></div>
+                <div class="agc-cmp">
+                    <div><b>${(perYear / burger * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b><span>da água de um único hambúrguer de 150 g (≈2 312 L: 0,15 kg × 15 415 L/kg, Mekonnen e Hoekstra)</span></div>
+                    <div><b>${(perYear / gazaDay).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</b><span>dias de água de uma pessoa em Gaza hoje (≈4 L/dia)</span></div>
+                </div>
+                <p class="agc-how">Conta: ${AG.calcN} perguntas × 0,26 mL × 365 dias${AG.ind ? ' × 13,1 (somando a água da eletricidade na proporção dos EUA em 2023: 800 ÷ 66 bilhões de litros = 12,1, mais o resfriamento)' : ''}. Vale para perguntas de texto medianas; imagens, vídeos e modelos de raciocínio gastam mais.</p>`;
+        }
+        function agCalcInd(on) { AG.ind = !!on; agCalc(AG.calcN); }
+
+        // ---------- Banco Mundial: estresse hídrico ----------
+        async function agWB() {
+            const box = document.getElementById('ag-wb'); if (!box) return;
+            const names = { PSE: 'Palestina', ISR: 'Israel', JOR: 'Jordânia', EGY: 'Egito', SAU: 'Arábia Saudita', LBN: 'Líbano', BRA: 'Brasil', USA: 'Estados Unidos', IND: 'Índia', WLD: 'Mundo' };
+            box.innerHTML = '<p class="lang-muted">Consultando o Banco Mundial…</p>';
+            try {
+                const r = await fetch('https://api.worldbank.org/v2/country/' + Object.keys(names).join(';') + '/indicator/ER.H2O.FWST.ZS?format=json&mrv=1&per_page=40');
+                const j = await r.json();
+                const rows = (j[1] || []).filter(x => x.value !== null).map(x => ({ c: x.countryiso3code, n: names[x.countryiso3code] || x.country.value, v: x.value, y: x.date })).sort((a, b) => b.v - a.v);
+                if (!rows.length) throw new Error('vazio');
+                const max = Math.max(100, ...rows.map(r => r.v));
+                const when = new Date().toLocaleString('pt-BR');
+                box.innerHTML = rows.map((r, k) => `<div class="agw-row${r.c === 'PSE' ? ' is-pse' : ''}" style="--i:${k}"><span>${esc(r.n)}</span><div class="agw-bar"><i style="--w:${(r.v / max * 100).toFixed(1)}%"></i>${r.v >= 100 ? '<em class="agw-100" style="left:' + (100 / max * 100).toFixed(1) + '%"></em>' : ''}</div><b>${r.v.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b><small>${r.y}</small></div>`).join('') +
+                    `<p class="agw-note">Retirada de água doce como % da água disponível, já descontada a vazão que rios e áreas úmidas precisam. Acima de 100%, o país tira mais do que se renova. A linha marca 100% quando algum país passa dela.</p>` + agSrc('wb', 'consultado em ' + when);
+            } catch (e) {
+                box.innerHTML = `<p class="lang-muted">O Banco Mundial não respondeu agora. Os mesmos dados estão em <a href="https://data.worldbank.org/indicator/ER.H2O.FWST.ZS" target="_blank" rel="noopener">data.worldbank.org</a>.</p>`;
+            }
+        }
+
+        // ---------- notícias ao vivo (GDELT) ----------
+        const AG_NEWS_Q = {
+            ia: '("data center" OR "data centre" OR "artificial intelligence" OR "inteligência artificial") water',
+            falencia: '("water bankruptcy" OR "water scarcity" OR "escassez hídrica" OR "crise hídrica")',
+            gaza: '(Gaza OR "West Bank") water'
+        };
+        async function agNews(q) {
+            AG.newsQ = q;
+            document.querySelectorAll('[data-agq]').forEach(b => b.classList.toggle('is-on', b.dataset.agq === q));
+            const box = document.getElementById('ag-news'); if (!box) return;
+            box.innerHTML = Array.from({ length: 4 }, () => '<div class="ag-nskel"></div>').join('');
+            try {
+                const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(AG_NEWS_Q[q])}&mode=artlist&format=json&maxrecords=24&sort=datedesc&timespan=1month`;
+                const r = await gdeltFetch(url);
+                const j = await r.json();
+                const seen = new Set();
+                const arts = (j.articles || []).filter(a => { const k = (a.title || '').toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
+                if (!arts.length) throw new Error('vazio');
+                const when = new Date().toLocaleString('pt-BR');
+                box.innerHTML = arts.map((a, k) => {
+                    const d = a.seendate ? `${a.seendate.slice(6, 8)}/${a.seendate.slice(4, 6)}/${a.seendate.slice(0, 4)}` : '';
+                    return `<article class="ag-ncard" style="--i:${k}">
+                        ${a.socialimage ? `<div class="nv-thumb"><img src="${safeUrl(a.socialimage)}" loading="lazy" alt="" onerror="this.parentElement.classList.add('is-empty')"></div>` : `<div class="nv-thumb is-wait"><img data-og="${safeUrl(a.url)}" alt=""></div>`}
+                        <div class="nv-body"><div class="nv-meta"><span>${esc(a.domain || '')}</span><span>${esc(d)}</span><span>${esc(a.language || '')}</span></div>
+                        <h4><a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title || '')}</a></h4>
+                        <div class="nv-act"><button class="nv-btn" onclick="agNewsSave(${k})">Guardar no arquivo</button></div></div></article>`;
+                }).join('') + `<p class="ag-ncap">Fonte: GDELT Project, busca automática nas últimas 4 semanas, consultada em ${when}. Notícia não é estudo: confira a matéria e a fonte que ela cita.</p>`;
+                AG.arts = arts;
+                nvOgObserve(box);
+            } catch (e) {
+                const s = encodeURIComponent({ ia: 'data center água inteligência artificial', falencia: 'falência hídrica ONU', gaza: 'Gaza água' }[q]);
+                box.innerHTML = `<div class="nv-empty"><p>A busca automática não respondeu agora (o GDELT limita pedidos). Enquanto isso:</p><div class="nv-act"><a class="nv-btn" target="_blank" rel="noopener" href="https://news.google.com/search?q=${s}&hl=pt-BR">Google Notícias</a><a class="nv-btn" target="_blank" rel="noopener" href="https://www.bing.com/news/search?q=${s}">Bing Notícias</a><button class="nv-btn is-main" onclick="agNews('${q}')">Tentar de novo</button></div></div>`;
+            }
+        }
+        function agNewsSave(k) {
+            const a = (AG.arts || [])[k]; if (!a) return;
+            if (timeMachineVault.some(v => v.url === a.url)) { showToast('Essa matéria já está no arquivo.'); return; }
+            const id = 'AG-' + Date.now().toString(36);
+            timeMachineVault.unshift({ id, title: a.title, source: a.domain, url: a.url, body: `Guardada na aba Água e IA. Visto pelo GDELT em ${a.seendate || 's/d'}.`, savedAt: new Date().toLocaleString('pt-BR'), articlePhotoUrl: a.socialimage || '', autoSaved: false });
+            renderNewsAndTimeMachine();
+            showToast('Guardada em Notícias › Meu arquivo.');
+        }
+
+        // ---------- ambiente de pesquisa (OpenAlex) ----------
+        const AG_PRESETS = [
+            ['Pegada hídrica da IA', 'water footprint artificial intelligence data center'],
+            ['Falência hídrica', 'water bankruptcy'],
+            ['Água em Gaza', 'Gaza water crisis'],
+            ['Água virtual e comércio', 'virtual water trade'],
+            ['Aquífero costeiro de Gaza', 'Gaza coastal aquifer'],
+            ['Data centers e água local', 'data center water consumption local impact'],
+            ['Escassez hídrica no Oriente Médio', 'water scarcity Middle East North Africa'],
+            ['Hidropolítica do Jordão', 'Jordan River hydropolitics']
+        ];
+        function agResearchPresets() {
+            const b = document.getElementById('ag-presets'); if (!b) return;
+            b.innerHTML = AG_PRESETS.map(([n, q], k) => `<button class="nv-btn" onclick="agPreset(${k})">${esc(n)}</button>`).join('');
+        }
+        function agPreset(k) { const i = document.getElementById('ag-q'); if (i) i.value = AG_PRESETS[k][1]; agSearch(); }
+        function agAbstract(inv) {
+            if (!inv) return '';
+            const w = []; Object.entries(inv).forEach(([t, ps]) => ps.forEach(p => { w[p] = t; }));
+            return w.join(' ');
+        }
+        async function agSearch() {
+            const q = (document.getElementById('ag-q') || {}).value || '';
+            const box = document.getElementById('ag-results'); if (!box) return;
+            if (!q.trim()) { box.innerHTML = '<p class="lang-muted">Escreva um tema ou toque num atalho.</p>'; return; }
+            const y = (document.getElementById('ag-year') || {}).value || '2018';
+            const oa = (document.getElementById('ag-oa') || {}).checked;
+            const sort = (document.getElementById('ag-sort') || {}).value || 'relevance_score:desc';
+            const filters = [`from_publication_date:${y}-01-01`, 'type:article|review|preprint|report|book-chapter'];
+            if (oa) filters.push('open_access.is_oa:true');
+            box.innerHTML = '<div class="ag-nskel"></div><div class="ag-nskel"></div>';
+            try {
+                const url = `https://api.openalex.org/works?search=${encodeURIComponent(q)}&filter=${filters.join(',')}&sort=${sort}&per_page=12&select=id,doi,display_name,publication_year,publication_date,cited_by_count,authorships,primary_location,open_access,abstract_inverted_index,type&mailto=almizan.estudos@example.org`;
+                const r = await fetch(url);
+                const j = await r.json();
+                const res = j.results || [];
+                AG.works = res;
+                const when = new Date().toLocaleString('pt-BR');
+                if (!res.length) { box.innerHTML = '<p class="lang-muted">Nada encontrado. Tente palavras em inglês ou um período maior.</p>'; return; }
+                box.innerHTML = `<p class="ag-rcap">${(j.meta && j.meta.count || res.length).toLocaleString('pt-BR')} trabalhos no OpenAlex · mostrando 12 · consultado em ${when}</p>` + res.map((w, k) => {
+                    const au = (w.authorships || []).slice(0, 3).map(a => a.author && a.author.display_name).filter(Boolean).join(', ') + ((w.authorships || []).length > 3 ? ' et al.' : '');
+                    const ven = w.primary_location && w.primary_location.source ? w.primary_location.source.display_name : '';
+                    const link = (w.open_access && w.open_access.oa_url) || w.doi || w.id;
+                    const ab = agAbstract(w.abstract_inverted_index);
+                    return `<article class="ag-work" style="--i:${k}">
+                        <div class="agw-meta"><span>${w.publication_year || ''}</span>${ven ? `<span>${esc(ven)}</span>` : ''}<span>${w.cited_by_count || 0} citações</span>${w.open_access && w.open_access.is_oa ? '<span class="ag-oa">acesso aberto</span>' : ''}</div>
+                        <h4><a href="${safeUrl(link)}" target="_blank" rel="noopener noreferrer">${esc(w.display_name || '')}</a></h4>
+                        <p class="agw-au">${esc(au)}</p>
+                        ${ab ? `<details><summary>Resumo</summary><p>${esc(ab.slice(0, 1400))}${ab.length > 1400 ? '…' : ''}</p></details>` : ''}
+                        <div class="nv-act">${w.doi ? `<a class="nv-btn" href="${safeUrl(w.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}<button class="nv-btn" onclick="agCite(${k})">Copiar referência</button><button class="nv-btn" onclick="agToGrim(${k})">Guardar no grimório</button></div>
+                    </article>`;
+                }).join('') + '<p class="ag-ncap">Fonte: OpenAlex (OurResearch), catálogo aberto de produção científica. Número de citações conforme o OpenAlex na data da consulta.</p>';
+            } catch (e) {
+                box.innerHTML = `<p class="lang-muted">O OpenAlex não respondeu agora. Busque direto em <a target="_blank" rel="noopener" href="https://openalex.org/works?search=${encodeURIComponent(q)}">openalex.org</a> ou <a target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(q)}">Google Acadêmico</a>.</p>`;
+            }
+        }
+        function agRef(w) {
+            const au = (w.authorships || []).map(a => a.author && a.author.display_name).filter(Boolean);
+            const fmt = n => { const p = n.trim().split(/\s+/); const last = p.pop(); return last.toUpperCase() + (p.length ? ', ' + p.map(x => x[0] + '.').join(' ') : ''); };
+            const aus = au.length > 3 ? fmt(au[0]) + ' et al.' : au.map(fmt).join('; ');
+            const ven = w.primary_location && w.primary_location.source ? w.primary_location.source.display_name : '';
+            return `${aus}. ${w.display_name}.${ven ? ' ' + ven + ',' : ''} ${w.publication_year || 's.d.'}.${w.doi ? ' DOI: ' + w.doi.replace('https://doi.org/', '') + '.' : ''} Disponível em: ${(w.open_access && w.open_access.oa_url) || w.doi || w.id}. Acesso em: ${new Date().toLocaleDateString('pt-BR')}.`;
+        }
+        function agCite(k) {
+            const w = (AG.works || [])[k]; if (!w) return;
+            const t = agRef(w);
+            (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => showToast('Referência copiada (formato próximo da ABNT; confira antes de usar).')).catch(() => { prompt('Copie a referência:', t); });
+        }
+        function agToGrim(k) {
+            const w = (AG.works || [])[k], n = document.getElementById('grimoire-notes'); if (!w || !n) return;
+            n.value += `\n\n=== Leitura: ${w.display_name} (${w.publication_year || 's.d.'}) ===\n• Referência: ${agRef(w)}\n• Citações no OpenAlex em ${new Date().toLocaleDateString('pt-BR')}: ${w.cited_by_count || 0}\n• Por que importa: \n#agua #pesquisa\n`;
+            saveGrimoireNotes(); showToast('Guardado no grimório com a referência.');
+        }
+
+        // ---------- lista de fontes ----------
+        function agRenderSources() {
+            const box = document.getElementById('ag-sources'); if (!box) return;
+            box.innerHTML = Object.values(AG_SRC).map((s, k) => `<li style="--i:${k}"><a href="${s.u}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><span>${esc(s.a)} · publicado: ${esc(s.d)} · conferido em ${AG_CHECKED}</span></li>`).join('');
+        }
+
+        // anima o gráfico de rosca e os galões quando a aba abre
+        function agFill() {
+            const C = 2 * Math.PI * 38;
+            const parts = [['ag-d1', .69, 0], ['ag-d2', .19, .69], ['ag-d3', .12, .88]];
+            parts.forEach(([id, f, off]) => { const c = document.getElementById(id); if (!c) return; c.style.strokeDashoffset = (-off * C).toFixed(2); requestAnimationFrame(() => { c.style.strokeDasharray = `${(f * C - .6).toFixed(2)} ${C.toFixed(2)}`; }); });
+            const g = document.getElementById('ag-gaza');
+            if (g && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { g.classList.add('is-on'); io.disconnect(); } }), { threshold: .3 }); io.observe(g); }
+            else if (g) g.classList.add('is-on');
+        }
+
         function switchTabInner(tabKey) {
+            setTimeout(() => { if (typeof navShowActive === 'function') navShowActive(); }, 30);
             document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
             const targetSec = document.getElementById('sec-' + tabKey);
             if (targetSec) targetSec.classList.add('active');
 
-            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
+            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'clemesha', 'clima', 'agua', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
                 const btn = document.getElementById('tabbtn-' + k);
                 if (!btn) return;
                 btn.classList.toggle('is-active', k === tabKey);
@@ -9669,6 +10677,8 @@
             if (tabKey === 'economia') setTimeout(ecoInit, 60);
             if (tabKey === 'clemesha') setTimeout(clemInit, 40);
             if (tabKey === 'arabe') setTimeout(langInit, 40);
+            if (tabKey === 'filosofia') setTimeout(thInit, 40);
+            if (tabKey === 'agua') setTimeout(() => { agInit(); setTimeout(agFill, 300); }, 40);
             else if (typeof LANG !== 'undefined') { clearInterval(LANG.formTimer); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
             if (tabKey === 'artes') setTimeout(artsInit, 40);
             else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
@@ -11034,6 +12044,8 @@
             switchTab,
             setBasemap,
             toggleMapLayer,
+            agInit, agScalePick, agCalc, agCalcInd, agNews, agNewsSave, agPreset, agSearch, agCite, agToGrim,
+            qzStart, qzAns, qzNext, thPick, thWeb, thToAtlas, thToGrim, nvImgFail,
             histStoryToggle, histStoryStop, histStoryGo, histStoryPause, histCompareToggle, histCmpSetB, histQuizAns,
             nvPane, nvFilter, nvRender, nvToggleManual, nvArchive, nvDelete, nvUndo,
             prefSection, prefTheme, prefSet, prefReset, prefRenderPanel, netBannerClose,
