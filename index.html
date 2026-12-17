@@ -1685,6 +1685,17 @@
         .pref-main { overflow-y: auto; padding: 20px 24px 28px; }
         .pref-sec { display: grid; gap: 16px; animation: rvIn .4s cubic-bezier(.2,.7,.2,1) both; }
         .pref-sec[hidden] { display: none; }
+        .num-src-line { font-size: .72rem; color: var(--text-muted); margin: -4px 0 10px; line-height: 1.5; }
+        .num-src-line b { color: var(--text-main); font-weight: 600; }
+        .num-src-line .num-st, .num-reg .num-st { font-size: .68rem; padding: 0 6px; border-radius: 99px; border: 1px solid var(--border-strong); margin-left: 3px; white-space: nowrap; }
+        .num-st.is-ok { color: #8fd6b5; } .num-st.is-fix { color: #f4c24f; } .num-st.is-no { color: #f0a58a; }
+        .num-reg { margin-top: 6px; padding: 10px 14px; border-radius: 14px; background: var(--bg-panel); border: 1px solid var(--border-color); }
+        .num-reg summary { cursor: pointer; color: var(--text-main); font-size: .9rem; }
+        .num-reg h5 { margin: 12px 0 4px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--gold-alchemy); }
+        .num-reg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+        .num-reg li { font-size: .8rem; color: var(--text-muted); line-height: 1.45; }
+        .num-reg li b { color: var(--text-main); }
+        .num-reg a { color: var(--gold-alchemy); text-decoration: underline; }
         .pref-sec h4 { font-family: 'Amiri', serif; font-size: 1.35rem; color: var(--text-main); }
         .pref-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--bg-panel); border: 1px solid var(--border-color); }
         .pref-row b { display: block; color: var(--text-main); font-weight: 600; font-size: .92rem; }
@@ -2548,9 +2559,10 @@
                             </div>
                             <div class="witch-panel p-2">
                                 <div class="text-xs text-purple-300 font-mono-custom">RELEVO / CLIMA</div>
-                                <div id="dossier-elev" class="text-xs font-bold text-blue-300 mt-0.5">+1.020m a -430m</div>
+                                <div id="dossier-elev" class="text-xs font-bold text-blue-300 mt-0.5">+1.022 m a -440 m</div>
                             </div>
                         </div>
+                        <p id="dossier-src" class="num-src-line"></p>
 
                         <!-- 3 Cards Interativos que abrem Pop-up com a História Completa -->
                         <div class="space-y-2.5">
@@ -3667,6 +3679,8 @@
                     <div class="pref-row"><div><b>Voltar ao padrão</b><small>Só os ajustes; seus estudos ficam.</small></div><button class="nv-btn is-del" onclick="prefReset()">Restaurar ajustes</button></div>
                     <h4>Padrão ALCOA</h4>
                     <div class="pref-row"><div><b>Como o site trata as informações</b><small>Atribuível (toda informação tem autor e link), Legível (sem jargão solto), Contemporâneo (data de publicação e de consulta), Original (fonte primária) e Exato (conferido; cálculos próprios marcados). Os selos "fonte" e "ao vivo" em cada aba seguem esse padrão. Se achar algo sem fonte ou errado, anote no grimório com #corrigir.</small></div></div>
+                    <div class="pref-row"><div><b>Números e fontes</b><small id="num-reg-sum">De onde vem cada número do Atlas, da Capital e do treino, com a data da fonte e o dia em que foi conferido.</small></div></div>
+                    <details class="num-reg" id="num-reg" ontoggle="if(this.open) numRegRender()"><summary>Ver a lista</summary><div id="num-reg-body"></div></details>
                     <h4>No celular</h4>
                     <div class="pref-row"><div><b>Instalar na tela inicial</b><small id="pwa-hint">Abre como um aplicativo, com ícone próprio.</small></div><button class="nv-btn is-main" id="pwa-btn" onclick="pwaInstall()" hidden>Instalar</button></div>
                     <div class="pref-row"><div><b>Usar sem internet</b><small id="pwa-off">Conferindo…</small></div></div>
@@ -3837,14 +3851,14 @@
                 subtitle: "Cordilheira Calcária, Acumulação por Espoliação e a Poética do Sumud",
                 area: "5.655 km² (60% Área C)",
                 capitalMetric: "US$ 3,4 bi/ano (Banco Mundial, 2013)",
-                elev: "+1.020m a -430m",
+                elev: "+1.022 m a -440 m",
                 coords: [31.95, 35.25],
                 zoom: 9,
                 geoShort: "Dominada por um anticlinal cárstico (Montanhas de Nablus, Ramallah, Jerusalém e Hebron) que funciona como a torre d'água natural da Palestina (recarga do Aquífero da Montanha). Pelo Acordo de Oslo II (1995), foi fragmentada em 165 'ilhas' (Áreas A e B) cercadas pela Área C (60%).",
                 econShort: "Exemplo clássico de 'Acumulação por Espoliação' (David Harvey): na Área C concentram-se as terras agrícolas do Vale do Jordão, pedreiras e minerais do Mar Morto. Pelo Protocolo de Paris (1994), a economia palestina não possui moeda própria e depende de taxas alfandegárias retidas.",
                 cultShort: "Coração da cultura agrária da oliveira ('Zaytun') e do conceito filosófico de 'Sumud' (firmeza inabalável na terra). Berço da poeta Fadwa Tuqan (Nablus) e cenário de 'Eu Vi Ramallah' (1997), de Mourid Barghouti, sobre o espaço suspenso nos checkpoints.",
                 story1: `<h4>1. Geografia Física, Hidropolítica e Soberania Vertical (Eyal Weizman)</h4>
-                <p>A Cisjordânia é estruturada por uma espinha dorsal montanhosa de rocha calcária e dolomítica (o anticlinal da Judeia e Samaria), que atinge 1.020 metros em Jabal al-Nabi Yunis (Hebron) e mergulha abruptamente até -430 metros na fossa tectônica do Vale do Jordão e Mar Morto (o ponto continental mais baixo da Terra).</p>
+                <p>A Cisjordânia é estruturada por uma espinha dorsal montanhosa de rocha calcária e dolomítica (o anticlinal da Judeia e Samaria), que atinge 1.020 metros em Jabal al-Nabi Yunis (Hebron) e mergulha abruptamente até cerca de -440 metros (nível do Mar Morto em 2025) na fossa tectônica do Vale do Jordão, o ponto mais baixo em terra firme.</p>
                 <p><strong>Hidropolítica do Aquífero da Montanha:</strong> As chuvas de inverno nas montanhas de Nablus, Ramallah e Hebron infiltram-se no carste calcário e formam o Aquífero da Montanha (dividido nas bacias Ocidental, Nordeste e Oriental). Pela Ordem Militar 158 (1967) e pelo Artigo 40 de Oslo II (1995), palestinos não podem perfurar poços sem autorização militar, ficando com menos de 17% da vazão do próprio aquífero onde habitam.</p>
                 <p><strong>Arquitetura da Fragmentação:</strong> O arquiteto Eyal Weizman (<em>Hollow Land</em>) demonstra como a ocupação opera em três dimensões ('Soberania Vertical'): assentamentos no topo das colinas (controle óptico e estratégico), estradas de desvio exclusivas, o Muro de Separação (~712 km planejados, cerca de 85% dentro da Cisjordânia, segundo a OCHA) e o controle do subsolo hídrico e do espaço aéreo.</p>`,
                 story2: `<h4>2. Acumulação por Espoliação (David Harvey) e o Protocolo de Paris (1994)</h4>
@@ -3858,7 +3872,7 @@
                 title: "Faixa de Gaza & Corredores Militares",
                 arabic: "قطاع غزة | غزة هاشم",
                 subtitle: "Planície Costeira, Des-desenvolvimento (Sara Roy), Urbicídio e População Supérflua (Kurz)",
-                area: "365 km² (~2,3 milhões hab.)",
+                area: "365 km² (~2,1 milhões hab., fim de 2025)",
                 capitalMetric: "US$ 71,4 bi (RDNA, abr/2026)",
                 elev: "0m a +105m (Planície)",
                 coords: [31.42, 34.38],
@@ -3900,8 +3914,8 @@
                 arabic: "البحر الأبيض المتوسط | حقل غزة مارين",
                 subtitle: "Imperialismo Energético, Capital Fóssil Offshore e o Corredor IMEC",
                 area: "Bacia do Levante (~83.000 km²)",
-                capitalMetric: "~US$ 4 bi (estimativa da BG, 2000)",
-                elev: "-1.500m a -1.700m (Profundidade)",
+                capitalMetric: "~US$ 4 bi (estimativa citada em 2008)",
+                elev: "-610 m (Gaza Marine) a -1.645 m (Leviatã)",
                 coords: [31.85, 34.05],
                 zoom: 8,
                 geoShort: "Segundo o USGS (2010), a Bacia do Levante pode conter ~122 trilhões de pés cúbicos (~3,4 trilhões de m³) de gás ainda não descoberto. O campo palestino Gaza Marine fica a ~36 km da costa de Gaza (licenciado à British Gas em 1999, descoberto em 2000); Tamar e Leviatã ficam ao norte.",
@@ -4393,7 +4407,7 @@
                         a: "O aquecimento de longo prazo do Mediterrâneo Oriental e eventos extremos se somam ao colapso do Aquífero Costeiro (já ~97% impróprio antes de 2023 e agravado pela destruição da infraestrutura hídrica e energética)."
                     },
                     {
-                        q: "Por que a temperatura em Jericó e no Mar Morto (-430m) é até 10°C mais quente que em Ramallah (+880m)?",
+                        q: "Por que a temperatura em Jericó e no Mar Morto (-440m) é até 10°C mais quente que em Ramallah (+880m)?",
                         a: "Devido ao gradiente adiabático vertical e à Sombra de Chuva: o ar úmido sobe a cordilheira da Cisjordânia (esfriando e chovendo) e depois desce mais de 1.300 metros na fossa tectônica, comprimindo-se e aquecendo."
                     },
                     {
@@ -4724,7 +4738,7 @@
                 .bindPopup("<b>Aquífero da Montanha (Carste Calcário):</b> Principal reserva subterrânea da Cisjordânia.")
                 .addTo(overlayGroups.agua);
             L.polyline([[33.20, 35.60], [32.70, 35.58], [31.76, 35.55], [31.50, 35.48]], { color: '#38bdf8', weight: 3, dashArray: '4,4' })
-                .bindPopup("<b>Eixo Hidropolítico do Rio Jordão ao Mar Morto (-430m)</b>")
+                .bindPopup("<b>Eixo Hidropolítico do Rio Jordão ao Mar Morto (-440m)</b>")
                 .addTo(overlayGroups.agua);
 
             L.circleMarker([31.62, 34.02], { radius: 9, color: '#38bdf8', fillColor: '#0284c7', fillOpacity: 0.9 })
@@ -4754,7 +4768,7 @@
                 .bindPopup("<b>Ilha de Calor Urbano & Falha Metabólica em Gaza</b>")
                 .addTo(overlayGroups.termico);
             L.circle([31.86, 35.46], { radius: 18000, color: '#f97316', weight: 1.5, fillOpacity: 0.25 })
-                .bindPopup("<b>Depressão Térmica de Jericó & Mar Morto (-258m a -430m)</b>")
+                .bindPopup("<b>Depressão Térmica de Jericó & Mar Morto (-258m a -440m)</b>")
                 .addTo(overlayGroups.termico);
             L.rectangle([[-5, -170], [5, -120]], { color: '#ef4444', weight: 2, fillOpacity: 0.35 })
                 .bindPopup("<b>Região Niño 3.4 (Pacífico Equatorial):</b> Zona geradora do Super El Niño (ENSO).")
@@ -5514,6 +5528,59 @@
         // =====================================================================
         // 7. DOSSIÊ LATERAL, MODAIS E SEGREDO DE VITOR PARA JULHA
         // =====================================================================
+        // ================= 3.8.0: registro de fonte e data de cada número (proposta 17) =================
+        // st: 'ok' = conferido e bate; 'fix' = corrigido nesta conferência; 'no' = a fonte encontrada não mostra o número.
+        const NUM_CHECKED = '17/12/2026';
+        const NUMEROS = [
+            { id: 'cisjordania-area', onde: 'Atlas: Cisjordânia', o: 'Área', v: '5.655 km²', f: 'PCBS, Indicadores principais', fd: '2016', u: 'https://pcbs.gov.ps/portals/_rainbow/statind/statisticalmainindicators_e.htm', st: 'ok', n: 'O antigo Factbook da CIA dava 5.860 km², contando a parte do Mar Morto.' },
+            { id: 'cisjordania-areac', onde: 'Atlas: Cisjordânia', o: 'Parte na Área C', v: '60%', f: 'OCHA, "Area C"', fd: 'página atual', u: 'https://www.ochaopt.org/content/area-c', st: 'ok', n: 'A OCHA diz "mais de 60%".' },
+            { id: 'cisjordania-cap', onde: 'Atlas: Cisjordânia', o: 'Perda com as restrições na Área C', v: 'US$ 3,4 bi por ano', f: 'Banco Mundial, "Area C and the Future of the Palestinian Economy"', fd: 'out/2013', u: 'https://unispal.un.org/pdfs/WorldBank_PalAccess-AreaCf.pdf', st: 'ok', n: 'O mesmo estudo fala em até 35% do PIB palestino.' },
+            { id: 'cisjordania-elev', onde: 'Atlas: Cisjordânia', o: 'Relevo', v: '+1.022 m a -440 m', f: 'Factbook da CIA (ponto mais alto, Tall Asur) e dados de Israel citados na Wikipédia (Mar Morto, 2025)', fd: '2011 e 2025', u: 'https://en.wikipedia.org/wiki/Dead_Sea', st: 'fix', n: 'Antes: -430 m. O Mar Morto baixa cerca de 1 m por ano; estava a 439,78 m abaixo do mar em 2025.' },
+            { id: 'gaza-area', onde: 'Atlas: Faixa de Gaza', o: 'Área', v: '365 km²', f: 'PCBS, Indicadores principais', fd: '2016', u: 'https://pcbs.gov.ps/portals/_rainbow/statind/statisticalmainindicators_e.htm', st: 'ok', n: 'O antigo Factbook da CIA dava 360 km².' },
+            { id: 'gaza-pop', onde: 'Atlas: Faixa de Gaza', o: 'População', v: 'cerca de 2,1 milhões', f: 'PCBS, "Palestinians at the end of 2025"', fd: 'fim de 2025', u: 'https://www.pcbs.gov.ps/portals/_pcbs/PressRelease/Press_En_PalPeopleEnd2025E.pdf', st: 'fix', n: 'Antes: 2,3 milhões. O PCBS estima 2,13 milhões, 10,6% a menos que antes da guerra.' },
+            { id: 'gaza-cap', onde: 'Atlas: Faixa de Gaza', o: 'Custo da reconstrução', v: 'US$ 71,4 bi em dez anos', f: 'ONU, União Europeia e Banco Mundial, avaliação final de danos e necessidades (RDNA)', fd: '20/04/2026', u: 'https://palestine.un.org/en/node/314095', st: 'ok', n: 'Dos quais US$ 26,3 bi nos primeiros 18 meses; os danos físicos somam US$ 35,2 bi.' },
+            { id: 'gaza-elev', onde: 'Atlas: Faixa de Gaza', o: 'Relevo', v: '0 m a +105 m', f: 'Factbook da CIA (Abu Awdah)', fd: '2011', u: 'https://theodora.com/wfb2011/gaza_strip/gaza_strip_geography.html', st: 'ok' },
+            { id: 'jerusalem-area', onde: 'Atlas: Jerusalém', o: 'Área do município', v: '125 km²', f: 'Wikipédia, verbete Jerusalem', fd: 'consulta de dez/2026', u: 'https://en.wikipedia.org/wiki/Jerusalem', st: 'ok', n: '125,156 km² (125.156 dunams).' },
+            { id: 'jerusalem-elev', onde: 'Atlas: Jerusalém', o: 'Relevo', v: '+754 m; Monte das Oliveiras +826 m', f: 'Wikipédia, verbetes Jerusalem e Mount of Olives', fd: 'consulta de dez/2026', u: 'https://en.wikipedia.org/wiki/Mount_of_Olives', st: 'ok', n: 'A Wikipédia dá 826 m também para o Monte Scopus, ao norte.' },
+            { id: 'gas_mar-area', onde: 'Atlas: Gaza Marine e Leviatã', o: 'Área da Bacia do Levante', v: 'cerca de 83.000 km²', f: 'USGS, Fact Sheet 2010-3014', fd: '2010', u: 'https://pubs.usgs.gov/fs/2010/3014', st: 'no', n: 'A página do USGS confere os 122 trilhões de pés cúbicos, mas não mostra a área em texto.' },
+            { id: 'gas_mar-gas', onde: 'Capital: geopolítica do gás', o: 'Gás na Bacia do Levante', v: '3,4 trilhões de m³', f: 'USGS, Fact Sheet 2010-3014', fd: '2010', u: 'https://pubs.usgs.gov/fs/2010/3014', st: 'ok', n: 'O USGS dá 122 trilhões de pés cúbicos, cerca de 3,45 trilhões de m³.' },
+            { id: 'gas_mar-cap', onde: 'Atlas: Gaza Marine e Leviatã', o: 'Valor do Gaza Marine', v: 'cerca de US$ 4 bi', f: 'The National (Tamsin Carlisle)', fd: '26/07/2008', u: 'https://www.thenationalnews.com/business/israel-and-bg-in-talks-over-gaza-s-gas-field-1.231201', st: 'fix', n: 'Antes o site dizia "estimativa da BG, 2000"; a fonte achada é a reportagem de 2008, que não diz quem estimou.' },
+            { id: 'gas_mar-elev', onde: 'Atlas: Gaza Marine e Leviatã', o: 'Profundidade', v: 'Gaza Marine 610 m; Leviatã 1.645 m', f: 'Offshore Technology, páginas dos dois campos', fd: 'consulta de dez/2026', u: 'https://www.offshore-technology.com/projects/leviathan-gas-field-levantine-israel/', st: 'fix', n: 'Antes: 1.500 a 1.700 m para os dois. O Gaza Marine fica a cerca de 603 a 610 m.' },
+            { id: 'birwa-elev', onde: 'Atlas: Al-Birwa, Acre e Haifa', o: 'Relevo', v: '0 m a +546 m (Monte Carmelo)', f: 'Wikipédia, verbete Mount Carmel', fd: 'consulta de dez/2026', u: 'https://en.wikipedia.org/wiki/Mount_Carmel', st: 'ok', n: 'O próprio verbete também traz 525 m no quadro de dados.' },
+            { id: 'oslo-a', onde: 'Treino: Áreas de Oslo', o: 'Área A', v: 'cerca de 18%', f: 'Al Jazeera, "What are Areas A, B and C"', fd: '11/09/2019', u: 'https://www.aljazeera.com/news/2019/9/11/what-are-areas-a-b-and-c-of-the-occupied-west-bank', st: 'ok' },
+            { id: 'oslo-b', onde: 'Treino: Áreas de Oslo', o: 'Área B', v: 'cerca de 21%', f: 'Al Jazeera, "What are Areas A, B and C"', fd: '11/09/2019', u: 'https://www.aljazeera.com/news/2019/9/11/what-are-areas-a-b-and-c-of-the-occupied-west-bank', st: 'ok' },
+            { id: 'oslo-c', onde: 'Treino: Áreas de Oslo', o: 'Área C', v: 'cerca de 60%', f: 'OCHA, "Area C"', fd: 'página atual', u: 'https://www.ochaopt.org/content/area-c', st: 'ok' }
+        ];
+        const NUM_REGION_FIELDS = { area: 'area', cap: 'cap', elev: 'elev' };
+        function numStatus(st) {
+            return st === 'ok' ? '<span class="num-st is-ok">conferido</span>' : st === 'fix' ? '<span class="num-st is-fix">corrigido</span>' : '<span class="num-st is-no">não conferido</span>';
+        }
+        function numFor(prefix) { return NUMEROS.filter(x => x.id.startsWith(prefix + '-')); }
+        function numDossierSrc(key) {
+            const el = document.getElementById('dossier-src'); if (!el) return;
+            const L = numFor(key);
+            el.innerHTML = L.length ? 'Fontes: ' + L.map(x => `<b>${esc(x.o)}</b>, ${esc(x.f)} (${esc(x.fd)})${numStatus(x.st)}`).join(' · ')
+                + ` · <button class="qz-link" onclick="numRegOpen()">ver todas</button>` : '';
+        }
+        function numRegRender() {
+            const body = document.getElementById('num-reg-body'); if (!body) return;
+            const by = {};
+            NUMEROS.forEach(x => { (by[x.onde] || (by[x.onde] = [])).push(x); });
+            body.innerHTML = Object.keys(by).map(k => `<h5>${esc(k)}</h5><ul>${by[k].map(x => `<li><b>${esc(x.o)}: ${esc(x.v)}</b>${numStatus(x.st)}<br>`
+                + `Fonte: <a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.f)}</a>, ${esc(x.fd)}. Conferido em ${NUM_CHECKED}.${x.n ? ' ' + esc(x.n) : ''}</li>`).join('')}</ul>`).join('');
+        }
+        function numRegSummary() {
+            const el = document.getElementById('num-reg-sum'); if (!el) return;
+            const n = NUMEROS.length, fix = NUMEROS.filter(x => x.st === 'fix').length, no = NUMEROS.filter(x => x.st === 'no').length;
+            el.textContent = `${n} números do Atlas, da Capital e do treino com fonte e data. Na conferência de ${NUM_CHECKED}, ${fix} foram corrigidos e ${no} ${no === 1 ? 'ficou' : 'ficaram'} sem confirmação na fonte.`;
+        }
+        function numRegOpen() {
+            const m = document.getElementById('settings-modal');
+            if (m && m.classList.contains('hidden')) toggleSettingsModal();
+            prefSection('dados');
+            setTimeout(() => { const d = document.getElementById('num-reg'); if (d) { d.open = true; numRegRender(); if (d.scrollIntoView) d.scrollIntoView({ block: 'start' }); } }, 120);
+        }
+
         function selectRegionDossier(key) {
             const d = REGIONS_DB[key];
             if (!d) return;
@@ -5524,6 +5591,7 @@
             document.getElementById('dossier-area').textContent = d.area;
             document.getElementById('dossier-capital-metric').textContent = d.capitalMetric;
             document.getElementById('dossier-elev').textContent = d.elev;
+            numDossierSrc(key);
             document.getElementById('dossier-geo').textContent = d.geoShort;
             document.getElementById('dossier-econ').textContent = d.econShort;
             document.getElementById('dossier-cult').textContent = d.cultShort;
@@ -5782,7 +5850,7 @@
         let liveStationsData = [
             { name: "Cidade de Gaza & Costa", lat: 31.50, lon: 34.46, zoom: 11, elev: "Altitude: +15m (Costa)", live: false, temp: 15.6, surface: null, rad: 0, hum: 92, wind: 5.2, note: "Planície Costeira / Aquífero Salinizado", desc: "A perda da maior parte das árvores e lavouras e o acúmulo de escombros aumentam a retenção de calor de dia (ilha de calor urbana), enquanto à noite a umidade marítima condensa sobre os acampamentos de lonas em Al-Mawasi e Khan Younis." },
             { name: "Ramallah & Montanhas (Cisjordânia)", lat: 31.90, lon: 35.20, zoom: 10, elev: "Altitude: +880m (Cordilheira)", live: false, temp: 14.8, surface: null, rad: 0, hum: 54, wind: 8.5, note: "Cordilheira Calcária (+880m)", desc: "Por estar a quase 900 metros de altitude no topo da cadeia calcária, o ar em Ramallah, Nablus e Hebron é mais frio e úmido no inverno, funcionando como a caixa d'água natural que abastece o Aquífero da Montanha." },
-            { name: "Jericó & Fossa do Mar Morto", lat: 31.86, lon: 35.46, zoom: 10, elev: "Altitude: -258m a -430m (Fossa)", live: false, temp: 21.4, surface: null, rad: 0, hum: 41, wind: 4.9, note: "Fossa Tectônica (-258m)", desc: "Ponto continental mais baixo da Terra. Quando o ar desce das montanhas de Jerusalém (+800m) para o Vale do Jordão (-430m), a pressão atmosférica aumenta e comprime o ar, aquecendo Jericó em +6°C a +10°C acima das cidades vizinhas!" },
+            { name: "Jericó & Fossa do Mar Morto", lat: 31.86, lon: 35.46, zoom: 10, elev: "Altitude: -258m a -440m (Fossa)", live: false, temp: 21.4, surface: null, rad: 0, hum: 41, wind: 4.9, note: "Fossa Tectônica (-258m)", desc: "Ponto continental mais baixo da Terra. Quando o ar desce das montanhas de Jerusalém (+800m) para o Vale do Jordão (-440m), a pressão atmosférica aumenta e comprime o ar, aquecendo Jericó em +6°C a +10°C acima das cidades vizinhas!" },
             { name: "Haifa, Acre & Galileia", lat: 32.82, lon: 34.99, zoom: 10, elev: "Altitude: 0m a +546m (Carmelo)", live: false, temp: 17.9, surface: null, rad: 0, hum: 83, wind: 5.4, note: "Litoral Norte / Monte Carmelo", desc: "Litoral norte banhado pelas águas da Bacia do Levante (o Mediterrâneo Oriental vem aquecendo mais rápido que a média dos oceanos), combinando brisa marítima úmida com o relevo florestal do Monte Carmelo e as colinas de Al-Birwa." },
             { name: "Deserto do Naqab (Beersheba)", lat: 31.25, lon: 34.79, zoom: 9, elev: "Altitude: +280m (Deserto)", live: false, temp: 13.5, surface: null, rad: 0, hum: 80, wind: 6.6, note: "Semiárido / Sombra de Chuva", desc: "Como não tem cobertura vegetal nem nuvens, o solo árido do deserto do Naqab esquenta intensamente sob o sol do meio-dia (>35°C) e perde todo o calor para o espaço durante a madrugada, gerando noites frias." }
         ];
@@ -11177,12 +11245,12 @@
                 ['Capitalismo de desastre: a destruição da cidade (urbicídio) abre espaço para reconstrução e especulação.', 'Naomi Klein']
               ] },
             { th: 'Áreas A, B e C (Oslo)', tag: 'Áreas de Oslo', ask: 'Em qual área da Cisjordânia, pelo Acordo de Oslo II (1995)?',
-              tip: 'Para separar: na Área A, a Autoridade Palestina cuida de tudo; na B, cuida da administração civil e Israel da segurança; na C, Israel controla tudo. Proporções: cerca de 18%, 22% e 60%.',
+              tip: 'Para separar: na Área A, a Autoridade Palestina cuida de tudo; na B, cuida da administração civil e Israel da segurança; na C, Israel controla tudo. Proporções: cerca de 18%, 21% e 60%.',
               items: () => [
                 ['A Autoridade Palestina tem o controle civil e o da segurança.', 'Área A'],
                 ['Cerca de 18% da Cisjordânia, com as maiores cidades palestinas.', 'Área A'],
                 ['Administração civil palestina, mas a segurança fica com Israel.', 'Área B'],
-                ['Cerca de 22% da Cisjordânia, quase sempre vilas em volta das cidades.', 'Área B'],
+                ['Cerca de 21% da Cisjordânia, quase sempre vilas em volta das cidades.', 'Área B'],
                 ['Israel tem o controle civil e militar, inclusive das licenças de construção.', 'Área C'],
                 ['Cerca de 60% da Cisjordânia, com a maior parte das terras agrícolas e da água.', 'Área C'],
                 ['Onde fica quase todo o Vale do Jordão e os assentamentos.', 'Área C']
@@ -11192,10 +11260,10 @@
               items: () => [
                 ['5.655 km², 60% na Área C.', 'Cisjordânia'],
                 ['Montanhas calcárias que recarregam o Aquífero da Montanha.', 'Cisjordânia'],
-                ['365 km² e cerca de 2,3 milhões de pessoas.', 'Faixa de Gaza'],
+                ['365 km² e cerca de 2,1 milhões de pessoas no fim de 2025.', 'Faixa de Gaza'],
                 ['Planície costeira, quase toda entre 0 e 105 m de altitude.', 'Faixa de Gaza'],
                 ['Divisor de águas da Judeia, a 754 m; o Monte das Oliveiras chega a 826 m.', 'Jerusalém'],
-                ['Campos de gás a cerca de 1.500 m de profundidade, na Bacia do Levante.', 'Gaza Marine e Leviatã'],
+                ['Campos de gás no fundo do mar: Gaza Marine a 610 m, Leviatã a 1.645 m.', 'Gaza Marine e Leviatã'],
                 ['Aldeia despovoada em 1948, onde nasceu Mahmoud Darwish.', 'Al-Birwa e a Galileia'],
                 ['Geografia literária: os lugares de Darwish e Kanafani entre Acre e Haifa.', 'Al-Birwa e a Galileia']
               ] }
@@ -13039,6 +13107,7 @@
             }
             try { srsRenderHoje(); } catch (e) { console.warn('cartões na página Hoje:', e); }
             try { saberRender(); } catch (e) { console.warn('painel o que você sabe:', e); }
+            try { numRegSummary(); } catch (e) { console.warn('lista de números:', e); }
         }
 
         let verbeteOffset = 0;
@@ -13473,7 +13542,7 @@
             toggleMapLayer,
             narrToggle, cineRender, srsSayToggle,
             agInit, agScalePick, agCalc, agCalcInd, agNews, agNewsSave, agPreset, agSearch, agCite, agToGrim,
-            qzStart, qzAns, qzNext, qzReveal, qzThink, qzConf, mixStart, srsGoErr, pqOpen, pqGrade, pqRedo, thPick, thWeb, thToAtlas, thToGrim, nvImgFail,
+            qzStart, qzAns, qzNext, qzReveal, qzThink, qzConf, mixStart, numRegOpen, numRegRender, srsGoErr, pqOpen, pqGrade, pqRedo, thPick, thWeb, thToAtlas, thToGrim, nvImgFail,
             histStoryToggle, histStoryStop, histStoryGo, histStoryPause, histCompareToggle, histCmpSetB, histQuizAns,
             nvPane, nvFilter, nvRender, nvToggleManual, nvArchive, nvDelete, nvUndo,
             prefSection, prefTheme, prefSet, prefReset, prefRenderPanel, netBannerClose,
