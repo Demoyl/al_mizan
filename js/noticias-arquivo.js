@@ -274,8 +274,8 @@
                     <div class="witch-panel p-3 flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-mono-custom text-gray-200">Salve esta matéria com a Foto e o Print Real da Página no seu disco:</span>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="downloadSingleVaultItemHTML('${v.id}')" class="btn-acid px-3 py-1.5 rounded-lg text-xs font-mono-custom">Baixar Matéria + Foto & Print do Site (.HTML)</button>
-                            ${v.url ? `<button onclick="archiveOnWayback('${v.id}')" class="btn-pixie px-3 py-1.5 rounded-lg text-xs font-mono-custom">Arquivar Agora no Internet Archive</button>
+                            <button onclick="downloadSingleVaultItemHTML(${jsq(v.id)})" class="btn-acid px-3 py-1.5 rounded-lg text-xs font-mono-custom">Baixar Matéria + Foto & Print do Site (.HTML)</button>
+                            ${v.url ? `<button onclick="archiveOnWayback(${jsq(v.id)})" class="btn-pixie px-3 py-1.5 rounded-lg text-xs font-mono-custom">Arquivar Agora no Internet Archive</button>
                             <a href="https://web.archive.org/web/*/${safeUrl(v.url)}" target="_blank" rel="noopener noreferrer" class="witch-card px-3 py-1.5 rounded-lg text-xs font-mono-custom text-blue-300 border border-blue-400">Ver todas as cópias ↗</a>` : ''}
                         </div>
                     </div>
@@ -592,7 +592,7 @@
             lemonde: { label: 'Le Monde Diplomatique Brasil', rss: 'https://diplomatique.org.br/feed/', filter: true }
         };
         let currentNewsChannel = 'all';
-        let seenNewsKeys = new Set((() => { try { return JSON.parse(SafeStorage.get('almizan_seen_news_v9') || '[]'); } catch (e) { return []; } })());
+        let seenNewsKeys = new Set(readJSON('almizan_seen_news_v9', [], 'arr'));
         let unseenNewsCount = 0;
         let lastNewsUpdate = null;
         let nextNewsUpdateAt = Date.now() + NEWS_INTERVAL_MS;

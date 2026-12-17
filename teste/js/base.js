@@ -101,24 +101,121 @@
         }
 
         // Memória segura (funciona com ou sem localStorage)
+        // 3.8.1: quando uma gravação falha (armazenamento cheio ou bloqueado), a chave fica "pendente"
+        // e a leitura devolve o valor desta visita, não o antigo do navegador. Assim o backup sai com o
+        // que ela acabou de escrever. Texto vazio ("") continua vazio, não vira "nada salvo" (null).
         const SafeStorage = {
             memory: {},
+            pending: {},
             get(key) {
-                try { return localStorage.getItem(key) || this.memory[key] || null; }
-                catch (e) { return this.memory[key] || null; }
+                if (this.pending[key] && Object.prototype.hasOwnProperty.call(this.memory, key)) return this.memory[key];
+                try {
+                    const v = localStorage.getItem(key);
+                    if (v !== null) return v;
+                } catch (e) {}
+                return Object.prototype.hasOwnProperty.call(this.memory, key) ? this.memory[key] : null;
             },
             set(key, val) {
+                val = String(val);
                 this.memory[key] = val;
-                try { localStorage.setItem(key, val); return true; }
-                catch (e) {
-                    if (!this._warned) {
-                        this._warned = true;
-                        setTimeout(() => showToast('Armazenamento do navegador cheio ou bloqueado — faça um Backup Completo agora (Ajustes)!'), 600);
+                try {
+                    localStorage.setItem(key, val);
+                    if (this.hasPending()) {
+                        // voltou a gravar: tenta de novo o que tinha ficado pendente
+                        delete this.pending[key];
+                        Object.keys(this.pending).forEach(k => { try { localStorage.setItem(k, this.memory[k]); delete this.pending[k]; } catch (e) {} });
+                        storageWarnUpdate();
                     }
+                    return true;
+                } catch (e) {
+                    this.pending[key] = 1;
+                    storageWarnUpdate();
                     return false;
                 }
-            }
+            },
+            hasPending() { return Object.keys(this.pending).length > 0; }
         };
+
+        // 3.8.1: faixa fixa enquanto alguma coisa não conseguiu ser gravada no navegador.
+        function storageWarnUpdate() {
+            if (typeof document === 'undefined' || !document.body) return;
+            let bar = document.getElementById('storage-warn');
+            const on = SafeStorage.hasPending();
+            if (!on) { if (bar) bar.hidden = true; return; }
+            if (!bar) {
+                bar = document.createElement('div');
+                bar.id = 'storage-warn';
+                bar.setAttribute('role', 'alert');
+                bar.innerHTML = '<p><b>O navegador não está conseguindo salvar.</b> O armazenamento está cheio ou bloqueado. O que você fez nesta visita ainda está aqui: baixe o backup antes de fechar a página.</p><button type="button" onclick="exportFullBackup()">Baixar backup agora</button>';
+                document.body.appendChild(bar);
+            }
+            bar.hidden = false;
+        }
+
+        // 3.8.1: data local (não a de Londres) para nomes de arquivo e cópias de resgate.
+        function localYMD(d) {
+            d = d || new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        // 3.8.1: guarda uma cópia de resgate com a data, sem apagar a anterior.
+        // Fica no máximo 3 cópias por chave; a mais antiga sai primeiro.
+        function keepRescue(key, raw) {
+            if (raw === null || raw === undefined || raw === '') return null;
+            raw = String(raw);
+            const base = key + '_resgate_';
+            const mine = [];
+            try {
+                for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(base)) mine.push(k); }
+            } catch (e) {}
+            Object.keys(SafeStorage.memory).forEach(k => { if (k.startsWith(base) && !mine.includes(k)) mine.push(k); });
+            if (mine.some(k => SafeStorage.get(k) === raw)) return null;   // essa mesma cópia já existe
+            let name = base + localYMD(), n = 2;
+            while (mine.includes(name)) name = base + localYMD() + '-' + (n++);
+            mine.sort();
+            while (mine.length >= 3) {
+                const old = mine.shift();
+                try { localStorage.removeItem(old); } catch (e) {}
+                delete SafeStorage.memory[old]; delete SafeStorage.pending[old];
+            }
+            SafeStorage.set(name, raw);
+            return name;
+        }
+
+        // 3.8.1: lê um dado salvo conferindo o tipo. Se estiver estragado, o texto original vira uma
+        // cópia de resgate com a data e o site usa o padrão, em vez de quebrar a parte inteira.
+        // kind: 'obj' (objeto comum) ou 'arr' (lista).
+        function readJSON(key, fallback, kind) {
+            const raw = SafeStorage.get(key);
+            if (raw === null || raw === '') return fallback;
+            let v;
+            try { v = JSON.parse(raw); } catch (e) { v = undefined; }
+            const ok = kind === 'arr' ? Array.isArray(v) : (v !== null && typeof v === 'object' && !Array.isArray(v));
+            if (ok) return v;
+            keepRescue(key, raw);
+            return fallback;
+        }
+
+        // 3.8.1: pede ao navegador para não apagar os dados sozinho (o Safari apaga depois de 7 dias sem uso).
+        // Pedido uma vez por visita, depois de uma ação dela (escrever no grimório, revisar um cartão, baixar backup).
+        const STORAGE_PERSIST = { asked: false, state: 'unknown' };
+        function storagePersistCheck() {
+            if (!(navigator.storage && navigator.storage.persisted)) { STORAGE_PERSIST.state = 'unsupported'; return Promise.resolve('unsupported'); }
+            return navigator.storage.persisted().then(p => { STORAGE_PERSIST.state = p ? 'yes' : 'no'; return STORAGE_PERSIST.state; }).catch(() => 'unknown');
+        }
+        function askPersistentStorage() {
+            if (STORAGE_PERSIST.asked) return;
+            STORAGE_PERSIST.asked = true;
+            if (!(navigator.storage && navigator.storage.persist)) { STORAGE_PERSIST.state = 'unsupported'; return; }
+            storagePersistCheck().then(st => {
+                if (st === 'yes') return;
+                return navigator.storage.persist().then(p => { STORAGE_PERSIST.state = p ? 'yes' : 'no'; });
+            }).catch(() => {}).then(() => { if (typeof updateStorageUsage === 'function') updateStorageUsage(); });
+        }
+
+        // 3.8.1: texto seguro para usar como argumento dentro de onclick="...".
+        // JSON põe aspas e barras certas; esc protege o atributo. O navegador decodifica &quot; antes de rodar.
+        function jsq(v) { return esc(JSON.stringify(String(v === null || v === undefined ? '' : v))); }
 
         function showToast(msg) {
             const box = document.getElementById('toast-box');

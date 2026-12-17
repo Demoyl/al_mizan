@@ -131,7 +131,7 @@
             2020: { pal: { v: 94.3, ano: 2018, src: 'PalQuest' } },
             2025: { pal: { v: 10, ano: 2024, src: '+972 Magazine (estimativa, sem permissão)' }, est: { v: 227.0, ano: 2025, src: 'PIBA, via imprensa' } }
         };
-        let ecoLaborEdits = (() => { try { return JSON.parse(SafeStorage.get('almizan_labor_edits_v10') || '{}'); } catch (e) { return {}; } })();
+        let ecoLaborEdits = readJSON('almizan_labor_edits_v10', {}, 'obj');
         function ecoSaveLaborEdits() { SafeStorage.set('almizan_labor_edits_v10', JSON.stringify(ecoLaborEdits)); }
         function ecoLaborCell(year, col) {
             const ed = ecoLaborEdits[year] && ecoLaborEdits[year][col];

@@ -54,6 +54,12 @@
             showToast("Novas perguntas acadêmicas sorteadas nas 10 cartas do Tarot!");
         }
 
+        // 3.8.1: só as obras fixas do site podem ter HTML (itálico, links). Obras vindas da OpenLibrary
+        // ou de um backup são escapadas: o texto aparece como texto e nunca vira código na página.
+        const SITE_CITES = new WeakSet(CITATIONS_LIBRARY_DB);
+        function citeHtml(c, field) { const v = c[field]; return SITE_CITES.has(c) ? (v === null || v === undefined ? '' : String(v)) : esc(v); }
+        function citeUrl(c) { return SITE_CITES.has(c) ? c.url : safeUrl(c.url); }
+
         function renderCitationsLibrary() {
             const listEl = document.getElementById('citations-library-list');
             const filterVal = (document.getElementById('citation-filter-input')?.value || '').toLowerCase();
@@ -61,62 +67,63 @@
             const filtered = CITATIONS_LIBRARY_DB.map((c, originalIdx) => ({ ...c, originalIdx })).filter(c =>
                 [c.author, c.title, c.excerpt, c.context].some(v => (v || '').toLowerCase().includes(filterVal)));
             if (!filtered.length) { listEl.innerHTML = '<p class="grim-hint">Nenhuma obra com esse filtro. Use a busca ao lado para gerar a referência de outro livro.</p>'; return; }
-            listEl.innerHTML = filtered.map(c => `
+            listEl.innerHTML = filtered.map(f => { const c = CITATIONS_LIBRARY_DB[f.originalIdx]; const h = k => citeHtml(c, k); return `
                 <article class="book-card">
-                    <div class="bc-author">${c.author} <span>${c.year}</span></div>
+                    <div class="bc-author">${h('author')} <span>${h('year')}</span></div>
                     <div class="bc-title">${esc(c.title)}</div>
                     <div>${refBadge(c)}</div>
-                    ${c.context ? `<p class="bc-ctx">${c.context}</p>` : ''}
+                    ${c.context ? `<p class="bc-ctx">${h('context')}</p>` : ''}
                     <details>
                         <summary>Capítulos, trechos e referência</summary>
                         <div class="bc-more">
-                            ${c.chapters ? `<p><b>Estrutura.</b> ${c.chapters}</p>` : ''}
-                            ${c.excerpt ? `<div><span class="data-badge db-verify">paráfrase ou tradução livre, confira a página antes de citar</span></div><blockquote>${c.excerpt}</blockquote>` : ''}
-                            <div class="bc-ref"><span>ABNT</span><div>${c.abnt}</div><button onclick="grimCopyText(this)">Copiar</button></div>
-                            ${c.apa ? `<div class="bc-ref"><span>APA</span><div>${c.apa}</div><button onclick="grimCopyText(this)">Copiar</button></div>` : ''}
+                            ${c.chapters ? `<p><b>Estrutura.</b> ${h('chapters')}</p>` : ''}
+                            ${c.excerpt ? `<div><span class="data-badge db-verify">paráfrase ou tradução livre, confira a página antes de citar</span></div><blockquote>${h('excerpt')}</blockquote>` : ''}
+                            <div class="bc-ref"><span>ABNT</span><div>${h('abnt')}</div><button onclick="grimCopyText(this)">Copiar</button></div>
+                            ${c.apa ? `<div class="bc-ref"><span>APA</span><div>${h('apa')}</div><button onclick="grimCopyText(this)">Copiar</button></div>` : ''}
                         </div>
                     </details>
                     <div class="bc-actions">
-                        <button class="bc-keep" onclick="addCitationObjToGrimoire(${c.originalIdx})">Guardar no caderno</button>
-                        <button onclick="openBookDeepDossier(${c.originalIdx})">Ficha completa</button>
-                        <a href="${c.url}" target="_blank" rel="noopener noreferrer">Ler a obra</a>
+                        <button class="bc-keep" onclick="addCitationObjToGrimoire(${f.originalIdx})">Guardar no caderno</button>
+                        <button onclick="openBookDeepDossier(${f.originalIdx})">Ficha completa</button>
+                        <a href="${citeUrl(c)}" target="_blank" rel="noopener noreferrer">Ler a obra</a>
                     </div>
-                </article>`).join('');
+                </article>`; }).join('');
         }
 
         function openBookDeepDossier(idx) {
             const c = CITATIONS_LIBRARY_DB[idx];
             if (!c) return;
-            const extraQuotesHtml = (c.extraExcerpts && c.extraExcerpts.length)
-                ? c.extraExcerpts.map(q => `<blockquote class="border-l-2 border-pink-400 pl-3 py-1 italic text-purple-200 my-2">${q}</blockquote>`).join('')
+            const h = k => citeHtml(c, k), trusted = SITE_CITES.has(c);
+            const extraQuotesHtml = (Array.isArray(c.extraExcerpts) && c.extraExcerpts.length)
+                ? c.extraExcerpts.map(q => `<blockquote class="border-l-2 border-pink-400 pl-3 py-1 italic text-purple-200 my-2">${trusted ? q : esc(q)}</blockquote>`).join('')
                 : '';
             const htmlBody = `
                 <div class="space-y-3">
                     <div class="witch-panel p-3">
                         <div class="text-xs font-mono-custom text-gold font-bold">1. CONTEXTO HISTÓRICO E EPISTEMOLÓGICO DA OBRA</div>
-                        <p class="text-xs text-gray-200 mt-1 leading-relaxed">${c.context || 'Obra de referência fundamental nos estudos críticos.'}</p>
+                        <p class="text-xs text-gray-200 mt-1 leading-relaxed">${h('context') || 'Obra de referência fundamental nos estudos críticos.'}</p>
                     </div>
                     <div class="witch-panel p-3">
                         <div class="text-xs font-mono-custom text-acid font-bold">2. ESTRUTURA DE CAPÍTULOS E TESES CENTRAIS</div>
-                        <p class="text-xs text-gray-200 mt-1 leading-relaxed">${c.chapters || 'Texto integral estruturado.'}</p>
+                        <p class="text-xs text-gray-200 mt-1 leading-relaxed">${h('chapters') || 'Texto integral estruturado.'}</p>
                     </div>
                     <div class="witch-panel p-3">
                         <div class="text-xs font-mono-custom text-pixie font-bold">3. TRECHOS E SÍNTESES — CONFERIR NO ORIGINAL ANTES DE CITAR ENTRE ASPAS</div>
-                        ${c.excerpt ? `<blockquote class="border-l-2 border-green-400 pl-3 py-1 italic text-white my-2">${c.excerpt}</blockquote>` : '<p class="text-xs text-gray-300">Sem trechos cadastrados.</p>'}
+                        ${c.excerpt ? `<blockquote class="border-l-2 border-green-400 pl-3 py-1 italic text-white my-2">${h('excerpt')}</blockquote>` : '<p class="text-xs text-gray-300">Sem trechos cadastrados.</p>'}
                         ${extraQuotesHtml}
                     </div>
                     <div class="witch-panel p-3">
                         <div class="text-xs font-mono-custom text-blue-300 font-bold">4. APLICAÇÃO DIRETA À GEOGRAFIA DA PALESTINA E CRÍTICA DO VALOR</div>
-                        <p class="text-xs text-gray-200 mt-1 leading-relaxed">${c.application || 'Aplicação direta aos estudos da questão palestina.'}</p>
+                        <p class="text-xs text-gray-200 mt-1 leading-relaxed">${h('application') || 'Aplicação direta aos estudos da questão palestina.'}</p>
                     </div>
                     <div class="witch-card p-3 font-mono-custom text-xs space-y-1 border border-purple-700">
                         <div>${refBadge(c)}</div>
-                        <div><strong class="text-acid">Referência ABNT:</strong> ${c.abnt}</div>
-                        <div><strong class="text-gold">Referência APA:</strong> ${c.apa || ''}</div>
+                        <div><strong class="text-acid">Referência ABNT:</strong> ${h('abnt')}</div>
+                        <div><strong class="text-gold">Referência APA:</strong> ${h('apa')}</div>
                     </div>
                 </div>
             `;
-            openDeepDiveModal(`FICHA BIBLIOGRÁFICA COMPLETA (${c.year})`, `${c.author} — ${c.title}`, c.abnt, htmlBody, c.url);
+            openDeepDiveModal(`FICHA BIBLIOGRÁFICA COMPLETA (${c.year})`, `${c.author} — ${c.title}`, c.abnt, htmlBody, citeUrl(c));
         }
 
         function addCitationObjToGrimoire(idx) {
@@ -136,7 +143,7 @@
             showToast("Referência ABNT adicionada ao Grimório!");
         }
 
-        let customCitations = (() => { try { return JSON.parse(SafeStorage.get('almizan_custom_citations_v9') || '[]'); } catch (e) { return []; } })();
+        let customCitations = readJSON('almizan_custom_citations_v9', [], 'arr').filter(c => c && typeof c === 'object' && !Array.isArray(c));
         function saveCustomCitations() { SafeStorage.set('almizan_custom_citations_v9', JSON.stringify(customCitations)); }
 
         function abntName(full) {
@@ -191,7 +198,7 @@
         const GRIM_KEY = 'almizan_grimoire_notes_v6';
         const GRIM_VERS_KEY = 'almizan_grimoire_versions_v13';
         const GRIM_PREF_KEY = 'almizan_grimoire_prefs_v13';
-        const GRIM = { mode: 'write', query: '', tag: '', sections: [], outlineTimer: null, verTimer: null, lastSaved: null, prefs: { size: 18 } };
+        const GRIM = { mode: 'write', query: '', tag: '', sections: [], outlineTimer: null, verTimer: null, lastSaved: null, prefs: { size: 18 }, loaded: false };
         try { Object.assign(GRIM.prefs, JSON.parse(SafeStorage.get(GRIM_PREF_KEY) || '{}')); } catch (e) {}
 
         const GRIM_DEFAULT_TEXT = `# Grimório de pesquisa: geografia, crise do capital e pensamento árabe
@@ -304,7 +311,7 @@
             GRIM.sections.forEach(s => s.tags.forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
             const tags = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 24);
             box.innerHTML = tags.length
-                ? tags.map(([t, n]) => `<button class="grim-tag${GRIM.tag === t ? ' is-on' : ''}" onclick="grimSetTag('${esc(t)}')">#${esc(t)} <span>${n}</span></button>`).join('')
+                ? tags.map(([t, n]) => `<button class="grim-tag${GRIM.tag === t ? ' is-on' : ''}" onclick="grimSetTag(${jsq(t)})">#${esc(t)} <span>${n}</span></button>`).join('')
                 : '<span class="grim-hint">Escreva #tema numa ficha (ex.: #kurz, #nakba) para filtrar por assunto.</span>';
         }
 
@@ -437,7 +444,7 @@
             grimRenderTags(); grimRenderOutline();
             if (GRIM.tag) grimSetMode('read'); else if (GRIM.mode === 'read') grimRenderRead();
             const chip = document.getElementById('grim-filter-chip');
-            if (chip) { chip.hidden = !GRIM.tag; chip.innerHTML = GRIM.tag ? `Mostrando só #${esc(GRIM.tag)} <button onclick="grimSetTag('${esc(GRIM.tag)}')">limpar</button>` : ''; }
+            if (chip) { chip.hidden = !GRIM.tag; chip.innerHTML = GRIM.tag ? `Mostrando só #${esc(GRIM.tag)} <button onclick="grimSetTag(${jsq(GRIM.tag)})">limpar</button>` : ''; }
         }
 
         // ----- escrita -----
@@ -474,7 +481,14 @@
         }
 
         function grimAfterEdit() {
+            // 3.8.1: enquanto o caderno não abriu com o texto salvo, nada no campo é gravado,
+            // para um campo vazio nunca apagar o grimório.
+            if (!GRIM.loaded) {
+                if (!GRIM.warnedNotLoaded) { GRIM.warnedNotLoaded = true; showToast('O caderno ainda não abriu direito. Recarregue a página antes de escrever, para não perder nada.'); }
+                return;
+            }
             SafeStorage.set(GRIM_KEY, grimText());
+            askPersistentStorage();
             GRIM.lastSaved = new Date();
             clearTimeout(GRIM.outlineTimer);
             GRIM.outlineTimer = setTimeout(grimRefresh, 350);
@@ -526,7 +540,7 @@
         }
 
         // ----- versões -----
-        function grimGetVersions() { try { return JSON.parse(SafeStorage.get(GRIM_VERS_KEY) || '[]'); } catch (e) { return []; } }
+        function grimGetVersions() { return readJSON(GRIM_VERS_KEY, [], 'arr').filter(v => v && typeof v.t === 'number' && typeof v.text === 'string'); }
         // 3.4.2: antes guardava 15 cópias inteiras seguidas. Agora: as 5 mais novas e, além delas,
         // a mais nova de cada semana das últimas 12 semanas (no máximo 17 cópias, cobrindo 3 meses).
         function grimPruneVersions(vers) {
@@ -542,6 +556,7 @@
             return keep;
         }
         function grimSnapshot(manual) {
+            if (!GRIM.loaded) return;
             const text = grimText();
             const vers = grimGetVersions();
             const last = vers[0];
@@ -627,8 +642,10 @@
             const ta = grimEl();
             if (!ta) return;
             const saved = SafeStorage.get(GRIM_KEY);
-            ta.value = saved || GRIM_DEFAULT_TEXT;
-            if (!saved) SafeStorage.set(GRIM_KEY, ta.value);
+            // 3.8.1: caderno apagado de propósito ("") continua vazio; só quem nunca escreveu ganha o texto de exemplo
+            ta.value = saved !== null ? saved : GRIM_DEFAULT_TEXT;
+            if (saved === null) SafeStorage.set(GRIM_KEY, ta.value);
+            GRIM.loaded = true;
             ta.addEventListener('keydown', grimKeydown);
             document.getElementById('grim-book')?.style.setProperty('--grim-size', (GRIM.prefs.size || 18) + 'px');
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('grim-book')?.classList.contains('is-focus')) grimToggleFocus(false); });

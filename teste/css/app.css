@@ -2266,3 +2266,13 @@
         .hist-pop-src { font-size: 10px; color: #b8b19c; margin-top: 6px; }
         @media (prefers-reduced-motion: reduce) { .hist-shape, .hist-progress, .hist-dot { transition: none !important; } .hist-swap { animation: none; } }
         body.reduce-motion .hist-shape, body.reduce-motion .hist-progress { transition: none !important; }
+
+        /* 3.8.1: faixa fixa quando o navegador não consegue salvar */
+        #storage-warn { position: fixed; left: 12px; right: 12px; top: 12px; z-index: 9998; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+            background: #3b0d12; color: #fde68a; border: 2px solid #f59e0b; border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.6);
+            font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 14px; line-height: 1.4; }
+        #storage-warn[hidden] { display: none; }
+        #storage-warn p { margin: 0; flex: 1 1 220px; }
+        #storage-warn b { color: #fff; }
+        #storage-warn button { min-height: 44px; padding: 8px 16px; border-radius: 10px; background: #f59e0b; color: #1a0a00; font-weight: 700; border: 0; cursor: pointer; }
+        #storage-persist { display: block; margin-top: 4px; }

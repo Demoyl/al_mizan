@@ -681,7 +681,7 @@
         const SRS_STATE = ['Nova', 'Aprendendo', 'Revisão', 'Reaprendendo'];
         const SRS_DECKS = { letras: 'Letras', palavras: 'Palavras', fichas: 'Fichas', erros: 'Erros' };
         const SRS_LIB_ABS = 'https://demoyl.github.io/al_mizan/vendor/ts-fsrs.umd.js';
-        let SRSD = null, srsSched = null, srsSchedRet = 0;
+        let SRSD = null, srsSched = null, srsSchedRet = 0, SRS_READONLY = false;
 
         function srsLib() { return (window.FSRS && typeof window.FSRS.fsrs === 'function') ? window.FSRS : null; }
         function srsEnsureLib() {
@@ -724,8 +724,14 @@
             const raw = SafeStorage.get(SRS2_KEY);
             let d = null;
             if (raw) { try { d = JSON.parse(raw); } catch (e) { d = null; } }
-            if (!d || typeof d !== 'object' || d.v !== 2) {
-                if (raw) SafeStorage.set(SRS2_RESCUE_KEY, raw);   // nunca joga fora um arquivo estragado
+            SRS_READONLY = false;
+            if (d && typeof d === 'object' && typeof d.v === 'number' && d.v > 2) {
+                // 3.8.1: cartões gravados por uma versão mais nova do site. Não migra por cima:
+                // mostra o que der e não grava nada até a página ser atualizada.
+                SRS_READONLY = true;
+                if (!srsData._warned) { srsData._warned = true; setTimeout(() => showToast('Seus cartões foram salvos por uma versão mais nova do site. Recarregue a página para continuar revisando.'), 800); }
+            } else if (!d || typeof d !== 'object' || d.v !== 2) {
+                if (raw) { SafeStorage.set(SRS2_RESCUE_KEY, raw); keepRescue(SRS2_KEY, raw); }   // nunca joga fora um arquivo estragado
                 let old = {};
                 try { old = JSON.parse(SafeStorage.get(SRS_KEY) || '{}') || {}; } catch (e) { old = {}; }
                 d = srsMigrate(old);
@@ -738,7 +744,7 @@
             SRSD = d; LANG.srs = d;
             return d;
         }
-        function srsSave() { SafeStorage.set(SRS2_KEY, JSON.stringify(srsData())); }
+        function srsSave() { const d = srsData(); if (SRS_READONLY) return; SafeStorage.set(SRS2_KEY, JSON.stringify(d)); askPersistentStorage(); }
         function srsReload() { SRSD = null; srsSched = null; LANG.srsPrev = null; if (LANG.inited) srsInit(); srsRenderHoje(); }
         function srsToLib(c) { return { due: new Date(c.due), stability: c.s, difficulty: c.d, scheduled_days: c.sd, reps: c.r, lapses: c.l, learning_steps: c.ls || 0, state: c.st, last_review: c.lr ? new Date(c.lr) : undefined }; }
         function srsFromLib(k) { return { due: +k.due, s: k.stability, d: k.difficulty, sd: k.scheduled_days, r: k.reps, l: k.lapses, ls: k.learning_steps || 0, st: k.state, lr: k.last_review ? +k.last_review : null }; }

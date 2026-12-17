@@ -249,7 +249,7 @@
             }
             const items = CLEM.items.slice(1).filter(it => !CLEM.filter || clemThemesOf(it).includes(CLEM.filter));
             const chip = document.getElementById('clem-filter-chip');
-            if (chip) { chip.hidden = !CLEM.filter; chip.innerHTML = CLEM.filter ? `Só ${esc(CLEM.filter)} <button onclick="clemSetFilter('${esc(CLEM.filter)}')">mostrar tudo</button>` : ''; }
+            if (chip) { chip.hidden = !CLEM.filter; chip.innerHTML = CLEM.filter ? `Só ${esc(CLEM.filter)} <button onclick="clemSetFilter(${jsq(CLEM.filter)})">mostrar tudo</button>` : ''; }
             list.innerHTML = items.length ? items.map((it, i) => clemCard(it, i, i < 2 && !CLEM.filter)).join('') : '<p class="grim-hint">Nada com esse tema.</p>';
             list.classList.remove('is-anim'); void list.offsetWidth; list.classList.add('is-anim');
         }
@@ -293,8 +293,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.8.0';
+        const APP_VERSION = '3.8.1';
         const APP_CHANGELOG = [
+            ['3.8.1', '17/12/2026', 'Seus dados mais seguros: restaurar um backup guarda antes uma cópia dos cartões, do bordado e do grimório, e o aviso diz o que é trocado; se o navegador ficar sem espaço, aparece uma faixa com o botão Baixar backup agora e o backup sai com o que você acabou de fazer; o grimório abre primeiro e nunca é gravado vazio; dados estragados viram cópia de resgate em vez de sumir; textos vindos de outros sites não viram código na página; o site pede ao navegador para não apagar seus dados sozinho; e o arquivo do backup leva a data daqui.'],
             ['3.8.0', '17/12/2026', 'Treino que mistura e números com fonte: na página Hoje, o Treino misturado alterna temas parecidos (pensadores, crítica do valor, Áreas A, B e C, regiões) e mostra como separar um do outro; o painel O que você sabe de verdade aponta onde você marca certeza e erra, e onde chuta e acerta. Cada número do Atlas agora mostra fonte e data, e a lista completa fica em Ajustes, Dados e versão; na conferência, quatro foram corrigidos (Gaza tem cerca de 2,1 milhões de pessoas, o Mar Morto está a -440 m, a profundidade das jazidas de gás e a estimativa de valor do Gaza Marine). O botão Instalar só aparece quando funciona, a legenda do mapa do Território não cobre mais o crédito das imagens e o código do site foi dividido em partes menores, sem mudar nada no uso.'],
             ['3.7.0', '17/12/2026', 'Mais rápido e confiável no celular: o site abre bem mais leve (os mapas e os gráficos só carregam quando a aba precisa, e o estilo caiu de 2,9 MB para 17 KB); dá para instalar o Al-Mizan na tela inicial e usá-lo sem internet, com as pronúncias guardadas no aparelho; nas Notícias, cada fonte mostra se respondeu e por onde o feed chegou, e quando nenhuma responde ficam as últimas notícias recebidas, com a data.'],
             ['3.6.1', '17/12/2026', 'Correção: nos desafios, as opções agora ficam escondidas de verdade enquanto você pensa na resposta.'],

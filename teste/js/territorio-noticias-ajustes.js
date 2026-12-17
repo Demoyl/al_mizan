@@ -285,17 +285,17 @@
                 const grp = sort === 'source' ? v.source : ts ? `${NV_MONTHS[new Date(ts).getMonth()].replace(/^./, c => c.toUpperCase())} de ${new Date(ts).getFullYear()}` : 'Arquivo inicial';
                 if (grp !== last) { html += `<h4 class="nv-group">${esc(grp)}</h4>`; last = grp; }
                 html += `<article class="nv-item" style="--i:${Math.min(k, 12)}">
-                    ${nvThumbHtml(v.articlePhotoUrl, v.url, 'button', `openVaultSnapshotModal('${esc(v.id)}')`)}
+                    ${nvThumbHtml(v.articlePhotoUrl, v.url, 'button', `openVaultSnapshotModal(${jsq(v.id)})`)}
                     <div class="nv-body">
                         <div class="nv-meta"><span>${esc(v.source)}</span><span>${esc(ts ? new Date(ts).toLocaleDateString('pt-BR') : v.savedAt)}</span><span class="nv-tag ${v.autoSaved ? 'is-auto' : 'is-mine'}">${v.autoSaved ? 'automática' : 'guardada por você'}</span>${v.archivedAt ? '<span class="nv-tag is-wb">no Wayback</span>' : ''}</div>
-                        <h4><button onclick="openVaultSnapshotModal('${esc(v.id)}')">${esc(v.title)}</button></h4>
+                        <h4><button onclick="openVaultSnapshotModal(${jsq(v.id)})">${esc(v.title)}</button></h4>
                         <p>${esc(v.body)}</p>
                         <div class="nv-act">
-                            <button class="nv-btn" onclick="openVaultSnapshotModal('${esc(v.id)}')">Ler e ver capturas</button>
+                            <button class="nv-btn" onclick="openVaultSnapshotModal(${jsq(v.id)})">Ler e ver capturas</button>
                             ${v.url ? `<a class="nv-btn" href="${safeUrl(v.url)}" target="_blank" rel="noopener noreferrer">Original</a>` : ''}
-                            <button class="nv-btn" onclick="downloadSingleVaultItemHTML('${esc(v.id)}')">Baixar</button>
-                            ${v.url && !v.archivedAt ? `<button class="nv-btn" onclick="archiveOnWayback('${esc(v.id)}')" title="Pede ao Internet Archive uma cópia permanente da página">Arquivar na web</button>` : ''}
-                            <button class="nv-btn is-del" onclick="nvDelete('${esc(v.id)}')">Apagar</button>
+                            <button class="nv-btn" onclick="downloadSingleVaultItemHTML(${jsq(v.id)})">Baixar</button>
+                            ${v.url && !v.archivedAt ? `<button class="nv-btn" onclick="archiveOnWayback(${jsq(v.id)})" title="Pede ao Internet Archive uma cópia permanente da página">Arquivar na web</button>` : ''}
+                            <button class="nv-btn is-del" onclick="nvDelete(${jsq(v.id)})">Apagar</button>
                         </div>
                     </div></article>`;
             });
@@ -511,7 +511,7 @@
         // As fontes RSS raramente trazem foto. A foto vem da própria página da matéria (og:image),
         // lida por um intermediário, uma de cada vez, só quando o cartão aparece na tela.
         const NV_OG_KEY = 'almizan_og_v1';
-        const NVOG = { map: (() => { try { return JSON.parse(localStorage.getItem(NV_OG_KEY) || '{}'); } catch (e) { return {}; } })(), q: [], busy: 0, io: null };
+        const NVOG = { map: readJSON(NV_OG_KEY, {}, 'obj'), q: [], busy: 0, io: null };
         const NV_PROXIES = [
             u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
             u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),

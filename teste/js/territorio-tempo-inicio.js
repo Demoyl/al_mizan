@@ -407,30 +407,39 @@
         });
 
         // Inicialização Geral Segura + Ciclos Automáticos (5 min Clima/Notícias/Artigos e 15 min Fronteiras/Checkpoints)
+        // 3.8.1: cada passo da abertura roda protegido. Se um falhar, os outros continuam
+        // e o nome do passo fica em BOOT_FAILS (aparece no console para quem for consertar).
+        const BOOT_FAILS = [];
+        function bootStep(name, fn) {
+            try { fn(); } catch (e) { BOOT_FAILS.push(name); try { console.error('Al-Mizan: falhou ao abrir "' + name + '"', e); } catch (x) {} }
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
-            applySavedSettings();
-            caseFixInit();
-            renderHoje();
-            loadVerbeteDoDia(0);
-            loadOnThisDay();
-            updateBackupStatus();
-            customCitations.slice().reverse().forEach(c => CITATIONS_LIBRARY_DB.unshift(c));
-            updateNasaDateBadge();
-            selectRegionDossier('cisjordania');
-            renderGazaLiveSectors();
-            renderCapitalTab();
-            renderThinkersTab('all');
-            renderNewsAndTimeMachine();
-            renderTarotCards();
-            renderCitationsLibrary();
-            initGrimoireNotes();
+            // O grimório abre primeiro: é o dado mais valioso, e nada depois dele pode impedi-lo de carregar.
+            bootStep('grimório', initGrimoireNotes);
+            bootStep('ajustes', applySavedSettings);
+            bootStep('caixa do texto', caseFixInit);
+            bootStep('Hoje', renderHoje);
+            bootStep('verbete do dia', () => loadVerbeteDoDia(0));
+            bootStep('neste dia', loadOnThisDay);
+            bootStep('estado do backup', updateBackupStatus);
+            bootStep('citações salvas', () => customCitations.slice().reverse().forEach(c => CITATIONS_LIBRARY_DB.unshift(c)));
+            bootStep('data da NASA', updateNasaDateBadge);
+            bootStep('dossiê', () => selectRegionDossier('cisjordania'));
+            bootStep('setores de Gaza', renderGazaLiveSectors);
+            bootStep('Capital', renderCapitalTab);
+            bootStep('Pensamento', () => renderThinkersTab('all'));
+            bootStep('arquivo de notícias', renderNewsAndTimeMachine);
+            bootStep('tarô', renderTarotCards);
+            bootStep('biblioteca', renderCitationsLibrary);
+            bootStep('aviso de armazenamento', storageWarnUpdate);
             // 3.7.0: o mapa principal é montado depois que a página Hoje apareceu, sem atrasar a abertura
-            pageIdle(() => initRealMap());
-            pageIdle(swInit);
-            fetchLiveLevanteWeather();
-            fetchIsolatedElNinoData(true);
-            fetchLiveAcademicPapers();
-            fetchLiveNewsFeed('all', true);
+            pageIdle(() => bootStep('mapa', () => initRealMap()));
+            pageIdle(() => bootStep('modo offline', swInit));
+            bootStep('clima', fetchLiveLevanteWeather);
+            bootStep('El Niño', () => fetchIsolatedElNinoData(true));
+            bootStep('artigos', fetchLiveAcademicPapers);
+            bootStep('notícias', () => fetchLiveNewsFeed('all', true));
 
             // Atualização automática a cada 5 min: clima, mar, El Niño e notícias (silenciosa)
             setInterval(() => {

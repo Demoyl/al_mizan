@@ -625,7 +625,7 @@
             "The Voice of Hind Rajab": "The Voice of Hind Rajab", "Someday a Child": "Someday a Child", "Curfew": "Curfew (1993 film)", "They Do Not Exist": "They Do Not Exist"
         };
         const ARTS_IMG_KEY = 'almizan_posters_v283';
-        const ARTS_IMG = (() => { try { return JSON.parse(SafeStorage.get(ARTS_IMG_KEY) || '{}'); } catch (e) { return {}; } })();
+        const ARTS_IMG = readJSON(ARTS_IMG_KEY, {}, 'obj');
         const ARTS_IMG_PENDING = {};
         async function artsPosterUrl(id) {
             const title = ARTS_WIKI[id];

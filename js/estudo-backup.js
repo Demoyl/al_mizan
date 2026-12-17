@@ -332,7 +332,7 @@
         }
 
         const SETTINGS_KEY = 'almizan_settings_v9';
-        let appSettings = (() => { try { return JSON.parse(SafeStorage.get(SETTINGS_KEY) || '{}'); } catch (e) { return {}; } })();
+        let appSettings = readJSON(SETTINGS_KEY, {}, 'obj');   // 3.8.1: tipo conferido, estragado vira resgate
         function saveSetting(k, v) { appSettings[k] = v; SafeStorage.set(SETTINGS_KEY, JSON.stringify(appSettings)); }
 
         function setVisualTheme(theme, silent = false) {
@@ -422,12 +422,20 @@
                 const v = SafeStorage.get(key);
                 if (v !== null && v !== '') extras[name] = v;
             });
+            // 3.8.1: cópias de resgate (dados que estavam estragados) também vão no backup, para nunca se perderem
+            const known = new Set(Object.values(BACKUP_EXTRA_KEYS));
+            const resgates = {};
+            backupRescueKeys().forEach(k => { if (!known.has(k)) { const v = SafeStorage.get(k); if (v) resgates[k] = v; } });
+            // 3.8.1: o grimório vem do campo só se ele já abriu com o texto salvo; senão, do que está guardado
+            const grimNow = (typeof GRIM !== 'undefined' && GRIM.loaded)
+                ? (document.getElementById('grimoire-notes')?.value || '')
+                : (SafeStorage.get(GRIM_KEY) || '');
             const data = {
                 app: 'Al-Mizan',
                 version: 10,
                 siteVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : ''),
                 exportedAt: new Date().toISOString(),
-                grimoire: document.getElementById('grimoire-notes')?.value || '',
+                grimoire: grimNow,
                 vault: timeMachineVault,
                 customCitations: customCitations,
                 laborEdits: ecoLaborEdits,
@@ -435,19 +443,55 @@
                 estudosArabe: SafeStorage.get('almizan_srs_v1') || '',   // progresso antigo (caixas), guardado como resgate
                 cartoesFsrs: SafeStorage.get('almizan_srs_v2') || '',   // progresso atual dos cartões (3.5.0+)
                 tatreez: SafeStorage.get('almizan_tatreez_v1') || '',
-                extras: extras
+                extras: extras,
+                resgates: resgates
             };
-            downloadBlob(JSON.stringify(data, null, 2), 'application/json;charset=utf-8', `almizan_backup_completo_${new Date().toISOString().slice(0, 10)}.json`);
+            downloadBlob(JSON.stringify(data, null, 2), 'application/json;charset=utf-8', `almizan_backup_completo_${localYMD()}.json`);
+            askPersistentStorage();
             saveSetting('lastBackup', new Date().toLocaleString('pt-BR'));
             saveSetting('lastBackupTs', Date.now());
             updateBackupStatus();
             showToast('Backup completo salvo: grimório e versões, cofre, citações, cartões, tatreez, lista de filmes e preferências.');
         }
 
+        // 3.8.1: chaves de resgate que existem neste navegador (dados que um dia estavam estragados)
+        const RESCUE_KEY_RX = /^almizan_[a-z0-9_]+_(resgate|rescue)(_[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]{1,2})?)?$/;
+        function backupRescueKeys() {
+            const out = new Set();
+            try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && RESCUE_KEY_RX.test(k)) out.add(k); } } catch (e) {}
+            Object.keys(SafeStorage.memory).forEach(k => { if (RESCUE_KEY_RX.test(k)) out.add(k); });
+            return [...out];
+        }
+
+        // 3.8.1: o que vem de um arquivo de backup é conferido antes de entrar no cofre:
+        // id só com letras, números e - _ . : ; links só http/https; campos só texto, número ou sim/não.
+        const VAULT_ID_RX = /^[A-Za-z0-9_.:-]{1,120}$/;
+        function vaultSanitize(it) {
+            if (!it || typeof it !== 'object' || Array.isArray(it) || typeof it.title !== 'string' || !it.title.trim()) return null;
+            const out = {};
+            Object.entries(it).forEach(([k, v]) => {
+                if (!/^[A-Za-z0-9_]{1,40}$/.test(k)) return;
+                if (typeof v === 'string') out[k] = v.slice(0, 200000);
+                else if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
+                else if (typeof v === 'boolean') out[k] = v;
+                else if (k === 'siteSnapshot' && v && typeof v === 'object' && !Array.isArray(v)) {
+                    const snap = {};
+                    Object.entries(v).forEach(([sk, sv]) => { if (/^[A-Za-z0-9_]{1,40}$/.test(sk) && (typeof sv === 'string' || typeof sv === 'number' || typeof sv === 'boolean')) snap[sk] = typeof sv === 'string' ? sv.slice(0, 20000) : sv; });
+                    out[k] = snap;
+                }
+            });
+            if (typeof out.id !== 'string' || !VAULT_ID_RX.test(out.id)) out.id = 'imp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            ['url', 'articlePhotoUrl', 'webPagePrintUrl'].forEach(k => {
+                if (typeof out[k] === 'string' && out[k] && !/^https?:\/\//i.test(out[k]) && !(k !== 'url' && /^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,]/i.test(out[k]))) delete out[k];
+            });
+            return out;
+        }
+
         function mergeVaultItems(items) {
             const ids = new Set(timeMachineVault.map(v => v.id));
             const titles = new Set(timeMachineVault.map(v => v.title));
             let added = 0;
+            items = (Array.isArray(items) ? items : []).map(vaultSanitize).filter(Boolean);
             items.forEach(it => {
                 if (it && it.title && !ids.has(it.id) && !titles.has(it.title)) {
                     timeMachineVault.push(it); ids.add(it.id); titles.add(it.title); added++;
@@ -533,49 +577,86 @@
                         const n = mergeVaultItems(data);
                         showToast(`${n} reportagens restauradas (backup antigo, só do cofre).`);
                     } else {
-                        if (!confirm('Restaurar este backup?\n\n• O grimório atual será SUBSTITUÍDO pelo do arquivo.\n• Cofre e citações serão MESCLADOS (nada é apagado).')) { input.value = ''; return; }
+                        // 3.8.1: confere os cartões do arquivo antes de perguntar
+                        let cardsOk = null, cardsNewer = false;
+                        if (typeof data.cartoesFsrs === 'string' && data.cartoesFsrs) {
+                            try {
+                                const cd = JSON.parse(data.cartoesFsrs);
+                                if (cd && typeof cd === 'object' && cd.v === 2 && cd.cards && typeof cd.cards === 'object' && !Array.isArray(cd.cards)) cardsOk = data.cartoesFsrs;
+                                else if (cd && typeof cd === 'object' && typeof cd.v === 'number' && cd.v > 2) cardsNewer = true;
+                            } catch (e) {}
+                        }
+                        const willCards = !!cardsOk || (!data.cartoesFsrs && typeof data.estudosArabe === 'string' && !!data.estudosArabe);
+                        const willTat = typeof data.tatreez === 'string' && !!data.tatreez;
+                        const willGrim = typeof data.grimoire === 'string';
+                        const swaps = [willGrim ? 'grimório' : '', willCards ? 'cartões de estudo (o progresso das revisões)' : '', willTat ? 'bordado tatreez' : ''].filter(Boolean);
+                        const msg = 'Restaurar este backup?\n\n'
+                            + (swaps.length ? `• SUBSTITUI pelo do arquivo: ${swaps.join(', ')}. O que está aqui agora fica guardado como cópia de resgate (e o grimório, como versão do caderno), então dá para voltar.\n` : '')
+                            + '• JUNTA sem apagar nada: cofre de notícias, citações, lista de filmes, versões do grimório e respostas das perguntas.\n'
+                            + '• Ajustes e preferências do arquivo substituem os daqui.'
+                            + (cardsNewer ? '\n\nOs cartões deste arquivo são de uma versão mais nova do site e NÃO serão restaurados: atualize a página primeiro.' : '');
+                        if (!confirm(msg)) { input.value = ''; return; }
                         if (typeof data.grimoire === 'string') {
+                            if (typeof GRIM !== 'undefined' && !GRIM.loaded && typeof initGrimoireNotes === 'function') { try { initGrimoireNotes(); } catch (e) {} }
+                            if (typeof grimSnapshot === 'function') grimSnapshot(true);   // o texto atual vira uma versão antes de ser trocado
                             document.getElementById('grimoire-notes').value = data.grimoire;
                             saveGrimoireNotes();
                         }
                         const n = Array.isArray(data.vault) ? mergeVaultItems(data.vault) : 0;
                         if (Array.isArray(data.customCitations)) {
                             data.customCitations.forEach(c => {
-                                if (!customCitations.some(x => x.title === c.title && x.author === c.author)) {
-                                    customCitations.push(c);
-                                    CITATIONS_LIBRARY_DB.unshift(c);
+                                if (!c || typeof c !== 'object' || Array.isArray(c) || typeof c.title !== 'string') return;
+                                const clean = {};
+                                Object.entries(c).forEach(([k, v]) => { if (/^[A-Za-z0-9_]{1,40}$/.test(k) && (typeof v === 'string' || typeof v === 'number')) clean[k] = typeof v === 'string' ? v.slice(0, 20000) : v; });
+                                if (!customCitations.some(x => x.title === clean.title && x.author === clean.author)) {
+                                    customCitations.push(clean);
+                                    CITATIONS_LIBRARY_DB.unshift(clean);
                                 }
                             });
                             saveCustomCitations();
                             renderCitationsLibrary();
                         }
-                        if (data.laborEdits && typeof data.laborEdits === 'object') {
+                        if (data.laborEdits && typeof data.laborEdits === 'object' && !Array.isArray(data.laborEdits)) {
                             Object.entries(data.laborEdits).forEach(([yr, cols]) => {
-                                ecoLaborEdits[yr] = { ...(ecoLaborEdits[yr] || {}), ...cols };
+                                if (cols && typeof cols === 'object' && !Array.isArray(cols)) ecoLaborEdits[yr] = { ...(ecoLaborEdits[yr] || {}), ...cols };
                             });
                             ecoSaveLaborEdits();
                             renderEcoLaborTable();
                         }
-                        if (typeof data.cartoesFsrs === 'string' && data.cartoesFsrs) {
+                        if (cardsOk) {
+                            // 3.8.1: o progresso atual vira cópia de resgate com a data antes de ser trocado
+                            keepRescue(SRS2_KEY, SafeStorage.get(SRS2_KEY));
                             if (typeof data.estudosArabe === 'string' && data.estudosArabe) SafeStorage.set(SRS_KEY, data.estudosArabe);
-                            SafeStorage.set(SRS2_KEY, data.cartoesFsrs);
+                            SafeStorage.set(SRS2_KEY, cardsOk);
                             srsReload();
-                        } else if (typeof data.estudosArabe === 'string' && data.estudosArabe) {
+                        } else if (!data.cartoesFsrs && typeof data.estudosArabe === 'string' && data.estudosArabe) {
                             // backup de antes da 3.5.0: guarda o progresso atual como resgate e refaz a migração a partir do arquivo
-                            const cur = SafeStorage.get(SRS2_KEY); if (cur) SafeStorage.set(SRS2_RESCUE_KEY, cur);
+                            const cur = SafeStorage.get(SRS2_KEY); if (cur) { SafeStorage.set(SRS2_RESCUE_KEY, cur); keepRescue(SRS2_KEY, cur); }
                             SafeStorage.set(SRS_KEY, data.estudosArabe);
                             try { localStorage.removeItem(SRS2_KEY); } catch (e) {}
-                            delete SafeStorage.memory[SRS2_KEY];
+                            delete SafeStorage.memory[SRS2_KEY]; delete SafeStorage.pending[SRS2_KEY];
                             srsReload();
                         }
-                        if (typeof data.tatreez === 'string' && data.tatreez) { SafeStorage.set('almizan_tatreez_v1', data.tatreez); if (typeof ATEL !== 'undefined' && ATEL.inited) { try { ATEL.grid = Int8Array.from(JSON.parse(data.tatreez)); tatDraw(); } catch (e) {} } }
+                        if (willTat) {
+                            let tatOk = false;
+                            try { const g = JSON.parse(data.tatreez); tatOk = Array.isArray(g) && g.every(x => Number.isInteger(x)); } catch (e) {}
+                            if (tatOk) {
+                                keepRescue('almizan_tatreez_v1', SafeStorage.get('almizan_tatreez_v1'));
+                                SafeStorage.set('almizan_tatreez_v1', data.tatreez);
+                                if (typeof ATEL !== 'undefined' && ATEL.inited) { try { ATEL.grid = Int8Array.from(JSON.parse(data.tatreez)); tatDraw(); } catch (e) {} }
+                            }
+                        }
+                        if (data.resgates && typeof data.resgates === 'object' && !Array.isArray(data.resgates)) {
+                            // cópias de resgate do arquivo entram só se não existirem aqui (nunca sobrescreve)
+                            Object.entries(data.resgates).forEach(([k, v]) => { if (RESCUE_KEY_RX.test(k) && typeof v === 'string' && v && SafeStorage.get(k) === null) SafeStorage.set(k, v); });
+                        }
                         if (data.extras && typeof data.extras === 'object') restoreBackupExtras(data.extras);
-                        if (data.settings && typeof data.settings === 'object') {
+                        if (data.settings && typeof data.settings === 'object' && !Array.isArray(data.settings)) {
                             appSettings = { ...appSettings, ...data.settings };
                             SafeStorage.set(SETTINGS_KEY, JSON.stringify(appSettings));
                             applySavedSettings();
                         }
-                        showToast(`Backup restaurado (${n} reportagens novas no cofre).`);
+                        showToast(`Backup restaurado (${n} reportagens novas no cofre).` + (cardsNewer ? ' Os cartões não foram trocados.' : ''));
                     }
                 } catch (err) {
                     showToast('Arquivo inválido. Use um backup .JSON exportado por este site.');
@@ -610,6 +691,19 @@
             autoN = timeMachineVault.filter(v => v && v.autoSaved).length;
             const kb = b => (b / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' KB';
             el.textContent = `Espaço usado neste navegador: ${kb(total)} (cofre ${kb(vault)}, grimório e versões ${kb(grim)}). Notícias guardadas sozinhas: ${autoN} de no máximo ${AUTO_VAULT_LIMIT}.`;
+            updatePersistNote();
+        }
+
+        // 3.8.1: mostra se o navegador prometeu não apagar os dados sozinho
+        function updatePersistNote() {
+            const el = document.getElementById('storage-persist');
+            if (!el || typeof storagePersistCheck !== 'function') return;
+            storagePersistCheck().then(st => {
+                el.textContent = st === 'yes' ? 'Protegido: o navegador não apaga estes dados sozinho.'
+                    : st === 'no' ? 'Ainda sem proteção: o navegador pode apagar estes dados se faltar espaço ou, no iPhone, depois de 7 dias sem abrir. Instalar na tela inicial e baixar o backup de vez em quando evita isso.'
+                    : st === 'unsupported' ? 'Este navegador não diz se protege os dados. Baixe o backup de vez em quando.'
+                    : '';
+            });
         }
 
         function speakCurrentDossier() {
