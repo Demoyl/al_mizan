@@ -3561,7 +3561,7 @@
                 </section>
                 <section id="pref-dados" class="pref-sec" hidden>
                     <h4>Backup</h4>
-                    <div class="pref-row"><div><b>Backup completo</b><small>Grimório, arquivo de notícias, cartões de árabe, bordado e ajustes. Tudo fica só neste navegador: guarde o arquivo no Drive de vez em quando.</small><small id="backup-status"></small></div>
+                    <div class="pref-row"><div><b>Backup completo</b><small>Grimório e suas versões, arquivo de notícias, cartões de árabe, bordado, lista de filmes e ajustes. Tudo fica só neste navegador: guarde o arquivo no Drive de vez em quando.</small><small id="backup-status"></small><small id="storage-usage"></small></div>
                         <div class="pref-actions"><button class="nv-btn is-main" onclick="exportFullBackup()">Baixar</button><label class="nv-btn" style="cursor:pointer">Restaurar<input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden"></label></div></div>
                     <div class="pref-row"><div><b>Voltar ao padrão</b><small>Só os ajustes; seus estudos ficam.</small></div><button class="nv-btn is-del" onclick="prefReset()">Restaurar ajustes</button></div>
                     <h4>Padrão ALCOA</h4>
@@ -5999,7 +5999,26 @@
             }
         ];
 
-        let autoFreezeEnabled = true;
+        // 3.4.2: a escolha de ligar/desligar fica gravada (antes voltava ligada a cada visita)
+        let autoFreezeEnabled = SafeStorage.get('almizan_autofreeze') !== '0';
+        // 3.4.2: limite de notícias guardadas AUTOMATICAMENTE; as guardadas à mão nunca são apagadas
+        const AUTO_VAULT_LIMIT = 300;
+        {
+            const afBox = document.getElementById('auto-freeze-toggle');
+            if (afBox) afBox.checked = autoFreezeEnabled;
+        }
+
+        // Apaga as notícias automáticas mais antigas que passarem do limite (o cofre é guardado do mais novo ao mais antigo)
+        function pruneAutoSavedVault() {
+            let autoSeen = 0, removed = 0;
+            timeMachineVault = timeMachineVault.filter(v => {
+                if (!v || !v.autoSaved) return true;
+                autoSeen++;
+                if (autoSeen > AUTO_VAULT_LIMIT) { removed++; return false; }
+                return true;
+            });
+            return removed;
+        }
         let liveNewsItems = [];
 
         // Palavras-chave estritas dos estudos da Julha (Gaza, Palestina, Oriente Médio, Economia Política, Filosofia Árabe)
@@ -6043,7 +6062,21 @@
             }
         ];
 
-        let rawSavedVault = JSON.parse(SafeStorage.get('almizan_tm_vault_v9') || SafeStorage.get('almizan_tm_vault_v8') || 'null');
+        // 3.4.2: leitura protegida do cofre. Se o texto salvo estiver estragado, guarda uma cópia
+        // numa chave de resgate (sem apagar nada), abre o cofre inicial e avisa, em vez de travar o site.
+        let rawSavedVault = null;
+        {
+            const vaultText = SafeStorage.get('almizan_tm_vault_v9') || SafeStorage.get('almizan_tm_vault_v8') || 'null';
+            try {
+                rawSavedVault = JSON.parse(vaultText);
+            } catch (e) {
+                rawSavedVault = null;
+                try {
+                    if (!SafeStorage.get('almizan_tm_vault_rescue')) SafeStorage.set('almizan_tm_vault_rescue', vaultText);
+                } catch (e2) {}
+                setTimeout(() => showToast('O cofre de notícias salvo estava corrompido. Guardei uma cópia de resgate e abri o cofre inicial.'), 1200);
+            }
+        }
         let timeMachineVault = Array.isArray(rawSavedVault)
             ? rawSavedVault.map(v => ({
                 ...v,
@@ -6073,6 +6106,7 @@
 
         function toggleAutoFreeze(checked) {
             autoFreezeEnabled = checked;
+            SafeStorage.set('almizan_autofreeze', checked ? '1' : '0');
             showToast(checked ? "Auto-Salvar Ativo: Novas notícias da Palestina serão salvas com Foto + Print do Site!" : "Auto-Salvar pausado.");
         }
 
@@ -6179,9 +6213,12 @@
             }
         }
 
-        function buildCurrentSiteSnapshotMeta() {
+        function buildCurrentSiteSnapshotMeta(includeGrimoire = false) {
             const gazaStation = liveStationsData[0] || { temp: 'n/d', surface: null, hum: 'n/d' };
-            const ninoText = document.getElementById('enso-nino34-temp')?.textContent || '27.8°C (Anomalia +1.4°C)';
+            // 3.4.2 (ALCOA): só grava o que foi medido. Sem dado carregado ('…', vazio ou 'indisponível agora'),
+            // grava o aviso, nunca um número fixo (antes caía em '27.8°C (Anomalia +1.4°C)', que não vinha de medição).
+            const ninoRaw = (document.getElementById('enso-nino34-temp')?.textContent || '').trim();
+            const ninoText = /\d/.test(ninoRaw) ? ninoRaw : 'não disponível no momento do registro';
             const regionObj = REGIONS_DB[currentRegionKey] || REGIONS_DB.cisjordania;
             const grimoireText = document.getElementById('grimoire-notes')?.value || '';
             return {
@@ -6193,7 +6230,7 @@
                 regionEcon: regionObj.econShort,
                 regionCult: regionObj.cultShort,
                 allStationsSummary: liveStationsData.map(s => `${s.name}: Ar ${s.temp}°C / Solo ${fmtT(s.surface)}`).join(' | '),
-                grimoireExcerpt: grimoireText.substring(0, 1500)
+                ...(includeGrimoire ? { grimoireExcerpt: grimoireText.substring(0, 1500) } : {})
             };
         }
 
@@ -6328,7 +6365,7 @@
         }
 
         function captureFullSiteStateSnapshot() {
-            const snap = buildCurrentSiteSnapshotMeta();
+            const snap = buildCurrentSiteSnapshotMeta(true);
             const hash = "SNAP-" + Math.random().toString(16).substring(2, 8).toUpperCase();
             const title = `Estado Completo do Grimório: Gaza ${snap.gazaTemp.split(' ')[0]} & Dossiê ${snap.activeRegion}`;
             const siteUrl = "";
@@ -6456,6 +6493,7 @@
                 autoSaved: !!auto,
                 url: item.url || ""
             });
+            if (auto) pruneAutoSavedVault();
             renderNewsAndTimeMachine();
             // Busca em segundo plano o screenshot de alta resolução e foto via Microlink API
             if (item.url) enrichVaultItemWithRealWebCapture(hash, item.url);
@@ -7232,6 +7270,20 @@
 
         // ----- versões -----
         function grimGetVersions() { try { return JSON.parse(SafeStorage.get(GRIM_VERS_KEY) || '[]'); } catch (e) { return []; } }
+        // 3.4.2: antes guardava 15 cópias inteiras seguidas. Agora: as 5 mais novas e, além delas,
+        // a mais nova de cada semana das últimas 12 semanas (no máximo 17 cópias, cobrindo 3 meses).
+        function grimPruneVersions(vers) {
+            const WEEK = 7 * 24 * 60 * 60 * 1000;
+            const sorted = vers.filter(v => v && typeof v.t === 'number').sort((a, b) => b.t - a.t);
+            const keep = sorted.slice(0, 5);
+            const weeks = new Set();
+            const now = Date.now();
+            sorted.slice(5).forEach(v => {
+                const w = Math.floor((now - v.t) / WEEK);
+                if (w < 12 && !weeks.has(w)) { weeks.add(w); keep.push(v); }
+            });
+            return keep;
+        }
         function grimSnapshot(manual) {
             const text = grimText();
             const vers = grimGetVersions();
@@ -7239,7 +7291,7 @@
             if (last && last.text === text) { if (manual) showToast('Nada mudou desde a última versão.'); return; }
             if (!manual && last && Date.now() - last.t < 15 * 60 * 1000) return;
             vers.unshift({ t: Date.now(), text, words: (text.match(/[\p{L}\d]+/gu) || []).length });
-            SafeStorage.set(GRIM_VERS_KEY, JSON.stringify(vers.slice(0, 15)));
+            SafeStorage.set(GRIM_VERS_KEY, JSON.stringify(grimPruneVersions(vers)));
             if (manual) showToast('Versão do caderno guardada.');
         }
         function grimRenderVersions() {
@@ -7621,14 +7673,15 @@
 
         // busca em segundo plano para o aviso de novidades na aba
         setTimeout(() => clemFetch(true), 9000);
-        setInterval(() => clemFetch(true), 15 * 60 * 1000);
+        setInterval(() => { if (!document.hidden) clemFetch(true); }, 15 * 60 * 1000);
 
 
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.4.1';
+        const APP_VERSION = '3.4.2';
         const APP_CHANGELOG = [
+            ['3.4.2', '17/12/2026', 'Proteção dos seus dados: um cofre de notícias corrompido não trava mais o site (fica uma cópia de resgate); o backup completo agora leva a lista de filmes, as versões do grimório e as preferências de voz; o salvamento automático lembra se você desligou, guarda no máximo 300 notícias sozinho (as salvas à mão nunca são apagadas), não copia mais o grimório em cada notícia e pausa com a aba escondida; Ajustes mostra o espaço usado; a voz para em toda troca de aba, inclusive indo para o Clima; e o registro do El Niño não grava mais um valor inventado quando o dado não carregou.'],
             ['3.4.1', '10/12/2026', 'Revisão geral: a narração para ao trocar de aba, o mapa rola até a vista quando a história começa no celular, e correções achadas no teste de todos os botões.'],
             ['3.4.0', '10/12/2026', 'Pronúncia gravada para todas as letras e palavras do árabe, que toca em qualquer aparelho. Narração em voz feminina na história do mapa de Território. Cartões de memória explicados passo a passo, com rodadas de 12 e escada de caixas. Mostra Palestina no Cinemamed 2026 na aba Artes. A aba Água e IA virou um bloco resumido dentro do Clima.'],
             ['3.3.0', '10/12/2026', 'Aba Água e IA: falência hídrica da ONU, quem usa a água do mundo, régua das escalas da gota ao planeta, calculadora do próprio uso, água na Palestina, estresse hídrico ao vivo do Banco Mundial, notícias do mês e pesquisa de estudos no OpenAlex. Cada número com fonte, data e link (padrão ALCOA), explicado também nos Ajustes.'],
@@ -9968,6 +10021,7 @@
         function prefSection(k) {
             document.querySelectorAll('[data-pref-sec]').forEach(b => b.classList.toggle('is-on', b.dataset.prefSec === k));
             document.querySelectorAll('.pref-sec').forEach(s => s.hidden = s.id !== 'pref-' + k);
+            if (k === 'dados' && typeof updateStorageUsage === 'function') updateStorageUsage();
         }
         function prefTheme(k) {
             setVisualTheme(k, true);
@@ -10872,6 +10926,10 @@
             if (tabKey === 'agua') tabKey = 'clima';
             if (tabKey !== 'territorio' && typeof HSTORY !== 'undefined' && HSTORY.on) histStoryStop();
             if (typeof audioStop === 'function') audioStop();
+            // 3.4.2: cala a voz do aparelho e para o timer das letras em TODA troca de aba
+            // (antes ficava num else e não acontecia indo para o Clima)
+            if (typeof LANG !== 'undefined') clearInterval(LANG.formTimer);
+            if ('speechSynthesis' in window) speechSynthesis.cancel();
             setTimeout(() => { if (typeof navShowActive === 'function') navShowActive(); }, 30);
             document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
             const targetSec = document.getElementById('sec-' + tabKey);
@@ -10891,7 +10949,6 @@
             if (tabKey === 'arabe') setTimeout(langInit, 40);
             if (tabKey === 'filosofia') setTimeout(thInit, 40);
             if (tabKey === 'clima') setTimeout(() => { agInit(); setTimeout(agFill, 300); }, 60);
-            else if (typeof LANG !== 'undefined') { clearInterval(LANG.formTimer); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
             if (tabKey === 'artes') setTimeout(artsInit, 40);
             else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
             if (tabKey === 'territorio') setTimeout(histInit, 80);
@@ -10986,10 +11043,28 @@
         }
 
         // ===== Backup completo =====
+        // 3.4.2: chaves que entram no backup como texto puro, além das que já tinham campo próprio.
+        // Chave nova que guarde algo da pessoa deve entrar aqui para nunca ficar de fora do backup.
+        const BACKUP_EXTRA_KEYS = {
+            watchlist: 'almizan_watchlist_v28',          // lista de filmes
+            grimoireVersions: 'almizan_grimoire_versions_v13',
+            grimoirePrefs: 'almizan_grimoire_prefs_v13',
+            srsSay: 'almizan_srs_say',                   // voz nos cartões
+            narr: 'almizan_narr',                        // narração
+            autoFreeze: 'almizan_autofreeze',            // salvamento automático ligado/desligado
+            vaultRescue: 'almizan_tm_vault_rescue'       // cópia de resgate de um cofre corrompido
+        };
+
         function exportFullBackup() {
+            const extras = {};
+            Object.entries(BACKUP_EXTRA_KEYS).forEach(([name, key]) => {
+                const v = SafeStorage.get(key);
+                if (v !== null && v !== '') extras[name] = v;
+            });
             const data = {
-                app: 'Al-Mizan & Al-Kimiya',
-                version: 9,
+                app: 'Al-Mizan',
+                version: 10,
+                siteVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : ''),
                 exportedAt: new Date().toISOString(),
                 grimoire: document.getElementById('grimoire-notes')?.value || '',
                 vault: timeMachineVault,
@@ -10997,13 +11072,14 @@
                 laborEdits: ecoLaborEdits,
                 settings: appSettings,
                 estudosArabe: SafeStorage.get('almizan_srs_v1') || '',
-                tatreez: SafeStorage.get('almizan_tatreez_v1') || ''
+                tatreez: SafeStorage.get('almizan_tatreez_v1') || '',
+                extras: extras
             };
             downloadBlob(JSON.stringify(data, null, 2), 'application/json;charset=utf-8', `almizan_backup_completo_${new Date().toISOString().slice(0, 10)}.json`);
             saveSetting('lastBackup', new Date().toLocaleString('pt-BR'));
             saveSetting('lastBackupTs', Date.now());
             updateBackupStatus();
-            showToast('Backup completo salvo: grimório, cofre, citações e preferências.');
+            showToast('Backup completo salvo: grimório e versões, cofre, citações, cartões, tatreez, lista de filmes e preferências.');
         }
 
         function mergeVaultItems(items) {
@@ -11017,6 +11093,51 @@
             });
             renderNewsAndTimeMachine();
             return added;
+        }
+
+        // 3.4.2: restaura as chaves extras. Lista de filmes e versões do grimório são MESCLADAS;
+        // preferências pequenas (voz, narração, salvamento automático) são substituídas pelas do arquivo.
+        function restoreBackupExtras(extras) {
+            const K = BACKUP_EXTRA_KEYS;
+            const str = v => typeof v === 'string' ? v : null;
+            const parse = (v, fb) => { try { const x = JSON.parse(v); return x == null ? fb : x; } catch (e) { return fb; } };
+            if (str(extras.watchlist)) {
+                const cur = parse(SafeStorage.get(K.watchlist) || '[]', []);
+                const inc = parse(extras.watchlist, []);
+                if (Array.isArray(cur) && Array.isArray(inc)) {
+                    SafeStorage.set(K.watchlist, JSON.stringify([...new Set([...cur, ...inc])]));
+                    if (typeof ARTS !== 'undefined' && ARTS.inited && typeof artsRenderFilms === 'function') artsRenderFilms();
+                }
+            }
+            if (str(extras.grimoireVersions)) {
+                const cur = parse(SafeStorage.get(K.grimoireVersions) || '[]', []);
+                const inc = parse(extras.grimoireVersions, []);
+                if (Array.isArray(cur) && Array.isArray(inc)) {
+                    const byT = new Map();
+                    [...cur, ...inc].forEach(v => { if (v && typeof v.t === 'number' && typeof v.text === 'string' && !byT.has(v.t)) byT.set(v.t, v); });
+                    const all = [...byT.values()].sort((a, b) => b.t - a.t);
+                    SafeStorage.set(K.grimoireVersions, JSON.stringify(typeof grimPruneVersions === 'function' ? grimPruneVersions(all) : all.slice(0, 15)));
+                }
+            }
+            if (str(extras.grimoirePrefs)) {
+                const inc = parse(extras.grimoirePrefs, null);
+                if (inc && typeof inc === 'object') {
+                    SafeStorage.set(K.grimoirePrefs, JSON.stringify(inc));
+                    if (typeof GRIM !== 'undefined') Object.assign(GRIM.prefs, inc);
+                }
+            }
+            if (extras.srsSay === '0' || extras.srsSay === '1') SafeStorage.set(K.srsSay, extras.srsSay);
+            if (extras.narr === '0' || extras.narr === '1') {
+                SafeStorage.set(K.narr, extras.narr);
+                if (typeof NARR !== 'undefined') NARR.on = extras.narr !== '0';
+            }
+            if (extras.autoFreeze === '0' || extras.autoFreeze === '1') {
+                SafeStorage.set(K.autoFreeze, extras.autoFreeze);
+                autoFreezeEnabled = extras.autoFreeze !== '0';
+                const cb = document.getElementById('auto-freeze-toggle');
+                if (cb) cb.checked = autoFreezeEnabled;
+            }
+            if (str(extras.vaultRescue) && !SafeStorage.get(K.vaultRescue)) SafeStorage.set(K.vaultRescue, extras.vaultRescue);
         }
 
         function importFullBackup(event) {
@@ -11056,6 +11177,7 @@
                         }
                         if (typeof data.estudosArabe === 'string' && data.estudosArabe) { SafeStorage.set('almizan_srs_v1', data.estudosArabe); if (typeof LANG !== 'undefined' && LANG.inited) srsInit(); }
                         if (typeof data.tatreez === 'string' && data.tatreez) { SafeStorage.set('almizan_tatreez_v1', data.tatreez); if (typeof ATEL !== 'undefined' && ATEL.inited) { try { ATEL.grid = Int8Array.from(JSON.parse(data.tatreez)); tatDraw(); } catch (e) {} } }
+                        if (data.extras && typeof data.extras === 'object') restoreBackupExtras(data.extras);
                         if (data.settings && typeof data.settings === 'object') {
                             appSettings = { ...appSettings, ...data.settings };
                             SafeStorage.set(SETTINGS_KEY, JSON.stringify(appSettings));
@@ -11074,6 +11196,28 @@
         function updateBackupStatus() {
             const el = document.getElementById('backup-status');
             if (el) el.textContent = appSettings.lastBackup ? `Último backup: ${appSettings.lastBackup}` : 'Nenhum backup feito ainda neste navegador.';
+            updateStorageUsage();
+        }
+
+        // 3.4.2: mostra quanto o site ocupa no navegador. Conta os caracteres guardados
+        // (o navegador usa 2 bytes por caractere); a maioria dos navegadores dá cerca de 5 MB por site.
+        function updateStorageUsage() {
+            const el = document.getElementById('storage-usage');
+            if (!el) return;
+            let total = 0, vault = 0, grim = 0, autoN = 0;
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!k || !k.startsWith('almizan_')) continue;
+                    const n = (k.length + (localStorage.getItem(k) || '').length) * 2;
+                    total += n;
+                    if (k.startsWith('almizan_tm_vault')) vault += n;
+                    if (k.startsWith('almizan_grimoire')) grim += n;
+                }
+            } catch (e) { el.textContent = 'Não foi possível medir o espaço usado neste navegador.'; return; }
+            autoN = timeMachineVault.filter(v => v && v.autoSaved).length;
+            const kb = b => (b / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' KB';
+            el.textContent = `Espaço usado neste navegador: ${kb(total)} (cofre ${kb(vault)}, grimório e versões ${kb(grim)}). Notícias guardadas sozinhas: ${autoN} de no máximo ${AUTO_VAULT_LIMIT}.`;
         }
 
         function speakCurrentDossier() {
@@ -12388,6 +12532,11 @@
 
             // Atualização automática a cada 5 min: clima, mar, El Niño e notícias (silenciosa)
             setInterval(() => {
+                if (document.hidden) {
+                    // 3.4.2: com a aba escondida, só busca notícias se os avisos de novidade estiverem ligados
+                    if (appSettings.notify && 'Notification' in window && Notification.permission === 'granted') fetchLiveNewsFeed(undefined, true);
+                    return;
+                }
                 updateNasaDateBadge();
                 fetchLiveLevanteWeather();
                 fetchIsolatedElNinoData(true);
@@ -12402,7 +12551,9 @@
                 if (!document.hidden && lastNewsUpdate && Date.now() - lastNewsUpdate.getTime() > 2 * 60 * 1000) {
                     fetchLiveNewsFeed(undefined, true);
                     fetchLiveLevanteWeather();
+                    fetchIsolatedElNinoData(true);
                 }
+                if (!document.hidden && typeof CLEM !== 'undefined' && Date.now() - CLEM.lastFetch > 15 * 60 * 1000) clemFetch(true);
             });
 
             // Lembrete de backup (uma vez por sessão, se nunca fez ou faz mais de 7 dias)
