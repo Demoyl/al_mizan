@@ -2815,14 +2815,16 @@
                     <div class="witch-panel p-3 border-l-4 border-pink-500 space-y-1">
                         <div class="text-xs font-mono-custom text-purple-300">3. Mar no Pacífico agora (Equador, 140° Oeste)</div>
                         <div id="enso-nino34-temp" class="text-xl font-witch font-bold text-pixie">…</div>
-                        <span class="data-badge db-real">Open-Meteo Marine (ao vivo)</span>
+                        <span id="enso-pac-badge" class="data-badge db-real">Open-Meteo Marine (ao vivo)</span>
+                        <div id="enso-pac-anom" class="text-xs font-mono-custom text-purple-200"></div>
                         <div class="text-xs text-gray-300"><strong>Atenção:</strong> é a temperatura atual de um único ponto dentro da região Niño 3.4. Serve de termômetro rápido, mas não substitui o índice oficial.</div>
                     </div>
                     <div class="witch-panel p-3 border-l-4 border-blue-400 space-y-1">
                         <div class="text-xs font-mono-custom text-purple-300">4. MAR DE GAZA AGORA</div>
                         <div id="enso-levante-anom" class="text-xl font-witch font-bold text-blue-300">…</div>
-                        <span class="data-badge db-real">Open-Meteo Marine (ao vivo)</span>
-                        <div class="text-xs text-gray-300"><strong>Atenção:</strong> temperatura atual da superfície do mar na costa de Gaza. Para saber se está acima do normal (anomalia), compare com a <a class="underline" href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php" target="_blank" rel="noopener noreferrer">NOAA Coral Reef Watch ↗</a>.</div>
+                        <span id="enso-gaza-badge" class="data-badge db-real">Open-Meteo Marine (ao vivo)</span>
+                        <div id="enso-gaza-anom" class="text-xs font-mono-custom text-purple-200"></div>
+                        <div class="text-xs text-gray-300"><strong>Atenção:</strong> temperatura atual da superfície do mar na costa de Gaza. A anomalia (quanto está acima ou abaixo do normal) vem da análise diária de satélite da NOAA (OISST v2.1), em relação à média de 1971 a 2000. Para ver o mapa, use a <a class="underline" href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php" target="_blank" rel="noopener noreferrer">NOAA Coral Reef Watch ↗</a>.</div>
                     </div>
                 </div>
 
@@ -5573,6 +5575,25 @@
             { name: "Haifa, Acre & Galileia", lat: 32.82, lon: 34.99, zoom: 10, elev: "Altitude: 0m a +546m (Carmelo)", live: false, temp: 17.9, surface: null, rad: 0, hum: 83, wind: 5.4, note: "Litoral Norte / Monte Carmelo", desc: "Litoral norte banhado pelas águas da Bacia do Levante (o Mediterrâneo Oriental vem aquecendo mais rápido que a média dos oceanos), combinando brisa marítima úmida com o relevo florestal do Monte Carmelo e as colinas de Al-Birwa." },
             { name: "Deserto do Naqab (Beersheba)", lat: 31.25, lon: 34.79, zoom: 9, elev: "Altitude: +280m (Deserto)", live: false, temp: 13.5, surface: null, rad: 0, hum: 80, wind: 6.6, note: "Semiárido / Sombra de Chuva", desc: "Como não tem cobertura vegetal nem nuvens, o solo árido do deserto do Naqab esquenta intensamente sob o sol do meio-dia (>35°C) e perde todo o calor para o espaço durante a madrugada, gerando noites frias." }
         ];
+        // 3.4.3: sem conexão, usa a última leitura real guardada neste navegador (com data e hora),
+        // em vez dos valores de exemplo. Os valores de exemplo só aparecem se nunca houve leitura real aqui.
+        {
+            try {
+                const c = JSON.parse(SafeStorage.get('almizan_last_weather_v1') || 'null');
+                if (c && typeof c.at === 'number' && Array.isArray(c.st)) {
+                    liveStationsData = liveStationsData.map((s, i) => {
+                        const r = c.st[i];
+                        if (!r || typeof r.temp !== 'number') return s;
+                        return { ...s, temp: r.temp, surface: (typeof r.surface === 'number') ? r.surface : null, rad: typeof r.rad === 'number' ? r.rad : s.rad, hum: typeof r.hum === 'number' ? r.hum : s.hum, wind: typeof r.wind === 'number' ? r.wind : s.wind, cached: true, fetchedAt: fmtStamp ? fmtStamp(c.at) : '' };
+                    });
+                }
+            } catch (e) {}
+        }
+        function weatherBadgeText(s, short) {
+            if (s.live) return `Open-Meteo ${s.fetchedAt}`;
+            if (s.cached) return short ? `última leitura ${s.fetchedAt}` : `última leitura real (Open-Meteo, ${s.fetchedAt})`;
+            return short ? 'valor de exemplo' : 'valor de exemplo (sem conexão)';
+        }
         let currentThermalTargetIdx = 0;
         let thermalMap = null;
         let thermalZonesLayerGroup = null;
@@ -5699,6 +5720,7 @@
                     return {
                         ...s,
                         live: isLive || s.live,
+                        cached: isLive ? false : s.cached,
                         fetchedAt: isLive ? hhmm() : s.fetchedAt,
                         temp: t2m,
                         surface: tSurf,
@@ -5708,10 +5730,14 @@
                     };
                 }));
                 liveStationsData = updated;
+                if (updated.some(s => s.live)) {
+                    SafeStorage.set('almizan_last_weather_v1', JSON.stringify({ at: Date.now(), st: updated.map(s => s.live ? { temp: s.temp, surface: s.surface, rad: s.rad, hum: s.hum, wind: s.wind } : null) }));
+                }
 
                 const gazaBadge = document.getElementById('live-gaza-temp');
                 if (gazaBadge && liveStationsData[0]) {
-                    gazaBadge.textContent = liveStationsData[0].live ? `Gaza agora: ${liveStationsData[0].temp}°C (${liveStationsData[0].fetchedAt})` : 'Gaza: sem conexão';
+                    const g0 = liveStationsData[0];
+                    gazaBadge.textContent = g0.live ? `Gaza agora: ${g0.temp}°C (${g0.fetchedAt})` : g0.cached ? `Gaza: ${g0.temp}°C na última leitura (${g0.fetchedAt})` : 'Gaza: sem conexão';
                 }
                 markGlobalSync();
             } catch (e) {}
@@ -5731,7 +5757,7 @@
                             <div class="text-xs font-mono-custom text-red-300">Solo: ${fmtT(s.surface)}</div>
                             <div class="text-xs font-mono-custom text-blue-300">${s.hum}% | ${s.wind} km/h</div>
                             <div class="text-xs text-purple-300 pt-1">${s.note}</div>
-                            <div>${s.live ? `<span class="data-badge db-real">Open-Meteo ${s.fetchedAt}</span>` : '<span class="data-badge db-ref">valor de exemplo (sem conexão)</span>'}</div>
+                            <div><span class="data-badge ${s.live ? 'db-real' : 'db-ref'}">${weatherBadgeText(s, false)}</span></div>
                         </div>
                     `;
                 }).join('');
@@ -5767,7 +5793,7 @@
             document.getElementById('th-metric-temp').textContent = `${s.temp}°C`;
             document.getElementById('th-metric-surface').textContent = fmtT(s.surface);
             const lb = document.getElementById('thermal-live-badge');
-            if (lb) { lb.className = 'data-badge ' + (s.live ? 'db-real' : 'db-ref'); lb.textContent = s.live ? `Open-Meteo ${s.fetchedAt}` : 'valor de exemplo'; }
+            if (lb) { lb.className = 'data-badge ' + (s.live ? 'db-real' : 'db-ref'); lb.textContent = weatherBadgeText(s, true); }
             const isDay = s.rad > 10;
             document.getElementById('th-metric-rad').textContent = isDay ? `${s.rad} W/m² (Dia Solar)` : `${s.rad} W/m² (Noite no Levante)`;
             document.getElementById('th-metric-hum').textContent = `${s.hum}% | ${s.wind} km/h`;
@@ -5816,19 +5842,84 @@
             return { label, start, last };
         }
 
-        async function tryFetchLiveONI() {
+        // 3.4.3: retransmissores abertos, usados só quando o servidor oficial não libera leitura direta
+        // pelo navegador (CORS). O conteúdo continua sendo o arquivo oficial; o site confere o formato antes de usar.
+        const DATA_RELAYS = [
+            u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+            u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+            u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+        ];
+        async function fetchOfficialText(url, isValid, ms = 9000) {
+            const tries = [{ u: url, relayed: false }, ...DATA_RELAYS.map(px => ({ u: px(url), relayed: true }))];
+            for (const t of tries) {
+                try {
+                    const ctrl = new AbortController();
+                    const tm = setTimeout(() => ctrl.abort(), ms);
+                    const r = await fetch(t.u, { signal: ctrl.signal });
+                    clearTimeout(tm);
+                    if (!r.ok) continue;
+                    const txt = await r.text();
+                    if (isValid(txt)) return { text: txt, relayed: t.relayed };
+                } catch (e) { /* tenta o próximo caminho */ }
+            }
+            return null;
+        }
+        function fmtDayBR(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; }
+        function fmtStamp(ms) { const d = new Date(ms); return `${d.toLocaleDateString('pt-BR')} ${hhmm(d)}`; }
+
+        const ONI_SEASONS = new Set(['DJF','JFM','FMA','MAM','AMJ','MJJ','JJA','JAS','ASO','SON','OND','NDJ']);
+        function parseOniText(txt) {
+            if (!/SEAS/.test(txt.split('\n')[0] || '')) return null;
+            const rows = txt.trim().split('\n').slice(1).map(l => l.trim().split(/\s+/))
+                .filter(p => p.length >= 4 && ONI_SEASONS.has(p[0]) && /^\d{4}$/.test(p[1]) && isFinite(parseFloat(p[3])) && Math.abs(parseFloat(p[3])) < 5);
+            return rows.length > 24 ? rows.slice(-24).map(p => [`${p[0]} ${p[1]}`, parseFloat(p[3])]) : null;
+        }
+        let oniRelayed = false, oniCachedAt = null;
+        // Usa a última série oficial baixada neste navegador, se for mais nova que a série conferida no código
+        {
             try {
-                const ctrl = new AbortController();
-                setTimeout(() => ctrl.abort(), 8000);
-                const r = await fetch('https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt', { signal: ctrl.signal });
-                if (!r.ok) return;
-                const txt = await r.text();
-                const rows = txt.trim().split('\n').slice(1).map(l => l.trim().split(/\s+/)).filter(p => p.length >= 4 && !isNaN(parseFloat(p[3])));
-                if (rows.length > 24) {
-                    ONI_SERIES = rows.slice(-24).map(p => [`${p[0]} ${p[1]}`, parseFloat(p[3])]);
-                    oniIsLive = true;
+                const c = JSON.parse(SafeStorage.get('almizan_oni_cache_v1') || 'null');
+                if (c && Array.isArray(c.series) && c.series.length === 24 && c.series.every(x => Array.isArray(x) && typeof x[1] === 'number')) {
+                    const seasonIdx = x => { const [se, yr] = String(x[0]).split(' '); return parseInt(yr, 10) * 12 + [...ONI_SEASONS].indexOf(se); };
+                    if (seasonIdx(c.series[23]) > seasonIdx(ONI_SERIES[ONI_SERIES.length - 1])) { ONI_SERIES = c.series; oniCachedAt = c.at; }
                 }
-            } catch (e) { /* bloqueio do navegador (CORS) ou offline: mantém a série conferida */ }
+            } catch (e) {}
+        }
+
+        async function tryFetchLiveONI() {
+            const res = await fetchOfficialText('https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt', t => !!parseOniText(t));
+            if (!res) return; // sem rede ou bloqueado: mantém a série conferida (ou a última baixada), com a data
+            ONI_SERIES = parseOniText(res.text);
+            oniIsLive = true;
+            oniRelayed = res.relayed;
+            SafeStorage.set('almizan_oni_cache_v1', JSON.stringify({ at: Date.now(), series: ONI_SERIES }));
+        }
+
+        // 3.4.3: segunda fonte oficial para o mar. NOAA OISST v2.1 (análise diária de satélite, 0,25°),
+        // servida pelo ERDDAP da NOAA. Dá a temperatura e a anomalia (média 1971–2000) do último dia publicado.
+        // A análise sai uma vez por dia; guarda o resultado por 3 horas para não pedir de novo a cada atualização.
+        const OISST_MEMO = new Map();
+        async function fetchOisstPoint(lat, lon) {
+            const key = lat + ',' + lon, memo = OISST_MEMO.get(key);
+            if (memo && Date.now() - memo.at < 3 * 3600e3) return memo.val;
+            const val = await fetchOisstPointNow(lat, lon);
+            if (val) OISST_MEMO.set(key, { at: Date.now(), val });
+            return val;
+        }
+        async function fetchOisstPointNow(lat, lon) {
+            const q = `[(last)][(0.0)][(${lat})][(${lon})]`.replace(/\[/g, '%5B').replace(/\]/g, '%5D');
+            const url = `https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21NrtAgg_LonPM180.csv?sst${q},anom${q}`;
+            const ok = t => { const l = t.trim().split(/\r?\n/); return l.length >= 3 && /(^|,)sst(,|$)/.test(l[0]) && /(^|,)time(,|$)/.test(l[0]); };
+            const res = await fetchOfficialText(url, ok);
+            if (!res) return null;
+            const lines = res.text.trim().split(/\r?\n/);
+            const head = lines[0].split(',').map(x => x.trim());
+            const row = lines[lines.length - 1].split(',');
+            const sst = parseFloat(row[head.indexOf('sst')]);
+            const anom = parseFloat(row[head.indexOf('anom')]);
+            const day = (row[head.indexOf('time')] || '').trim();
+            if (!isFinite(sst) || sst < -3 || sst > 40 || !/^\d{4}-\d{2}-\d{2}/.test(day)) return null;
+            return { sst: Math.round(sst * 10) / 10, anom: isFinite(anom) && Math.abs(anom) < 10 ? Math.round(anom * 10) / 10 : null, day: day.slice(0, 10), relayed: res.relayed };
         }
 
         async function fetchMarineSST(lat, lon) {
@@ -5850,18 +5941,38 @@
             const oniBadge = document.getElementById('enso-oni-badge');
             if (oniBadge) {
                 oniBadge.className = 'data-badge ' + (oniIsLive ? 'db-real' : 'db-ref');
-                oniBadge.textContent = oniIsLive ? `NOAA/CPC ao vivo (${hhmm()})` : `NOAA/CPC, série conferida em ${DATA_ASOF} (publicação mensal)`;
+                oniBadge.textContent = oniIsLive ? `NOAA/CPC ao vivo (${hhmm()}${oniRelayed ? ', por retransmissão' : ''})`
+                    : oniCachedAt ? `NOAA/CPC, baixado em ${fmtStamp(oniCachedAt)} (publicação mensal)`
+                    : `NOAA/CPC, série conferida em ${DATA_ASOF} (publicação mensal)`;
             }
             const phaseEl = document.getElementById('enso-phase');
             if (phaseEl) phaseEl.textContent = c.start ? `${c.label} (desde ${c.start})` : c.label;
 
-            const [pac, gaza] = await Promise.all([fetchMarineSST(0, -140), fetchMarineSST(31.45, 34.25)]);
+            // 3.4.3: ordem das fontes do mar: Open-Meteo ao vivo; se faltar, NOAA OISST (último dia publicado);
+            // se faltar, a última leitura real guardada neste navegador, com a data; só então "indisponível agora".
+            const [pacOM, gazaOM, pacOI, gazaOI] = await Promise.all([
+                fetchMarineSST(0, -140), fetchMarineSST(31.45, 34.25),
+                fetchOisstPoint(0.125, -139.875), fetchOisstPoint(31.375, 34.125)
+            ]);
+            let seaCache = {};
+            try { seaCache = JSON.parse(SafeStorage.get('almizan_last_sea_v1') || '{}') || {}; } catch (e) { seaCache = {}; }
+            const pickSea = (key, om, oi, valEl, badgeEl, anomEl) => {
+                let v = null, text, badge, cls = 'db-real';
+                if (om !== null) { v = om; text = `${om} °C (${hhmm()})`; badge = 'Open-Meteo Marine (ao vivo)'; seaCache[key] = { v: om, src: 'Open-Meteo Marine', at: Date.now() }; }
+                else if (oi) { v = oi.sst; text = `${oi.sst} °C (dia ${fmtDayBR(oi.day)})`; badge = `NOAA OISST v2.1, análise de ${fmtDayBR(oi.day)}${oi.relayed ? ', por retransmissão' : ''}`; seaCache[key] = { v: oi.sst, src: `NOAA OISST v2.1 (dia ${fmtDayBR(oi.day)})`, at: Date.now() }; }
+                else if (seaCache[key] && typeof seaCache[key].v === 'number') { const c = seaCache[key]; text = `${c.v} °C (última leitura, ${fmtStamp(c.at)})`; badge = `última leitura real: ${c.src}, ${fmtStamp(c.at)}`; cls = 'db-ref'; }
+                else { text = 'indisponível agora'; badge = 'sem conexão com as fontes'; cls = 'db-ref'; }
+                const ve = document.getElementById(valEl); if (ve) ve.textContent = text;
+                const be = document.getElementById(badgeEl); if (be) { be.className = 'data-badge ' + cls; be.textContent = badge; }
+                const ae = document.getElementById(anomEl);
+                if (ae) ae.textContent = (oi && oi.anom !== null) ? `Anomalia: ${oi.anom > 0 ? '+' : ''}${String(oi.anom).replace('.', ',')} °C em ${fmtDayBR(oi.day)} (NOAA OISST, média 1971–2000)` : '';
+                return v;
+            };
+            const pac = pickSea('pac', pacOM, pacOI, 'enso-nino34-temp', 'enso-pac-badge', 'enso-pac-anom');
+            const gaza = pickSea('gaza', gazaOM, gazaOI, 'enso-levante-anom', 'enso-gaza-badge', 'enso-gaza-anom');
+            SafeStorage.set('almizan_last_sea_v1', JSON.stringify(seaCache));
             lastSea.pac = pac; lastSea.gaza = gaza;
             renderHoje();
-            const pacEl = document.getElementById('enso-nino34-temp');
-            if (pacEl) pacEl.textContent = pac !== null ? `${pac} °C (${hhmm()})` : 'indisponível agora';
-            const gazaEl = document.getElementById('enso-levante-anom');
-            if (gazaEl) gazaEl.textContent = gaza !== null ? `${gaza} °C (${hhmm()})` : 'indisponível agora';
             drawElNinoChart();
             if (!silent) showToast('Índice ONI e temperaturas do mar atualizados.');
         }
@@ -6223,7 +6334,7 @@
             const grimoireText = document.getElementById('grimoire-notes')?.value || '';
             return {
                 capturedAt: new Date().toLocaleString('pt-BR'),
-                gazaTemp: `${gazaStation.temp}°C (Solo: ${fmtT(gazaStation.surface)}, Umidade: ${gazaStation.hum}%)${gazaStation.live ? '' : ' [exemplo, sem conexão]'}`,
+                gazaTemp: `${gazaStation.temp}°C (Solo: ${fmtT(gazaStation.surface)}, Umidade: ${gazaStation.hum}%)${gazaStation.live ? '' : gazaStation.cached ? ` [última leitura real, ${gazaStation.fetchedAt}]` : ' [exemplo, sem conexão]'}`,
                 ninoTemp: ninoText,
                 activeRegion: regionObj.title,
                 regionGeo: regionObj.geoShort,
@@ -7679,8 +7790,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.4.2';
+        const APP_VERSION = '3.4.3';
         const APP_CHANGELOG = [
+            ['3.4.3', '17/12/2026', 'Dados confiáveis onde faltava: o índice ONI do El Niño agora vem da NOAA/CPC mesmo quando o navegador bloqueia a leitura direta (e fica guardado com a data); a temperatura do mar no Pacífico e em Gaza usa a análise diária de satélite da NOAA (OISST) quando o Open-Meteo falha, e mostra a anomalia em relação à média de 1971–2000; e, sem conexão, o tempo do Levante mostra a última leitura real com data e hora, em vez de valores de exemplo.'],
             ['3.4.2', '17/12/2026', 'Proteção dos seus dados: um cofre de notícias corrompido não trava mais o site (fica uma cópia de resgate); o backup completo agora leva a lista de filmes, as versões do grimório e as preferências de voz; o salvamento automático lembra se você desligou, guarda no máximo 300 notícias sozinho (as salvas à mão nunca são apagadas), não copia mais o grimório em cada notícia e pausa com a aba escondida; Ajustes mostra o espaço usado; a voz para em toda troca de aba, inclusive indo para o Clima; e o registro do El Niño não grava mais um valor inventado quando o dado não carregou.'],
             ['3.4.1', '10/12/2026', 'Revisão geral: a narração para ao trocar de aba, o mapa rola até a vista quando a história começa no celular, e correções achadas no teste de todos os botões.'],
             ['3.4.0', '10/12/2026', 'Pronúncia gravada para todas as letras e palavras do árabe, que toca em qualquer aparelho. Narração em voz feminina na história do mapa de Território. Cartões de memória explicados passo a passo, com rodadas de 12 e escada de caixas. Mostra Palestina no Cinemamed 2026 na aba Artes. A aba Água e IA virou um bloco resumido dentro do Clima.'],
