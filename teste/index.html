@@ -1768,6 +1768,36 @@
         .qz-stars { font-size: 2.2rem; color: var(--gold-alchemy); letter-spacing: 4px; }
         .qz-stars span { color: rgba(255,255,255,.15); }
         .qz-end b { font-size: 1.2rem; color: var(--text-main); }
+        /* 3.6.0: pensar antes, certeza e erros que voltam */
+        .qz-think { display: grid; justify-items: start; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(201,162,77,.45); background: rgba(201,162,77,.07); margin-top: 10px; }
+        .qz-think p { font-size: .88rem; color: var(--text-muted); line-height: 1.5; }
+        .qz-think div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .qz-link { background: none; border: 0; padding: 4px 2px; color: var(--text-muted); font-size: .8rem; text-decoration: underline; cursor: pointer; }
+        .qz-link:hover { color: var(--text-main); }
+        .qz-conf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .82rem; color: var(--text-muted); }
+        .qz-conf button { padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: var(--text-main); font-size: .8rem; cursor: pointer; }
+        .qz-conf button.is-on { background: rgba(201,162,77,.25); border-color: rgba(201,162,77,.8); }
+        .qz-conf button:disabled { cursor: default; opacity: .9; }
+        .qz-card { font-size: .82rem !important; color: var(--text-muted) !important; }
+        .qz-end .qz-sum { max-width: 46ch; }
+        .pq-locked > :not(.pq-gate):not(.pq-keep) { display: none !important; }
+        .pq-gate { display: grid; gap: 12px; padding: 16px; border-radius: 16px; border: 1px dashed rgba(201,162,77,.55); background: rgba(201,162,77,.08); margin: 6px 0 12px; }
+        .pq-h { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #e3c27a; font-weight: 700; }
+        .pq-sub { font-size: .86rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+        .pq-q { display: grid; gap: 6px; }
+        .pq-q b { font-size: .95rem; color: var(--text-main); line-height: 1.45; }
+        .pq-q textarea { width: 100%; min-height: 3.2em; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.25); color: var(--text-main); font: inherit; font-size: .9rem; resize: vertical; }
+        .pq-act { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pq-end:empty { display: none; }
+        .pq-end { display: grid; gap: 12px; padding: 16px; border-radius: 16px; border: 1px solid rgba(201,162,77,.4); background: rgba(201,162,77,.06); margin-top: 18px; }
+        .pq-item { display: grid; gap: 6px; }
+        .pq-item > b { font-size: .95rem; color: var(--text-main); line-height: 1.45; }
+        .pq-mine { font-size: .88rem; color: var(--text-muted); font-style: italic; margin: 0; }
+        .pq-ans { font-size: .9rem; color: var(--text-main); line-height: 1.55; margin: 0; }
+        .pq-ans span { color: #e3c27a; font-weight: 700; }
+        .pq-grade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .82rem; color: var(--text-muted); }
+        .pq-grade button { padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: var(--text-main); font-size: .8rem; cursor: pointer; }
+        .pq-ok { color: #7fd9cd; } .pq-bad { color: #f19aa6; }
         .qz-end p { color: var(--text-muted); font-size: .9rem; }
         #lang-quiz { background: linear-gradient(150deg, rgba(77,189,176,.12), transparent 55%), var(--bg-panel); }
         @media (max-width: 640px) { .qz-options { grid-template-columns: 1fr; } .qz-box { padding: 16px; } }
@@ -2359,12 +2389,13 @@
                     <div class="hist-badge"><span class="data-badge db-ref">contornos esquemáticos; números das fontes citadas</span></div>
                 </div>
                 <aside id="hist-panel" class="hist-panel" aria-live="polite">
-                    <div class="hist-year" id="hist-year"></div>
-                    <h3 class="hist-title" id="hist-title"></h3>
+                    <div class="hist-year pq-keep" id="hist-year"></div>
+                    <h3 class="hist-title pq-keep" id="hist-title"></h3>
                     <div class="hist-stat"><div class="hist-stat-v" id="hist-stat-v">—</div><div class="hist-stat-l" id="hist-stat-l"></div></div>
                     <p class="hist-desc" id="hist-desc"></p>
                     <ul class="hist-legend" id="hist-legend"></ul>
                     <p class="hist-src" id="hist-src"></p>
+                    <div class="pq-end" id="hist-pq-end"></div>
                     <div class="hist-actions">
                         <button onclick="histOpenEraWiki()">Ler mais sobre esta fase</button>
                         <button onclick="histEraToGrimoire()">Guardar no grimório</button>
@@ -3069,7 +3100,7 @@
 
             <section id="lang-cartoes" class="lang-sec" data-wm="ذاكرة">
                 <div class="lang-h"><div><h2>Cartões de memória <span lang="ar">بطاقات</span></h2><p>Um jeito de decorar que gasta pouco tempo: cada cartão volta no dia certo para você não esquecer, mais cedo o que é difícil e mais tarde o que já sabe. Cada rodada tem até 12 cartões. O progresso fica salvo neste aparelho e entra no backup dos Ajustes.</p></div>
-                    <div class="lang-seg"><button data-srs-deck="letras" class="is-on" onclick="srsDeck('letras')">Letras</button><button data-srs-deck="palavras" onclick="srsDeck('palavras')">Palavras</button><button data-srs-deck="fichas" onclick="srsDeck('fichas')" title="Cartões feitos no grimório com Pergunta :: Resposta">Fichas</button></div></div>
+                    <div class="lang-seg"><button data-srs-deck="letras" class="is-on" onclick="srsDeck('letras')">Letras</button><button data-srs-deck="palavras" onclick="srsDeck('palavras')">Palavras</button><button data-srs-deck="fichas" onclick="srsDeck('fichas')" title="Cartões feitos no grimório com Pergunta :: Resposta">Fichas</button><button data-srs-deck="erros" onclick="srsDeck('erros')" title="Perguntas que você errou nos desafios e antes dos textos">Erros</button></div></div>
                 <div id="srs-tags" class="srs-tags" hidden></div>
                 <ol class="srs-how">
                     <li><b>Olhe e tente lembrar</b><span>o nome e o som da letra, o sentido da palavra ou a resposta da ficha.</span></li>
@@ -5386,11 +5417,15 @@
             openDeepDiveModal("ARCANO SECRETO ∞ — A ESTRELA DE JULHA", "De Vitor para Julha ", "Dedicação Especial do Grimório Al-Mizan & Al-Kimiya", secretBody, "");
         }
 
-        function openDeepDiveModal(category, title, subtitle, htmlBody, externalUrl) {
+        function openDeepDiveModal(category, title, subtitle, htmlBody, externalUrl, pqKey) {
             document.getElementById('modal-category').textContent = category;
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-subtitle').textContent = subtitle || '';
-            document.getElementById('modal-body').innerHTML = htmlBody;
+            const mb = document.getElementById('modal-body');
+            const hasPq = !!(pqKey && typeof PRE_Q !== 'undefined' && PRE_Q[pqKey]);
+            mb.innerHTML = htmlBody + (hasPq ? '<div class="pq-end"></div>' : '');
+            mb.classList.remove('pq-locked');
+            if (hasPq) { try { pqMount(mb, pqKey, title); } catch (e) { mb.classList.remove('pq-locked'); } }
 
             const linkEl = document.getElementById('modal-external-link');
             if (externalUrl) {
@@ -5471,7 +5506,7 @@
         function openCapitalPillarModal(idx) {
             const p = CAPITAL_PILLARS_DB[idx];
             if (!p) return;
-            openDeepDiveModal(p.badge, p.title, p.subtitle, p.deepDive, "");
+            openDeepDiveModal(p.badge, p.title, p.subtitle, p.deepDive, "", 'cap:' + p.id);
             const wq = WIKI_MAP.pillars[p.id];
             if (wq) appendWikiToModal(wq[0], wq[1]);
         }
@@ -5517,7 +5552,7 @@
         function openThinkerModal(id) {
             const t = THINKERS_DB.find(x => x.id === id);
             if (!t) return;
-            openDeepDiveModal(t.era, t.name, t.works, t.deepDive, t.fullTextUrl);
+            openDeepDiveModal(t.era, t.name, t.works, t.deepDive, t.fullTextUrl, 'th:' + t.id);
             appendWikiToModal(WIKI_MAP.thinkers[t.id], false);
         }
 
@@ -7824,8 +7859,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.5.0';
+        const APP_VERSION = '3.6.0';
         const APP_CHANGELOG = [
+            ['3.6.0', '17/12/2026', 'Perguntas que ensinam mais: nos desafios, um momento para pensar antes de ver as opções e, depois de responder, quanta certeza você tinha. Toda pergunta errada, ou acertada no chute, vira cartão no novo baralho Erros e volta no dia seguinte; o teste rápido do Território também. Os ensaios de Capital e Pensamento e as fases do Território agora abrem com uma ou duas perguntas para você arriscar um palpite, e a resposta certa aparece no fim do texto.'],
             ['3.5.0', '17/12/2026', 'Cartões de memória mais espertos: as caixas fixas deram lugar ao FSRS, o agendador usado no Anki, que marca uma data própria para cada cartão. Quatro botões (Errei, Difícil, Bom, Fácil) já mostram quando o cartão volta. Todo o progresso das caixas foi trazido, com as mesmas datas, e a cópia antiga continua guardada. A meta de lembrança (90%) muda em Ajustes, Estudo. A página Hoje mostra quantos cartões estão esperando e abre a rodada num toque. E uma linha "Pergunta :: Resposta" no grimório vira cartão, com um baralho para cada etiqueta da ficha.'],
             ['3.4.3', '17/12/2026', 'Dados confiáveis onde faltava: o índice ONI do El Niño agora vem da NOAA/CPC mesmo quando o navegador bloqueia a leitura direta (e fica guardado com a data); a temperatura do mar no Pacífico e em Gaza usa a análise diária de satélite da NOAA (OISST) quando o Open-Meteo falha, e mostra a anomalia em relação à média de 1971–2000; e, sem conexão, o tempo do Levante mostra a última leitura real com data e hora, em vez de valores de exemplo.'],
             ['3.4.2', '17/12/2026', 'Proteção dos seus dados: um cofre de notícias corrompido não trava mais o site (fica uma cópia de resgate); o backup completo agora leva a lista de filmes, as versões do grimório e as preferências de voz; o salvamento automático lembra se você desligou, guarda no máximo 300 notícias sozinho (as salvas à mão nunca são apagadas), não copia mais o grimório em cada notícia e pausa com a aba escondida; Ajustes mostra o espaço usado; a voz para em toda troca de aba, inclusive indo para o Clima; e o registro do El Niño não grava mais um valor inventado quando o dado não carregou.'],
@@ -9363,7 +9399,7 @@
         const SRS_LEITNER_S = [0, 0.25, 1, 3, 7, 16];   // estabilidade (dias) equivalente a cada caixa antiga
         const SRS_ROUND = 12;
         const SRS_STATE = ['Nova', 'Aprendendo', 'Revisão', 'Reaprendendo'];
-        const SRS_DECKS = { letras: 'Letras', palavras: 'Palavras', fichas: 'Fichas' };
+        const SRS_DECKS = { letras: 'Letras', palavras: 'Palavras', fichas: 'Fichas', erros: 'Erros' };
         const SRS_LIB_ABS = 'https://demoyl.github.io/al_mizan/vendor/ts-fsrs.umd.js';
         let SRSD = null, srsSched = null, srsSchedRet = 0;
 
@@ -9418,6 +9454,7 @@
             if (!d.cards || typeof d.cards !== 'object') d.cards = {};
             if (!Array.isArray(d.own)) d.own = [];
             if (!d.days || typeof d.days !== 'object') d.days = {};
+            if (!Array.isArray(d.err)) d.err = [];
             SRSD = d; LANG.srs = d;
             return d;
         }
@@ -9474,6 +9511,7 @@
             deck = deck || LANG.srsDeck;
             if (deck === 'letras') return AR_LETTERS.map(L => ({ id: 'L' + L.c, f: L.c, b: L.t, s: L.s.split('.')[0] + '.', say: L.n }));
             if (deck === 'fichas') { const all = srsGrimCards(); return tag ? all.filter(c => c.tags.includes(tag)) : all; }
+            if (deck === 'erros') return srsData().err.map(e => ({ id: e.id, f: e.f, b: e.b, s: e.s || 'Pergunta que você errou', txt: true, tags: [] }));
             const own = srsData().own.map(o => ({ id: 'W' + o[0], f: o[0], b: o[1], s: o[2], say: o[0] }));
             const roots = [];
             AR_ROOTS.forEach(R => R.w.forEach(w => roots.push({ id: 'W' + w[0], f: w[0], b: w[1], s: w[2] + ' · raiz ' + R.r, say: w[0] })));
@@ -9495,6 +9533,31 @@
             showToast('Cartão criado em "Palavras".');
             if (LANG.srsDeck === 'palavras') srsStart();
             srsRenderHoje();
+        }
+        // 3.6.0: pergunta errada (ou acertada no chute) vira cartão no baralho Erros e volta no dia seguinte
+        function srsTomorrow() { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(6, 0, 0, 0); return +d; }
+        function srsAddErr(f, b, src) {
+            f = String(f || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+            b = String(b || '').replace(/\s+/g, ' ').trim().slice(0, 700);
+            if (!f || !b) return null;
+            const D = srsData(), id = 'E' + srsHash(f.toLowerCase()), now = Date.now();
+            const old = D.err.find(e => e.id === id);
+            if (old) { old.b = b; old.s = src || old.s; old.n = (old.n || 1) + 1; old.at = now; }
+            else { D.err.unshift({ id, f, b, s: src || '', at: now, n: 1 }); if (D.err.length > 600) D.err.length = 600; }
+            const t = srsTomorrow(), x = D.cards[id];
+            if (!x) D.cards[id] = { due: t, s: 0, d: 0, sd: 0, r: 0, l: 0, ls: 0, st: 0, lr: null };
+            else if (x.due > t) x.due = t;
+            srsSave();
+            try { srsRenderHoje(); } catch (e) {}
+            return id;
+        }
+        function srsGoErr() {
+            switchTab('arabe');
+            setTimeout(() => {
+                langInit(); srsDeck('erros');
+                const sec = document.getElementById('lang-cartoes');
+                if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: motionOff() ? 'auto' : 'smooth', block: 'start' });
+            }, 120);
         }
         function srsAddRoot(ri, wi) { const w = AR_ROOTS[ri].w[wi]; if (w) srsAddWord(w[0], w[1], w[2]); }
         function srsReset() {
@@ -9992,6 +10055,7 @@
             const ok = v === q[1];
             r.className = 'hq-r ' + (ok ? 'is-ok' : 'is-bad');
             r.textContent = (ok ? 'Isso! ' : 'Quase. ') + q[2];
+            if (!ok && srsAddErr(`${q[0]} Verdadeiro ou falso?`, q[2], `Território no tempo, ${H_ERAS[HIST.era] ? H_ERAS[HIST.era].year : ''}`)) r.textContent += ' Virou cartão em Erros e volta amanhã.';
             document.querySelectorAll('#hist-quiz .hq-b button').forEach(b => b.disabled = true);
         }
 
@@ -10004,6 +10068,7 @@
             HSTORY.flat = [];
             H_STORY.forEach((steps, era) => steps.forEach((s, k) => HSTORY.flat.push(Object.assign({ era, k, n: steps.length }, s))));
             HSTORY.on = true; HSTORY.i = 0; HSTORY.paused = false;
+            histPqFree();
             const b = document.getElementById('hist-story-btn'); if (b) { b.textContent = 'Parar a história'; b.classList.add('is-on'); }
             const mw = document.querySelector('.hist-mapwrap'); mw.classList.add('is-story');
             const r = mw.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) mw.scrollIntoView({ behavior: histReduce() ? 'auto' : 'smooth', block: 'center' });
@@ -10531,9 +10596,181 @@
         }
         document.addEventListener('DOMContentLoaded', () => setTimeout(navSetup, 20));
 
+
+        // ================= 3.6.0: pergunta antes do texto =================
+        // Cada resposta está no próprio texto que ela vai ler. Ela escreve um palpite, lê, e a resposta aparece no fim.
+        const PQ_KEY = 'almizan_preq_v1';
+        const PRE_Q = {
+            'cap:kurz': [
+                { q: 'Para Robert Kurz, o que acontece com as pessoas que o capital já não consegue explorar como força de trabalho?', a: 'Viram "humanidade monetariamente supérflua". Em vez de serem absorvidas pela economia, passam a ser contidas em zonas de cerco, com controle securitário, biométrico e letal. O texto dá Gaza como o caso extremo.' },
+                { q: 'Por que trocar trabalho humano por máquinas e IA é um problema para o próprio capital, segundo Kurz?', a: 'Porque só o trabalho humano cria mais-valia. Ao substituí-lo em escala planetária, o capital seca a própria fonte do valor e se refugia no capital fictício: dívida pública, bolhas financeiras e complexo militar.' }
+            ],
+            'cap:meszaros': [
+                { q: 'Por que, para Mészáros, a indústria de armas é um negócio tão bom para o capital em crise?', a: 'Porque a arma se "consome" na hora em que explode, o que exige repor o estoque logo depois. É a "taxa decrescente de utilização": o Estado paga com fundo público e as fábricas lucram sem depender de mercados civis já saturados.' }
+            ],
+            'cap:harvey_roy': [
+                { q: 'O que é "acumulação por espoliação" e onde ela aparece na Cisjordânia?', a: 'É acumular pela força militar e jurídica, e não pela produção (Harvey, 2003). Na Cisjordânia: confisco de terras na Área C, pedreiras exploradas por multinacionais, monopólio da água pela Mekorot e retenção dos impostos palestinos pelo Protocolo de Paris de 1994.' }
+            ],
+            'cap:loewenstein_robinson': [
+                { q: 'O que é o "Laboratório Palestina"?', a: 'É a tese de Loewenstein e Robinson de que o controle sobre milhões de palestinos sem direitos civis virou mercadoria: tecnologia vendida como "testada em combate" para governos, fronteiras (EUA e México, União Europeia) e polícias do mundo todo.' }
+            ],
+            'cap:gas_offshore': [
+                { q: 'O que o bloqueio ao campo de gás Gaza Marine tirou dos palestinos?', a: 'A soberania energética e fiscal. O texto liga a guerra à disputa pelo gás da Bacia do Levante e pelos corredores de comércio, e cita a saída da italiana Eni do consórcio da Zona G em março de 2026.' }
+            ],
+            'cap:klein_urbicidio': [
+                { q: 'O que é urbicídio, e o que Naomi Klein chama de capitalismo de desastre?', a: 'Urbicídio é destruir de propósito a cidade como lugar de vida coletiva, memória e reprodução social. Capitalismo de desastre é quando fundos, empreiteiras e consórcios usam a destruição para projetar negócios, de zonas tampão automatizadas a empreendimentos na orla.' }
+            ],
+            'th:ibnsina': [
+                { q: 'O que o "homem voador" de Ibn Sina quer mostrar?', a: 'Que alguém suspenso no ar, de olhos vendados e sem sentir o próprio corpo, ainda saberia que existe: a consciência de si não depende dos sentidos. A ideia antecipa o cogito moderno em mais de 600 anos.' },
+                { q: 'Em quem, para Ibn Sina, a essência e a existência são a mesma coisa?', a: 'Só no Necessariamente Existente (Wajib al-Wujud). Em todos os outros seres, o que a coisa é se separa do fato de ela existir.' }
+            ],
+            'th:ibnkhaldun': [
+                { q: 'Como o lugar onde se vive muda a ʿaṣabiyya, a coesão do grupo, para Ibn Khaldun?', a: 'No campo e no deserto (badawa) a coesão é forte. Na cidade (hadara) crescem o luxo, as ciências e os ofícios, mas a coesão política se desgasta em três a quatro gerações.' },
+                { q: 'Por que é um erro ler "valor-trabalho" na Muqaddimah?', a: 'Porque Ibn Khaldun descreve riqueza concreta e tributo numa economia mercantil-tributária do século XIV. Valor-trabalho, capital e trabalho abstrato são conceitos da modernidade capitalista dos séculos XVIII e XIX.' }
+            ],
+            'th:alfarabi': [
+                { q: 'Que outras cidades Al-Farabi opõe à Cidade Virtuosa?', a: 'A cidade da conquista militar (Madina al-Taghallub) e a cidade da acumulação de riqueza (Madina al-Nadhala). Na virtuosa, os habitantes cooperam para o florescimento intelectual e humano.' }
+            ],
+            'th:said': [
+                { q: 'Para Edward Said, com que armas se trava a luta pela geografia?', a: 'Não só com soldados e canhões, mas com ideias, formas, imagens e imaginários. Por isso ele trata o imperialismo como um ato de violência geográfica.' }
+            ],
+            'th:darwish': [
+                { q: 'No poema de Darwish, o que "merece a vida" sobre esta terra?', a: 'Coisas pequenas e concretas: a hesitação de abril, o cheiro do pão na alvorada, o começo do amor, a erva sobre a pedra, e até o medo que os invasores têm das lembranças.' }
+            ],
+            'th:kanafani': [
+                { q: 'Em "Homens ao sol", onde os três refugiados se escondem para cruzar a fronteira?', a: 'Dentro de um caminhão-pipa vazio, sob o sol de agosto, tentando passar do Iraque para o Kuwait. O caminhão fica preso na burocracia da fronteira, e a história termina com o grito de Abul Khaizuran: "Por que vocês não bateram nas paredes do tanque?!"' }
+            ],
+            'th:tuqan': [
+                { q: 'Em "Eu vi Ramallah", de Mourid Barghouti, o que a Ponte sobre o rio Jordão vira?', a: 'Deixa de ser uma estrutura de madeira e ferro e vira um purgatório onde um carimbo militar decide a identidade de milhões de pessoas.' }
+            ],
+            'th:habibi_shibli': [
+                { q: 'Quais são as duas partes de "Um detalhe menor", de Adania Shibli?', a: 'A primeira segue uma unidade militar no deserto do Naqab em agosto de 1949, demarcando a fronteira e apagando a presença beduína. A segunda segue uma pesquisadora em Ramallah que pega emprestada uma identidade para cruzar zonas proibidas atrás dos arquivos daquele crime.' }
+            ],
+            'era:1945': [
+                { q: 'Em 1945, que parte da população da Palestina era árabe palestina?', a: 'Cerca de dois terços. A terra de propriedade judaica era por volta de 6% do total, concentrada na planície costeira, no vale de Jezreel e na Galileia oriental.' }
+            ],
+            'era:1947': [
+                { q: 'Quanto do território o Plano de Partilha da ONU dava a cada Estado?', a: '56,5% ao Estado judeu e 42,9% ao Estado árabe, com Jerusalém e Belém sob regime internacional, quando os judeus eram menos de um terço da população. O plano nunca foi aplicado.' }
+            ],
+            'era:1949': [
+                { q: 'Quantos palestinos foram expulsos ou fugiram na guerra de 1948?', a: 'Cerca de 750 mil, e centenas de aldeias foram despovoadas. A Cisjordânia ficou com a Jordânia e Gaza com o Egito.' }
+            ],
+            'era:1967': [
+                { q: 'O que Israel ocupa na guerra de junho de 1967?', a: 'A Cisjordânia, Jerusalém Oriental e Gaza, além do Golã e do Sinai, que foi devolvido ao Egito em 1982. Aldeias como Imwas e Yalu são destruídas e começam os assentamentos.' }
+            ],
+            'era:1995': [
+                { q: 'Como Oslo II dividiu a Cisjordânia?', a: 'Área A, 18%, sob controle palestino; Área B, 22%, controle compartilhado; e Área C, 60%, cercando as outras duas.' }
+            ],
+            'era:2007': [
+                { q: 'O que muda em Gaza entre 2005 e 2007?', a: 'Israel retira os colonos de Gaza em 2005 e, a partir de 2007, impõe um bloqueio por terra, mar e ar.' }
+            ],
+            'era:2025': [
+                { q: 'O que é a Linha Amarela em Gaza?', a: 'A linha do cessar-fogo de outubro de 2025 que dividiu Gaza, com 53% do território sob controle militar israelense. Depois disso, ela foi empurrada para oeste.' }
+            ]
+        };
+        const PQ_TITLE = {};
+        let PQD = null;
+        function pqData() {
+            if (PQD) return PQD;
+            const raw = SafeStorage.get(PQ_KEY);
+            let d = {};
+            if (raw) { try { d = JSON.parse(raw); } catch (e) { SafeStorage.set(PQ_KEY + '_resgate', raw); d = {}; } }
+            if (!d || typeof d !== 'object' || Array.isArray(d)) d = {};
+            PQD = d; return d;
+        }
+        function pqSave() { SafeStorage.set(PQ_KEY, JSON.stringify(pqData())); }
+        function pqGateHtml(key) {
+            return `<div class="pq-gate" data-pq="${esc(key)}"><div class="pq-h">Antes de ler</div>
+                <p class="pq-sub">Tente responder com o que você já sabe, mesmo que seja um chute. A resposta certa aparece no fim do texto.</p>
+                ${PRE_Q[key].map((x, k) => `<label class="pq-q"><b>${esc(x.q)}</b><textarea data-k="${k}" rows="2" maxlength="1000" placeholder="Seu palpite, pode ser curto"></textarea></label>`).join('')}
+                <div class="pq-act"><button class="nv-btn is-main" onclick="pqOpen(this)">Ler o texto</button><button class="nv-btn" onclick="pqOpen(this, true)">Pular a pergunta</button></div></div>`;
+        }
+        function pqEndHtml(key) {
+            const r = pqData()[key] || { t: [], g: [] }, t = r.t || [], g = r.g || [];
+            return `<div class="pq-h">De volta à pergunta do começo</div>` + PRE_Q[key].map((x, k) => `<div class="pq-item"><b>${esc(x.q)}</b>
+                    <p class="pq-mine">${t[k] ? 'Você escreveu: ' + esc(t[k]) : 'Você não escreveu um palpite.'}</p>
+                    <p class="pq-ans"><span>Resposta:</span> ${esc(x.a)}</p>
+                    <div class="pq-grade">${g[k] === 1 ? '<span class="pq-ok">Você marcou que acertou.</span>' : g[k] === 0 ? '<span class="pq-bad">Virou cartão em Erros e volta amanhã.</span> <button class="qz-link" onclick="srsGoErr()">Ver meus erros</button>'
+                        : `<span>Como foi?</span><button onclick="pqGrade(this, ${k}, 1)">Acertei</button><button onclick="pqGrade(this, ${k}, 0)">Errei ou não sabia</button>`}</div></div>`).join('')
+                + `<div><button class="qz-link" onclick="pqRedo(this)">Responder de novo antes de reler</button></div>`;
+        }
+        // host: o elemento que tem o texto; ele precisa ter um filho .pq-end, onde a resposta aparece no fim
+        function pqMount(host, key, title, noGate) {
+            if (!host) return;
+            host.querySelectorAll(':scope > .pq-gate').forEach(n => n.remove());
+            const end = host.querySelector('.pq-end');
+            if (!key || !PRE_Q[key]) { host.classList.remove('pq-locked'); if (end) end.innerHTML = ''; return; }
+            if (title) PQ_TITLE[key] = title;
+            if (end) end.dataset.pq = key;
+            if (pqData()[key]) { host.classList.remove('pq-locked'); if (end) end.innerHTML = pqEndHtml(key); return; }
+            if (end) end.innerHTML = '';
+            if (noGate) { host.classList.remove('pq-locked'); return; }
+            host.classList.add('pq-locked');
+            const keep = host.querySelectorAll(':scope > .pq-keep');
+            if (keep.length) keep[keep.length - 1].insertAdjacentHTML('afterend', pqGateHtml(key));
+            else host.insertAdjacentHTML('afterbegin', pqGateHtml(key));
+        }
+        function pqOpen(btn, skip) {
+            const gate = btn && btn.closest('.pq-gate'); if (!gate) return;
+            const key = gate.dataset.pq, host = gate.parentElement; if (!PRE_Q[key]) return;
+            const t = [];
+            gate.querySelectorAll('textarea').forEach(a => { t[+a.dataset.k] = skip ? '' : String(a.value || '').trim().slice(0, 1000); });
+            pqData()[key] = { t, g: [], at: Date.now() };
+            pqSave();
+            pqMount(host, key);
+            if (host.id === 'modal-body') host.scrollTop = 0;
+            const sc = host.closest('.overflow-y-auto'); if (sc) sc.scrollTop = 0;
+        }
+        function pqGrade(btn, k, v) {
+            const end = btn && btn.closest('.pq-end'); if (!end) return;
+            const key = end.dataset.pq, x = PRE_Q[key] && PRE_Q[key][k]; if (!x) return;
+            const D = pqData(), r = D[key] || (D[key] = { t: [], g: [], at: Date.now() });
+            if (!Array.isArray(r.g)) r.g = [];
+            r.g[k] = v; pqSave();
+            if (v === 0) srsAddErr(x.q, x.a, 'Pergunta antes do texto: ' + (PQ_TITLE[key] || key));
+            end.innerHTML = pqEndHtml(key);
+        }
+        function pqRedo(btn) {
+            const end = btn && btn.closest('.pq-end'); if (!end) return;
+            const key = end.dataset.pq, host = end.parentElement && end.closest('#modal-body, #hist-panel');
+            delete pqData()[key]; pqSave();
+            pqMount(host || end.parentElement, key);
+            const sc = (host || end).closest('.overflow-y-auto'); if (sc) sc.scrollTop = 0;
+            if (host && host.id === 'modal-body') host.scrollTop = 0;
+        }
+
         // ================= 3.2.0: jogo de perguntas reutilizável =================
         const QZ = {};
         function qzRegister(id, cfg) { QZ[id] = Object.assign({ i: 0, ok: 0, qs: [], lock: false }, cfg); }
+        const QZ_THINK_KEY = 'almizan_qz_think';
+        function qzThinkOn() { return SafeStorage.get(QZ_THINK_KEY) !== '0'; }
+        function qzThink(on, id) {
+            SafeStorage.set(QZ_THINK_KEY, on ? '1' : '0');
+            if (!on && id) qzReveal(id);
+            showToast(on ? 'Antes das opções, aparece um momento para pensar na resposta.' : 'As opções aparecem direto. Dá para voltar no fim da rodada.');
+            const c = QZ[id]; if (c && !c.qs[c.i]) qzShow(id);
+        }
+        function qzReveal(id) {
+            const box = document.getElementById(id); if (!box) return;
+            const t = box.querySelector('.qz-think'); if (t) t.remove();
+            const o = box.querySelector('.qz-options'); if (!o) return;
+            o.hidden = false;
+            const b = o.querySelector('button'); if (b) b.focus({ preventScroll: true });
+        }
+        function qzCardNote(id) {
+            return `<p class="qz-card">Virou cartão em Erros e volta amanhã. <button class="qz-link" onclick="srsGoErr()">Ver meus erros</button></p>`;
+        }
+        function qzConf(id, v) {
+            const c = QZ[id], box = document.getElementById(id); if (!c || !box) return;
+            const q = c.qs[c.i]; if (!q || !c.lock || q.conf !== undefined) return;
+            q.conf = v;
+            box.querySelectorAll('.qz-conf button').forEach((b, j) => { b.disabled = true; b.classList.toggle('is-on', 2 - j === v); });
+            if (q.right && v === 0 && q.card && !q.carded) {
+                q.carded = !!srsAddErr(q.card.f, q.card.b, q.card.s);
+                const conf = box.querySelector('.qz-conf');
+                if (q.carded && conf) conf.insertAdjacentHTML('afterend', `<p class="qz-card">Acertou no chute: virou cartão também, para fixar. Volta amanhã.</p>`);
+            }
+        }
         function qzStart(id) {
             const c = QZ[id]; if (!c) return;
             c.qs = c.make(); c.i = 0; c.ok = 0; c.lock = false;
@@ -10544,18 +10781,23 @@
             const q = c.qs[c.i];
             if (!q) {
                 const n = c.qs.length, st = c.ok >= n * .85 ? 3 : c.ok >= n * .6 ? 2 : c.ok >= n * .35 ? 1 : 0;
+                const nCard = c.qs.filter(x => x.carded).length, nSure = c.qs.filter(x => !x.right && x.conf === 2).length;
+                const sum = (nCard ? `<p class="qz-sum">${nCard === 1 ? '1 pergunta virou cartão' : nCard + ' perguntas viraram cartões'} em Erros e ${nCard === 1 ? 'volta' : 'voltam'} amanhã.${nSure ? ` Em ${nSure === 1 ? '1 delas' : nSure} você tinha certeza e errou: vale reler a explicação quando ${nSure === 1 ? 'ela voltar' : 'elas voltarem'}.` : ''}</p><button class="nv-btn" onclick="srsGoErr()">Ver meus erros</button>` : '')
+                    + `<button class="qz-link" onclick="qzThink(${qzThinkOn() ? 'false' : 'true'}, '${id}')">${qzThinkOn() ? 'Pensar antes das opções está ligado. Desligar' : 'Pensar antes das opções está desligado. Ligar'}</button>`;
                 box.innerHTML = `<div class="qz-end"><div class="qz-stars">${'★'.repeat(st)}<span>${'★'.repeat(3 - st)}</span></div>
                     <b>${c.ok} de ${n} certas</b><p>${esc(['Vale jogar de novo: cada rodada sorteia outras perguntas.', 'Bom começo! Mais uma rodada fixa o que faltou.', 'Muito bem, quase tudo certo.', 'Perfeito. Pode passar para a próxima matéria.'][st])}</p>
-                    <button class="nv-btn is-main" onclick="qzStart('${id}')">Jogar de novo</button></div>`;
+                    <button class="nv-btn is-main" onclick="qzStart('${id}')">Jogar de novo</button>${sum}</div>`;
                 return;
             }
             c.lock = false;
+            const think = qzThinkOn();
             box.innerHTML = `<div class="qz-head"><span>Pergunta ${c.i + 1} de ${c.qs.length}</span>
                     <div class="qz-dots">${c.qs.map((x, k) => `<i class="${k < c.i ? (x.right ? 'is-ok' : 'is-bad') : k === c.i ? 'is-now' : ''}"></i>`).join('')}</div>
                     <span>${c.ok} certa${c.ok === 1 ? '' : 's'}</span></div>
                 <p class="qz-ask">${esc(c.ask)}</p>
                 <div class="qz-prompt">${q.prompt}</div>
-                <div class="qz-options">${q.opts.map((o, k) => `<button onclick="qzAns('${id}', ${k})"><span>${String.fromCharCode(65 + k)}</span>${esc(o)}</button>`).join('')}</div>
+                ${think ? `<div class="qz-think"><p>Pense na resposta antes de ver as opções. Tentar lembrar sozinha fixa mais do que reconhecer na lista.</p><div><button class="nv-btn is-main" onclick="qzReveal('${id}')">Já pensei, mostrar as opções</button><button class="qz-link" onclick="qzThink(false, '${id}')">Não pensar antes</button></div></div>` : ''}
+                <div class="qz-options"${think ? ' hidden' : ''}>${q.opts.map((o, k) => `<button onclick="qzAns('${id}', ${k})"><span>${String.fromCharCode(65 + k)}</span>${esc(o)}</button>`).join('')}</div>
                 <div class="qz-fb" aria-live="polite"></div>`;
             box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in');
         }
@@ -10564,11 +10806,14 @@
             c.lock = true;
             const q = c.qs[c.i], right = k === q.a;
             q.right = right; if (right) c.ok++;
+            if (!right && q.card && !q.carded) q.carded = !!srsAddErr(q.card.f, q.card.b, q.card.s);
             const bs = box.querySelectorAll('.qz-options button');
             bs.forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('is-ok'); else if (j === k) b.classList.add('is-bad'); });
             const fb = box.querySelector('.qz-fb');
             fb.className = 'qz-fb ' + (right ? 'is-ok' : 'is-bad');
-            fb.innerHTML = `<p><b>${right ? 'Certo!' : 'Não é essa.'}</b> ${q.explain}</p><button class="nv-btn is-main" onclick="qzNext('${id}')">${c.i + 1 < c.qs.length ? 'Próxima pergunta' : 'Ver resultado'}</button>`;
+            fb.innerHTML = `<p><b>${right ? 'Certo!' : 'Não é essa.'}</b> ${q.explain}</p>${q.carded ? qzCardNote(id) : ''}
+                <div class="qz-conf"><span>Quanta certeza você tinha?</span><button onclick="qzConf('${id}', 2)">Certeza</button><button onclick="qzConf('${id}', 1)">Acho</button><button onclick="qzConf('${id}', 0)">Chutei</button></div>
+                <button class="nv-btn is-main" onclick="qzNext('${id}')">${c.i + 1 < c.qs.length ? 'Próxima pergunta' : 'Ver resultado'}</button>`;
             const nb = fb.querySelector('button'); if (nb) nb.focus({ preventScroll: true });
         }
         function qzNext(id) { const c = QZ[id]; if (!c) return; c.i++; qzShow(id); }
@@ -10578,7 +10823,7 @@
                 const right = get.answer(it);
                 const wrong = qzShuffle(items.filter(x => get.answer(x) !== right)).slice(0, nOpts - 1).map(get.answer);
                 const opts = qzShuffle([right, ...wrong]);
-                return { prompt: get.prompt(it), opts, a: opts.indexOf(right), explain: get.explain(it) };
+                return { prompt: get.prompt(it), opts, a: opts.indexOf(right), explain: get.explain(it), card: get.card ? get.card(it) : null };
             });
         }
 
@@ -10592,7 +10837,8 @@
                 make: () => qzBuild(AR_TOPO_PARTS, 8, 4, {
                     answer: p => p[2],
                     prompt: p => `<span lang="ar" class="qz-big">${p[0]}</span><small>${esc(p[1])}</small>`,
-                    explain: p => `<b lang="ar">${p[0]}</b> (${esc(p[1])}) quer dizer <b>${esc(p[2])}</b>.${AR_TOPO_EX[p[0]] ? ' Exemplo: ' + esc(AR_TOPO_EX[p[0]]) + '.' : ''}`
+                    explain: p => `<b lang="ar">${p[0]}</b> (${esc(p[1])}) quer dizer <b>${esc(p[2])}</b>.${AR_TOPO_EX[p[0]] ? ' Exemplo: ' + esc(AR_TOPO_EX[p[0]]) + '.' : ''}`,
+                    card: p => ({ f: `Num nome de lugar, o que quer dizer ${p[0]} (${p[1]})?`, b: `${p[2]}.${AR_TOPO_EX[p[0]] ? ' Exemplo: ' + AR_TOPO_EX[p[0]] + '.' : ''}`, s: 'Desafio dos nomes de lugar' })
                 })
             });
             qzStart('lang-quiz');
@@ -10671,7 +10917,8 @@
                     const p = TH_PEOPLE.find(x => x.id === id);
                     const wrong = qzShuffle(TH_PEOPLE.filter(x => x !== p)).slice(0, 3).map(x => x.n);
                     const opts = qzShuffle([p.n, ...wrong]);
-                    return { prompt: `<p class="qz-idea">${esc(t)}</p>`, opts, a: opts.indexOf(p.n), explain: `É <b>${esc(p.n)}</b> (${p.b}–${p.d || 'hoje'}), nascido em ${esc(p.born)}. Tema: ${esc(p.k.toLowerCase())}.` };
+                    return { prompt: `<p class="qz-idea">${esc(t)}</p>`, opts, a: opts.indexOf(p.n), explain: `É <b>${esc(p.n)}</b> (${p.b}–${p.d || 'hoje'}), nascido em ${esc(p.born)}. Tema: ${esc(p.k.toLowerCase())}.`,
+                        card: { f: `Quem pensou ou escreveu isto? ${t}`, b: `${p.n} (${p.b}–${p.d || 'hoje'}). Tema: ${p.k.toLowerCase()}.`, s: 'Desafio: quem pensou isso?' } };
                 })
             });
             qzStart('th-game');
@@ -11160,6 +11407,12 @@
             if (!c) {
                 const r = LANG.srsRound || { total: 0, ok: 0 };
                 const D = srsData(), cards = srsDeckCards(LANG.srsDeck, LANG.srsTag), now = Date.now();
+                if (LANG.srsDeck === 'erros' && !cards.length) {
+                    el.innerHTML = `<div class="srs-done srs-empty"><b>Nenhum erro guardado ainda</b>
+                        <p>Quando você erra uma pergunta nos desafios (nomes de lugar, quem pensou isso, teste rápido do Território) ou marca que errou a pergunta antes de um texto, ela vira cartão aqui e volta no dia seguinte.</p>
+                        <p>Acertar no chute também guarda o cartão, para fixar de verdade.</p></div>`;
+                    return;
+                }
                 if (LANG.srsDeck === 'fichas' && !cards.length) {
                     el.innerHTML = `<div class="srs-done srs-empty"><b>Nenhum cartão de ficha ainda</b>
                         <p>No grimório, escreva uma linha com a pergunta, dois-pontos duplos e a resposta:</p>
@@ -11416,7 +11669,9 @@
             srsSay: 'almizan_srs_say',                   // voz nos cartões
             narr: 'almizan_narr',                        // narração
             autoFreeze: 'almizan_autofreeze',            // salvamento automático ligado/desligado
-            vaultRescue: 'almizan_tm_vault_rescue'       // cópia de resgate de um cofre corrompido
+            vaultRescue: 'almizan_tm_vault_rescue',      // cópia de resgate de um cofre corrompido
+            preQ: 'almizan_preq_v1',                     // palpites e respostas das perguntas antes do texto
+            qzThink: 'almizan_qz_think'                  // pensar antes das opções ligado/desligado
         };
 
         function exportFullBackup() {
@@ -11492,6 +11747,15 @@
                 }
             }
             if (extras.srsSay === '0' || extras.srsSay === '1') SafeStorage.set(K.srsSay, extras.srsSay);
+            if (extras.qzThink === '0' || extras.qzThink === '1') SafeStorage.set(K.qzThink, extras.qzThink);
+            if (str(extras.preQ)) {
+                const cur = parse(SafeStorage.get(K.preQ) || '{}', {});
+                const inc = parse(extras.preQ, null);
+                if (inc && typeof inc === 'object' && !Array.isArray(inc)) {
+                    SafeStorage.set(K.preQ, JSON.stringify({ ...(cur && typeof cur === 'object' && !Array.isArray(cur) ? cur : {}), ...inc }));
+                    if (typeof PQD !== 'undefined') PQD = null;
+                }
+            }
             if (extras.narr === '0' || extras.narr === '1') {
                 SafeStorage.set(K.narr, extras.narr);
                 if (typeof NARR !== 'undefined') NARR.on = extras.narr !== '0';
@@ -12693,6 +12957,7 @@
             if (sv) { sv.dataset.v = sv.dataset.v || '0'; animateCount(sv, e.stat.v, e.stat.dec, e.stat.suf, e.stat.pre); }
             document.getElementById('hist-legend').innerHTML = e.legend.map(([k, lbl]) => `<li><span class="hist-sw ${H_SW[k]}"></span>${esc(lbl)}</li>`).join('');
             document.getElementById('hist-src').textContent = e.src;
+            try { pqMount(document.getElementById('hist-panel'), 'era:' + e.year, `Território, ${e.year}: ${e.title}`, !!(HIST.play || HSTORY.on)); } catch (err) {}
             document.querySelectorAll('.hist-stop').forEach((b, k) => { b.classList.toggle('is-active', k === i); b.classList.toggle('is-past', k < i); b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
             const prog = document.getElementById('hist-progress');
             if (prog) prog.style.width = `calc((100% - 80px) * ${i / (H_ERAS.length - 1)})`;
@@ -12715,7 +12980,10 @@
                 if (HIST.era >= H_ERAS.length - 1) { histTogglePlay(); return; }
                 histShowEra(HIST.era + 1);
             }, 4800);
+            histPqFree();
         }
+        // reprodução e história contada não param na pergunta da fase
+        function histPqFree() { try { const e = H_ERAS[HIST.era]; if (e) pqMount(document.getElementById('hist-panel'), 'era:' + e.year, '', true); } catch (err) {} }
 
         function histToggleVillages() {
             HIST.vilOn = !HIST.vilOn;
@@ -12779,7 +13047,7 @@
             toggleMapLayer,
             narrToggle, cineRender, srsSayToggle,
             agInit, agScalePick, agCalc, agCalcInd, agNews, agNewsSave, agPreset, agSearch, agCite, agToGrim,
-            qzStart, qzAns, qzNext, thPick, thWeb, thToAtlas, thToGrim, nvImgFail,
+            qzStart, qzAns, qzNext, qzReveal, qzThink, qzConf, srsGoErr, pqOpen, pqGrade, pqRedo, thPick, thWeb, thToAtlas, thToGrim, nvImgFail,
             histStoryToggle, histStoryStop, histStoryGo, histStoryPause, histCompareToggle, histCmpSetB, histQuizAns,
             nvPane, nvFilter, nvRender, nvToggleManual, nvArchive, nvDelete, nvUndo,
             prefSection, prefTheme, prefSet, prefReset, prefRenderPanel, netBannerClose,
