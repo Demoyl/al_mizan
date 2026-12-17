@@ -2030,7 +2030,7 @@
         #srs-card:not(.is-flip) .srs-front { animation: srsBreath 3.2s ease-in-out infinite; }
         @keyframes srsBreath { 0%, 100% { box-shadow: 0 0 0 0 rgba(224,165,38,0); } 50% { box-shadow: 0 0 0 6px rgba(224,165,38,.12); } }
         body.reduce-motion #srs-card .srs-front { animation: none; }
-        .srs-rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-6px); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
+        .srs-rate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-6px); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
         .srs-rate.is-open { max-height: 140px; opacity: 1; transform: none; }
         .srs-rate.is-open + .srs-wait { display: none; }
         .srs-wait { margin-top: 12px; text-align: center; color: var(--text-muted); font-size: .8rem; }
@@ -2038,9 +2038,36 @@
         .srs-btn:hover { transform: translateY(-2px); }
         .srs-btn b { font-size: .95rem; }
         .srs-btn small { font-size: .7rem; color: var(--text-muted); line-height: 1.3; }
-        .srs-btn.r0 { border-color: rgba(227,112,127,.6); } .srs-btn.r0 b { color: #e3707f; }
-        .srs-btn.r1 b { color: var(--gold-alchemy); }
-        .srs-btn.r2 { border-color: rgba(77,189,176,.7); } .srs-btn.r2 b { color: #4dbdb0; }
+        .srs-btn.r1 { border-color: rgba(227,112,127,.6); } .srs-btn.r1 b { color: #e3707f; }
+        .srs-btn.r2 b { color: var(--gold-alchemy); }
+        .srs-btn.r3 { border-color: rgba(77,189,176,.7); } .srs-btn.r3 b { color: #4dbdb0; }
+        .srs-btn.r4 { border-color: rgba(122,167,232,.7); } .srs-btn.r4 b { color: #7aa7e8; }
+        @media (max-width: 560px) { .srs-rate { grid-template-columns: repeat(2, minmax(0, 1fr)); } .srs-rate.is-open { max-height: 220px; } }
+        .srs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+        .srs-tag { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-main); font-size: .82rem; }
+        .srs-tag small { color: var(--text-muted); margin-left: 2px; }
+        .srs-tag.is-on { border-color: var(--gold-alchemy); background: rgba(224,165,38,.12); }
+        .srs-face.srs-txt { overflow-y: auto; }
+        .srs-txt .srs-q { font-size: 1.3rem; line-height: 1.4; color: var(--text-main); max-width: 34ch; }
+        .srs-txt .srs-q2 { font-size: .9rem; color: var(--text-muted); max-width: 40ch; }
+        .srs-back.srs-txt b { font-size: 1.15rem; line-height: 1.45; max-width: 40ch; }
+        .srs-empty { align-content: center; }
+        .srs-empty code { display: block; margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: rgba(224,165,38,.08); color: var(--text-main); font-size: .82rem; white-space: normal; }
+        .srs-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .srs-sum div { display: grid; gap: 2px; padding: 12px 8px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-panel); text-align: center; }
+        .srs-sum b { font-size: 1.6rem; color: var(--text-main); line-height: 1.1; }
+        .srs-sum span { font-size: .72rem; color: var(--text-muted); line-height: 1.3; }
+        .srs-sum .is-due { border-color: var(--gold-alchemy); } .srs-sum .is-due b { color: var(--gold-alchemy); }
+        .srs-fc-h { margin: 16px 0 6px; font-size: .78rem; color: var(--text-muted); }
+        .srs-fc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; height: 120px; align-items: end; }
+        .srs-fc div { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; height: 100%; gap: 2px; }
+        .srs-fc i { align-self: end; display: block; width: 70%; min-height: 2px; border-radius: 6px 6px 2px 2px; background: var(--gold-alchemy); opacity: .85; }
+        .srs-fc b { font-size: .78rem; color: var(--text-main); }
+        .srs-fc small { font-size: .68rem; color: var(--text-muted); }
+        @media (max-width: 560px) { .srs-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .hoje-srs-n { color: var(--text-main); font-size: 1rem; }
+        .hoje-srs-n b { font-size: 1.9rem; color: var(--gold-alchemy); margin-right: 4px; }
+        .hoje-srs-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
         .srs-flash { min-height: 1.4em; margin-top: 8px; text-align: center; font-size: .85rem; color: var(--text-main); opacity: 0; }
         .srs-flash.is-in { animation: srsFlash 2.6s ease both; }
         @keyframes srsFlash { 0% { opacity: 0; transform: translateY(4px); } 12%, 80% { opacity: 1; transform: none; } 100% { opacity: .55; } }
@@ -2292,6 +2319,10 @@
                     <ol class="hoje-news" id="hoje-news"><li class="hoje-muted">Buscando nas fontes…</li></ol>
                 </div>
                 <div class="lg:col-span-5 space-y-10">
+                    <div>
+                        <h2 class="hoje-h2">Revisar agora</h2>
+                        <div id="hoje-srs" class="hoje-srs"><p class="hoje-muted">Contando os cartões…</p></div>
+                    </div>
                     <div>
                         <h2 class="hoje-h2">Verbete do dia <button onclick="loadVerbeteDoDia(1)">Outro verbete</button></h2>
                         <div id="hoje-verbete" class="hoje-muted">Abrindo a Wikipédia…</div>
@@ -3037,21 +3068,23 @@
             </section>
 
             <section id="lang-cartoes" class="lang-sec" data-wm="ذاكرة">
-                <div class="lang-h"><div><h2>Cartões de memória <span lang="ar">بطاقات</span></h2><p>Um jeito de decorar que gasta pouco tempo: você revê mais o que erra e menos o que já sabe. Cada rodada tem até 12 cartões. O progresso fica salvo neste aparelho e entra no backup dos Ajustes.</p></div>
-                    <div class="lang-seg"><button data-srs-deck="letras" class="is-on" onclick="srsDeck('letras')">Letras</button><button data-srs-deck="palavras" onclick="srsDeck('palavras')">Palavras</button></div></div>
+                <div class="lang-h"><div><h2>Cartões de memória <span lang="ar">بطاقات</span></h2><p>Um jeito de decorar que gasta pouco tempo: cada cartão volta no dia certo para você não esquecer, mais cedo o que é difícil e mais tarde o que já sabe. Cada rodada tem até 12 cartões. O progresso fica salvo neste aparelho e entra no backup dos Ajustes.</p></div>
+                    <div class="lang-seg"><button data-srs-deck="letras" class="is-on" onclick="srsDeck('letras')">Letras</button><button data-srs-deck="palavras" onclick="srsDeck('palavras')">Palavras</button><button data-srs-deck="fichas" onclick="srsDeck('fichas')" title="Cartões feitos no grimório com Pergunta :: Resposta">Fichas</button></div></div>
+                <div id="srs-tags" class="srs-tags" hidden></div>
                 <ol class="srs-how">
-                    <li><b>Olhe e tente lembrar</b><span>o nome e o som da letra, ou o sentido da palavra.</span></li>
+                    <li><b>Olhe e tente lembrar</b><span>o nome e o som da letra, o sentido da palavra ou a resposta da ficha.</span></li>
                     <li><b>Vire o cartão</b><span>tocando nele. A resposta aparece e a pronúncia toca.</span></li>
-                    <li><b>Diga como foi</b><span>Errou: o cartão volta logo. Acertou: sobe uma caixa e demora mais a voltar.</span></li>
+                    <li><b>Diga como foi</b><span>Cada botão já mostra quando o cartão volta. Errou: volta logo. Foi fácil: demora bem mais.</span></li>
                 </ol>
                 <div class="srs-wrap">
                     <div>
                         <div id="srs-prog" class="srs-prog"></div>
-                        <div id="srs-card" onclick="srsFlip()" role="button" tabindex="0" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();srsFlip()}" aria-label="Cartão: toque para virar"></div>
+                        <div id="srs-card" onclick="srsFlip()" role="button" tabindex="0" onkeydown="srsKey(event)" aria-label="Cartão: toque para virar. Depois de virar, as teclas 1 a 4 respondem."></div>
                         <div id="srs-rate" class="srs-rate">
-                            <button class="srs-btn r0" onclick="srsRate(0)"><b>Errei</b><small id="srs-r0"></small></button>
-                            <button class="srs-btn r1" onclick="srsRate(1)"><b>Quase</b><small id="srs-r1"></small></button>
-                            <button class="srs-btn r2" onclick="srsRate(2)"><b>Acertei</b><small id="srs-r2"></small></button>
+                            <button class="srs-btn r1" onclick="srsRate(1)"><b>Errei</b><small id="srs-r1"></small></button>
+                            <button class="srs-btn r2" onclick="srsRate(2)"><b>Difícil</b><small id="srs-r2"></small></button>
+                            <button class="srs-btn r3" onclick="srsRate(3)"><b>Bom</b><small id="srs-r3"></small></button>
+                            <button class="srs-btn r4" onclick="srsRate(4)"><b>Fácil</b><small id="srs-r4"></small></button>
                         </div>
                         <p class="srs-wait">Os botões de resposta aparecem depois que você vira o cartão.</p>
                         <p id="srs-flash" class="srs-flash" aria-live="polite"></p>
@@ -3548,6 +3581,7 @@
                     <div class="pref-row"><div><b>Voz</b><small>Vale só para o texto digitado na oficina: as letras e palavras do site usam gravações próprias.</small></div><select id="pref-arvoice" onchange="prefSet('arVoice', this.value)"><option value="auto">Do aparelho, se houver</option><option value="online">Sempre a voz online</option></select></div>
                     <div class="pref-row"><div><b>Velocidade da fala</b></div><div><input type="range" id="pref-arrate" min="0.5" max="1.2" step="0.05" oninput="prefSet('arRate', +this.value)"><output id="pref-arrate-l"></output></div></div>
                     <div class="pref-row"><div><b>Mostrar transliteração</b><small>Desligue para treinar a leitura só pelas letras.</small></div><label class="pref-sw"><input type="checkbox" id="pref-translit" onchange="prefSet('translit', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Meta de lembrança dos cartões</b><small>Quanto dos cartões você quer lembrar na hora da revisão. Mais alto faz os cartões voltarem mais cedo, com mais revisões por dia; 90% é o equilíbrio recomendado.</small></div><div><input type="range" id="pref-srsret" min="0.8" max="0.97" step="0.01" oninput="prefSet('srsRetention', +this.value)"><output id="pref-srsret-l"></output></div></div>
                     <h4>Mapas</h4>
                     <div class="pref-row"><div><b>Fundo do Território no tempo</b></div><select id="pref-histbase" onchange="prefSet('histBase', this.value)"><option value="sat">Satélite</option><option value="osm">Mapa de ruas</option></select></div>
                     <div class="pref-row"><div><b>Rótulos em português no Atlas</b><small>Etiquetas traduzidas sobre Gaza e a Cisjordânia.</small></div><label class="pref-sw"><input type="checkbox" id="pref-labels" onchange="toggleMapLayer('rotulosPt', this.checked)"><span></span></label></div>
@@ -7790,8 +7824,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.4.3';
+        const APP_VERSION = '3.5.0';
         const APP_CHANGELOG = [
+            ['3.5.0', '17/12/2026', 'Cartões de memória mais espertos: as caixas fixas deram lugar ao FSRS, o agendador usado no Anki, que marca uma data própria para cada cartão. Quatro botões (Errei, Difícil, Bom, Fácil) já mostram quando o cartão volta. Todo o progresso das caixas foi trazido, com as mesmas datas, e a cópia antiga continua guardada. A meta de lembrança (90%) muda em Ajustes, Estudo. A página Hoje mostra quantos cartões estão esperando e abre a rodada num toque. E uma linha "Pergunta :: Resposta" no grimório vira cartão, com um baralho para cada etiqueta da ficha.'],
             ['3.4.3', '17/12/2026', 'Dados confiáveis onde faltava: o índice ONI do El Niño agora vem da NOAA/CPC mesmo quando o navegador bloqueia a leitura direta (e fica guardado com a data); a temperatura do mar no Pacífico e em Gaza usa a análise diária de satélite da NOAA (OISST) quando o Open-Meteo falha, e mostra a anomalia em relação à média de 1971–2000; e, sem conexão, o tempo do Levante mostra a última leitura real com data e hora, em vez de valores de exemplo.'],
             ['3.4.2', '17/12/2026', 'Proteção dos seus dados: um cofre de notícias corrompido não trava mais o site (fica uma cópia de resgate); o backup completo agora leva a lista de filmes, as versões do grimório e as preferências de voz; o salvamento automático lembra se você desligou, guarda no máximo 300 notícias sozinho (as salvas à mão nunca são apagadas), não copia mais o grimório em cada notícia e pausa com a aba escondida; Ajustes mostra o espaço usado; a voz para em toda troca de aba, inclusive indo para o Clima; e o registro do El Niño não grava mais um valor inventado quando o dado não carregou.'],
             ['3.4.1', '10/12/2026', 'Revisão geral: a narração para ao trocar de aba, o mapa rola até a vista quando a história começa no celular, e correções achadas no teste de todos os botões.'],
@@ -9318,33 +9353,186 @@
             o.innerHTML = s ? `<span lang="ar" dir="ltr">${arDigits(s)}</span><small>Os algarismos árabes orientais se escrevem da esquerda para a direita, como os nossos, mesmo no meio do texto em árabe.</small>` : '';
         }
 
-        // ---------- cartões de memória (caixas de Leitner) ----------
+        // ---------- cartões de memória: agendador FSRS (3.5.0) ----------
+        // Até a 3.4 os cartões usavam caixas de Leitner (chave almizan_srs_v1). Desde a 3.5.0 quem marca a
+        // data de cada cartão é o FSRS (biblioteca ts-fsrs 6.0.1, licença MIT, copiada em vendor/ts-fsrs.umd.js).
+        // A chave antiga NUNCA é apagada nem reescrita pelo site: ela fica como cópia de resgate do progresso Leitner.
         const SRS_KEY = 'almizan_srs_v1';
-        const SRS_DAYS = [0, 1, 3, 7, 16];
-        function srsLoad() { try { return JSON.parse(SafeStorage.get(SRS_KEY) || '{}'); } catch (e) { return {}; } }
-        function srsSave() { SafeStorage.set(SRS_KEY, JSON.stringify(LANG.srs)); }
-        function srsDeckCards() {
-            if (LANG.srsDeck === 'letras') return AR_LETTERS.map(L => ({ id: 'L' + L.c, f: L.c, b: L.t, s: L.s.split('.')[0] + '.', say: L.n }));
-            const own = (LANG.srs.own || []).map(o => ({ id: 'W' + o[0], f: o[0], b: o[1], s: o[2], say: o[0] }));
+        const SRS2_KEY = 'almizan_srs_v2';
+        const SRS2_RESCUE_KEY = 'almizan_srs_v2_resgate';
+        const SRS_LEITNER_S = [0, 0.25, 1, 3, 7, 16];   // estabilidade (dias) equivalente a cada caixa antiga
+        const SRS_ROUND = 12;
+        const SRS_STATE = ['Nova', 'Aprendendo', 'Revisão', 'Reaprendendo'];
+        const SRS_DECKS = { letras: 'Letras', palavras: 'Palavras', fichas: 'Fichas' };
+        const SRS_LIB_ABS = 'https://demoyl.github.io/al_mizan/vendor/ts-fsrs.umd.js';
+        let SRSD = null, srsSched = null, srsSchedRet = 0;
+
+        function srsLib() { return (window.FSRS && typeof window.FSRS.fsrs === 'function') ? window.FSRS : null; }
+        function srsEnsureLib() {
+            if (srsLib() || document.getElementById('srs-lib')) return;
+            const add = (src, id, onFail) => {
+                const t = document.createElement('script');
+                t.src = src; t.id = id; t.async = true;
+                t.onload = () => { const el = document.getElementById('srs-card'); if (LANG.srsCard && el && el.classList.contains('is-flip')) srsRateUI(true); };
+                if (onFail) t.onerror = onFail;
+                document.head.appendChild(t);
+            };
+            add('vendor/ts-fsrs.umd.js', 'srs-lib', () => add(SRS_LIB_ABS, 'srs-lib-2'));
+        }
+        function srsRet() { const r = +(appSettings && appSettings.srsRetention); return r >= 0.7 && r <= 0.97 ? r : 0.9; }
+        function srsF() {
+            const L = srsLib(); if (!L) return null;
+            const ret = srsRet();
+            if (!srsSched || srsSchedRet !== ret) {
+                srsSched = L.fsrs(L.generatorParameters({ request_retention: ret, maximum_interval: 3650, enable_fuzz: true, learning_steps: ['10m'], relearning_steps: ['10m'] }));
+                srsSchedRet = ret;
+            }
+            return srsSched;
+        }
+        // caixa de Leitner -> estado FSRS de revisão, com a mesma data marcada (nenhum cartão muda de dia na migração)
+        function srsMigrate(old) {
+            const now = Date.now();
+            const box = old && old.box && typeof old.box === 'object' ? old.box : {};
+            const out = { v: 2, cards: {}, own: Array.isArray(old && old.own) ? old.own.slice() : [], days: {}, from: Object.keys(box).length ? 'leitner' : 'novo', migratedAt: now };
+            Object.entries(box).forEach(([id, b]) => {
+                if (!b || typeof b !== 'object') return;
+                const k = Math.min(5, Math.max(1, Math.round(+b.b) || 1));
+                const st = SRS_LEITNER_S[k];
+                const due = Number.isFinite(+b.due) && +b.due > 0 ? +b.due : now;
+                out.cards[id] = { due, s: st, d: 5, sd: Math.max(0, Math.round(st)), r: k, l: 0, ls: 0, st: 2, lr: Math.min(now, due - st * 864e5) };
+            });
+            return out;
+        }
+        function srsData() {
+            if (SRSD) return SRSD;
+            const raw = SafeStorage.get(SRS2_KEY);
+            let d = null;
+            if (raw) { try { d = JSON.parse(raw); } catch (e) { d = null; } }
+            if (!d || typeof d !== 'object' || d.v !== 2) {
+                if (raw) SafeStorage.set(SRS2_RESCUE_KEY, raw);   // nunca joga fora um arquivo estragado
+                let old = {};
+                try { old = JSON.parse(SafeStorage.get(SRS_KEY) || '{}') || {}; } catch (e) { old = {}; }
+                d = srsMigrate(old);
+                SafeStorage.set(SRS2_KEY, JSON.stringify(d));
+            }
+            if (!d.cards || typeof d.cards !== 'object') d.cards = {};
+            if (!Array.isArray(d.own)) d.own = [];
+            if (!d.days || typeof d.days !== 'object') d.days = {};
+            SRSD = d; LANG.srs = d;
+            return d;
+        }
+        function srsSave() { SafeStorage.set(SRS2_KEY, JSON.stringify(srsData())); }
+        function srsReload() { SRSD = null; srsSched = null; LANG.srsPrev = null; if (LANG.inited) srsInit(); srsRenderHoje(); }
+        function srsToLib(c) { return { due: new Date(c.due), stability: c.s, difficulty: c.d, scheduled_days: c.sd, reps: c.r, lapses: c.l, learning_steps: c.ls || 0, state: c.st, last_review: c.lr ? new Date(c.lr) : undefined }; }
+        function srsFromLib(k) { return { due: +k.due, s: k.stability, d: k.difficulty, sd: k.scheduled_days, r: k.reps, l: k.lapses, ls: k.learning_steps || 0, st: k.state, lr: k.last_review ? +k.last_review : null }; }
+        function srsDayKey(t) { const d = t ? new Date(t) : new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+        function srsStreak() {
+            const D = srsData(), d = new Date();
+            if (!D.days[srsDayKey(d)]) d.setDate(d.getDate() - 1);
+            let n = 0; while (D.days[srsDayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+            return n;
+        }
+        function srsWhen(ms) {
+            const min = Math.max(1, Math.round(ms / 6e4));
+            if (min < 60) return `em ${min} min`;
+            const h = Math.round(min / 60); if (h < 24) return `em ${h} h`;
+            const d = Math.max(1, Math.round(ms / 864e5));
+            const dt = new Date(Date.now() + ms);
+            if (d === 1) return 'em 1 dia';
+            if (d < 300) return `em ${d} dias, ${dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`;
+            return 'em ' + dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        // fichas do grimório: cada linha "Pergunta :: Resposta" vira um cartão; as etiquetas da ficha viram baralhos
+        const SRS_GRIM_RE = /^\s*(?:[•\-*·]\s+)?(.+?)\s+::\s+(.+?)\s*$/;
+        const SRS_TAG_RE = /(?:^|\s)#([\p{L}\d_\-]{2,})/gu;
+        function srsHash(t) { let h = 2166136261; for (const ch of t) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+        function srsGrimText() { const n = document.getElementById('grimoire-notes'); return (n && n.value) || SafeStorage.get(GRIM_KEY) || ''; }
+        function srsGrimCards() {
+            const text = srsGrimText(); if (!text.includes('::')) return [];
+            const secs = typeof grimParse === 'function' ? grimParse(text) : [{ title: 'Grimório', body: text, tags: [] }];
+            const out = [], seen = new Set();
+            secs.forEach(sec => {
+                const lines = sec.body.split('\n');
+                // etiquetas da ficha = as que aparecem fora das linhas de cartão (uma etiqueta na linha vale só para aquele cartão)
+                const secTags = new Set();
+                lines.forEach(line => { if (!SRS_GRIM_RE.test(line)) for (const x of line.matchAll(SRS_TAG_RE)) secTags.add(x[1].toLowerCase()); });
+                lines.forEach(line => {
+                const m = line.match(SRS_GRIM_RE); if (!m) return;
+                const lineTags = [...line.matchAll(SRS_TAG_RE)].map(x => x[1].toLowerCase());
+                const q = m[1].replace(SRS_TAG_RE, ' ').replace(/\s+/g, ' ').trim();
+                const a = m[2].replace(SRS_TAG_RE, ' ').replace(/\s+/g, ' ').trim();
+                if (!q || !a || q.length > 400) return;
+                const id = 'G' + srsHash(q.toLowerCase());
+                if (seen.has(id)) return; seen.add(id);
+                out.push({ id, f: q, b: a, s: 'Ficha: ' + sec.title, txt: true, tags: [...new Set([...secTags, ...lineTags])] });
+                });
+            });
+            return out;
+        }
+        function srsDeckCards(deck, tag) {
+            deck = deck || LANG.srsDeck;
+            if (deck === 'letras') return AR_LETTERS.map(L => ({ id: 'L' + L.c, f: L.c, b: L.t, s: L.s.split('.')[0] + '.', say: L.n }));
+            if (deck === 'fichas') { const all = srsGrimCards(); return tag ? all.filter(c => c.tags.includes(tag)) : all; }
+            const own = srsData().own.map(o => ({ id: 'W' + o[0], f: o[0], b: o[1], s: o[2], say: o[0] }));
             const roots = [];
             AR_ROOTS.forEach(R => R.w.forEach(w => roots.push({ id: 'W' + w[0], f: w[0], b: w[1], s: w[2] + ' · raiz ' + R.r, say: w[0] })));
             const seen = new Set();
             return own.concat(roots).filter(c => !seen.has(c.id) && seen.add(c.id));
         }
-        function srsInit() { LANG.srs = srsLoad(); LANG.srs.box = LANG.srs.box || {}; srsStart(); }
-        function srsDeck(d) { LANG.srsDeck = d; document.querySelectorAll('[data-srs-deck]').forEach(b => b.classList.toggle('is-on', b.dataset.srsDeck === d)); srsStart(); }
-        function srsSay() { if (LANG.srsCard) langSpeak(LANG.srsCard.say, LANG.srsCard.f); }
+        function srsInit() { srsData(); srsEnsureLib(); srsStart(); }
+        function srsDeck(d) {
+            LANG.srsDeck = SRS_DECKS[d] ? d : 'letras'; LANG.srsTag = '';
+            document.querySelectorAll('[data-srs-deck]').forEach(b => b.classList.toggle('is-on', b.dataset.srsDeck === LANG.srsDeck));
+            srsStart();
+        }
+        function srsTag(t) { LANG.srsTag = t || ''; srsStart(); }
+        function srsSay() { const c = LANG.srsCard; if (c && c.say) langSpeak(c.say, c.f); }
         function srsAddWord(w, t, pt) {
-            LANG.srs.own = LANG.srs.own || [];
-            if (!LANG.srs.own.some(o => o[0] === w)) LANG.srs.own.unshift([w, t, pt]);
-            const id = 'W' + w; delete LANG.srs.box[id]; srsSave();
+            const D = srsData();
+            if (D.own.some(o => o[0] === w)) { showToast('Essa palavra já tem cartão em "Palavras".'); return; }
+            D.own.unshift([w, t, pt]); srsSave();
             showToast('Cartão criado em "Palavras".');
             if (LANG.srsDeck === 'palavras') srsStart();
+            srsRenderHoje();
         }
         function srsAddRoot(ri, wi) { const w = AR_ROOTS[ri].w[wi]; if (w) srsAddWord(w[0], w[1], w[2]); }
         function srsReset() {
-            if (!confirm('Zerar o progresso deste baralho?')) return;
-            srsDeckCards().forEach(c => delete LANG.srs.box[c.id]); srsSave(); srsStart();
+            const nome = SRS_DECKS[LANG.srsDeck] + (LANG.srsTag ? ' #' + LANG.srsTag : '');
+            if (!confirm(`Zerar o progresso do baralho ${nome}? Os cartões continuam, só voltam a ser novos.`)) return;
+            const D = srsData();
+            srsDeckCards(LANG.srsDeck, LANG.srsTag).forEach(c => delete D.cards[c.id]); srsSave(); srsStart(); srsRenderHoje();
+        }
+        function srsSummary() {
+            const D = srsData(), now = Date.now(), out = { due: 0, fresh: 0, by: {}, next: Infinity };
+            Object.keys(SRS_DECKS).forEach(k => {
+                let due = 0, fresh = 0;
+                srsDeckCards(k, '').forEach(c => { const x = D.cards[c.id]; if (!x) fresh++; else if (x.due <= now) due++; else out.next = Math.min(out.next, x.due); });
+                out.by[k] = { due, fresh }; out.due += due; out.fresh += fresh;
+            });
+            return out;
+        }
+        // página Hoje: quantos cartões venceram e um botão que abre a rodada
+        function srsRenderHoje() {
+            const el = document.getElementById('hoje-srs'); if (!el) return;
+            let S; try { S = srsSummary(); } catch (e) { el.innerHTML = ''; return; }
+            const st = srsStreak();
+            const parts = Object.keys(SRS_DECKS).filter(k => S.by[k].due).map(k => `${S.by[k].due} em ${SRS_DECKS[k]}`);
+            let h;
+            if (S.due) h = `<p class="hoje-srs-n"><b>${S.due}</b> ${S.due === 1 ? 'cartão esperando revisão' : 'cartões esperando revisão'}</p><p class="hoje-muted">${parts.join(', ')}.</p>`;
+            else h = `<p class="hoje-srs-n"><b>0</b> cartões para revisar agora</p><p class="hoje-muted">${isFinite(S.next) ? 'O próximo volta ' + srsWhen(S.next - Date.now()) + '.' : 'Nenhum cartão foi estudado ainda.'}${S.fresh ? ` Há ${S.fresh} cartões novos para ver pela primeira vez.` : ''}</p>`;
+            const btn = S.due ? 'Revisar agora' : (S.fresh ? 'Estudar cartões novos' : 'Abrir os cartões');
+            el.innerHTML = h + `<div class="hoje-srs-act"><button class="hist-play" onclick="srsGoReview()">${btn}</button>${st >= 2 ? `<span class="hoje-muted">Você revisou ${st} dias seguidos.</span>` : ''}</div>`;
+        }
+        function srsGoReview() {
+            const S = srsSummary();
+            const best = Object.keys(SRS_DECKS).sort((a, b) => (S.by[b].due - S.by[a].due) || (S.by[b].fresh - S.by[a].fresh))[0] || 'letras';
+            switchTab('arabe');
+            setTimeout(() => {
+                langInit(); srsDeck(best);
+                const sec = document.getElementById('lang-cartoes');
+                if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: motionOff() ? 'auto' : 'smooth', block: 'start' });
+            }, 120);
         }
 
         // ================= Ateliê: tatreez e geometria (3.0.0) =================
@@ -10115,6 +10303,7 @@
             set('pref-arrate', s.arRate || 0.8);
             set('pref-arvoice', s.arVoice || 'auto');
             set('pref-translit', s.translit !== false);
+            set('pref-srsret', +s.srsRetention || 0.9);
             set('cb-select', s.colorblind || 'none');
             set('pref-underline', s.underline);
             set('pref-focus', s.focusStrong);
@@ -10129,6 +10318,7 @@
             l('pref-letter-l', (parseFloat(s.letterSpacing) || 0).toFixed(1) + 'px');
             l('pref-speed-l', (+s.animSpeed || 1).toFixed(2).replace(/0$/, '') + '×');
             l('pref-arrate-l', (+s.arRate || 0.8).toFixed(2));
+            l('pref-srsret-l', Math.round((+s.srsRetention || 0.9) * 100) + '%');
         }
         function prefSection(k) {
             document.querySelectorAll('[data-pref-sec]').forEach(b => b.classList.toggle('is-on', b.dataset.prefSec === k));
@@ -10149,6 +10339,12 @@
             else if (k === 'reduceMotion') { toggleReduceMotion(!!v, true); }
             else if (k === 'colorblind') { setColorblindMode(v, true); }
             else saveSetting(k, v);
+            if (k === 'srsRetention' && typeof srsRenderBoxes === 'function' && typeof LANG !== 'undefined' && LANG.inited) {
+                srsSched = null;
+                const el = document.getElementById('srs-card');
+                if (el && el.classList.contains('is-flip')) srsRateUI(true);
+                srsRenderBoxes();
+            }
             prefApply();
             prefLabels();
             if (k === 'accent') document.querySelectorAll('.pref-acc').forEach(b => b.classList.toggle('is-on', b.getAttribute('onclick') === `prefSet('accent','${v}')`));
@@ -10904,37 +11100,50 @@
         }
         function narrHalt() { NARR.tok++; audioStop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); narrUI(); }
 
-        // ---------- cartões de memória: versão explicada ----------
-        const SRS_BOXES = [
-            { n: 'Novas', w: 'ainda não vistas' },
-            { n: 'Caixa 1', w: 'volta em 6 horas' },
-            { n: 'Caixa 2', w: 'volta em 1 dia' },
-            { n: 'Caixa 3', w: 'volta em 3 dias' },
-            { n: 'Caixa 4', w: 'volta em 7 dias' },
-            { n: 'Caixa 5', w: 'volta em 16 dias' }
-        ];
-        const SRS_ROUND = 12;
-        function srsDue(c) { const s = LANG.srs.box[c.id]; return !s || s.due <= Date.now(); }
+        // ---------- cartões de memória: a rodada ----------
         function srsStart() {
-            const cards = srsDeckCards();
-            const due = cards.filter(c => LANG.srs.box[c.id] && srsDue(c)).sort(() => Math.random() - .5);
-            const fresh = cards.filter(c => !LANG.srs.box[c.id]);
+            const D = srsData(), cards = srsDeckCards(LANG.srsDeck, LANG.srsTag), now = Date.now();
+            const due = cards.filter(c => D.cards[c.id] && D.cards[c.id].due <= now).sort(() => Math.random() - .5);
+            const fresh = cards.filter(c => !D.cards[c.id]);
             LANG.srsQ = due.concat(fresh).slice(0, SRS_ROUND);
             LANG.srsRound = { total: LANG.srsQ.length, done: 0, ok: 0 };
+            LANG.srsPrev = null;
+            srsRenderTags();
             srsRenderBoxes(cards);
             srsNext();
         }
+        function srsRenderTags() {
+            const el = document.getElementById('srs-tags'); if (!el) return;
+            if (LANG.srsDeck !== 'fichas') { el.hidden = true; el.innerHTML = ''; return; }
+            const all = srsGrimCards(), cnt = {};
+            all.forEach(c => c.tags.forEach(t => { cnt[t] = (cnt[t] || 0) + 1; }));
+            if (LANG.srsTag && !cnt[LANG.srsTag]) LANG.srsTag = '';
+            const chip = (t, n, label) => `<button class="srs-tag${(LANG.srsTag || '') === t ? ' is-on' : ''}" data-tag="${esc(t)}" onclick="srsTag(this.dataset.tag)">${esc(label)} <small>${n}</small></button>`;
+            el.hidden = !all.length;
+            el.innerHTML = all.length ? chip('', all.length, 'Todas as fichas') + Object.keys(cnt).sort().map(t => chip(t, cnt[t], '#' + t)).join('') : '';
+        }
         function srsRenderBoxes(cards) {
             const el = document.getElementById('srs-boxes'); if (!el) return;
-            cards = cards || srsDeckCards();
-            const cnt = [0, 0, 0, 0, 0, 0];
-            cards.forEach(c => { const s = LANG.srs.box[c.id]; cnt[s ? s.b : 0]++; });
-            const max = Math.max(1, ...cnt);
-            const cur = LANG.srsCard ? (LANG.srs.box[LANG.srsCard.id] || { b: 0 }).b : -1;
-            el.innerHTML = `<div class="srs-stairs">${cnt.map((n, k) => `<div class="srs-step s${k}${k === cur ? ' is-cur' : ''}" id="srs-step-${k}">
-                    <div class="srs-pile" style="--n:${Math.min(5, Math.ceil(n / max * 5))}">${n ? '<i></i><i></i><i></i><i></i><i></i>' : ''}</div>
-                    <b>${n}</b><strong>${SRS_BOXES[k].n}</strong><small>${SRS_BOXES[k].w}</small></div>`).join('')}</div>
-                <p class="srs-legend">Cada acerto empurra o cartão um degrau para a direita, e ele demora mais a voltar. Cada erro devolve o cartão para a caixa 1.</p>`;
+            const D = srsData(); cards = cards || srsDeckCards(LANG.srsDeck, LANG.srsTag);
+            const now = Date.now(), day = 864e5, t0 = new Date().setHours(0, 0, 0, 0);
+            let nNew = 0, nLearn = 0, nDue = 0, nOk = 0; const fc = [0, 0, 0, 0, 0, 0, 0];
+            cards.forEach(c => {
+                const x = D.cards[c.id];
+                if (!x) { nNew++; return; }
+                if (x.due <= now) { nDue++; return; }
+                if (x.st === 1 || x.st === 3) nLearn++; else nOk++;
+                const k = Math.floor((x.due - t0) / day); if (k >= 0 && k < 7) fc[k]++;
+            });
+            const max = Math.max(1, ...fc);
+            const lbl = k => k === 0 ? 'hoje' : k === 1 ? 'amanhã' : new Date(t0 + k * day + 36e5 * 12).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+            el.innerHTML = `<div class="srs-sum">
+                    <div class="is-due"><b>${nDue}</b><span>para revisar agora</span></div>
+                    <div><b>${nNew}</b><span>nunca vistos</span></div>
+                    <div><b>${nLearn}</b><span>voltam daqui a pouco</span></div>
+                    <div><b>${nOk}</b><span>em dia</span></div></div>
+                <p class="srs-fc-h">Revisões marcadas para os próximos 7 dias</p>
+                <div class="srs-fc">${fc.map((n, k) => `<div><b>${n}</b><i style="height:${Math.round(n / max * 100)}%"></i><small>${lbl(k)}</small></div>`).join('')}</div>
+                <p class="srs-legend">Cada cartão tem a própria data. O que você acerta com facilidade demora mais a voltar; o que erra volta logo. A meta é lembrar ${Math.round(srsRet() * 100)}% dos cartões na hora da revisão, e ela muda em Ajustes, na parte de Estudo.${D.from === 'leitner' ? ' O progresso das caixas antigas veio junto, cartão por cartão, com as mesmas datas.' : ''}</p>`;
         }
         function srsProgress() {
             const r = LANG.srsRound || { total: 0, done: 0 };
@@ -10944,34 +11153,60 @@
         function srsNext() {
             const el = document.getElementById('srs-card'); if (!el) return;
             const c = LANG.srsQ.shift();
-            LANG.srsCard = c;
+            LANG.srsCard = c; LANG.srsPrev = null;
             el.classList.remove('is-flip');
             srsRateUI(false);
             srsProgress();
             if (!c) {
                 const r = LANG.srsRound || { total: 0, ok: 0 };
-                const more = srsDeckCards().some(srsDue);
+                const D = srsData(), cards = srsDeckCards(LANG.srsDeck, LANG.srsTag), now = Date.now();
+                if (LANG.srsDeck === 'fichas' && !cards.length) {
+                    el.innerHTML = `<div class="srs-done srs-empty"><b>Nenhum cartão de ficha ainda</b>
+                        <p>No grimório, escreva uma linha com a pergunta, dois-pontos duplos e a resposta:</p>
+                        <code>Quem escreveu O Colapso da Modernização? :: Robert Kurz</code>
+                        <p>A linha vira um cartão aqui, e as etiquetas da ficha (#kurz, #gaza) viram baralhos. Mudar a resposta no grimório muda o cartão; apagar a linha tira o cartão.</p>
+                        <button class="lang-btn" onclick="event.stopPropagation();switchTab('biblioteca')">Abrir o grimório</button></div>`;
+                    return;
+                }
+                const more = cards.some(x => !D.cards[x.id] || D.cards[x.id].due <= now);
+                const next = cards.reduce((m, x) => { const y = D.cards[x.id]; return y && y.due > now ? Math.min(m, y.due) : m; }, Infinity);
                 el.innerHTML = `<div class="srs-done"><span lang="ar">أحسنتِ</span><b>aḥsanti, "muito bem"</b>
-                    <p>${r.total ? `Rodada concluída: ${r.ok} de ${r.total} você já sabia.` : 'Nada para revisar agora neste baralho.'} ${more ? 'Ainda há cartões esperando.' : 'Os próximos voltam no dia marcado em cada caixa.'}</p>
+                    <p>${r.total ? `Rodada concluída: ${r.ok} de ${r.total} você já sabia.` : 'Nada para revisar agora neste baralho.'} ${more ? 'Ainda há cartões esperando.' : (isFinite(next) ? 'O próximo volta ' + srsWhen(next - now) + '.' : '')}</p>
                     ${more ? '<button class="lang-btn is-main" onclick="event.stopPropagation();srsStart()">Fazer outra rodada</button>' : ''}</div>`;
                 return;
             }
-            const box = (LANG.srs.box[c.id] || { b: 0 }).b;
-            const ask = LANG.srsDeck === 'letras' ? 'Qual é o nome desta letra e que som ela tem?' : 'O que esta palavra quer dizer e como se lê?';
-            el.innerHTML = `<div class="srs-in">
-                <div class="srs-face srs-front"><em>${SRS_BOXES[box].n}</em><span lang="ar" dir="rtl">${esc(c.f)}</span><p>${ask}</p><small>Pense na resposta e toque no cartão para conferir.</small></div>
-                <div class="srs-face srs-back"><span lang="ar" dir="rtl">${esc(c.f)}</span><b>${esc(c.b)}</b><p>${esc(c.s)}</p><small>Agora diga com sinceridade como foi, nos botões abaixo.</small></div></div>`;
+            const x = srsData().cards[c.id];
+            const tag = x ? (SRS_STATE[x.st] || 'Revisão') : 'Nova';
+            if (c.txt) {
+                el.innerHTML = `<div class="srs-in">
+                    <div class="srs-face srs-front srs-txt"><em>${tag}</em><p class="srs-q">${esc(c.f)}</p><small>Pense na resposta e toque no cartão para conferir.</small></div>
+                    <div class="srs-face srs-back srs-txt"><p class="srs-q2">${esc(c.f)}</p><b>${esc(c.b)}</b><p>${esc(c.s)}</p><small>Agora diga com sinceridade como foi, nos botões abaixo.</small></div></div>`;
+            } else {
+                const ask = LANG.srsDeck === 'letras' ? 'Qual é o nome desta letra e que som ela tem?' : 'O que esta palavra quer dizer e como se lê?';
+                el.innerHTML = `<div class="srs-in">
+                    <div class="srs-face srs-front"><em>${tag}</em><span lang="ar" dir="rtl">${esc(c.f)}</span><p>${ask}</p><small>Pense na resposta e toque no cartão para conferir.</small></div>
+                    <div class="srs-face srs-back"><span lang="ar" dir="rtl">${esc(c.f)}</span><b>${esc(c.b)}</b><p>${esc(c.s)}</p><small>Agora diga com sinceridade como foi, nos botões abaixo.</small></div></div>`;
+            }
             srsRenderBoxes();
+        }
+        // calcula agora as quatro respostas possíveis; o botão apertado usa exatamente a data que mostrou
+        function srsPreview() {
+            const c = LANG.srsCard, f = srsF(); if (!c || !f) return null;
+            const now = new Date(), x = srsData().cards[c.id];
+            const card = x ? srsToLib(x) : srsLib().createEmptyCard(now);
+            LANG.srsPrev = { id: c.id, at: +now, res: f.repeat(card, now) };
+            return LANG.srsPrev;
         }
         function srsRateUI(on) {
             const w = document.getElementById('srs-rate'); if (!w) return;
             w.classList.toggle('is-open', !!on);
-            const c = LANG.srsCard; if (!c) return;
-            const b = (LANG.srs.box[c.id] || { b: 0 }).b, up = Math.min(5, b + 1);
-            const t = (id, s) => { const e = document.getElementById(id); if (e) e.textContent = s; };
-            t('srs-r0', 'volta nesta rodada');
-            t('srs-r1', 'fica na caixa ' + Math.max(1, b) + ', volta amanhã');
-            t('srs-r2', b >= 5 ? 'fica na caixa 5, volta em 16 dias' : 'sobe para a caixa ' + up + ', ' + SRS_BOXES[up].w);
+            const c = LANG.srsCard; if (!c || !on) return;
+            const p = srsPreview();
+            if (!p) srsEnsureLib();
+            for (let g = 1; g <= 4; g++) {
+                const e = document.getElementById('srs-r' + g);
+                if (e) e.textContent = p ? 'volta ' + srsWhen(+p.res[g].card.due - p.at) : 'calculando…';
+            }
         }
         function srsFlip() {
             const el = document.getElementById('srs-card'); if (!el || !LANG.srsCard) return;
@@ -10980,21 +11215,38 @@
             srsRateUI(on);
             if (on && SafeStorage.get('almizan_srs_say') !== '0') srsSay();
         }
-        function srsRate(r) {
+        function srsKey(e) {
+            if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); srsFlip(); return; }
+            const g = '1234'.indexOf(e.key) + 1;
+            const el = document.getElementById('srs-card');
+            if (g && el && el.classList.contains('is-flip')) { e.preventDefault(); srsRate(g); }
+        }
+        function srsRate(g) {
             const c = LANG.srsCard; if (!c) return;
             const el = document.getElementById('srs-card');
             if (el && !el.classList.contains('is-flip')) { srsFlip(); return; }
-            const s = LANG.srs.box[c.id] || { b: 0, due: 0 };
-            let msg;
-            if (r === 0) { s.b = 1; s.due = Date.now() + 10 * 60 * 1000; LANG.srsQ.splice(Math.min(3, LANG.srsQ.length), 0, c); LANG.srsRound.total++; msg = 'Volta daqui a pouco, nesta mesma rodada.'; }
-            else if (r === 1) { s.b = Math.max(1, s.b); s.due = Date.now() + 864e5; msg = `Fica na caixa ${s.b} e volta amanhã.`; }
-            else { s.b = Math.min(5, s.b + 1); s.due = Date.now() + SRS_DAYS[s.b - 1] * 864e5 + (s.b === 1 ? 6 * 36e5 : 0); msg = `Foi para a caixa ${s.b}: ${SRS_BOXES[s.b].w}.`; LANG.srsRound.ok++; }
-            LANG.srs.box[c.id] = s; srsSave();
+            let p = LANG.srsPrev && LANG.srsPrev.id === c.id ? LANG.srsPrev : srsPreview();
+            if (p && Date.now() - p.at > 30 * 6e4) p = srsPreview();   // cartão ficou virado por muito tempo: recalcula
+            if (!p) { srsEnsureLib(); showToast('O agendador dos cartões ainda está carregando. Tente de novo em um instante.'); return; }
+            g = Math.min(4, Math.max(1, Math.round(+g) || 3));
+            const nx = p.res[g].card, D = srsData();
+            D.cards[c.id] = srsFromLib(nx);
+            const dk = srsDayKey(); D.days[dk] = (D.days[dk] || 0) + 1;
+            const ks = Object.keys(D.days).sort(); while (ks.length > 400) delete D.days[ks.shift()];
+            srsSave();
+            LANG.srsPrev = null;
             LANG.srsRound.done++;
+            if (g >= 3) LANG.srsRound.ok++;
+            const wait = +nx.due - Date.now();
+            let msg;
+            if (wait < 60 * 6e4) {
+                LANG.srsQ.splice(Math.min(3, LANG.srsQ.length), 0, c); LANG.srsRound.total++;
+                msg = g === 1 ? 'Volta daqui a pouco, nesta mesma rodada.' : 'Ainda está fixando: volta daqui a pouco, nesta rodada.';
+            } else msg = 'Volta ' + srsWhen(wait) + '.';
             const f = document.getElementById('srs-flash'); if (f) { f.textContent = msg; f.classList.remove('is-in'); void f.offsetWidth; f.classList.add('is-in'); }
             srsRenderBoxes();
-            const st = document.getElementById('srs-step-' + s.b); if (st) { st.classList.remove('is-hit'); void st.offsetWidth; st.classList.add('is-hit'); }
             srsNext();
+            srsRenderHoje();
         }
         function srsSayToggle(on) { SafeStorage.set('almizan_srs_say', on ? '1' : '0'); }
 
@@ -11183,7 +11435,8 @@
                 customCitations: customCitations,
                 laborEdits: ecoLaborEdits,
                 settings: appSettings,
-                estudosArabe: SafeStorage.get('almizan_srs_v1') || '',
+                estudosArabe: SafeStorage.get('almizan_srs_v1') || '',   // progresso antigo (caixas), guardado como resgate
+                cartoesFsrs: SafeStorage.get('almizan_srs_v2') || '',   // progresso atual dos cartões (3.5.0+)
                 tatreez: SafeStorage.get('almizan_tatreez_v1') || '',
                 extras: extras
             };
@@ -11287,7 +11540,18 @@
                             ecoSaveLaborEdits();
                             renderEcoLaborTable();
                         }
-                        if (typeof data.estudosArabe === 'string' && data.estudosArabe) { SafeStorage.set('almizan_srs_v1', data.estudosArabe); if (typeof LANG !== 'undefined' && LANG.inited) srsInit(); }
+                        if (typeof data.cartoesFsrs === 'string' && data.cartoesFsrs) {
+                            if (typeof data.estudosArabe === 'string' && data.estudosArabe) SafeStorage.set(SRS_KEY, data.estudosArabe);
+                            SafeStorage.set(SRS2_KEY, data.cartoesFsrs);
+                            srsReload();
+                        } else if (typeof data.estudosArabe === 'string' && data.estudosArabe) {
+                            // backup de antes da 3.5.0: guarda o progresso atual como resgate e refaz a migração a partir do arquivo
+                            const cur = SafeStorage.get(SRS2_KEY); if (cur) SafeStorage.set(SRS2_RESCUE_KEY, cur);
+                            SafeStorage.set(SRS_KEY, data.estudosArabe);
+                            try { localStorage.removeItem(SRS2_KEY); } catch (e) {}
+                            delete SafeStorage.memory[SRS2_KEY];
+                            srsReload();
+                        }
                         if (typeof data.tatreez === 'string' && data.tatreez) { SafeStorage.set('almizan_tatreez_v1', data.tatreez); if (typeof ATEL !== 'undefined' && ATEL.inited) { try { ATEL.grid = Int8Array.from(JSON.parse(data.tatreez)); tatDraw(); } catch (e) {} } }
                         if (data.extras && typeof data.extras === 'object') restoreBackupExtras(data.extras);
                         if (data.settings && typeof data.settings === 'object') {
@@ -12088,6 +12352,7 @@
                 const last = txt.split(/\n\s*\n/).filter(Boolean).pop() || '';
                 gEl.textContent = last ? (last.length > 260 ? '…' + last.slice(-260) : last) : 'O grimório está vazio. Salve dossiês, boletins e fichas para retomar daqui.';
             }
+            try { srsRenderHoje(); } catch (e) { console.warn('cartões na página Hoje:', e); }
         }
 
         let verbeteOffset = 0;
@@ -12519,7 +12784,7 @@
             nvPane, nvFilter, nvRender, nvToggleManual, nvArchive, nvDelete, nvUndo,
             prefSection, prefTheme, prefSet, prefReset, prefRenderPanel, netBannerClose,
             langInit, langHeroDraw, langOrder, langHighlight, langPick, langForm, traceReset, traceCheck, langWork, langWorkSet, langKey, langWorkToGrim, langPickRoot, langRootToGrim, langToAtlas, langQuizAns, langCalli, langCalliPng, langNum, langSpeak,
-            srsDeck, srsFlip, srsRate, srsSay, srsAddWord, srsAddRoot, srsReset,
+            srsDeck, srsTag, srsKey, srsGoReview, srsFlip, srsRate, srsSay, srsAddWord, srsAddRoot, srsReset,
             atelInit, tatColor, tatTool, tatSetMirror, tatMotif, tatUndo, tatClear, tatAuto, tatPng, geoSet, geoDraw, geoRandom, geoSvgDownload,
             artsSide, artsEra, artsCountry, artsSetFilter, artsSearch, artsToggleWL, artsTilt, artsOpenFilm, artsFilmToGrimoire, artsMaqam, artsPlayNote, artsPlayScale, artsDrone, artsIqaPreset, artsIqaCycle, artsIqaToggle, artsBpm, artsPlayInstr, artsSetGenre, artsArtistWiki, artsNews,
             clemFetch, clemSetFilter, clemToGrimoire, clemArchive,
