@@ -1,0 +1,467 @@
+// Al-Mizan: troca de abas, Arlene Clemesha agora, versão e movimento.
+// Parte 8 de 18. As partes carregam em ordem pelo index.html e dividem as mesmas variáveis globais.
+        // =====================================================================
+        // 12. NAVEGAÇÃO DE ABAS, CONFIGURAÇÕES E ACESSIBILIDADE
+        // =====================================================================
+        function switchTab(tabKey) {
+            const reduce = document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+            const current = document.querySelector('.tab-section.active');
+            if (current && current.id === 'sec-' + tabKey) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+            const run = () => { switchTabInner(tabKey); window.scrollTo({ top: 0 }); };
+            if (document.startViewTransition && !reduce) { const vt = document.startViewTransition(run); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {})); }
+            else run();
+        }
+
+        // =====================================================================
+        // ABA: ARLENE CLEMESHA AGORA (v18)
+        // Junta Google Notícias (pt e en) e GDELT, atualiza a cada 15 min,
+        // marca o que é novo desde a última visita e mostra os temas do momento.
+        // =====================================================================
+        const CLEM = {
+            items: [], loaded: false, loading: false, timer: null, filter: '', lastFetch: 0,
+            seenKey: 'almizan_clem_seen_v18', newCount: 0,
+            seeds: [
+                { title: 'Who Speaks for Palestine (Alsharq Forum 2026)', source: 'Yeni Şafak', ts: Date.parse('2026-12-04T17:42:00+03:00'), url: 'https://en.yenisafak.com/life/who-speaks-for-palestine-3726318', kind: 'Vídeo', desc: 'No Alsharq Forum 2026, fala sobre as injustiças históricas contra os palestinos e sobre a importância de ouvir a própria narrativa palestina.' },
+                { title: 'Especialista revela verdade sobre a adoção do Islã no Irã (corte de entrevista)', source: 'YouTube', ts: Date.parse('2025-12-26T12:00:00Z'), approx: true, url: 'https://www.youtube.com/watch?v=7lTazCuNVI4', kind: 'Vídeo' },
+                { title: 'Dando a Real com Leandro Demori: a situação crítica na Faixa de Gaza', source: 'YouTube (DR com Demori)', ts: Date.parse('2025-10-08T12:00:00Z'), approx: true, url: 'https://www.youtube.com/watch?v=9FmLEDP9yIs', kind: 'Entrevista' },
+                { title: 'Desfazendo mitos sobre o Irã (Programa 20 Minutos)', source: 'YouTube (Opera Mundi)', ts: Date.parse('2025-07-03T12:00:00Z'), approx: true, url: 'https://www.youtube.com/watch?v=wfZWELfSQzk', kind: 'Entrevista' },
+                { title: 'Crescente apoio à Palestina isola Israel do mundo', source: 'Brasil de Fato Entrevista', ts: Date.parse('2024-06-19T12:00:00Z'), approx: true, url: 'https://www.youtube.com/watch?v=T-I_KuO827E', kind: 'Entrevista' }
+            ],
+            themes: [
+                ['Gaza', /gaza|rafah|khan y|jabalia/i], ['Cisjordânia', /cisjord|west bank|colonos|settler|jenin|nablus/i],
+                ['Genocídio', /genoc/i], ['Cessar-fogo', /cessar|ceasefire|trégua|truce/i], ['Irã', /ir[ãa]\b|iran|teer/i],
+                ['Líbano', /l[ií]bano|lebanon|hezbol/i], ['Síria', /s[ií]ria|syria|damasc/i], ['Iêmen', /i[êe]men|yemen|houthi/i],
+                ['Direito internacional', /onu|un\b|icj|cij|haia|hague|tribunal|direito internacional/i],
+                ['Sionismo', /sionis|zionis/i], ['Brasil', /brasil|brazil|lula|itamaraty/i], ['Mundo árabe', /[áa]rabe|arab|isl[ãa]|islam/i],
+                ['Narrativa palestina', /narrativ|voz|voice|mem[óo]ria|nakba/i]
+            ]
+        };
+
+        function clemNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+        function clemSeen() { try { return new Set(JSON.parse(SafeStorage.get(CLEM.seenKey) || '[]')); } catch (e) { return new Set(); } }
+        function clemId(it) { return clemNorm(it.title).split(' ').slice(0, 5).join(' '); }
+
+        function clemRel(ts) {
+            const d = (Date.now() - ts) / 1000;
+            if (d < 3600) return `há ${Math.max(1, Math.round(d / 60))} min`;
+            if (d < 86400) return `há ${Math.round(d / 3600)} h`;
+            if (d < 86400 * 30) return `há ${Math.round(d / 86400)} dias`;
+            return new Date(ts).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+        }
+
+        function clemTimeout(ms) { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; }
+
+        // Lê um RSS direto (via proxy aberto) para aproveitar imagens; se falhar, usa o rss2json
+        // Lê um RSS. O navegador não deixa o site ler Google/Bing direto, então tentamos
+        // vários intermediários abertos, um depois do outro, e por fim o rss2json.
+        function clemParseRss(text) {
+            const xml = new DOMParser().parseFromString(text, 'text/xml');
+            const items = [...xml.querySelectorAll('item')];
+            if (!items.length) throw new Error('vazio');
+            return items.map(it => {
+                const g = (sel) => it.getElementsByTagName(sel)[0]?.textContent?.trim() || '';
+                let img = g('News:Image') || it.querySelector('enclosure')?.getAttribute('url') || '';
+                if (!img) { const mc = it.getElementsByTagNameNS('*', 'content')[0] || it.getElementsByTagNameNS('*', 'thumbnail')[0]; img = mc?.getAttribute('url') || ''; }
+                if (img && img.startsWith('/')) img = 'https://www.bing.com' + img;
+                if (img && /bing\.com\/th\?/.test(img) && !/&w=/.test(img)) img += '&w=800&h=450&c=7';
+                return { title: g('title'), link: g('link'), pubDate: g('pubDate'), source: g('News:Source') || g('source'), desc: g('description').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), img };
+            });
+        }
+        const CLEM_PROXIES = [
+            u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+            u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+            u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+        ];
+        async function clemRss(rss) {
+            for (const px of CLEM_PROXIES) {
+                try {
+                    const r = await fetch(px(rss), { signal: clemTimeout(8000) });
+                    if (!r.ok) continue;
+                    return clemParseRss(await r.text());
+                } catch (e) { /* tenta o próximo */ }
+            }
+            const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rss)}`, { signal: clemTimeout(9000) });
+            const j = await r.json();
+            if (!j.items || !j.items.length) throw new Error('vazio');
+            return j.items.map(i => ({ title: i.title, link: i.link, pubDate: i.pubDate, source: i.author || '', desc: String(i.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), img: i.thumbnail || i.enclosure?.link || '' }));
+        }
+
+        function clemUnwrap(u) {
+            try { const x = new URL(u); const real = x.searchParams.get('url'); if (/bing\.com$/.test(x.hostname) && real) return real; } catch (e) {}
+            return u;
+        }
+
+        function clemKind(t) { return /youtube|v[ií]deo|tv\b|entrevista|podcast|programa|live\b|ao vivo/i.test(t) ? 'Entrevista' : /artigo|opini[ãa]o|coluna/i.test(t) ? 'Artigo' : 'Notícia'; }
+
+        async function clemGoogle(lang) {
+            const p = lang === 'en' ? 'hl=en-US&gl=US&ceid=US:en' : 'hl=pt-BR&gl=BR&ceid=BR:pt-419';
+            const items = await clemRss(`https://news.google.com/rss/search?q=%22Arlene+Clemesha%22&${p}`);
+            return items.map(i => {
+                const m = String(i.title || '').match(/^(.*)\s+-\s+([^-]+)$/);
+                const title = m ? m[1].trim() : i.title;
+                const source = i.source || (m ? m[2].trim() : 'Google Notícias');
+                return { title, source, ts: Date.parse(i.pubDate) || Date.parse(String(i.pubDate || '').replace(' ', 'T') + 'Z') || Date.now(), url: i.link, kind: clemKind(title + ' ' + source), live: true, via: 'Google', img: i.img };
+            });
+        }
+
+        async function clemBing(lang) {
+            const items = await clemRss(`https://www.bing.com/news/search?q=%22Arlene+Clemesha%22&format=rss&setlang=${lang === 'en' ? 'en-US' : 'pt-BR'}`);
+            return items.map(i => ({ title: i.title, source: i.source || 'Bing Notícias', ts: Date.parse(i.pubDate) || Date.now(), url: clemUnwrap(i.link), kind: clemKind(i.title), live: true, via: 'Bing', img: i.img, desc: i.desc && i.desc.length > 40 ? i.desc.slice(0, 260) + (i.desc.length > 260 ? '…' : '') : '' }));
+        }
+
+        // Vídeos: instâncias abertas do Piped e do Invidious (front-ends livres do YouTube), a primeira que responder
+        async function clemYoutube() {
+            const q = encodeURIComponent('"Arlene Clemesha"');
+            const tries = [
+                ['https://pipedapi.kavin.rocks', 'piped'], ['https://pipedapi.adminforge.de', 'piped'],
+                ['https://inv.nadeko.net', 'inv'], ['https://invidious.nerdvpn.de', 'inv'], ['https://yewtu.be', 'inv']
+            ];
+            for (const [base, kind] of tries) {
+                try {
+                    const url = kind === 'piped' ? `${base}/search?q=${q}&filter=videos` : `${base}/api/v1/search?q=${q}&type=video&sort=upload_date`;
+                    const r = await fetch(url, { signal: clemTimeout(7000) });
+                    if (!r.ok) continue;
+                    const j = await r.json();
+                    const arr = kind === 'piped' ? (j.items || []) : (Array.isArray(j) ? j : []);
+                    const vids = arr.map(v => kind === 'piped'
+                        ? { id: String(v.url || '').split('v=')[1], title: v.title, author: v.uploaderName, ts: v.uploaded > 0 ? v.uploaded : Date.now() - 86400000 * 365, desc: v.shortDescription || '' }
+                        : { id: v.videoId, title: v.title, author: v.author, ts: (v.published || 0) * 1000 || Date.now() - 86400000 * 365, desc: v.description || '' })
+                        .filter(v => v.id && /clemesha/i.test(v.title + ' ' + v.desc + ' ' + v.author));
+                    if (!vids.length) continue;
+                    return vids.slice(0, 12).map(v => ({ title: v.title, source: `YouTube, ${v.author || 'canal'}`, ts: v.ts, url: `https://www.youtube.com/watch?v=${v.id}`, kind: 'Vídeo', live: true, via: 'YouTube', img: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` }));
+                } catch (e) { /* tenta a próxima */ }
+            }
+            throw new Error('youtube');
+        }
+
+        async function clemGdelt() {
+            const q = encodeURIComponent('"Arlene Clemesha"');
+            const r = await gdeltFetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=artlist&format=json&maxrecords=40&sort=datedesc&timespan=3months`);
+            const j = await r.json();
+            return (j.articles || []).map(a => {
+                const m = String(a.seendate || '').match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
+                return { title: a.title, source: a.domain || 'GDELT', ts: m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : Date.now(), url: a.url, kind: 'Notícia', live: true, via: 'GDELT', img: a.socialimage || '' };
+            });
+        }
+
+        async function clemFetch(silent) {
+            if (CLEM.loading) return;
+            CLEM.loading = true;
+            if (!silent) clemStatus('Buscando o que saiu sobre ela agora…');
+            const srcs = [['Google', () => clemGoogle('pt')], ['Google', () => clemGoogle('en')], ['Bing', () => clemBing('pt')], ['Bing', () => clemBing('en')], ['YouTube', clemYoutube], ['GDELT', clemGdelt]];
+            const res = await Promise.allSettled(srcs.map(([, f]) => f()));
+            const live = res.filter(r => r.status === 'fulfilled').flatMap(r => r.value)
+                .filter(i => i && i.title && i.url && (i.via === 'Google' || i.via === 'GDELT' || /clemesha/i.test(i.title + ' ' + (i.desc || '') + ' ' + i.source)));
+            const ok = {};
+            srcs.forEach(([n], k) => { ok[n] = ok[n] || (res[k].status === 'fulfilled' && res[k].value.length > 0); });
+            CLEM.srcOk = ok;
+            const all = live.concat(CLEM.seeds.map(s => ({ ...s, seed: true })));
+            const seen = new Map();
+            all.forEach(it => { let k = clemId(it); const full = clemNorm(it.title); for (const [kk, v] of seen) { const vf = clemNorm(v.title); if (Math.min(vf.length, full.length) >= 15 && (vf.startsWith(full) || full.startsWith(vf))) { k = kk; break; } } const prev = seen.get(k); if (!prev) seen.set(k, it); else if (prev.seed !== it.seed) seen.set(k, { ...(prev.seed ? prev : it), ...(prev.seed ? it : prev), desc: (prev.desc || it.desc), kind: (prev.seed ? prev.kind : it.kind), live: true, seed: false, approx: false }); });
+            CLEM.items = [...seen.values()].sort((a, b) => b.ts - a.ts);
+            const old = clemSeen();
+            const firstVisit = !SafeStorage.get(CLEM.seenKey);
+            CLEM.items.forEach(it => { it.isNew = !firstVisit && !it.seed && !old.has(clemId(it)); });
+            CLEM.newCount = CLEM.items.filter(i => i.isNew).length;
+            if (firstVisit) SafeStorage.set(CLEM.seenKey, JSON.stringify(CLEM.items.map(clemId)));
+            CLEM.loaded = true; CLEM.loading = false; CLEM.lastFetch = Date.now();
+            clemBadge();
+            clemRender();
+            const n = CLEM.items.filter(i => !i.seed).length;
+            clemStatus(`${n ? n + ' itens ao vivo' : 'Nenhum item ao vivo agora; mostrando as referências fixas'}. Atualizado às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`);
+            const sc = document.getElementById('clem-sources');
+            if (sc) sc.innerHTML = Object.entries(ok).map(([nm, v]) => `<span class="clem-src ${v ? 'is-ok' : 'is-off'}" title="${v ? 'respondeu com resultados' : 'sem resposta ou sem resultados agora'}">${nm}</span>`).join('');
+        }
+
+        function clemStatus(t) { const el = document.getElementById('clem-status'); if (el) el.textContent = t; }
+
+        function clemBadge() {
+            const b = document.getElementById('tabbtn-clemesha');
+            if (!b) return;
+            let s = b.querySelector('.clem-dot');
+            if (CLEM.newCount > 0) { if (!s) { s = document.createElement('span'); s.className = 'clem-dot'; b.appendChild(s); } s.textContent = CLEM.newCount; }
+            else if (s) s.remove();
+        }
+
+        function clemThemesOf(it) { return CLEM.themes.filter(([, re]) => re.test(it.title + ' ' + (it.desc || ''))).map(([n]) => n); }
+
+        function clemYtId(u) { const m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; }
+        function clemImg(it) {
+            const yt = clemYtId(it.url);
+            if (yt) return `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`;
+            if (it.img && /^https?:/.test(it.img)) return it.img;
+            if (it.url && !/news\.google\./.test(it.url) && /^https?:/.test(it.url)) return `https://s.wordpress.com/mshots/v1/${encodeURIComponent(it.url)}?w=800&h=450`;
+            return '';
+        }
+        // capa tipográfica para quando não há imagem (ou ela falha)
+        function clemCover(it) {
+            const hues = { 'Vídeo': '350', 'Entrevista': '38', 'Artigo': '170', 'Notícia': '220' };
+            const h = hues[it.kind] || '220';
+            return `<div class="clem-cover" style="--h:${h}"><span>${esc(it.source || '')}</span><b>${esc(it.kind)}</b></div>`;
+        }
+        function clemMedia(it, big) {
+            const src = clemImg(it);
+            const play = it.kind === 'Vídeo' || clemYtId(it.url) ? '<span class="clem-play" aria-hidden="true"></span>' : '';
+            return `<a class="clem-media${big ? ' is-big' : ''}" href="${safeUrl(it.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                ${clemCover(it)}
+                ${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<40||(/mshots/.test(this.src)&&this.naturalWidth===400&&this.naturalHeight===300))this.remove();" onerror="this.remove()">` : ''}
+                ${play}<span class="clem-chip">${it.kind}</span></a>`;
+        }
+
+        function clemCard(it, i, big) {
+            const idx = CLEM.items.indexOf(it);
+            return `<article class="clem-card${big ? ' is-big' : ''}${it.isNew ? ' is-new' : ''}" style="--i:${i}">
+                ${clemMedia(it, big)}
+                <div class="clem-card-body">
+                    <div class="clem-meta"><b>${clemRel(it.ts)}</b><span>${esc(it.source)}</span>${it.isNew ? '<span class="clem-new">novo</span>' : ''}${it.seed ? `<span class="data-badge db-ref">referência fixa${it.approx ? ', data aprox.' : ''}</span>` : ''}</div>
+                    <a class="clem-title" href="${safeUrl(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
+                    ${it.desc ? `<p>${esc(it.desc)}</p>` : ''}
+                    <div class="clem-tags">${clemThemesOf(it).map(t => `<button onclick="clemSetFilter('${t}')">${t}</button>`).join('')}</div>
+                    <div class="clem-actions">
+                        <button onclick="clemToGrimoire(${idx})">Guardar no grimório</button>
+                        <button onclick="clemArchive(${idx})">Arquivar</button>
+                    </div>
+                </div>
+            </article>`;
+        }
+
+        function clemRender() {
+            const list = document.getElementById('clem-feed');
+            if (!list) return;
+            const recent = CLEM.items.filter(i => Date.now() - i.ts < 1000 * 86400 * 60);
+            const counts = {};
+            recent.forEach(it => clemThemesOf(it).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+            const top = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            const max = top.length ? top[0][1] : 1;
+            const tbox = document.getElementById('clem-themes');
+            if (tbox) tbox.innerHTML = top.length
+                ? top.map(([t, n], k) => `<button class="clem-theme${CLEM.filter === t ? ' is-on' : ''}" style="--w:${Math.round(n / max * 100)}%;--i:${k}" onclick="clemSetFilter('${t}')"><span class="clem-theme-n">${t}</span><span class="clem-theme-c">${n}</span></button>`).join('')
+                : '<span class="grim-hint">Ainda sem material dos últimos 60 dias para apontar temas.</span>';
+            const lead = document.getElementById('clem-lead');
+            const last = CLEM.items[0];
+            if (lead && last) {
+                lead.innerHTML = `${clemMedia(last, true)}
+                    <div class="clem-lead-txt">
+                        <span class="clem-lead-k">Mais recente, ${clemRel(last.ts)}, ${esc(last.source)}</span>
+                        <a href="${safeUrl(last.url)}" target="_blank" rel="noopener noreferrer">${esc(last.title)}</a>
+                        ${last.desc ? `<p>${esc(last.desc)}</p>` : ''}
+                    </div>`;
+            }
+            const items = CLEM.items.slice(1).filter(it => !CLEM.filter || clemThemesOf(it).includes(CLEM.filter));
+            const chip = document.getElementById('clem-filter-chip');
+            if (chip) { chip.hidden = !CLEM.filter; chip.innerHTML = CLEM.filter ? `Só ${esc(CLEM.filter)} <button onclick="clemSetFilter('${esc(CLEM.filter)}')">mostrar tudo</button>` : ''; }
+            list.innerHTML = items.length ? items.map((it, i) => clemCard(it, i, i < 2 && !CLEM.filter)).join('') : '<p class="grim-hint">Nada com esse tema.</p>';
+            list.classList.remove('is-anim'); void list.offsetWidth; list.classList.add('is-anim');
+        }
+
+        function clemArchive(i) {
+            const it = CLEM.items[i];
+            if (!it || safeUrl(it.url) === '#') return;
+            window.open('https://web.archive.org/save/' + it.url, '_blank', 'noopener');
+            showToast('Abrindo o Internet Archive para salvar uma cópia permanente da página.');
+        }
+
+        function clemSetFilter(t) { CLEM.filter = CLEM.filter === t ? '' : t; clemRender(); }
+
+        function clemMarkSeen() {
+            const s = clemSeen();
+            CLEM.items.forEach(it => s.add(clemId(it)));
+            SafeStorage.set(CLEM.seenKey, JSON.stringify([...s].slice(-400)));
+            CLEM.newCount = 0; clemBadge();
+        }
+
+        function clemToGrimoire(i) {
+            const it = CLEM.items[i];
+            const notes = document.getElementById('grimoire-notes');
+            if (!it || !notes) return;
+            notes.value += `\n\n=== Arlene Clemesha: ${it.title} ===\n• Veículo: ${it.source}\n• Data: ${new Date(it.ts).toLocaleDateString('pt-BR')}${it.approx ? ' (aproximada)' : ''}\n• Tipo: ${it.kind}\n${it.desc ? '• Resumo: ' + it.desc + '\n' : ''}• Link: ${it.url}\n• Minha leitura: \n#clemesha ${clemThemesOf(it).map(t => '#' + clemNorm(t).replace(/ /g, '-')).join(' ')}\n`;
+            saveGrimoireNotes();
+            showToast('Guardado no grimório.');
+        }
+
+        function clemInit() {
+            if (!CLEM.loaded || Date.now() - CLEM.lastFetch > 15 * 60 * 1000) clemFetch();
+            else clemRender();
+            setTimeout(clemMarkSeen, 4000);
+        }
+
+        // busca em segundo plano para o aviso de novidades na aba
+        setTimeout(() => clemFetch(true), 9000);
+        setInterval(() => { if (!document.hidden) clemFetch(true); }, 15 * 60 * 1000);
+
+
+        // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
+        // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
+        // CORREÇÃO quando só conserta ou ajusta o que já existia.
+        const APP_VERSION = '3.8.0';
+        const APP_CHANGELOG = [
+            ['3.8.0', '17/12/2026', 'Treino que mistura e números com fonte: na página Hoje, o Treino misturado alterna temas parecidos (pensadores, crítica do valor, Áreas A, B e C, regiões) e mostra como separar um do outro; o painel O que você sabe de verdade aponta onde você marca certeza e erra, e onde chuta e acerta. Cada número do Atlas agora mostra fonte e data, e a lista completa fica em Ajustes, Dados e versão; na conferência, quatro foram corrigidos (Gaza tem cerca de 2,1 milhões de pessoas, o Mar Morto está a -440 m, a profundidade das jazidas de gás e a estimativa de valor do Gaza Marine). O botão Instalar só aparece quando funciona, a legenda do mapa do Território não cobre mais o crédito das imagens e o código do site foi dividido em partes menores, sem mudar nada no uso.'],
+            ['3.7.0', '17/12/2026', 'Mais rápido e confiável no celular: o site abre bem mais leve (os mapas e os gráficos só carregam quando a aba precisa, e o estilo caiu de 2,9 MB para 17 KB); dá para instalar o Al-Mizan na tela inicial e usá-lo sem internet, com as pronúncias guardadas no aparelho; nas Notícias, cada fonte mostra se respondeu e por onde o feed chegou, e quando nenhuma responde ficam as últimas notícias recebidas, com a data.'],
+            ['3.6.1', '17/12/2026', 'Correção: nos desafios, as opções agora ficam escondidas de verdade enquanto você pensa na resposta.'],
+            ['3.6.0', '17/12/2026', 'Perguntas que ensinam mais: nos desafios, um momento para pensar antes de ver as opções e, depois de responder, quanta certeza você tinha. Toda pergunta errada, ou acertada no chute, vira cartão no novo baralho Erros e volta no dia seguinte; o teste rápido do Território também. Os ensaios de Capital e Pensamento e as fases do Território agora abrem com uma ou duas perguntas para você arriscar um palpite, e a resposta certa aparece no fim do texto.'],
+            ['3.5.0', '17/12/2026', 'Cartões de memória mais espertos: as caixas fixas deram lugar ao FSRS, o agendador usado no Anki, que marca uma data própria para cada cartão. Quatro botões (Errei, Difícil, Bom, Fácil) já mostram quando o cartão volta. Todo o progresso das caixas foi trazido, com as mesmas datas, e a cópia antiga continua guardada. A meta de lembrança (90%) muda em Ajustes, Estudo. A página Hoje mostra quantos cartões estão esperando e abre a rodada num toque. E uma linha "Pergunta :: Resposta" no grimório vira cartão, com um baralho para cada etiqueta da ficha.'],
+            ['3.4.3', '17/12/2026', 'Dados confiáveis onde faltava: o índice ONI do El Niño agora vem da NOAA/CPC mesmo quando o navegador bloqueia a leitura direta (e fica guardado com a data); a temperatura do mar no Pacífico e em Gaza usa a análise diária de satélite da NOAA (OISST) quando o Open-Meteo falha, e mostra a anomalia em relação à média de 1971–2000; e, sem conexão, o tempo do Levante mostra a última leitura real com data e hora, em vez de valores de exemplo.'],
+            ['3.4.2', '17/12/2026', 'Proteção dos seus dados: um cofre de notícias corrompido não trava mais o site (fica uma cópia de resgate); o backup completo agora leva a lista de filmes, as versões do grimório e as preferências de voz; o salvamento automático lembra se você desligou, guarda no máximo 300 notícias sozinho (as salvas à mão nunca são apagadas), não copia mais o grimório em cada notícia e pausa com a aba escondida; Ajustes mostra o espaço usado; a voz para em toda troca de aba, inclusive indo para o Clima; e o registro do El Niño não grava mais um valor inventado quando o dado não carregou.'],
+            ['3.4.1', '10/12/2026', 'Revisão geral: a narração para ao trocar de aba, o mapa rola até a vista quando a história começa no celular, e correções achadas no teste de todos os botões.'],
+            ['3.4.0', '10/12/2026', 'Pronúncia gravada para todas as letras e palavras do árabe, que toca em qualquer aparelho. Narração em voz feminina na história do mapa de Território. Cartões de memória explicados passo a passo, com rodadas de 12 e escada de caixas. Mostra Palestina no Cinemamed 2026 na aba Artes. A aba Água e IA virou um bloco resumido dentro do Clima.'],
+            ['3.3.0', '10/12/2026', 'Aba Água e IA: falência hídrica da ONU, quem usa a água do mundo, régua das escalas da gota ao planeta, calculadora do próprio uso, água na Palestina, estresse hídrico ao vivo do Banco Mundial, notícias do mês e pesquisa de estudos no OpenAlex. Cada número com fonte, data e link (padrão ALCOA), explicado também nos Ajustes.'],
+            ['3.2.0', '10/12/2026', 'Abas com nomes curtos e menu que rola com setas, sempre mostrando a aba aberta; fotos das notícias tiradas da própria matéria; jogo de perguntas novo, com instrução, barra de progresso, explicação e botão de próxima; aba Pensamento nova: linha do tempo de mil anos, fichas animadas, rede de quem conversa com quem, cartões de conceitos e desafio "quem pensou isso?".'],
+            ['3.1.0', '10/12/2026', 'Mapas e fotos voltam a carregar mesmo quando o app de arquivos bloqueia imagens; voz online para o árabe no Android; Território no tempo com história contada pelos lugares, cortina para comparar duas fases e teste rápido; Notícias e arquivo redesenhados (ao vivo e meu arquivo, busca, filtros, desfazer); Ajustes novos em seis seções; cinco temas novos (Oliveira, Tatreez, Mar de Gaza, Romã, Areia); fundo vivo, cartões que inclinam, ondinha nos botões e controle de velocidade das animações; GDELT em fila para não ser bloqueado.'],
+            ['3.0.0', '10/12/2026', 'Aba Língua árabe: alfabeto vivo com as quatro formas e voz, treino de traço, oficina de palavras com valor abjad, raízes (pátria e colônia, valor e resistência), nomes de lugar da Palestina com quiz e atalho para o Atlas, caligrafia em seis estilos, números e cartões de memória. Ateliê na aba Artes: tatreez em ponto cruz com espelho e motivos, e gerador de estrelas geométricas pelo método de Hankin. Abertura animada; Chart.js 4.6.3.'],
+            ['2.8.3', '05/12/2026', 'Cinema: cartazes reais carregados ao vivo da Wikipédia (com o cartaz tipográfico como reserva).'],
+            ['2.8.2', '05/12/2026', 'Notícias ao vivo mais robustas (quatro intermediários + GDELT, com atalhos quando nada responde), também na aba Clemesha; glossário não estica mais os cartões vizinhos.'],
+            ['2.8.1', '05/12/2026', 'Cinema: links de busca (YouTube, JustWatch, Letterboxd, Wikipédia) usam o título internacional; transliterações duvidosas removidas; From Ground Zero marcado como pré-selecionado ao Oscar.'],
+            ['2.8.0', '05/12/2026', 'Aba Cinema e música: linha do tempo do cinema palestino, cinema árabe por país, catálogo com lista de "quero ver", laboratório de maqam com quartos de tom, ritmos tocáveis, instrumentos que soam, vozes da música e notícias ao vivo.'],
+            ['2.7.0', '05/12/2026', 'Animações no site todo (entrada dos blocos, cartões, menu, janelas, voltar ao topo); revisão geral de bugs: rótulos dos mapas, perfil do relevo, aviso de backup repetido, textos padronizados, busca do mapa no celular.'],
+            ['2.6.0', '05/12/2026', 'Aba Clemesha com imagens, vídeos e animações; chave para desligar animações; versão nos Ajustes.'],
+            ['2.5.0', '05/12/2026', 'Aba Arlene Clemesha: o que ela está falando agora, com busca a cada 15 min.'],
+            ['2.4.1', '05/12/2026', 'Temperatura no planeta inteiro, luzes noturnas pelos satélites NOAA, caixas do mapa minimizáveis.'],
+            ['2.3.1', '05/12/2026', 'Mapa de calor cobrindo o Oriente Médio; fundo noturno de satélite.'],
+            ['2.4.0', '05/12/2026', 'Busca de lugares nos mapas, tela cheia, luzes à noite (NASA).'],
+            ['2.3.0', '05/12/2026', 'Mapa de calor ao vivo (Open-Meteo) no lugar da imagem térmica parada.'],
+            ['2.2.1', '05/12/2026', 'Mapa de ruas sem bloqueio; zoom pela rodinha do mouse.'],
+            ['2.2.0', '04/12/2026', 'Grimório redesenhado: caderno de fichamentos com sumário, leitura, versões e exportação.'],
+            ['2.1.0', '04/12/2026', 'Aba Território no tempo: a Palestina de 1945 a hoje, em sete momentos.'],
+            ['2.0.0', '04/12/2026', 'Redesenho Atlas iluminado e aba Hoje.'],
+            ['1.10.0', '', 'Aba Economia: inflação, gasto militar, mão de obra e atividades econômicas.'],
+            ['1.9.0', '', 'Correções, dados ao vivo, backup completo e fontes conferidas.'],
+            ['1.2.0 a 1.8.0', '', 'Versões do Vitor (arquivos geostrat V2 a V8).'],
+            ['0.6.0 a 0.9.0', '', 'Primeiras versões do Vitor, Al-Mizan & Al-Kimiya.']
+        ];
+        function renderVersionInfo() {
+            const box = document.getElementById('ver-card');
+            if (box) box.innerHTML = `<h4>Al-Mizan <span>versão ${APP_VERSION}</span></h4>
+                <p>Numeração MAIOR.MENOR.CORREÇÃO: o primeiro número muda quando o site é redesenhado, o segundo quando ganha uma aba ou recurso novo, o terceiro quando algo é só consertado.</p>
+                <details><summary>O que mudou em cada versão</summary><ol>${APP_CHANGELOG.map(([v, d, t]) => `<li><b>${v}</b><span>${t}${d ? ` <em style="color:var(--text-muted);font-style:normal">(${d})</em>` : ''}</span></li>`).join('')}</ol></details>`;
+            const f = document.getElementById('ver-foot');
+            if (f) f.textContent = 'versão ' + APP_VERSION;
+        }
+        document.addEventListener('DOMContentLoaded', renderVersionInfo);
+        setTimeout(renderVersionInfo, 0);
+        // =====================================================================
+        // MOVIMENTO NO SITE TODO (2.7.0)
+        // Entrada animada dos blocos, cartões que reagem ao mouse, indicador do
+        // menu que desliza, barra de leitura e botão de voltar ao topo.
+        // Tudo desliga com Ajustes > 6 (ou com a preferência do sistema).
+        // =====================================================================
+        const MOTION = { io: null, batch: 0, batchTimer: null };
+        const RV_SEL = '.ag-stat, .ag-def > div, .root-word, .tp-place, .tat-notes > div, .lang-trace-box, #lang-quiz, .witch-card, .witch-panel, .book-card, .hoje-stat, .hist-stat, .grim-hero, .clem-hero, .grim-shelf-head, .hoje-block, .eco-card, .ver-card, .hoje-news li, .hoje-otd li';
+        const RV_SKIP = 'details, .leaflet-container, #deep-dive-modal, #settings-modal, #clem-feed, .tarot-card, .tarot-3d-spin, [class*="tarot"], #grim-book, .mapx-search, .heat-ctrl, .night-ctrl';
+
+        function motionOff() { return document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+        function motionObserver() {
+            if (MOTION.io || !('IntersectionObserver' in window)) return MOTION.io;
+            MOTION.io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    const el = en.target;
+                    MOTION.io.unobserve(el);
+                    el.style.setProperty('--rv-d', Math.min(MOTION.batch++, 9) * 60 + 'ms');
+                    el.classList.add('rv-in');
+                    clearTimeout(MOTION.batchTimer);
+                    MOTION.batchTimer = setTimeout(() => { MOTION.batch = 0; }, 140);
+                });
+            }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+            return MOTION.io;
+        }
+
+        function motionReveal(root) {
+            if (!root || motionOff()) return;
+            const io = motionObserver();
+            if (!io) return;
+            const inScroller = el => { for (let a = el.parentElement; a && a !== root; a = a.parentElement) { const o = getComputedStyle(a).overflowY; if (o === 'auto' || o === 'scroll') return true; } return false; };
+            const cands = [...root.querySelectorAll(RV_SEL)].filter(el => !el.closest(RV_SKIP) && el.offsetParent !== null && !inScroller(el));
+            // anima as "folhas": um bloco que contém outros blocos animados fica parado e só os de dentro entram
+            const leaves = cands.filter(el => !cands.some(o => o !== el && el.contains(o))).slice(0, 80);
+            leaves.forEach(el => {
+                el.classList.remove('rv-in');
+                el.classList.add('rv');
+                io.observe(el);
+            });
+            // proteção: nada que já esteja na tela fica invisível
+            clearTimeout(MOTION.safety);
+            MOTION.safety = setTimeout(() => {
+                root.querySelectorAll('.rv:not(.rv-in)').forEach(el => {
+                    const r = el.getBoundingClientRect();
+                    if (r.bottom > 0 && r.top < innerHeight) { io.unobserve(el); el.classList.remove('rv'); }
+                });
+            }, 1500);
+        }
+
+        // limpa as classes depois da animação (para não brigar com o efeito de passar o mouse)
+        document.addEventListener('animationend', ev => {
+            const el = ev.target;
+            if (ev.animationName === 'rvIn' && el.classList) { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-d'); }
+        });
+
+        function motionClearAll() {
+            document.querySelectorAll('.rv').forEach(el => { el.classList.remove('rv', 'rv-in'); if (MOTION.io) MOTION.io.unobserve(el); });
+        }
+
+        // cartões clicáveis ganham resposta ao mouse
+        function motionMarkLift(root) {
+            (root || document).querySelectorAll('.witch-card[onclick], .witch-panel[onclick], .hoje-stat, .book-card, .grim-jump button, [onclick].cursor-pointer').forEach(el => {
+                if (!el.closest('.leaflet-container, #settings-modal, #deep-dive-modal')) el.classList.add('lift');
+            });
+        }
+
+        // indicador do menu que desliza até a aba ativa
+        function motionInk() {
+            const nav = document.querySelector('.nav-scroll');
+            if (!nav) return;
+            let ink = nav.querySelector('.nav-ink');
+            if (!ink) { ink = document.createElement('span'); ink.className = 'nav-ink'; ink.setAttribute('aria-hidden', 'true'); nav.appendChild(ink); nav.classList.add('nav-has-ink'); }
+            const act = nav.querySelector('.atlas-tab.is-active');
+            if (!act) { ink.style.opacity = '0'; return; }
+            const pad = parseFloat(getComputedStyle(act).paddingLeft) || 8;
+            ink.style.opacity = '1';
+            ink.style.width = Math.max(10, act.offsetWidth - pad * 2) + 'px';
+            ink.style.transform = `translateX(${act.offsetLeft + pad}px)`;
+            // no celular, traz a aba ativa para a vista
+            if (nav.scrollWidth > nav.clientWidth) {
+                const target = act.offsetLeft - (nav.clientWidth - act.offsetWidth) / 2;
+                nav.scrollTo({ left: Math.max(0, target), behavior: motionOff() ? 'auto' : 'smooth' });
+            }
+            motionNavFade();
+        }
+        function motionNavFade() {
+            const nav = document.querySelector('.nav-scroll');
+            if (!nav) return;
+            nav.classList.toggle('has-more-right', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+            nav.classList.toggle('has-more-left', nav.scrollLeft > 4);
+        }
+
+        // barra de leitura e botão de voltar ao topo
+        function motionScrollUi() {
+            const bar = document.getElementById('scroll-prog');
+            const top = document.getElementById('to-top');
+            const h = document.documentElement.scrollHeight - innerHeight;
+            const k = h > 0 ? Math.min(1, scrollY / h) : 0;
+            if (bar) bar.style.transform = `scaleX(${k})`;
+            if (top) top.classList.toggle('is-on', scrollY > 900);
+        }
+
+        function motionAfterTab(tabKey) {
+            const sec = document.getElementById('sec-' + tabKey);
+            requestAnimationFrame(() => { motionInk(); motionMarkLift(sec); motionReveal(sec); motionScrollUi(); });
+        }
+
+        (function motionInit() {
+            const boot = () => {
+                const bar = document.createElement('div'); bar.id = 'scroll-prog'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+                const up = document.createElement('button'); up.id = 'to-top'; up.type = 'button'; up.setAttribute('aria-label', 'Voltar ao topo'); up.title = 'Voltar ao topo'; up.textContent = '↑';
+                up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' }));
+                document.body.appendChild(up);
+                let raf = 0;
+                window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; motionScrollUi(); }); }, { passive: true });
+                window.addEventListener('resize', () => motionInk());
+                document.querySelector('.nav-scroll')?.addEventListener('scroll', motionNavFade, { passive: true });
+                const act = document.querySelector('.tab-section.active');
+                motionInk();
+                motionMarkLift(document);
+                if (act) motionReveal(act);
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+        })();
+
