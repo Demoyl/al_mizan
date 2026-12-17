@@ -1,0 +1,29 @@
+{
+  "name": "Al-Mizan — Atlas de Estudos",
+  "short_name": "Al-Mizan",
+  "description": "Atlas de estudos: geografia, Palestina, crítica do valor, filosofia e língua árabe.",
+  "lang": "pt-BR",
+  "start_url": "/al_mizan/",
+  "scope": "/al_mizan/",
+  "display": "standalone",
+  "background_color": "#101a3f",
+  "theme_color": "#101a3f",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
