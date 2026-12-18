@@ -499,9 +499,13 @@
             const U = traceMask(x => { x.lineWidth = 15; x.lineCap = 'round'; x.lineJoin = 'round'; LANG.trace.strokes.forEach(s => { x.beginPath(); s.forEach(([a, b], k) => k ? x.lineTo(a, b) : x.moveTo(a, b)); if (s.length === 1) x.lineTo(s[0][0] + .1, s[0][1]); x.stroke(); }); });
             let g = 0, gu = 0, u = 0, ut = 0;
             for (let i = 0; i < G.length; i++) { if (G[i]) { g++; if (U[i]) gu++; } if (U[i]) { u++; if (T[i]) ut++; } }
-            const cov = g ? gu / g : 0, prec = u ? ut / u : 0, sc = cov + prec ? 2 * cov * prec / (cov + prec) : 0;
-            const stars = sc >= .72 ? 3 : sc >= .52 ? 2 : sc >= .32 ? 1 : 0;
-            const msg = ['Ainda longe: siga o desenho claro do modelo.', 'Começou bem. Cubra mais o corpo da letra.', 'Muito bom! Quase toda a letra coberta.', 'Excelente, traço de calígrafa.'][stars];
+            // 3.8.3: a nota exige as duas coisas ao mesmo tempo (cobrir a letra E ficar dentro dela).
+            // Antes era uma média (F1): pintar tudo por cima dava 100% de cobertura e 3 estrelas mesmo com metade do traço fora.
+            const cov = g ? gu / g : 0, prec = u ? ut / u : 0;
+            const stars = (cov >= .62 && prec >= .85) ? 3 : (cov >= .48 && prec >= .75) ? 2 : (cov >= .3 && prec >= .6) ? 1 : 0;
+            let msg = ['Ainda longe: siga o desenho claro do modelo.', 'Começou bem. Cubra mais o corpo da letra.', 'Muito bom! Quase toda a letra coberta.', 'Excelente, traço de calígrafa.'][stars];
+            if (prec < .6 && cov >= .3) msg = 'O traço saiu muito da letra. Siga só o desenho, sem pintar em volta.';
+            else if (stars < 3 && prec < .85 && cov >= .62) msg = stars ? 'Cobriu a letra, mas parte do traço ficou fora. Tente com mais calma.' : msg;
             const r = document.getElementById('lang-trace-res');
             if (r) r.innerHTML = `<span class="trace-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span> ${msg} <small>(cobriu ${Math.round(cov * 100)}% da letra, ${Math.round(prec * 100)}% do traço dentro dela)</small>`;
         }
