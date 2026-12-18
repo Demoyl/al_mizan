@@ -1,0 +1,5632 @@
+{
+ "lote": "2026-12",
+ "tema": "Mesa árabe de inverno: do pão da colheita de oliva aos doces do Eid",
+ "receitas": [
+  {
+   "id": "musakhan",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Musakhan (frango com cebola e sumagre no pão)",
+    "ar": "مسخّن",
+    "translit": "musakhkhan"
+   },
+   "raiz": {
+    "letras": "س خ ن",
+    "translit": "s-kh-n",
+    "sentido": "aquecer, esquentar",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "palestina",
+   "lugares": [
+    {
+     "nome": "Jenin",
+     "atlas_id": null,
+     "lat": 32.461,
+     "lng": 35.3
+    },
+    {
+     "nome": "Tulkarm",
+     "atlas_id": null,
+     "lat": 32.311,
+     "lng": 35.028
+    }
+   ],
+   "recipeCuisine": "Palestina",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "colheita-oliva",
+    "ramada",
+    "festa"
+   ],
+   "estacao": "outono",
+   "dificuldade": 2,
+   "prepTime": "PT40M",
+   "cookTime": "PT1H20M",
+   "totalTime": "PT2H",
+   "recipeYield": {
+    "porcoes": 4
+   },
+   "dieta": [
+    "sem-lactose"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "frango em pedaços (coxa e sobrecoxa com pele)",
+     "ar": "دجاج",
+     "translit": "dajāj",
+     "qtd": 1200,
+     "unid": "g",
+     "grupo": "frango",
+     "glossario": true
+    },
+    {
+     "item": "cebola roxa ou amarela",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 1000,
+     "unid": "g",
+     "grupo": "cebola",
+     "glossario": true
+    },
+    {
+     "item": "azeite de oliva extravirgem",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 200,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "sumagre em pó",
+     "ar": "سماق",
+     "translit": "summāq",
+     "qtd": 4,
+     "unid": "colher-sopa",
+     "grupo": "temperos",
+     "glossario": true
+    },
+    {
+     "item": "pimenta-da-jamaica moída",
+     "ar": "بهار حلو",
+     "translit": "bahār ḥilū",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "canela em pó",
+     "ar": "قرفة",
+     "translit": "qirfa",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": true
+    },
+    {
+     "item": "pão taboon ou pão sírio grande",
+     "ar": "خبز طابون",
+     "translit": "khubz ṭābūn",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "pão",
+     "glossario": true
+    },
+    {
+     "item": "pinhole ou amêndoa em lascas",
+     "ar": "صنوبر",
+     "translit": "ṣanawbar",
+     "qtd": 40,
+     "unid": "g",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Tempere o frango com metade do sal, a pimenta-da-jamaica, a canela, 1 colher de sopa de sumagre e um fio de azeite. Deixe pegar gosto enquanto prepara a cebola.",
+     "timer_s": 1800,
+     "tecnica": "marinar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Fatie a cebola em meias-luas finas. Numa frigideira larga, aqueça cerca de 150 ml do azeite e junte a cebola com o restante do sal.",
+     "timer_s": null,
+     "tecnica": "fatiar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Cozinhe a cebola em fogo baixo, mexendo de vez em quando, até ficar bem macia e translúcida, sem deixar queimar.",
+     "timer_s": 1500,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Desligue o fogo e misture 2 colheres de sopa de sumagre na cebola. Reserve.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Asse o frango em forno a 200 °C, com a pele para cima, até dourar e soltar caldo.",
+     "timer_s": 2700,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Enquanto isso, toste o pinhole numa frigideira seca, mexendo sem parar, até ficar dourado claro. Retire logo da panela.",
+     "timer_s": 180,
+     "tecnica": "tostar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Pincele os pães com o caldo da assadeira e um pouco de azeite. Espalhe uma camada generosa de cebola sobre cada um.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Coloque os pedaços de frango sobre a cebola, polvilhe o sumagre restante e regue com o azeite que sobrou.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Volte ao forno só até as bordas do pão ficarem crocantes.",
+     "timer_s": 600,
+     "tecnica": "gratinar",
+     "imagem": null
+    },
+    {
+     "n": 10,
+     "texto": "Finalize com o pinhole tostado e sirva quente, de preferência com iogurte e salada.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "زَيْتُون",
+     "translit": "zaytūn",
+     "pt": "oliveira; azeitona",
+     "audio": "audio/ar/308c3755bd58.mp3"
+    },
+    {
+     "ar": "خُبْز",
+     "translit": "khubz",
+     "pt": "pão",
+     "audio": "audio/ar/5d6bdcb54c0c.mp3"
+    },
+    {
+     "ar": "سُمَّاق",
+     "translit": "summāq",
+     "pt": "sumagre",
+     "audio": null
+    },
+    {
+     "ar": "بَصَل",
+     "translit": "baṣal",
+     "pt": "cebola",
+     "audio": null
+    }
+   ],
+   "historia_md": "O musakhan é muitas vezes apresentado como o prato nacional palestino. Ele nasceu na região de Jenin e Tulkarm, no norte da Cisjordânia, terra de oliveiras. O nome quer dizer algo como \"o que foi reaquecido\": os camponeses esquentavam o pão de taboon do dia anterior e o cobriam com cebola, sumagre e o azeite recém-prensado.\n\nPor isso o prato está ligado à colheita de oliva, no outono. É o momento em que o azeite novo chega à mesa e a família inteira trabalha nos olivais. A Wikipedia registra referências ao musakhan em canções populares palestinas do século XIX e chama o prato de presença comum na mesa do Ramadã.\n\nEm abril de 2010, cozinheiros em Ramallah prepararam um musakhan de cerca de 4 metros de diâmetro e 1.350 kg, registrado no Guinness. Também se chama *muḥammar*, \"avermelhado\", por causa da cor que o sumagre dá à cebola.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "MUSAKHAN. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Musakhan. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Musakhan",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    },
+    {
+     "tipo": "enciclopedia",
+     "ref": "PALESTINIAN CUISINE. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Palestinian_cuisine. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Palestinian_cuisine",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado"
+  },
+  {
+   "id": "maqluba",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Maqluba (arroz virado com berinjela e frango)",
+    "ar": "مقلوبة",
+    "translit": "maqlūba"
+   },
+   "raiz": {
+    "letras": "ق ل ب",
+    "translit": "q-l-b",
+    "sentido": "virar, inverter",
+    "link_oficina": "qlb",
+    "verificado": false
+   },
+   "regiao": "palestina",
+   "lugares": [],
+   "recipeCuisine": "Palestina / Levante",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "sexta-familia",
+    "ramada",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT45M",
+   "cookTime": "PT1H30M",
+   "totalTime": "PT2H15M",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "sem-lactose"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "arroz de grão médio (tipo egípcio ou calrose)",
+     "ar": "أرز",
+     "translit": "aruzz",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "frango em pedaços",
+     "ar": "دجاج",
+     "translit": "dajāj",
+     "qtd": 1200,
+     "unid": "g",
+     "grupo": "frango",
+     "glossario": true
+    },
+    {
+     "item": "berinjela",
+     "ar": "باذنجان",
+     "translit": "bādhinjān",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": true
+    },
+    {
+     "item": "couve-flor em buquês",
+     "ar": "زهرة",
+     "translit": "zahra",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": true
+    },
+    {
+     "item": "batata (opcional)",
+     "ar": "بطاطا",
+     "translit": "baṭāṭā",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 1500,
+     "unid": "ml",
+     "grupo": "caldo",
+     "glossario": true
+    },
+    {
+     "item": "óleo para fritar ou assar os legumes",
+     "ar": "زيت",
+     "translit": "zayt",
+     "qtd": 150,
+     "unid": "ml",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "baharat (mistura de especiarias)",
+     "ar": "بهارات",
+     "translit": "bahārāt",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cúrcuma",
+     "ar": "كركم",
+     "translit": "kurkum",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "pinhole ou amêndoa tostados",
+     "ar": "صنوبر",
+     "translit": "ṣanawbar",
+     "qtd": 40,
+     "unid": "g",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Lave o arroz até a água sair quase limpa e deixe de molho em água fria.",
+     "timer_s": 1800,
+     "tecnica": "demolhar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Cubra o frango com a água, junte a cebola cortada ao meio, metade do sal e metade do baharat. Cozinhe em fogo médio, tirando a espuma, até a carne ficar macia.",
+     "timer_s": 2700,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Corte a berinjela em rodelas de 1 cm, a batata em rodelas finas e separe a couve-flor. Pincele com óleo e asse a 220 °C, virando uma vez, até dourar (ou frite, se preferir).",
+     "timer_s": 1800,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Coe o caldo do frango e reserve cerca de 1 litro. Tempere com a cúrcuma, o restante do baharat e o sal.",
+     "timer_s": null,
+     "tecnica": "coar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Numa panela funda de fundo grosso, arrume o frango no fundo. Por cima, faça camadas com a batata, a berinjela e a couve-flor, apertando de leve.",
+     "timer_s": null,
+     "tecnica": "montar em camadas",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Escorra o arroz e espalhe sobre os legumes, nivelando. Despeje o caldo quente devagar pela lateral até cobrir o arroz por cerca de 1,5 cm.",
+     "timer_s": null,
+     "tecnica": "montar em camadas",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Ferva, abaixe o fogo ao mínimo, tampe e cozinhe sem mexer até o arroz absorver o caldo.",
+     "timer_s": 2100,
+     "tecnica": "cozinhar no vapor",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Desligue e deixe a panela descansar tampada, para tudo assentar.",
+     "timer_s": 900,
+     "tecnica": "descansar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Coloque uma travessa grande sobre a boca da panela e, segurando firme, vire tudo de uma vez. Espere um minuto e levante a panela com calma.",
+     "timer_s": null,
+     "tecnica": "virar",
+     "imagem": null
+    },
+    {
+     "n": 10,
+     "texto": "Espalhe o pinhole por cima e sirva com iogurte natural e salada.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "قَلَبَ",
+     "translit": "qalaba",
+     "pt": "virar, inverter",
+     "audio": null
+    },
+    {
+     "ar": "أَرُزّ",
+     "translit": "aruzz",
+     "pt": "arroz",
+     "audio": null
+    },
+    {
+     "ar": "بَاذِنْجَان",
+     "translit": "bādhinjān",
+     "pt": "berinjela",
+     "audio": null
+    }
+   ],
+   "historia_md": "*Maqlūba* quer dizer \"virada de cabeça para baixo\": o prato é cozido em camadas numa panela que, na hora de servir, é virada sobre a travessa. Arroz, legumes fritos (sobretudo berinjela e couve-flor) e frango ou cordeiro são a base; nas cidades do litoral se usa peixe.\n\nO nome é antigo. A primeira menção conhecida está no *Kitāb al-Ṭabīkh* de Muḥammad al-Baghdādī, livro de cozinha do século XIII, no período abássida. Ali, porém, *maqlūba* era um prato de ovos, não de arroz. Em 1921, o estudioso Elihu Grant já descrevia na Palestina o arroz com berinjela \"virado\".\n\nÉ comida de mesa cheia: almoço de sexta, quebra do jejum no Ramadã, reuniões grandes. A hora de virar a panela é um pequeno ritual, com a família em volta. Nos últimos anos o prato também ganhou peso político, como símbolo de identidade palestina e de disputa contra a apropriação cultural.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "MAQLUBA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Maqluba. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Maqluba",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado"
+  },
+  {
+   "id": "mujaddara",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Mujaddara (lentilha com arroz e cebola frita)",
+    "ar": "مجدّرة",
+    "translit": "mujaddara"
+   },
+   "raiz": {
+    "letras": "ج د ر",
+    "translit": "j-d-r",
+    "sentido": "ter marcas de varíola (segundo a tradição, as lentilhas lembram essas marcas)",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "palestina",
+   "lugares": [],
+   "recipeCuisine": "Palestina / Levante",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "dia-a-dia",
+    "inverno"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT15M",
+   "cookTime": "PT55M",
+   "totalTime": "PT1H10M",
+   "recipeYield": {
+    "porcoes": 4
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "lentilha marrom ou verde",
+     "ar": "عدس",
+     "translit": "ʿadas",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "arroz (ou trigo para quibe grosso, o burghul)",
+     "ar": "أرز",
+     "translit": "aruzz",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "cebola",
+     "glossario": true
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 120,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "cominho em pó",
+     "ar": "كمون",
+     "translit": "kammūn",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": true
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 1200,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Cate e lave a lentilha. Cozinhe em 1 litro de água até ficar quase macia, mas ainda inteira.",
+     "timer_s": 1200,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Enquanto a lentilha cozinha, lave o arroz e deixe escorrer.",
+     "timer_s": null,
+     "tecnica": "lavar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Fatie a cebola bem fina. Aqueça o azeite numa frigideira e frite a cebola em fogo médio, mexendo sempre, até ficar marrom-escura e crocante nas pontas.",
+     "timer_s": 1200,
+     "tecnica": "fritar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Tire metade da cebola com uma escumadeira e reserve sobre papel. Deixe a outra metade e o azeite na frigideira.",
+     "timer_s": null,
+     "tecnica": "reservar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Junte o arroz, o cominho e o sal à lentilha. Despeje a cebola com o azeite da frigideira (vai chiar) e acrescente água quente se for preciso para cobrir 1 cm acima.",
+     "timer_s": null,
+     "tecnica": "misturar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Ferva, abaixe o fogo ao mínimo, tampe e cozinhe até o arroz ficar macio e a água ser absorvida.",
+     "timer_s": 1200,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Desligue e deixe descansar tampado.",
+     "timer_s": 600,
+     "tecnica": "descansar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Solte com um garfo, cubra com a cebola crocante reservada e sirva com iogurte ou salada de tomate e pepino.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "عَدَس",
+     "translit": "ʿadas",
+     "pt": "lentilha",
+     "audio": null
+    },
+    {
+     "ar": "بَصَل",
+     "translit": "baṣal",
+     "pt": "cebola",
+     "audio": null
+    },
+    {
+     "ar": "كَمُّون",
+     "translit": "kammūn",
+     "pt": "cominho",
+     "audio": null
+    }
+   ],
+   "historia_md": "A mujaddara junta lentilha, arroz ou burghul e muita cebola frita. É comida barata e nutritiva, presente em casas palestinas várias vezes por mês e em todo o Levante. No sul do Líbano é comum a versão com burghul.\n\nO nome é explicado pela tradição como \"marcada de varíola\", porque os grãos escuros de lentilha salpicam o arroz claro. A primeira receita registrada aparece no livro de cozinha de al-Baghdādī, compilado em 1226 em Bagdá; naquela época levava carne e era servida em festas. A versão sem carne virou, com o tempo, o prato dos pobres.\n\nEntre cristãos árabes, a mujaddara é comida típica da Quaresma, quando se evita carne. Costuma ir à mesa com iogurte ou salada fresca.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "MUJADDARA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Mujaddara. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Mujaddara",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "sentido da raiz j-d-r em dicionário"
+   ]
+  },
+  {
+   "id": "knafeh-nabulsiyeh",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Knafeh nabulsiyeh (doce de queijo de Nablus)",
+    "ar": "كنافة نابلسية",
+    "translit": "kunāfa nābulsiyya"
+   },
+   "raiz": null,
+   "regiao": "palestina",
+   "lugares": [
+    {
+     "nome": "Nablus",
+     "atlas_id": null,
+     "lat": 32.222,
+     "lng": 35.262
+    }
+   ],
+   "recipeCuisine": "Palestina",
+   "recipeCategory": "doce",
+   "ocasioes": [
+    "ramada",
+    "eid",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT40M",
+   "cookTime": "PT40M",
+   "totalTime": "PT1H20M",
+   "recipeYield": {
+    "porcoes": 8
+   },
+   "dieta": [
+    "vegetariano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "massa kataifi (cabelo de anjo para doces árabes)",
+     "ar": "عجينة كنافة",
+     "translit": "ʿajīnat kunāfa",
+     "qtd": 400,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "manteiga clarificada (samneh) ou ghee",
+     "ar": "سمنة",
+     "translit": "samna",
+     "qtd": 150,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "corante laranja para doces (opcional)",
+     "ar": "صبغة",
+     "translit": "ṣibgha",
+     "qtd": 0.25,
+     "unid": "colher-cha",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "queijo nabulsi ou akkawi (ou muçarela com ricota, sem sal)",
+     "ar": "جبنة نابلسية",
+     "translit": "jibna nābulsiyya",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "recheio",
+     "glossario": true
+    },
+    {
+     "item": "açúcar",
+     "ar": "سكر",
+     "translit": "sukkar",
+     "qtd": 300,
+     "unid": "g",
+     "grupo": "calda",
+     "glossario": true
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 200,
+     "unid": "ml",
+     "grupo": "calda",
+     "glossario": false
+    },
+    {
+     "item": "suco de limão",
+     "ar": "عصير ليمون",
+     "translit": "ʿaṣīr laymūn",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "calda",
+     "glossario": false
+    },
+    {
+     "item": "água de flor de laranjeira ou de rosas",
+     "ar": "ماء زهر",
+     "translit": "māʾ zahr",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "calda",
+     "glossario": false
+    },
+    {
+     "item": "pistache moído",
+     "ar": "فستق حلبي",
+     "translit": "fustuq ḥalabī",
+     "qtd": 30,
+     "unid": "g",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Se o queijo for salgado (nabulsi ou akkawi), corte em fatias e deixe de molho em água fria, trocando a água algumas vezes, até perder quase todo o sal.",
+     "timer_s": 7200,
+     "tecnica": "dessalgar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Prepare a calda: ferva o açúcar com a água por alguns minutos, junte o limão, desligue e misture a água de flor. Deixe esfriar.",
+     "timer_s": 480,
+     "tecnica": "calda",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Pique a massa kataifi bem miúda com as mãos ou no processador, em pulsos curtos.",
+     "timer_s": null,
+     "tecnica": "desfiar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Derreta a manteiga clarificada com o corante, se usar, e misture na massa até todos os fios ficarem untados.",
+     "timer_s": null,
+     "tecnica": "misturar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Forre o fundo de uma fôrma redonda de 30 cm com a massa, apertando bem com a palma da mão para formar uma camada firme.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Escorra e seque o queijo, rale ou desfie e espalhe sobre a massa, deixando 1 cm livre na borda.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Asse em forno a 200 °C até a base dourar bem (levante uma beirada com a espátula para conferir).",
+     "timer_s": 1800,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Tire do forno e vire sobre um prato de servir, de modo que a massa dourada fique por cima.",
+     "timer_s": null,
+     "tecnica": "virar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Regue com a calda fria aos poucos, enquanto a knafeh ainda está quente.",
+     "timer_s": null,
+     "tecnica": "regar",
+     "imagem": null
+    },
+    {
+     "n": 10,
+     "texto": "Polvilhe o pistache e sirva logo, com o queijo ainda puxando.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "جُبْنَة",
+     "translit": "jubna",
+     "pt": "queijo",
+     "audio": null
+    },
+    {
+     "ar": "سُكَّر",
+     "translit": "sukkar",
+     "pt": "açúcar",
+     "audio": null
+    },
+    {
+     "ar": "قَطْر",
+     "translit": "qaṭr",
+     "pt": "calda de açúcar",
+     "audio": null
+    }
+   ],
+   "historia_md": "A knafeh nabulsiyeh leva o nome de Nablus, cidade do norte da Cisjordânia que estudiosos chamam de capital moderna desse doce. A receita combina uma camada de massa (fios de kataifi ou sêmola), o queijo branco e salgado da cidade, o *nābulsī*, e uma calda de açúcar perfumada, chamada ali de *qaṭr*.\n\nA origem do nome é debatida: há quem ligue a palavra a um termo copta para bolo ou pão e há quem a ligue à raiz árabe k-n-f, de \"flanco, envolver\". Doces chamados knafeh aparecem nas *Mil e Uma Noites* e em livros de cozinha medievais. Mas a versão recheada de queijo só aparece em registros do século XIX; a mais antiga documentada, segundo o historiador Daniel Newman, está num livro de Beirute de 1885.\n\nHoje a knafeh é doce de festa, de Ramadã e de visita. Em Nablus é vendida em grandes bandejas redondas, cortada na hora e servida quente.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "KNAFEH. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Knafeh. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Knafeh",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado"
+  },
+  {
+   "id": "qidreh",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Qidreh (arroz com cordeiro, grão-de-bico e alho na panela de barro)",
+    "ar": "قدرة",
+    "translit": "qidra"
+   },
+   "raiz": null,
+   "regiao": "palestina",
+   "lugares": [
+    {
+     "nome": "Hebron (al-Khalil)",
+     "atlas_id": null,
+     "lat": 31.532,
+     "lng": 35.099
+    },
+    {
+     "nome": "Gaza",
+     "atlas_id": null,
+     "lat": 31.517,
+     "lng": 34.457
+    },
+    {
+     "nome": "Jerusalém",
+     "atlas_id": null,
+     "lat": 31.778,
+     "lng": 35.235
+    }
+   ],
+   "recipeCuisine": "Palestina",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "casamento",
+    "eid",
+    "ramada",
+    "sexta-familia",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 3,
+   "prepTime": "PT30M",
+   "cookTime": "PT2H30M",
+   "totalTime": "PT3H",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "sem-lactose"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "paleta ou pescoço de cordeiro em pedaços (ou frango)",
+     "ar": "لحم خروف",
+     "translit": "laḥm kharūf",
+     "qtd": 1200,
+     "unid": "g",
+     "grupo": "carne",
+     "glossario": true
+    },
+    {
+     "item": "arroz de grão médio",
+     "ar": "أرز",
+     "translit": "aruzz",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "grão-de-bico cozido",
+     "ar": "حمص",
+     "translit": "ḥummuṣ",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "dentes de alho inteiros, descascados",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 20,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "manteiga clarificada (samneh) ou ghee",
+     "ar": "سمنة",
+     "translit": "samna",
+     "qtd": 3,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "cúrcuma",
+     "ar": "كركم",
+     "translit": "kurkum",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cominho em pó",
+     "ar": "كمون",
+     "translit": "kammūn",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "pimenta-da-jamaica moída",
+     "ar": "بهار حلو",
+     "translit": "bahār ḥilū",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cardamomo em favas",
+     "ar": "هيل",
+     "translit": "hāl",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 1800,
+     "unid": "ml",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "amêndoa ou pinhole tostados",
+     "ar": "لوز",
+     "translit": "lawz",
+     "qtd": 50,
+     "unid": "g",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Lave o arroz e deixe de molho em água fria.",
+     "timer_s": 1800,
+     "tecnica": "demolhar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Ponha a carne numa panela com a água, a cebola, o cardamomo e metade do sal. Ferva, retire a espuma e cozinhe em fogo baixo até a carne ficar macia.",
+     "timer_s": 5400,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Coe e reserve o caldo. Meça cerca de 900 ml e tempere com a cúrcuma, o cominho, a pimenta-da-jamaica e o resto do sal.",
+     "timer_s": null,
+     "tecnica": "coar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Aqueça o forno a 180 °C. Numa panela de barro, de ferro ou numa caçarola que vá ao forno, derreta a manteiga clarificada e doure de leve os dentes de alho.",
+     "timer_s": 300,
+     "tecnica": "dourar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Escorra o arroz e misture-o na panela com o alho, o grão-de-bico e os pedaços de carne.",
+     "timer_s": null,
+     "tecnica": "misturar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Despeje o caldo temperado quente. Ele deve cobrir o arroz por pouco mais de 1 cm. Prove o sal.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Tampe bem (use papel-alumínio por baixo da tampa se ela não vedar) e leve ao forno até o arroz absorver o caldo e ficar macio.",
+     "timer_s": 3000,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Tire do forno e deixe descansar tampado antes de abrir.",
+     "timer_s": 600,
+     "tecnica": "descansar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Sirva na própria panela ou numa travessa, coberto com as amêndoas tostadas, com iogurte e salada à parte.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "قِدْرَة",
+     "translit": "qidra",
+     "pt": "panela de barro",
+     "audio": null
+    },
+    {
+     "ar": "ثُوم",
+     "translit": "thūm",
+     "pt": "alho",
+     "audio": null
+    },
+    {
+     "ar": "فُرْن",
+     "translit": "furn",
+     "pt": "forno",
+     "audio": null
+    }
+   ],
+   "historia_md": "*Qidra* significa \"panela\", em especial a de barro, e dá nome ao prato que se cozinha dentro dela: arroz e cordeiro (ou frango), muitas vezes com grão-de-bico e dentes de alho inteiros, perfumados com especiarias. É o prato emblemático de Hebron (al-Khalil), onde se usa tradicionalmente panela de cobre, e é comum também em Gaza e em Jerusalém.\n\nEm Gaza, a família prepara a panela em casa e a leva ao forno comunitário, aquecido a lenha ou carvão. O dono do forno cuida do cozimento, e cada panela vai marcada com o nome da casa. Hoje muita gente faz a qidreh num caldeirão de ferro, no forno doméstico.\n\nÉ comida de ocasião: casamentos, a *ʿaqīqa* (festa pelo nascimento de um bebê), as sextas, o Ramadã e os dois Eids. Cristãos palestinos costumam servi-la no Natal.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "QIDREH. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Qidreh. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Qidreh",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado"
+  },
+  {
+   "id": "qalayet-bandora",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Qalayet bandora (tomate refogado no azeite)",
+    "ar": "قلاية بندورة",
+    "translit": "qalāyat bandūra"
+   },
+   "raiz": {
+    "letras": "ق ل ي",
+    "translit": "q-l-y",
+    "sentido": "fritar",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "palestina",
+   "lugares": [],
+   "recipeCuisine": "Palestina",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "colheita-oliva",
+    "dia-a-dia",
+    "cafe-da-manha",
+    "verao"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT10M",
+   "cookTime": "PT20M",
+   "totalTime": "PT30M",
+   "recipeYield": {
+    "porcoes": 3
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "tomate bem maduro",
+     "ar": "بندورة",
+     "translit": "bandūra",
+     "qtd": 800,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "azeite de oliva extravirgem",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 80,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "pimenta verde ardida (opcional)",
+     "ar": "فلفل حار",
+     "translit": "fulful ḥārr",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "pão árabe para acompanhar",
+     "ar": "خبز",
+     "translit": "khubz",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "acompanhamento",
+     "glossario": true
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Corte os tomates em pedaços médios, guardando o suco que escorrer na tábua.",
+     "timer_s": null,
+     "tecnica": "cortar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Fatie o alho em lâminas e pique a pimenta, tirando as sementes se quiser menos ardor.",
+     "timer_s": null,
+     "tecnica": "picar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Aqueça o azeite numa frigideira larga em fogo médio e frite o alho e a pimenta só até perfumar, sem deixar o alho escurecer.",
+     "timer_s": 60,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Junte o tomate e o sal. Deixe cozinhar sem tampa, mexendo de vez em quando.",
+     "timer_s": 600,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Quando o tomate desmanchar e o azeite começar a aparecer nas bordas, prove o sal e desligue. O molho deve ficar espesso mas ainda suculento.",
+     "timer_s": 300,
+     "tecnica": "reduzir",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Sirva na própria frigideira, com pão árabe para molhar.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "بَنَدُورَة",
+     "translit": "bandūra",
+     "pt": "tomate (uso levantino)",
+     "audio": null
+    },
+    {
+     "ar": "قَلَى",
+     "translit": "qalā",
+     "pt": "fritar",
+     "audio": null
+    },
+    {
+     "ar": "زَيْت",
+     "translit": "zayt",
+     "pt": "azeite, óleo",
+     "audio": null
+    }
+   ],
+   "historia_md": "*Qalāyat bandūra* é tomate frito no azeite, quase sempre com alho e às vezes pimenta: um prato rápido, de poucos ingredientes, comido com pão. *Bandūra* é a palavra levantina para tomate, e *qalāya* vem do verbo \"fritar\".\n\nA Wikipedia o lista entre os pratos à base de azeite que se servem para celebrar a colheita de oliva, ao lado do musakhan e dos pães *maltūt* e *musaffan*. Nessa época o azeite novo é abundante, e uma panela de tomate refogado alimenta quem passou o dia no olival.\n\nÉ também comida de café da manhã e de verão, quando o tomate está no auge.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "PALESTINIAN CUISINE. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Palestinian_cuisine. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Palestinian_cuisine",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "rascunho",
+   "a_conferir": [
+    "grafia árabe قلاية بندورة em fonte escrita (vem do catálogo interno, marcada AC)",
+    "raiz q-l-y em dicionário"
+   ]
+  },
+  {
+   "id": "sumaghiyyeh",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Sumaghiyyeh (ensopado de Gaza com sumagre, acelga e carne)",
+    "ar": "سماقية",
+    "translit": "summāqiyya"
+   },
+   "raiz": null,
+   "regiao": "gaza",
+   "lugares": [
+    {
+     "nome": "Gaza",
+     "atlas_id": null,
+     "lat": 31.517,
+     "lng": 34.457
+    }
+   ],
+   "recipeCuisine": "Palestina (Gaza)",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "ramada",
+    "eid",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT40M",
+   "cookTime": "PT2H",
+   "totalTime": "PT2H40M",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "sem-lactose"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "carne bovina em cubos (acém ou músculo)",
+     "ar": "لحم",
+     "translit": "laḥm",
+     "qtd": 600,
+     "unid": "g",
+     "grupo": "carne",
+     "glossario": true
+    },
+    {
+     "item": "acelga (folhas e talos)",
+     "ar": "سلق",
+     "translit": "silq",
+     "qtd": 1000,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "sumagre em grão ou em pó",
+     "ar": "سماق",
+     "translit": "summāq",
+     "qtd": 100,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "tahine",
+     "ar": "طحينة",
+     "translit": "ṭaḥīna",
+     "qtd": 4,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "grão-de-bico cozido",
+     "ar": "حمص",
+     "translit": "ḥummuṣ",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "farinha de trigo",
+     "ar": "طحين",
+     "translit": "ṭaḥīn",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 6,
+     "unid": "un",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "semente de endro (dill)",
+     "ar": "بذر شبت",
+     "translit": "bidhr shibitt",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "pimenta vermelha ardida",
+     "ar": "فلفل أحمر حار",
+     "translit": "fulful aḥmar ḥārr",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 100,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 1500,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "tempero",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Deixe o sumagre de molho em 500 ml de água morna. Se for em grão, esfregue entre os dedos de vez em quando para soltar a cor.",
+     "timer_s": 3600,
+     "tecnica": "demolhar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Cozinhe a carne em 1 litro de água com metade do sal, tirando a espuma, até ficar macia.",
+     "timer_s": 5400,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Coe a água do sumagre por um pano ou peneira fina, apertando bem. Descarte o bagaço e reserve o líquido vermelho.",
+     "timer_s": null,
+     "tecnica": "coar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Pique a acelga, separando os talos. Junte os talos à carne, cozinhe alguns minutos e depois acrescente as folhas.",
+     "timer_s": 600,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Bata o líquido de sumagre com a farinha e o tahine até ficar liso. Despeje na panela, mexendo sem parar, e junte o grão-de-bico.",
+     "timer_s": null,
+     "tecnica": "engrossar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Cozinhe em fogo baixo, mexendo com frequência para não grudar, até engrossar como um creme.",
+     "timer_s": 1200,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Num pilão, amasse o alho com a semente de endro, a pimenta e uma pitada de sal. Frite essa pasta no azeite até perfumar.",
+     "timer_s": 120,
+     "tecnica": "pilar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Misture o refogado de alho ao ensopado, prove o sal e desligue.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Distribua em pratos fundos ou tigelas e deixe esfriar: é comido morno ou frio, regado com azeite e acompanhado de pão.",
+     "timer_s": 3600,
+     "tecnica": "esfriar",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "سُمَّاق",
+     "translit": "summāq",
+     "pt": "sumagre",
+     "audio": null
+    },
+    {
+     "ar": "غَزَّة",
+     "translit": "ghazza",
+     "pt": "Gaza",
+     "audio": "audio/ar/1530d7de9b75.mp3"
+    },
+    {
+     "ar": "سِلْق",
+     "translit": "silq",
+     "pt": "acelga",
+     "audio": null
+    }
+   ],
+   "historia_md": "A *summāqiyya* é um prato nativo da região de Gaza. Leva sumagre moído e deixado de molho, misturado ao tahine, com acelga, carne cozida e grão-de-bico. O tempero é o de Gaza: semente de endro, alho e pimenta ardida, a trinca que a Wikipedia aponta como base da cozinha local. Costuma ser comida fria, com pão.\n\nO livro *The Gaza Kitchen*, de Laila El-Haddad e Maggie Schmitt, reuniu receitas coletadas em toda a Faixa e apresenta a summāqiyya como prato típico de Gaza, servido no fim do Ramadã. A carne varia: a Wikipedia fala em carne bovina, e a resenha do livro, em cordeiro.\n\nA cozinha de Gaza tem influência egípcia (pimenta, alho e acelga) e, por estar no litoral, muito peixe.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "PALESTINIAN CUISINE. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Palestinian_cuisine. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Palestinian_cuisine",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    },
+    {
+     "tipo": "livro",
+     "ref": "EL-HADDAD, Laila; SCHMITT, Maggie. The Gaza Kitchen: a Palestinian culinary journey. 2. ed. Charlottesville: Just World Books, 2016. Resenha de Tom Verde em AramcoWorld, 2017.",
+     "url": "https://www.aramcoworld.com/resources/reviews/2017/the-gaza-kitchen-a-palestinian-culinary-journey",
+     "acesso": "2026-12-18",
+     "pagina": "a conferir",
+     "uso": "contexto (ocasião: fim do Ramadã)"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "rascunho",
+   "a_conferir": [
+    "grafia árabe سماقية em fonte escrita",
+    "página da receita no livro"
+   ]
+  },
+  {
+   "id": "zibdiyit-gambari",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Zibdiyit gambari (camarão na vasilha de barro, à moda de Gaza)",
+    "ar": "زبدية جمبري",
+    "translit": "zibdiyyat jambarī"
+   },
+   "raiz": null,
+   "regiao": "gaza",
+   "lugares": [
+    {
+     "nome": "Gaza",
+     "atlas_id": null,
+     "lat": 31.517,
+     "lng": 34.457
+    }
+   ],
+   "recipeCuisine": "Palestina (Gaza)",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "dia-a-dia",
+    "verao"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT20M",
+   "cookTime": "PT35M",
+   "totalTime": "PT55M",
+   "recipeYield": {
+    "porcoes": 4
+   },
+   "dieta": [
+    "sem-lactose",
+    "frutos-do-mar"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "camarão médio limpo",
+     "ar": "جمبري",
+     "translit": "jambarī",
+     "qtd": 600,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "tomate maduro sem pele",
+     "ar": "بندورة",
+     "translit": "bandūra",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "molho",
+     "glossario": true
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 80,
+     "unid": "ml",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 8,
+     "unid": "un",
+     "grupo": "pasta",
+     "glossario": true
+    },
+    {
+     "item": "pimenta verde ou vermelha ardida",
+     "ar": "فلفل حار",
+     "translit": "fulful ḥārr",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "pasta",
+     "glossario": false
+    },
+    {
+     "item": "semente de endro (dill)",
+     "ar": "بذر شبت",
+     "translit": "bidhr shibitt",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "pasta",
+     "glossario": false
+    },
+    {
+     "item": "endro fresco picado",
+     "ar": "شبت",
+     "translit": "shibitt",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "pasta",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "limão (suco)",
+     "ar": "ليمون",
+     "translit": "laymūn",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "finalização",
+     "glossario": true
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Aqueça o forno a 200 °C. Se tiver uma vasilha de barro (zibdiyya), coloque-a no forno frio desde o início para não trincar; senão, use uma assadeira pequena de cerâmica.",
+     "timer_s": null,
+     "tecnica": "preaquecer",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "No pilão, amasse o alho, a pimenta, a semente de endro e o sal até virar uma pasta grossa. Misture o endro fresco.",
+     "timer_s": null,
+     "tecnica": "pilar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Pique o tomate em cubos pequenos.",
+     "timer_s": null,
+     "tecnica": "picar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Numa frigideira, aqueça o azeite e frite a pasta de alho por um minuto, mexendo. Junte o tomate e cozinhe até começar a desmanchar.",
+     "timer_s": 600,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Desligue, misture o camarão cru ao molho e transfira tudo para a vasilha.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Asse até o molho borbulhar nas bordas e o camarão ficar rosado e firme. Não passe do ponto, ou ele endurece.",
+     "timer_s": 900,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Esprema o limão por cima e sirva na própria vasilha, com pão para molhar.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "زُبْدِيَّة",
+     "translit": "zubdiyya",
+     "pt": "vasilha funda de barro",
+     "audio": null
+    },
+    {
+     "ar": "بَحْر",
+     "translit": "baḥr",
+     "pt": "mar",
+     "audio": null
+    },
+    {
+     "ar": "لَيْمُون",
+     "translit": "laymūn",
+     "pt": "limão",
+     "audio": "audio/ar/45a5bd12479c.mp3"
+    }
+   ],
+   "historia_md": "Em Gaza, *zibdiyya* (na fala local, também *zubdiyya*) é o nome da tigela de barro usada para misturar, cozinhar e servir. O prato de camarão leva o nome da vasilha: os camarões vão ao forno num molho de azeite, alho, pimenta ardida e tomate, e chegam à mesa ainda borbulhando.\n\nÉ comida do litoral. O peixe e os frutos do mar são a base da cozinha de Gaza, temperados com pimenta, semente de endro e alho. A pasta pilada no começo da receita é parente da *daqqa*, a salada de tomate esmagado, endro e pimenta que também se faz na tigela de barro.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "PALESTINIAN CUISINE. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Palestinian_cuisine. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Palestinian_cuisine",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "rascunho",
+   "a_conferir": [
+    "grafia árabe do nome do prato (زبدية جمبري / زبدية قريدس); a Wikipedia confirma só زبدية como vasilha"
+   ]
+  },
+  {
+   "id": "mansaf",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Mansaf (cordeiro no molho de jameed sobre arroz)",
+    "ar": "منسف",
+    "translit": "mansaf"
+   },
+   "raiz": {
+    "letras": "ن س ف",
+    "translit": "n-s-f",
+    "sentido": "o nome é ligado a 'travessa grande'; a relação com a raiz não foi conferida",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "levante",
+   "lugares": [
+    {
+     "nome": "Karak",
+     "atlas_id": null,
+     "lat": 31.185,
+     "lng": 35.705
+    },
+    {
+     "nome": "Salt",
+     "atlas_id": null,
+     "lat": 32.039,
+     "lng": 35.728
+    }
+   ],
+   "recipeCuisine": "Jordânia / Palestina",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "casamento",
+    "eid",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 3,
+   "prepTime": "PT30M",
+   "cookTime": "PT2H30M",
+   "totalTime": "PT3H",
+   "recipeYield": {
+    "porcoes": 8
+   },
+   "dieta": [],
+   "unesco": {
+    "ano": 2022,
+    "elemento": "Al-Mansaf in Jordan, a festive banquet and its social and cultural meanings",
+    "pais": "Jordânia",
+    "url": "https://ich.unesco.org/en/decisions/17.COM/7.B.19"
+   },
+   "recipeIngredient": [
+    {
+     "item": "cordeiro com osso (paleta ou pernil) em pedaços grandes",
+     "ar": "لحم خروف",
+     "translit": "laḥm kharūf",
+     "qtd": 2000,
+     "unid": "g",
+     "grupo": "carne",
+     "glossario": true
+    },
+    {
+     "item": "jameed líquido pronto (ou bolas de jameed seco demolhadas e batidas)",
+     "ar": "جميد",
+     "translit": "jamīd",
+     "qtd": 1000,
+     "unid": "ml",
+     "grupo": "molho",
+     "glossario": true
+    },
+    {
+     "item": "arroz de grão médio",
+     "ar": "أرز",
+     "translit": "aruzz",
+     "qtd": 600,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "manteiga clarificada (samneh) ou ghee",
+     "ar": "سمنة",
+     "translit": "samna",
+     "qtd": 4,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "cúrcuma",
+     "ar": "كركم",
+     "translit": "kurkum",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "folhas de louro",
+     "ar": "ورق غار",
+     "translit": "waraq ghār",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "cardamomo em favas",
+     "ar": "هيل",
+     "translit": "hāl",
+     "qtd": 5,
+     "unid": "un",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 2500,
+     "unid": "ml",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "pão shrak ou markook (pão fino de chapa)",
+     "ar": "خبز شراك",
+     "translit": "khubz shrāk",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "pão",
+     "glossario": true
+    },
+    {
+     "item": "amêndoa em lascas",
+     "ar": "لوز",
+     "translit": "lawz",
+     "qtd": 50,
+     "unid": "g",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "pinhole",
+     "ar": "صنوبر",
+     "translit": "ṣanawbar",
+     "qtd": 30,
+     "unid": "g",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Cubra o cordeiro com a água, junte a cebola, o louro e o cardamomo e ferva. Retire toda a espuma que subir nos primeiros minutos.",
+     "timer_s": 900,
+     "tecnica": "escaldar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Abaixe o fogo e cozinhe com a tampa entreaberta até a carne quase se soltar do osso.",
+     "timer_s": 5400,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Tire a carne e coe o caldo. Na mesma panela limpa, aqueça o jameed em fogo baixo, mexendo sempre numa só direção para o iogurte não talhar.",
+     "timer_s": null,
+     "tecnica": "estabilizar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Quando o jameed estiver quente, junte aos poucos cerca de 500 ml do caldo coado até virar um molho fluido. Prove: o jameed já é salgado, então só acrescente sal no fim, se precisar.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Volte a carne ao molho e deixe ferver bem devagar, mexendo de vez em quando, para a carne pegar o sabor.",
+     "timer_s": 1800,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Ao mesmo tempo, lave o arroz e refogue-o rapidamente em metade da manteiga clarificada com a cúrcuma. Cubra com caldo ou água quente (1 cm acima), tampe e cozinhe em fogo mínimo.",
+     "timer_s": 1200,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Na manteiga restante, doure a amêndoa e o pinhole em fogo baixo. Retire assim que dourarem.",
+     "timer_s": 240,
+     "tecnica": "tostar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Monte na travessa grande: forre com o pão, umedeça-o com algumas conchas do molho, espalhe o arroz e arrume a carne por cima.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Regue com mais molho, espalhe as castanhas tostadas e sirva o restante do molho quente numa tigela, para cada um pôr no prato.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "مَنْسَف",
+     "translit": "mansaf",
+     "pt": "mansaf; travessa grande",
+     "audio": null
+    },
+    {
+     "ar": "جَمِيد",
+     "translit": "jamīd",
+     "pt": "iogurte seco fermentado",
+     "audio": null
+    },
+    {
+     "ar": "ضَيْف",
+     "translit": "ḍayf",
+     "pt": "hóspede, convidado",
+     "audio": null
+    }
+   ],
+   "historia_md": "O mansaf começou como prato de pastores beduínos: carne de carneiro ou camelo, caldo ou manteiga, e pão. Hoje é o prato nacional da Jordânia e também é comum na Palestina, sobretudo no centro e no sul da Cisjordânia e no Naqab (Negev). O nome remete a uma \"travessa grande\", e o coração do prato é o *jamīd*, iogurte de ovelha ou cabra fervido, salgado e seco em bolas. Al-Karak tem fama de produzir o melhor jameed.\n\nEle é servido em casamentos, nascimentos, formaturas, nos Eids, no Natal e na Páscoa, para honrar um hóspede e em reconciliações entre famílias. Pela tradição, come-se em pé em volta da travessa, com a mão direita, e a esquerda atrás das costas.\n\nEm 2022 a UNESCO inscreveu o mansaf da Jordânia, \"um banquete festivo e seus significados sociais e culturais\", na Lista Representativa do Patrimônio Cultural Imaterial.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "MANSAF. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Mansaf. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Mansaf",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    },
+    {
+     "tipo": "registro oficial",
+     "ref": "UNESCO. Decision of the Intergovernmental Committee: 17.COM 7.B.19. Rabat, 2022. Disponível em: https://ich.unesco.org/en/decisions/17.COM/7.B.19. Acesso em: 18 dez. 2026.",
+     "url": "https://ich.unesco.org/en/decisions/17.COM/7.B.19",
+     "acesso": "2026-12-18",
+     "uso": "patrimônio UNESCO"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "raiz n-s-f em dicionário"
+   ]
+  },
+  {
+   "id": "hummus",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Hummus bi-tahina (pasta de grão-de-bico com tahine)",
+    "ar": "حمص بطحينة",
+    "translit": "ḥummuṣ bi-ṭaḥīna"
+   },
+   "raiz": null,
+   "regiao": "levante",
+   "lugares": [],
+   "recipeCuisine": "Levante",
+   "recipeCategory": "entrada (mezze)",
+   "ocasioes": [
+    "dia-a-dia",
+    "cafe-da-manha"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT20M",
+   "cookTime": "PT1H30M",
+   "totalTime": "PT14H",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "grão-de-bico seco",
+     "ar": "حمص",
+     "translit": "ḥummuṣ",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "bicarbonato de sódio",
+     "ar": "بيكربونات الصوديوم",
+     "translit": "bīkarbūnāt aṣ-ṣūdyūm",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "tahine",
+     "ar": "طحينة",
+     "translit": "ṭaḥīna",
+     "qtd": 120,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "suco de limão",
+     "ar": "عصير ليمون",
+     "translit": "ʿaṣīr laymūn",
+     "qtd": 60,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "dente de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "água gelada",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 80,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva para servir",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "páprica ou cominho para polvilhar",
+     "ar": "فلفل أحمر",
+     "translit": "fulful aḥmar",
+     "qtd": 1,
+     "unid": "pitada",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "salsinha picada",
+     "ar": "بقدونس",
+     "translit": "baqdūnis",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Deixe o grão-de-bico de molho na véspera, em bastante água fria com metade do bicarbonato.",
+     "timer_s": 43200,
+     "tecnica": "demolhar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Escorra, enxágue e cozinhe em água nova com o restante do bicarbonato, tirando a espuma, até os grãos amassarem facilmente entre os dedos.",
+     "timer_s": 3600,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Escorra, reservando um pouco da água do cozimento, e separe algumas colheres de grãos inteiros para enfeitar.",
+     "timer_s": null,
+     "tecnica": "escorrer",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "No processador, bata o alho com o limão e o sal. Espere alguns minutos para o limão suavizar o alho.",
+     "timer_s": 300,
+     "tecnica": "macerar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Junte o tahine e bata. A mistura vai engrossar; acrescente a água gelada aos poucos até virar um creme claro.",
+     "timer_s": null,
+     "tecnica": "emulsionar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Acrescente o grão-de-bico ainda morno e bata por vários minutos, raspando as laterais, até ficar bem liso. Ajuste a textura com a água do cozimento.",
+     "timer_s": 240,
+     "tecnica": "bater",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Prove e corrija sal e limão.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Espalhe num prato raso fazendo um sulco com as costas da colher. Regue com azeite e finalize com os grãos inteiros, a páprica e a salsinha.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "حُمُّص",
+     "translit": "ḥummuṣ",
+     "pt": "grão-de-bico",
+     "audio": null
+    },
+    {
+     "ar": "طَحِينَة",
+     "translit": "ṭaḥīna",
+     "pt": "tahine, pasta de gergelim",
+     "audio": null
+    },
+    {
+     "ar": "لَيْمُون",
+     "translit": "laymūn",
+     "pt": "limão",
+     "audio": "audio/ar/45a5bd12479c.mp3"
+    }
+   ],
+   "historia_md": "Em árabe, *ḥummuṣ* é simplesmente \"grão-de-bico\", e o nome completo do prato quer dizer \"grão-de-bico com tahine\". Ninguém sabe ao certo onde ele nasceu. O registro escrito mais antigo de algo parecido é um livro de cozinha sírio do século XIII atribuído a Ibn al-ʿAdīm, com grão-de-bico, limão, gergelim e azeite, mas sem alho. Livros do Cairo do século XIV trazem receitas aparentadas, e o alho só aparece como padrão num livro libanês de 1885.\n\nEntre 2008 e 2010 o hummus virou motivo de disputa: Líbano e Israel trocaram várias vezes o recorde do Guinness de maior prato de hummus, numa briga simbólica sobre a \"posse\" do prato. Um dos recordes foi feito na vila árabe de Abu Ghosh; o último, em maio de 2010, por cerca de 300 cozinheiros perto de Beirute, com mais de 10 toneladas.\n\nNa Palestina e em todo o Levante, o hummus é comida de todo dia, de café da manhã e de mezze, comido com pão, azeite e às vezes hortelã.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "HUMMUS. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Hummus. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Hummus",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado"
+  },
+  {
+   "id": "tabbouleh",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Tabule (salada de salsinha com trigo)",
+    "ar": "تبولة",
+    "translit": "tabbūla"
+   },
+   "raiz": {
+    "letras": "ت ب ل",
+    "translit": "t-b-l",
+    "sentido": "temperar (via tābil, 'tempero')",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "levante",
+   "lugares": [],
+   "recipeCuisine": "Líbano / Síria",
+   "recipeCategory": "salada (mezze)",
+   "ocasioes": [
+    "dia-a-dia",
+    "verao",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT30M",
+   "cookTime": "PT0M",
+   "totalTime": "PT40M",
+   "recipeYield": {
+    "porcoes": 4
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "salsinha lisa (só folhas e talos finos)",
+     "ar": "بقدونس",
+     "translit": "baqdūnis",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "trigo para quibe fino (burghul)",
+     "ar": "برغل",
+     "translit": "burghul",
+     "qtd": 40,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "tomate firme",
+     "ar": "بندورة",
+     "translit": "bandūra",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "cebolinha verde",
+     "ar": "بصل أخضر",
+     "translit": "baṣal akhḍar",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "hortelã fresca (folhas)",
+     "ar": "نعنع",
+     "translit": "naʿnaʿ",
+     "qtd": 15,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "suco de limão",
+     "ar": "عصير ليمون",
+     "translit": "ʿaṣīr laymūn",
+     "qtd": 60,
+     "unid": "ml",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 60,
+     "unid": "ml",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "pimenta-da-jamaica ou pimenta-do-reino",
+     "ar": "بهار",
+     "translit": "bahār",
+     "qtd": 1,
+     "unid": "pitada",
+     "grupo": "molho",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Lave o burghul, escorra e misture com o suco de limão. Deixe hidratar enquanto prepara o resto.",
+     "timer_s": 900,
+     "tecnica": "hidratar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Lave a salsinha e a hortelã e seque muito bem (num centrifugador ou entre panos). Folhas molhadas viram papa.",
+     "timer_s": null,
+     "tecnica": "secar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Pique a salsinha bem fino com faca afiada, juntando os maços e cortando em fatias finas, sem passar a faca várias vezes sobre a mesma parte.",
+     "timer_s": null,
+     "tecnica": "picar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Pique a hortelã e a cebolinha do mesmo jeito.",
+     "timer_s": null,
+     "tecnica": "picar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Corte o tomate em cubinhos e deixe escorrer numa peneira para não aguar a salada.",
+     "timer_s": null,
+     "tecnica": "cortar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Pouco antes de servir, junte as ervas, o tomate e o burghul com o limão. Tempere com sal e pimenta e regue com o azeite.",
+     "timer_s": null,
+     "tecnica": "misturar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Misture com delicadeza e sirva logo, com folhas de alface para usar como colher.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "بَقْدُونِس",
+     "translit": "baqdūnis",
+     "pt": "salsinha",
+     "audio": null
+    },
+    {
+     "ar": "بُرْغُل",
+     "translit": "burghul",
+     "pt": "trigo partido (burghul)",
+     "audio": null
+    },
+    {
+     "ar": "نَعْنَع",
+     "translit": "naʿnaʿ",
+     "pt": "hortelã",
+     "audio": null
+    }
+   ],
+   "historia_md": "O tabule é, antes de tudo, uma salada de salsinha: o trigo entra em pouca quantidade. Ele vem das montanhas do Líbano e da Síria e se espalhou por todo o Levante. O nome levantino *tabbūla* deriva de *tābil*, \"tempero\", e de uma raiz aramaica t-b-l.\n\nNo Líbano, o primeiro sábado de julho é o Dia Nacional do Tabule, celebrado desde 2001. A salada é presença certa no mezze e em mesas de festa, servida com folhas de alface ou de repolho.\n\nO segredo está na faca: picar as ervas secas e bem fino, sem esmagar, e misturar só na hora de servir.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "TABBOULEH. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Tabbouleh. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Tabbouleh",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "raiz t-b-l em dicionário"
+   ]
+  },
+  {
+   "id": "muhammara",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Muhammara (pasta de pimentão e nozes)",
+    "ar": "محمرة",
+    "translit": "muḥammara"
+   },
+   "raiz": {
+    "letras": "ح م ر",
+    "translit": "ḥ-m-r",
+    "sentido": "ser vermelho; avermelhar",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "levante",
+   "lugares": [
+    {
+     "nome": "Aleppo (Ḥalab)",
+     "atlas_id": null,
+     "lat": 36.202,
+     "lng": 37.134
+    }
+   ],
+   "recipeCuisine": "Síria",
+   "recipeCategory": "entrada (mezze)",
+   "ocasioes": [
+    "dia-a-dia",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT20M",
+   "cookTime": "PT30M",
+   "totalTime": "PT50M",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "pimentão vermelho",
+     "ar": "فليفلة حمراء",
+     "translit": "fulayfila ḥamrāʾ",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "nozes",
+     "ar": "جوز",
+     "translit": "jawz",
+     "qtd": 120,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "farinha de rosca",
+     "ar": "بقسماط",
+     "translit": "baqsamāṭ",
+     "qtd": 40,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "melaço de romã",
+     "ar": "دبس رمان",
+     "translit": "dibs rummān",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "pasta de pimenta vermelha ou pimenta de Aleppo em flocos",
+     "ar": "فلفل حلبي",
+     "translit": "fulful ḥalabī",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "dente de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cominho em pó",
+     "ar": "كمون",
+     "translit": "kammūn",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "suco de limão",
+     "ar": "عصير ليمون",
+     "translit": "ʿaṣīr laymūn",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 60,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Asse os pimentões inteiros em forno a 230 °C ou direto na chama, virando, até a pele ficar preta e enrugada.",
+     "timer_s": 1800,
+     "tecnica": "tostar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Coloque-os numa tigela tampada para suar. Depois tire a pele, as sementes e o cabo, e deixe escorrer o líquido numa peneira.",
+     "timer_s": 600,
+     "tecnica": "descascar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Toste as nozes numa frigideira seca em fogo baixo até perfumar. Deixe esfriar.",
+     "timer_s": 300,
+     "tecnica": "tostar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "No processador, triture as nozes em pedaços pequenos (não até virar pasta) e separe algumas para enfeitar.",
+     "timer_s": null,
+     "tecnica": "triturar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Junte os pimentões, o alho, a pasta de pimenta, o cominho, o limão, o melaço de romã e o sal. Bata em pulsos.",
+     "timer_s": null,
+     "tecnica": "bater",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Acrescente a farinha de rosca e, com o motor ligado, o azeite em fio. A pasta deve ficar espessa e um pouco granulada.",
+     "timer_s": null,
+     "tecnica": "emulsionar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Prove e equilibre o doce-azedo com mais melaço ou limão. Sirva em temperatura ambiente, com um fio de azeite e as nozes reservadas por cima.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "أَحْمَر",
+     "translit": "aḥmar",
+     "pt": "vermelho",
+     "audio": null
+    },
+    {
+     "ar": "رُمَّان",
+     "translit": "rummān",
+     "pt": "romã",
+     "audio": "audio/ar/ddeee03d3050.mp3"
+    },
+    {
+     "ar": "جَوْز",
+     "translit": "jawz",
+     "pt": "noz",
+     "audio": null
+    }
+   ],
+   "historia_md": "*Muḥammara* quer dizer, mais ou menos, \"a que ficou vermelha\". A pasta nasceu em Aleppo, no norte da Síria, cidade famosa pela pimenta que leva seu nome. Pimentão vermelho, nozes, melaço de romã e farinha de pão são o núcleo; alho, cominho e azeite completam.\n\nÉ servida fria no mezze, com pão, mas também acompanha kebabs, peixe e legumes grelhados e cobre a massa da *manqūsha*. Em Damasco, algumas versões levam tahine.\n\nA pasta atravessou a fronteira: no oeste da Turquia é chamada *acuka*, e Gaziantep obteve uma indicação geográfica para ela em 2022.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "MUHAMMARA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Muhammara. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Muhammara",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "raiz ḥ-m-r em dicionário (sentido é corrente, mas não conferido)"
+   ]
+  },
+  {
+   "id": "maamoul",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Ma'amoul (biscoito recheado de tâmara)",
+    "ar": "معمول",
+    "translit": "maʿmūl"
+   },
+   "raiz": {
+    "letras": "ع م ل",
+    "translit": "ʿ-m-l",
+    "sentido": "fazer; maʿmūl = 'feito'",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "levante",
+   "lugares": [],
+   "recipeCuisine": "Levante / Palestina",
+   "recipeCategory": "doce",
+   "ocasioes": [
+    "eid",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT1H",
+   "cookTime": "PT20M",
+   "totalTime": "PT2H30M",
+   "recipeYield": {
+    "porcoes": 30
+   },
+   "dieta": [
+    "vegetariano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "sêmola de trigo fina",
+     "ar": "سميد",
+     "translit": "samīd",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "farinha de trigo",
+     "ar": "طحين",
+     "translit": "ṭaḥīn",
+     "qtd": 60,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "manteiga clarificada (samneh) ou ghee derretida",
+     "ar": "سمنة",
+     "translit": "samna",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "açúcar",
+     "ar": "سكر",
+     "translit": "sukkar",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "fermento biológico seco",
+     "ar": "خميرة",
+     "translit": "khamīra",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "água de flor de laranjeira",
+     "ar": "ماء زهر",
+     "translit": "māʾ zahr",
+     "qtd": 3,
+     "unid": "colher-sopa",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "água morna (ou leite)",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 80,
+     "unid": "ml",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "pasta de tâmara",
+     "ar": "عجوة",
+     "translit": "ʿajwa",
+     "qtd": 400,
+     "unid": "g",
+     "grupo": "recheio",
+     "glossario": true
+    },
+    {
+     "item": "manteiga clarificada para o recheio",
+     "ar": "سمنة",
+     "translit": "samna",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "recheio",
+     "glossario": false
+    },
+    {
+     "item": "canela ou cardamomo em pó",
+     "ar": "قرفة",
+     "translit": "qirfa",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "recheio",
+     "glossario": false
+    },
+    {
+     "item": "açúcar de confeiteiro para polvilhar (opcional)",
+     "ar": "سكر ناعم",
+     "translit": "sukkar nāʿim",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Misture a sêmola, a farinha e o açúcar. Despeje a manteiga clarificada morna e esfregue entre as mãos até cada grão ficar untado.",
+     "timer_s": null,
+     "tecnica": "arenar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Cubra e deixe a mistura descansar, de preferência de um dia para o outro, para a sêmola absorver a gordura.",
+     "timer_s": 28800,
+     "tecnica": "descansar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Dissolva o fermento na água morna com a água de flor e junte à sêmola, amassando só até formar uma massa macia que não grude. Descanse.",
+     "timer_s": 1800,
+     "tecnica": "amassar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Amasse a pasta de tâmara com a colher de manteiga e a canela e faça bolinhas do tamanho de uma avelã.",
+     "timer_s": null,
+     "tecnica": "rechear",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Pegue uma porção de massa do tamanho de uma noz, abra na palma da mão em forma de concha, coloque o recheio e feche bem.",
+     "timer_s": null,
+     "tecnica": "modelar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Pressione a bolinha dentro da fôrma de madeira (tābiʿ), nivele e bata a borda da fôrma na bancada para soltar o biscoito. Sem fôrma, achate e desenhe com um garfo.",
+     "timer_s": null,
+     "tecnica": "moldar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Arrume numa assadeira e asse a 200 °C só até a base dourar; o topo deve ficar claro.",
+     "timer_s": 900,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Deixe esfriar completamente antes de mexer, pois saem do forno frágeis. Polvilhe açúcar, se quiser.",
+     "timer_s": 1800,
+     "tecnica": "esfriar",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "عِيد",
+     "translit": "ʿīd",
+     "pt": "festa religiosa",
+     "audio": "audio/ar/4688632e1716.mp3"
+    },
+    {
+     "ar": "تَمْر",
+     "translit": "tamr",
+     "pt": "tâmara seca",
+     "audio": null
+    },
+    {
+     "ar": "قَالَب",
+     "translit": "qālab",
+     "pt": "fôrma, molde",
+     "audio": null
+    }
+   ],
+   "historia_md": "*Maʿmūl* vem do verbo *ʿamila*, \"fazer\": é o particípio passivo, \"o que foi feito\". São biscoitos de sêmola com manteiga, recheados de tâmara, pistache ou nozes e prensados em fôrmas de madeira entalhada, as *ṭābiʿ*. Muitas vezes o desenho da fôrma indica o recheio.\n\nO maʿmūl é o doce do Eid al-Fitr: as famílias o preparam alguns dias antes e o servem às visitas com café árabe. Para cristãos árabes, é parte da Páscoa. Em Hebron existe uma variante local chamada *daḥdaḥ*, e no Golfo a massa ganha açafrão e cardamomo.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "MAAMOUL. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Maamoul. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Maamoul",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "raiz ʿ-m-l em dicionário",
+    "grafia árabe de ṭābiʿ (fôrma)"
+   ]
+  },
+  {
+   "id": "koshari",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Koshari (arroz, lentilha e macarrão com molho de tomate)",
+    "ar": "كشري",
+    "translit": "kushari"
+   },
+   "raiz": null,
+   "regiao": "egito",
+   "lugares": [
+    {
+     "nome": "Cairo",
+     "atlas_id": null,
+     "lat": 30.044,
+     "lng": 31.236
+    }
+   ],
+   "recipeCuisine": "Egito",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "dia-a-dia"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT30M",
+   "cookTime": "PT1H10M",
+   "totalTime": "PT1H40M",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "lentilha marrom",
+     "ar": "عدس",
+     "translit": "ʿadas",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "arroz",
+     "ar": "أرز",
+     "translit": "aruzz",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "macarrão curto (ditalini ou cotovelo)",
+     "ar": "مكرونة",
+     "translit": "makarūna",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "aletria (cabelo de anjo) quebrada",
+     "ar": "شعرية",
+     "translit": "shaʿriyya",
+     "qtd": 50,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "grão-de-bico cozido",
+     "ar": "حمص",
+     "translit": "ḥummuṣ",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "cebola (para fritar)",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "cebola",
+     "glossario": true
+    },
+    {
+     "item": "óleo vegetal",
+     "ar": "زيت",
+     "translit": "zayt",
+     "qtd": 200,
+     "unid": "ml",
+     "grupo": "cebola",
+     "glossario": false
+    },
+    {
+     "item": "tomate pelado ou passata",
+     "ar": "صلصة طماطم",
+     "translit": "ṣalṣat ṭamāṭim",
+     "qtd": 700,
+     "unid": "g",
+     "grupo": "molho",
+     "glossario": true
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 6,
+     "unid": "un",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "vinagre de vinho branco ou de álcool",
+     "ar": "خل",
+     "translit": "khall",
+     "qtd": 80,
+     "unid": "ml",
+     "grupo": "molho",
+     "glossario": true
+    },
+    {
+     "item": "cominho em pó",
+     "ar": "كمون",
+     "translit": "kammūn",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "pimenta calabresa ou pimenta ardida (opcional)",
+     "ar": "شطة",
+     "translit": "shaṭṭa",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 3,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Fatie a cebola bem fina e frite no óleo em fogo médio, mexendo, até ficar marrom e crocante. Escorra sobre papel e guarde o óleo.",
+     "timer_s": 1500,
+     "tecnica": "fritar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Cozinhe a lentilha em água com sal até ficar macia mas inteira. Escorra.",
+     "timer_s": 1200,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Numa panela, aqueça 2 colheres do óleo da cebola e doure a aletria. Junte o arroz lavado, a lentilha, 1 colher de chá de cominho e sal, e cubra com água quente 1 cm acima. Tampe e cozinhe em fogo mínimo.",
+     "timer_s": 1200,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Cozinhe o macarrão em água fervente salgada até ficar al dente e escorra.",
+     "timer_s": 600,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Molho: refogue metade do alho picado em 2 colheres do óleo, junte o tomate, o cominho restante, a pimenta, sal e 1 colher de sopa do vinagre. Cozinhe até engrossar.",
+     "timer_s": 1200,
+     "tecnica": "reduzir",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Molho de alho (daqqa): misture o alho restante amassado com o vinagre, 4 colheres de sopa de água e uma pitada de sal e de cominho.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Aqueça o grão-de-bico.",
+     "timer_s": null,
+     "tecnica": "aquecer",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Monte cada prato em camadas: arroz com lentilha, macarrão, grão-de-bico, molho de tomate e, por cima, muita cebola frita. Cada um põe o vinagre de alho e a pimenta a gosto.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "عَدَس",
+     "translit": "ʿadas",
+     "pt": "lentilha",
+     "audio": null
+    },
+    {
+     "ar": "خَلّ",
+     "translit": "khall",
+     "pt": "vinagre",
+     "audio": null
+    },
+    {
+     "ar": "شَطَّة",
+     "translit": "shaṭṭa",
+     "pt": "molho de pimenta",
+     "audio": null
+    }
+   ],
+   "historia_md": "O koshari é o grande prato de rua do Egito: arroz, lentilha, macarrão e aletria, grão-de-bico, molho de tomate, vinagre de alho e cebola frita crocante, tudo junto no mesmo prato. Começou vendido em carrinhos e depois passou para restaurantes especializados, que servem só isso.\n\nUma das referências mais antigas em inglês está no relato de viagem de Richard Burton, de 1853, que descreve o koshari como café da manhã do povo de Suez. Em Alexandria há uma versão própria, com lentilha amarela, ovo e tomate levemente em conserva no lugar do molho.\n\nNa cozinha de casa, o truque é organizar a ordem: cada componente é cozido em separado e tudo só se encontra no prato.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "KOSHARY. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Koshary. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Koshary",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "a Wikipedia em inglês grafa كشرى (com alif maqṣūra, uso egípcio); aqui foi usado كشري",
+    "a Wikipedia diz que a UNESCO reconheceu o koshari em 2025; conferir no site da UNESCO antes de preencher o selo"
+   ]
+  },
+  {
+   "id": "ful-medames",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Ful medames (fava cozida lentamente)",
+    "ar": "فول مدمس",
+    "translit": "fūl midammis"
+   },
+   "raiz": null,
+   "regiao": "egito",
+   "lugares": [],
+   "recipeCuisine": "Egito",
+   "recipeCategory": "café da manhã",
+   "ocasioes": [
+    "cafe-da-manha",
+    "dia-a-dia"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT10M",
+   "cookTime": "PT3H",
+   "totalTime": "PT15H",
+   "recipeYield": {
+    "porcoes": 4
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "fava seca pequena (ful medames) ou 2 latas de fava cozida",
+     "ar": "فول",
+     "translit": "fūl",
+     "qtd": 300,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "lentilha vermelha (ajuda a engrossar, opcional)",
+     "ar": "عدس أحمر",
+     "translit": "ʿadas aḥmar",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "cominho em pó",
+     "ar": "كمون",
+     "translit": "kammūn",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "tempero",
+     "glossario": true
+    },
+    {
+     "item": "suco de limão",
+     "ar": "عصير ليمون",
+     "translit": "ʿaṣīr laymūn",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 4,
+     "unid": "colher-sopa",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "tempero",
+     "glossario": false
+    },
+    {
+     "item": "tomate, cebola e salsinha picados para cobrir",
+     "ar": "بندورة",
+     "translit": "bandūra",
+     "qtd": 1,
+     "unid": "xicara",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "pimenta ardida",
+     "ar": "فلفل حار",
+     "translit": "fulful ḥārr",
+     "qtd": null,
+     "unid": "a-gosto",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "pão sírio ou baladi",
+     "ar": "عيش بلدي",
+     "translit": "ʿēsh baladī",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "acompanhamento",
+     "glossario": true
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Deixe a fava de molho em bastante água fria durante a noite.",
+     "timer_s": 43200,
+     "tecnica": "demolhar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Escorra, cubra com água nova (uns 3 dedos acima), junte a lentilha e cozinhe em fogo muito baixo, tampado, até a fava desmanchar com uma leve pressão. Complete com água quente se secar.",
+     "timer_s": 10800,
+     "tecnica": "cozimento lento",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Se usar fava em lata, pule os dois passos anteriores: aqueça a fava com o líquido da lata por 10 minutos.",
+     "timer_s": 600,
+     "tecnica": "aquecer",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Amasse o alho com o sal até virar pasta.",
+     "timer_s": null,
+     "tecnica": "pilar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Tire uma porção de fava com um pouco do caldo para uma tigela e amasse grosseiramente com um garfo ou socador, deixando alguns grãos inteiros.",
+     "timer_s": null,
+     "tecnica": "amassar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Misture a pasta de alho, o cominho e o limão. Ajuste a consistência com caldo: deve ficar cremosa, não seca.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Sirva regado com bastante azeite, coberto de tomate, cebola e salsinha, e com pimenta e pão ao lado.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "فُول",
+     "translit": "fūl",
+     "pt": "fava",
+     "audio": null
+    },
+    {
+     "ar": "فُطُور",
+     "translit": "fuṭūr",
+     "pt": "café da manhã; refeição que quebra o jejum",
+     "audio": null
+    },
+    {
+     "ar": "كَمُّون",
+     "translit": "kammūn",
+     "pt": "cominho",
+     "audio": null
+    }
+   ],
+   "historia_md": "Fava, azeite e cominho: o *fūl midammis* é um dos pratos nacionais do Egito e o café da manhã clássico do Cairo. A fava pequena e redonda, que os egípcios chamam de \"feijão marrom\", cozinha por horas até amolecer, e cada um tempera o prato a seu gosto.\n\nHá quem diga que o costume remonta ao Egito antigo. A Wikipedia registra também favas secas num sítio do fim do Neolítico perto de Nazaré e uma menção ao prato no Talmude de Jerusalém, sinal de que a fava é comida no Oriente Médio há muitos séculos.\n\nO ful é comido em quase todo o mundo árabe, do Sudão à Síria e ao Iraque, e faz parte da dieta de Quaresma de comunidades cristãs.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "FUL MEDAMES. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Ful_medames. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Ful_medames",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "sentido de midammis (raiz d-m-s) em dicionário",
+    "uso no suḥūr do Ramadã (não incluído: fonte fraca)"
+   ]
+  },
+  {
+   "id": "basbousa",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Basbousa (bolo de sêmola com calda)",
+    "ar": "بسبوسة",
+    "translit": "basbūsa"
+   },
+   "raiz": null,
+   "regiao": "egito",
+   "lugares": [],
+   "recipeCuisine": "Egito",
+   "recipeCategory": "doce",
+   "ocasioes": [
+    "festa",
+    "dia-a-dia"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT15M",
+   "cookTime": "PT35M",
+   "totalTime": "PT1H30M",
+   "recipeYield": {
+    "porcoes": 12
+   },
+   "dieta": [
+    "vegetariano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "sêmola de trigo grossa",
+     "ar": "سميد",
+     "translit": "samīd",
+     "qtd": 300,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "coco ralado seco",
+     "ar": "جوز الهند",
+     "translit": "jawz al-hind",
+     "qtd": 50,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "açúcar",
+     "ar": "سكر",
+     "translit": "sukkar",
+     "qtd": 100,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "iogurte natural",
+     "ar": "زبادي",
+     "translit": "zabādī",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "manteiga derretida",
+     "ar": "زبدة",
+     "translit": "zubda",
+     "qtd": 120,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "fermento químico em pó",
+     "ar": "بيكنج بودر",
+     "translit": "bēking bawdar",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "amêndoas inteiras sem pele",
+     "ar": "لوز",
+     "translit": "lawz",
+     "qtd": 24,
+     "unid": "un",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "açúcar (calda)",
+     "ar": "سكر",
+     "translit": "sukkar",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "calda",
+     "glossario": false
+    },
+    {
+     "item": "água (calda)",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 200,
+     "unid": "ml",
+     "grupo": "calda",
+     "glossario": false
+    },
+    {
+     "item": "suco de limão (calda)",
+     "ar": "عصير ليمون",
+     "translit": "ʿaṣīr laymūn",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "calda",
+     "glossario": false
+    },
+    {
+     "item": "água de rosas ou de flor de laranjeira",
+     "ar": "ماء ورد",
+     "translit": "māʾ ward",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "calda",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Faça a calda primeiro: ferva o açúcar com a água, junte o limão, cozinhe alguns minutos, desligue, acrescente a água de rosas e deixe esfriar por completo.",
+     "timer_s": 480,
+     "tecnica": "calda",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Misture a sêmola, o coco, o açúcar e o fermento. Junte a manteiga derretida e esfregue com as mãos até a sêmola ficar toda untada.",
+     "timer_s": null,
+     "tecnica": "arenar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Acrescente o iogurte e misture só até incorporar, sem bater. A massa fica grossa.",
+     "timer_s": null,
+     "tecnica": "misturar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Deixe descansar para a sêmola hidratar.",
+     "timer_s": 900,
+     "tecnica": "descansar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Unte uma fôrma de 20 × 30 cm, espalhe a massa e alise com a mão molhada. Marque losangos com a faca e ponha uma amêndoa em cada um.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Asse a 180 °C até a superfície ficar bem dourada.",
+     "timer_s": 2100,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Assim que sair do forno, despeje a calda fria aos poucos sobre a massa quente e espere absorver.",
+     "timer_s": null,
+     "tecnica": "regar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Deixe esfriar antes de cortar nos losangos marcados.",
+     "timer_s": 1800,
+     "tecnica": "esfriar",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "سَمِيد",
+     "translit": "samīd",
+     "pt": "sêmola",
+     "audio": null
+    },
+    {
+     "ar": "سُكَّر",
+     "translit": "sukkar",
+     "pt": "açúcar",
+     "audio": null
+    },
+    {
+     "ar": "لَوْز",
+     "translit": "lawz",
+     "pt": "amêndoa",
+     "audio": null
+    }
+   ],
+   "historia_md": "A *basbūsa* é um bolo de sêmola assado em assadeira e encharcado de calda de açúcar, muitas vezes com coco e um toque de água de rosas ou de casca de cítricos. É vendida em toda confeitaria egípcia e aparece com outros nomes pelo mundo árabe e além: *harīsa*, *namūra*, *revani* na Turquia e nos Bálcãs.\n\nA Wikipedia sugere que o bolo pode descender da *maʾmūniyya*, prato abássida do século IX de arroz cozido em gordura e calda; com o tempo, a sêmola tomou o lugar do arroz. A origem do nome é incerta.\n\nAtenção: no Magreb, *harissa* é a pasta de pimenta tunisiana, que nada tem a ver com este doce.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "BASBOUSA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Basbousa. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Basbousa",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado"
+  },
+  {
+   "id": "kleicha",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Kleicha (biscoito iraquiano de tâmara e cardamomo)",
+    "ar": "كليجة",
+    "translit": "klēcha"
+   },
+   "raiz": null,
+   "regiao": "iraque",
+   "lugares": [],
+   "recipeCuisine": "Iraque",
+   "recipeCategory": "doce",
+   "ocasioes": [
+    "eid",
+    "casamento",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT50M",
+   "cookTime": "PT20M",
+   "totalTime": "PT2H",
+   "recipeYield": {
+    "porcoes": 30
+   },
+   "dieta": [
+    "vegetariano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "farinha de trigo",
+     "ar": "طحين",
+     "translit": "ṭaḥīn",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "manteiga derretida (ou ghee)",
+     "ar": "زبدة",
+     "translit": "zubda",
+     "qtd": 200,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "açúcar",
+     "ar": "سكر",
+     "translit": "sukkar",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "fermento biológico seco",
+     "ar": "خميرة",
+     "translit": "khamīra",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "cardamomo em pó",
+     "ar": "هيل",
+     "translit": "hāl",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "pitada",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "água morna",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 150,
+     "unid": "ml",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "pasta de tâmara",
+     "ar": "تمر",
+     "translit": "tamr",
+     "qtd": 400,
+     "unid": "g",
+     "grupo": "recheio",
+     "glossario": true
+    },
+    {
+     "item": "manteiga para o recheio",
+     "ar": "زبدة",
+     "translit": "zubda",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "recheio",
+     "glossario": false
+    },
+    {
+     "item": "cardamomo em pó para o recheio",
+     "ar": "هيل",
+     "translit": "hāl",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "recheio",
+     "glossario": false
+    },
+    {
+     "item": "gema de ovo para pincelar",
+     "ar": "صفار بيض",
+     "translit": "ṣafār bayḍ",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "fios de açafrão (opcional, na gema)",
+     "ar": "زعفران",
+     "translit": "zaʿfarān",
+     "qtd": 1,
+     "unid": "pitada",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "gergelim (opcional)",
+     "ar": "سمسم",
+     "translit": "simsim",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Misture a farinha, o açúcar, o fermento, o cardamomo e o sal. Junte a manteiga derretida e esfregue até virar uma farofa úmida.",
+     "timer_s": null,
+     "tecnica": "arenar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Acrescente a água morna aos poucos e amasse só até formar uma massa macia e lisa. Cubra e deixe descansar.",
+     "timer_s": 1800,
+     "tecnica": "descansar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Amasse a tâmara com a manteiga e o cardamomo até ficar maleável. Se estiver dura, aqueça alguns segundos.",
+     "timer_s": null,
+     "tecnica": "rechear",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Divida a massa em duas. Abra uma metade num retângulo de 3 a 4 mm entre dois plásticos.",
+     "timer_s": null,
+     "tecnica": "abrir",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Espalhe metade do recheio numa camada fina (pode achatar entre plásticos e transferir), deixando a borda livre, e enrole como rocambole bem apertado.",
+     "timer_s": null,
+     "tecnica": "enrolar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Corte o rolo em rodelas de 1,5 cm e achate de leve. Repita com a outra metade.",
+     "timer_s": null,
+     "tecnica": "cortar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Pincele com a gema misturada ao açafrão e, se quiser, salpique gergelim.",
+     "timer_s": null,
+     "tecnica": "pincelar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Asse a 180 °C até dourar.",
+     "timer_s": 1200,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Deixe esfriar na grade. Guardados em pote fechado, duram vários dias.",
+     "timer_s": 1800,
+     "tecnica": "esfriar",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "تَمْر",
+     "translit": "tamr",
+     "pt": "tâmara seca",
+     "audio": null
+    },
+    {
+     "ar": "نَخْلَة",
+     "translit": "nakhla",
+     "pt": "tamareira, palmeira",
+     "audio": "audio/ar/adc741788769.mp3"
+    },
+    {
+     "ar": "هَيْل",
+     "translit": "hāl",
+     "pt": "cardamomo",
+     "audio": null
+    }
+   ],
+   "historia_md": "A *klēcha* é um biscoito iraquiano feito para o Eid al-Fitr e o Eid al-Adha, casamentos e outras festas. O recheio mais comum é de tâmara, mas há versões de nozes, açúcar, coco ou gergelim; o perfume vem do cardamomo e, às vezes, da água de rosas e do açafrão na gema.\n\nHá quem ligue o biscoito a doces da antiga Mesopotâmia, os *qullupu*, assados para uma festa de primavera dedicada a Ishtar, mas essa ligação é uma reconstrução, não um fato documentado. O nome talvez venha do persa médio *kulāčag*, \"pãozinho redondo\". Uma receita aparentada aparece num livro do século XIII atribuído a Ibn al-ʿAdīm.\n\nO doce atravessa religiões: judeus iraquianos o fazem no Hanucá e assírios, na Páscoa e no Natal. Também é feito no Najd, na Arábia Saudita, e em cidades do leste da Síria.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "KLEICHA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Kleicha. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Kleicha",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    },
+    {
+     "tipo": "enciclopedia",
+     "ref": "IRAQI CUISINE. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Iraqi_cuisine. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Iraqi_cuisine",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado"
+  },
+  {
+   "id": "tepsi-baytinjan",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Tepsi baytinjan (berinjela com almôndegas no forno)",
+    "ar": "تبسي باذنجان",
+    "translit": "tibsī bētinjān"
+   },
+   "raiz": null,
+   "regiao": "iraque",
+   "lugares": [],
+   "recipeCuisine": "Iraque",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "dia-a-dia",
+    "sexta-familia"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT45M",
+   "cookTime": "PT1H15M",
+   "totalTime": "PT2H",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "sem-lactose"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "berinjela",
+     "ar": "باذنجان",
+     "translit": "bādhinjān",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": true
+    },
+    {
+     "item": "carne moída (cordeiro ou boi)",
+     "ar": "لحم مفروم",
+     "translit": "laḥm mafrūm",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "almôndegas",
+     "glossario": true
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "almôndegas",
+     "glossario": false
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "batata",
+     "ar": "بطاطا",
+     "translit": "puṭēṭa",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "tomate em rodelas",
+     "ar": "طماطة",
+     "translit": "ṭamāṭa",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "pimentão verde",
+     "ar": "فلفل أخضر",
+     "translit": "fulful akhḍar",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "extrato de tomate",
+     "ar": "معجون طماطة",
+     "translit": "maʿjūn ṭamāṭa",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "água ou caldo",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 500,
+     "unid": "ml",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "baharat (mistura de especiarias)",
+     "ar": "بهارات",
+     "translit": "bahārāt",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "óleo",
+     "ar": "زيت",
+     "translit": "zayt",
+     "qtd": 120,
+     "unid": "ml",
+     "grupo": "legumes",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Corte a berinjela em rodelas de 1 cm, salgue e deixe escorrer numa peneira.",
+     "timer_s": 1200,
+     "tecnica": "desidratar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Rale uma cebola e misture com a carne, metade do baharat e 1 colher de chá de sal. Faça almôndegas do tamanho de uma noz.",
+     "timer_s": null,
+     "tecnica": "modelar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Seque a berinjela, pincele com óleo e asse a 220 °C até dourar dos dois lados (ou frite). Faça o mesmo com a batata em rodelas finas.",
+     "timer_s": 1500,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Doure as almôndegas numa frigideira com um pouco de óleo, sem cozinhar por dentro.",
+     "timer_s": 480,
+     "tecnica": "dourar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Numa assadeira funda, arrume as berinjelas e as almôndegas alternadas, com rodelas de cebola, tomate e pimentão entre elas e o alho fatiado.",
+     "timer_s": null,
+     "tecnica": "montar em camadas",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Cubra com as rodelas de batata.",
+     "timer_s": null,
+     "tecnica": "montar em camadas",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Dissolva o extrato de tomate na água com o restante do baharat e do sal e despeje sobre tudo.",
+     "timer_s": null,
+     "tecnica": "molhar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Cubra com papel-alumínio e asse a 190 °C. Depois retire o papel e asse até o molho engrossar e a batata dourar por cima.",
+     "timer_s": 3000,
+     "tecnica": "assar",
+     "imagem": null
+    },
+    {
+     "n": 9,
+     "texto": "Sirva com arroz branco, salada e picles.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "بَاذِنْجَان",
+     "translit": "bādhinjān",
+     "pt": "berinjela",
+     "audio": null
+    },
+    {
+     "ar": "صِينِيَّة",
+     "translit": "ṣīniyya",
+     "pt": "assadeira, bandeja",
+     "audio": null
+    },
+    {
+     "ar": "لَحْم",
+     "translit": "laḥm",
+     "pt": "carne",
+     "audio": null
+    }
+   ],
+   "historia_md": "No Iraque, *tepsi* (do turco *tepsi*, \"assadeira\") dá nome a uma família de pratos de forno, e o mais conhecido é o de berinjela. Rodelas de berinjela frita se alternam com almôndegas ou pedaços de carne, tomate, cebola e alho.\n\nPor cima vai uma camada de batata, e tudo assa até dourar. É servido com arroz branco, salada e picles, como registra a Wikipedia.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "IRAQI CUISINE. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Iraqi_cuisine. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Iraqi_cuisine",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "rascunho",
+   "a_conferir": [
+    "grafia árabe تبسي باذنجان e a transliteração dialetal",
+    "origem turca de 'tepsi' em dicionário",
+    "história curta: ampliar com fonte"
+   ]
+  },
+  {
+   "id": "harees",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Harees (trigo com carne cozido até virar creme)",
+    "ar": "هريس",
+    "translit": "harīs"
+   },
+   "raiz": {
+    "letras": "ه ر س",
+    "translit": "h-r-s",
+    "sentido": "amassar, esmagar",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "golfo",
+   "lugares": [],
+   "recipeCuisine": "Golfo (Emirados, Omã, Arábia Saudita)",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "ramada",
+    "eid",
+    "casamento"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT15M",
+   "cookTime": "PT4H",
+   "totalTime": "PT16H",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "sem-lactose"
+   ],
+   "unesco": {
+    "ano": 2023,
+    "elemento": "Harees dish: know-how, skills and practices",
+    "pais": "Emirados Árabes Unidos, Omã e Arábia Saudita",
+    "url": "https://ich.unesco.org/en/RL/harees-dish-know-how-skills-and-practices-01744"
+   },
+   "recipeIngredient": [
+    {
+     "item": "trigo em grão descascado (ou trigo partido)",
+     "ar": "قمح",
+     "translit": "qamḥ",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "carne de cordeiro com osso (ou frango)",
+     "ar": "لحم",
+     "translit": "laḥm",
+     "qtd": 800,
+     "unid": "g",
+     "grupo": "carne",
+     "glossario": true
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 2500,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "canela em pau",
+     "ar": "قرفة",
+     "translit": "qirfa",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cardamomo em favas",
+     "ar": "هيل",
+     "translit": "hāl",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "manteiga clarificada (samneh) ou ghee para servir",
+     "ar": "سمن",
+     "translit": "samn",
+     "qtd": 3,
+     "unid": "colher-sopa",
+     "grupo": "finalização",
+     "glossario": false
+    },
+    {
+     "item": "canela em pó para polvilhar (opcional)",
+     "ar": "قرفة",
+     "translit": "qirfa",
+     "qtd": 1,
+     "unid": "pitada",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Lave o trigo e deixe de molho em bastante água durante a noite.",
+     "timer_s": 43200,
+     "tecnica": "demolhar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Cozinhe a carne com a água, a canela e o cardamomo, tirando a espuma, até ficar bem macia.",
+     "timer_s": 5400,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Tire a carne, descarte os ossos e as especiarias inteiras e desfie a carne. Reserve o caldo.",
+     "timer_s": null,
+     "tecnica": "desfiar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Escorra o trigo, junte ao caldo e cozinhe em fogo baixo, tampado, mexendo de vez em quando e completando com água quente sempre que engrossar demais.",
+     "timer_s": 7200,
+     "tecnica": "cozimento lento",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Quando o trigo estiver desmanchando, devolva a carne desfiada e o sal.",
+     "timer_s": null,
+     "tecnica": "misturar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Bata com uma colher de pau grossa até carne e trigo virarem um creme elástico e homogêneo. Um mixer de mão em pulsos curtos ajuda.",
+     "timer_s": 900,
+     "tecnica": "bater",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Sirva em tigelas, com uma cavidade no centro cheia de manteiga clarificada derretida e, se quiser, uma pitada de canela.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "هَرَسَ",
+     "translit": "harasa",
+     "pt": "amassar, esmagar",
+     "audio": null
+    },
+    {
+     "ar": "قَمْح",
+     "translit": "qamḥ",
+     "pt": "trigo",
+     "audio": null
+    },
+    {
+     "ar": "رَمَضَان",
+     "translit": "ramaḍān",
+     "pt": "Ramadã",
+     "audio": null
+    }
+   ],
+   "historia_md": "O nome vem do verbo *harasa*, \"amassar, esmagar\": o trigo cozinha por horas com a carne e depois é batido até virar um creme. Só leva trigo, carne, água, sal e gordura; o trabalho está no tempo e no braço.\n\nÉ um prato antigo. O livro de cozinha de Ibn Sayyār al-Warrāq, escrito em Bagdá no século X, já o registra, e livros do século XIII também. No Golfo, o harees é a comida do Ramadã, dos Eids e dos casamentos; quem tinha mais posses o preparava e dividia com os vizinhos pobres. No Iraque, no Líbano e no Bahrein, xiitas o cozinham na Ashura.\n\nEm 2023 a UNESCO inscreveu o \"prato harees: saberes, habilidades e práticas\" na Lista Representativa do Patrimônio Cultural Imaterial, ligado aos Emirados, a Omã e à Arábia Saudita.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "HAREES. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Harees. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Harees",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    },
+    {
+     "tipo": "registro oficial",
+     "ref": "UNESCO. Harees dish: know-how, skills and practices. Lista Representativa do Patrimônio Cultural Imaterial da Humanidade, 2023. Disponível em: https://ich.unesco.org/en/RL/harees-dish-know-how-skills-and-practices-01744. Acesso em: 18 dez. 2026.",
+     "url": "https://ich.unesco.org/en/RL/harees-dish-know-how-skills-and-practices-01744",
+     "acesso": "2026-12-18",
+     "uso": "patrimônio UNESCO"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "raiz h-r-s em dicionário"
+   ]
+  },
+  {
+   "id": "luqaimat",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Luqaimat (bolinhos fritos com melaço de tâmara)",
+    "ar": "لقيمات",
+    "translit": "luqaymāt"
+   },
+   "raiz": {
+    "letras": "ل ق م",
+    "translit": "l-q-m",
+    "sentido": "engolir um bocado; luqma = bocado",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "golfo",
+   "lugares": [],
+   "recipeCuisine": "Golfo",
+   "recipeCategory": "doce",
+   "ocasioes": [
+    "ramada",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT15M",
+   "cookTime": "PT30M",
+   "totalTime": "PT1H45M",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "vegetariano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "farinha de trigo",
+     "ar": "طحين",
+     "translit": "ṭaḥīn",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "amido de milho",
+     "ar": "نشا",
+     "translit": "nashā",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "fermento biológico seco",
+     "ar": "خميرة",
+     "translit": "khamīra",
+     "qtd": 1.5,
+     "unid": "colher-cha",
+     "grupo": "massa",
+     "glossario": true
+    },
+    {
+     "item": "açúcar",
+     "ar": "سكر",
+     "translit": "sukkar",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "cardamomo em pó",
+     "ar": "هيل",
+     "translit": "hāl",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "fios de açafrão em 1 colher de água quente",
+     "ar": "زعفران",
+     "translit": "zaʿfarān",
+     "qtd": 1,
+     "unid": "pitada",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "pitada",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "água morna",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 300,
+     "unid": "ml",
+     "grupo": "massa",
+     "glossario": false
+    },
+    {
+     "item": "óleo para fritar",
+     "ar": "زيت",
+     "translit": "zayt",
+     "qtd": 1000,
+     "unid": "ml",
+     "grupo": "fritura",
+     "glossario": false
+    },
+    {
+     "item": "melaço de tâmara (dibs)",
+     "ar": "دبس",
+     "translit": "dibs",
+     "qtd": 120,
+     "unid": "ml",
+     "grupo": "finalização",
+     "glossario": true
+    },
+    {
+     "item": "gergelim tostado",
+     "ar": "سمسم",
+     "translit": "simsim",
+     "qtd": 1,
+     "unid": "colher-sopa",
+     "grupo": "finalização",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Misture a farinha, o amido, o fermento, o açúcar, o cardamomo e o sal.",
+     "timer_s": null,
+     "tecnica": "misturar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Junte o açafrão com sua água e a água morna aos poucos, batendo com a mão ou colher, até ter uma massa mole, lisa e grudenta, mais grossa que massa de panqueca.",
+     "timer_s": null,
+     "tecnica": "bater",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Cubra e deixe crescer em lugar morno até dobrar e ficar cheia de bolhas.",
+     "timer_s": 3600,
+     "tecnica": "fermentar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Aqueça o óleo a cerca de 170 °C numa panela funda. Teste com um pingo de massa: deve subir logo, chiando.",
+     "timer_s": null,
+     "tecnica": "aquecer óleo",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Pegue um punhado de massa e aperte entre o polegar e o indicador, deixando sair uma bolinha; corte com uma colher molhada em água e solte no óleo. Ou use duas colheres.",
+     "timer_s": null,
+     "tecnica": "porcionar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Frite em pequenas levas, virando, até ficarem douradas por igual.",
+     "timer_s": 240,
+     "tecnica": "fritar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Escorra sobre papel e, ainda quentes, regue com o melaço de tâmara e salpique gergelim. Sirva na hora.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "لُقْمَة",
+     "translit": "luqma",
+     "pt": "bocado",
+     "audio": null
+    },
+    {
+     "ar": "دِبْس",
+     "translit": "dibs",
+     "pt": "melaço (de tâmara ou de uva)",
+     "audio": null
+    },
+    {
+     "ar": "تَمْر",
+     "translit": "tamr",
+     "pt": "tâmara seca",
+     "audio": null
+    }
+   ],
+   "historia_md": "*Luqaymāt* quer dizer \"bocadinhos\". São bolinhas de massa fermentada fritas até ficarem crocantes por fora e macias por dentro e depois cobertas de calda de açúcar ou mel. No Golfo, a massa pode levar cardamomo e açafrão; nesta receita a cobertura é o *dibs*, melaço de tâmara.\n\nO doce pertence a uma família antiga: o livro de al-Baghdādī, do século XIII, já descreve a *luqmat al-qāḍī*, \"bocado do juiz\", regada com calda e água de rosas, e o nome aparece nas *Mil e Uma Noites*. Parentes do luqaimat existem do Iraque à Grécia e à Turquia.\n\nMuçulmanos do Levante costumam prepará-lo no Ramadã; cristãos, na Epifania; judeus, no Hanucá.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "LUQMAT AL-QADI. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Luqaimat. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Luqaimat",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "rascunho",
+   "a_conferir": [
+    "grafia árabe لقيمات (a Wikipedia em inglês dá só لقمة القاضي)",
+    "raiz l-q-m em dicionário",
+    "fonte para o uso do dibs como cobertura no Golfo"
+   ]
+  },
+  {
+   "id": "cuscuz-legumes",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Cuscuz magrebino com sete legumes",
+    "ar": "كسكس",
+    "translit": "kuskus"
+   },
+   "raiz": null,
+   "regiao": "magreb",
+   "lugares": [],
+   "recipeCuisine": "Magreb (Marrocos, Argélia, Tunísia)",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "sexta-familia",
+    "festa"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT40M",
+   "cookTime": "PT1H20M",
+   "totalTime": "PT2H",
+   "recipeYield": {
+    "porcoes": 6
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": {
+    "ano": 2020,
+    "elemento": "Knowledge, know-how and practices pertaining to the production and consumption of couscous",
+    "pais": "Argélia, Mauritânia, Marrocos e Tunísia",
+    "url": "https://ich.unesco.org/en/RL/01602"
+   },
+   "recipeIngredient": [
+    {
+     "item": "sêmola de cuscuz média (pré-cozida)",
+     "ar": "كسكس",
+     "translit": "kuskus",
+     "qtd": 500,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "cenoura",
+     "ar": "جزر",
+     "translit": "jazar",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": true
+    },
+    {
+     "item": "nabo",
+     "ar": "لفت",
+     "translit": "lift",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "batata",
+     "ar": "بطاطس",
+     "translit": "baṭāṭis",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "abobrinha",
+     "ar": "كوسا",
+     "translit": "kūsā",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "abóbora (moranga ou cabotiá)",
+     "ar": "قرع",
+     "translit": "qarʿ",
+     "qtd": 400,
+     "unid": "g",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "repolho (um quarto)",
+     "ar": "ملفوف",
+     "translit": "malfūf",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "tomate",
+     "ar": "طماطم",
+     "translit": "ṭamāṭim",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "grão-de-bico cozido",
+     "ar": "حمص",
+     "translit": "ḥummuṣ",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "legumes",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 80,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "gengibre em pó",
+     "ar": "زنجبيل",
+     "translit": "zanjabīl",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cúrcuma",
+     "ar": "كركم",
+     "translit": "kurkum",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "pimenta-do-reino",
+     "ar": "فلفل أسود",
+     "translit": "fulful aswad",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "coentro e salsinha (maço amarrado)",
+     "ar": "قزبر",
+     "translit": "qusbur",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 2000,
+     "unid": "ml",
+     "grupo": "caldo",
+     "glossario": false
+    },
+    {
+     "item": "manteiga ou azeite para soltar o cuscuz",
+     "ar": "زبدة",
+     "translit": "zubda",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Na parte de baixo da cuscuzeira (ou numa panela grande), refogue a cebola picada no azeite com o gengibre, a cúrcuma, a pimenta e o sal.",
+     "timer_s": 300,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Junte o tomate picado, a água e o maço de ervas. Ferva e acrescente primeiro os legumes mais duros: cenoura, nabo e batata em pedaços grandes, e o repolho.",
+     "timer_s": 1200,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Ponha a sêmola numa tigela larga, regue com um copo de água com sal e esfregue entre as mãos para hidratar todos os grãos. Deixe inchar alguns minutos.",
+     "timer_s": 600,
+     "tecnica": "hidratar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Solte os grumos com os dedos e passe a sêmola para o cesto da cuscuzeira, sem apertar. Encaixe sobre o caldo fervente e conte a partir do momento em que o vapor atravessar a sêmola.",
+     "timer_s": 900,
+     "tecnica": "cozinhar no vapor",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Volte a sêmola para a tigela, borrife um pouco de água, esfregue de novo e leve outra vez ao vapor. Enquanto isso, junte ao caldo a abóbora, a abobrinha e o grão-de-bico.",
+     "timer_s": 900,
+     "tecnica": "cozinhar no vapor",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Passe o cuscuz para a tigela, misture a manteiga ou o azeite e solte bem com um garfo ou com as mãos.",
+     "timer_s": null,
+     "tecnica": "soltar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Confira se os legumes estão macios e prove o sal do caldo. Retire o maço de ervas.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Monte numa travessa larga: um monte de cuscuz com uma cavidade no meio, os legumes arrumados em cima e um pouco de caldo. Sirva o restante do caldo à parte.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "كُسْكُس",
+     "translit": "kuskus",
+     "pt": "cuscuz",
+     "audio": null
+    },
+    {
+     "ar": "مَغْرِب",
+     "translit": "maghrib",
+     "pt": "Magreb; poente; Marrocos",
+     "audio": "audio/ar/468ea857b4b2.mp3"
+    },
+    {
+     "ar": "جُمْعَة",
+     "translit": "jumʿa",
+     "pt": "sexta-feira",
+     "audio": null
+    }
+   ],
+   "historia_md": "O cuscuz é a base da mesa do Magreb: grãos de sêmola enrolados à mão e cozidos no vapor sobre um caldo, numa panela dupla chamada em árabe *kiskās* e em berbere *taseksut*. A palavra vem do berbere *seksu*; em árabe ficou *kuskus*. Há versões com carne, frango, peixe ou só legumes, como esta.\n\nNo Marrocos, o cuscuz é tradicionalmente servido às sextas-feiras, depois da oração do meio-dia, numa grande travessa de barro comum, a *gaṣʿa*. A versão de \"sete legumes\" junta abóbora, abobrinha, repolho e grão-de-bico aos legumes de base: cenoura, batata e nabo.\n\nEm 2020 a UNESCO inscreveu os \"saberes, técnicas e práticas da produção e do consumo do cuscuz\" numa candidatura conjunta de Argélia, Mauritânia, Marrocos e Tunísia.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "COUSCOUS. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Couscous. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Couscous",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    },
+    {
+     "tipo": "registro oficial",
+     "ref": "UNESCO. Knowledge, know-how and practices pertaining to the production and consumption of couscous. Lista Representativa do Patrimônio Cultural Imaterial da Humanidade, 2020. Disponível em: https://ich.unesco.org/en/RL/01602. Acesso em: 18 dez. 2026.",
+     "url": "https://ich.unesco.org/en/RL/01602",
+     "acesso": "2026-12-18",
+     "uso": "patrimônio UNESCO"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "grafia de gaṣʿa (travessa) em árabe"
+   ]
+  },
+  {
+   "id": "harissa",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Harissa (pasta tunisiana de pimenta)",
+    "ar": "هريسة",
+    "translit": "harīsa"
+   },
+   "raiz": {
+    "letras": "ه ر س",
+    "translit": "h-r-s",
+    "sentido": "pilar, esmagar",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "magreb",
+   "lugares": [
+    {
+     "nome": "Nabeul",
+     "atlas_id": null,
+     "lat": 36.456,
+     "lng": 10.735
+    }
+   ],
+   "recipeCuisine": "Tunísia",
+   "recipeCategory": "condimento",
+   "ocasioes": [
+    "dia-a-dia"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT40M",
+   "cookTime": "PT0M",
+   "totalTime": "PT1H",
+   "recipeYield": {
+    "porcoes": 10
+   },
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "unesco": {
+    "ano": 2022,
+    "elemento": "Harissa, knowledge, skills and culinary and social practices",
+    "pais": "Tunísia",
+    "url": "https://en.wikipedia.org/wiki/Harissa"
+   },
+   "recipeIngredient": [
+    {
+     "item": "pimenta vermelha seca, suave ou média (tipo guajillo ou pimenta-baklouti seca)",
+     "ar": "فلفل أحمر مجفف",
+     "translit": "fulful aḥmar mujaffaf",
+     "qtd": 60,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 4,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "sementes de alcaravia (cominho-armênio)",
+     "ar": "كروية",
+     "translit": "karawiyā",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": true
+    },
+    {
+     "item": "sementes de coentro",
+     "ar": "تابل",
+     "translit": "tābil",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cominho em grão",
+     "ar": "كمون",
+     "translit": "kammūn",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 60,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Use luvas. Tire os cabos e quase todas as sementes das pimentas e deixe-as de molho em água morna até amolecerem.",
+     "timer_s": 1800,
+     "tecnica": "hidratar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Toste a alcaravia, o coentro e o cominho numa frigideira seca até perfumar, e moa no pilão ou moedor.",
+     "timer_s": 120,
+     "tecnica": "tostar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Escorra muito bem as pimentas, espremendo a água.",
+     "timer_s": null,
+     "tecnica": "escorrer",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "No pilão (ou no processador), soque o alho com o sal até virar pasta. Junte as pimentas aos poucos e soque até ficar uma pasta grossa.",
+     "timer_s": null,
+     "tecnica": "pilar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Misture as especiarias moídas e 2 colheres de sopa de azeite. Prove e ajuste o sal.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Guarde num pote de vidro limpo, cubra a superfície com uma camada de azeite e mantenha na geladeira. Renove o azeite por cima a cada uso.",
+     "timer_s": null,
+     "tecnica": "conservar",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "هَرَسَ",
+     "translit": "harasa",
+     "pt": "pilar, esmagar",
+     "audio": null
+    },
+    {
+     "ar": "فُلْفُل",
+     "translit": "fulful",
+     "pt": "pimenta",
+     "audio": null
+    },
+    {
+     "ar": "ثُوم",
+     "translit": "thūm",
+     "pt": "alho",
+     "audio": null
+    }
+   ],
+   "historia_md": "A harissa nasceu na península do Cabo Bon, no nordeste da Tunísia. A cidade de Nabeul é o principal centro de produção, e a Tunísia é o maior exportador de harissa pronta. O nome vem do verbo *harasa*, \"pilar, esmagar\", por causa do pilão em que as pimentas eram socadas.\n\nA pimenta é americana: chegou ao Mediterrâneo pela troca colombiana, e a Wikipedia sugere que entrou na Tunísia provavelmente durante a ocupação espanhola, entre 1535 e 1574. A pasta junta pimentas secas, alho, alcaravia, coentro, cominho e azeite.\n\nEm 1º de dezembro de 2022 a UNESCO inscreveu \"a harissa, saberes, habilidades e práticas culinárias e sociais\" da Tunísia na Lista Representativa do Patrimônio Cultural Imaterial. Não confunda com o *harīs* do Golfo nem com a *harīsa* doce de sêmola do Levante: são pratos diferentes com nomes da mesma raiz.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "HARISSA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Harissa. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Harissa",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "link direto da UNESCO para a harissa (o selo aponta para a Wikipedia)",
+    "raiz h-r-s em dicionário",
+    "grafias árabes كروية e تابل (uso tunisiano)"
+   ]
+  },
+  {
+   "id": "harira",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Harira (sopa marroquina de lentilha, grão-de-bico e tomate)",
+    "ar": "الحريرة",
+    "translit": "al-ḥarīra"
+   },
+   "raiz": {
+    "letras": "ح ر ر",
+    "translit": "ḥ-r-r",
+    "sentido": "ligada a ḥarīr, 'seda', pela textura",
+    "link_oficina": null,
+    "verificado": false
+   },
+   "regiao": "magreb",
+   "lugares": [],
+   "recipeCuisine": "Marrocos",
+   "recipeCategory": "sopa",
+   "ocasioes": [
+    "ramada",
+    "inverno"
+   ],
+   "estacao": null,
+   "dificuldade": 2,
+   "prepTime": "PT30M",
+   "cookTime": "PT1H30M",
+   "totalTime": "PT2H",
+   "recipeYield": {
+    "porcoes": 8
+   },
+   "dieta": [
+    "sem-lactose"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "carne de cordeiro ou boi em cubos pequenos",
+     "ar": "لحم",
+     "translit": "laḥm",
+     "qtd": 250,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "lentilha marrom",
+     "ar": "عدس",
+     "translit": "ʿadas",
+     "qtd": 150,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "grão-de-bico demolhado (ou cozido)",
+     "ar": "حمص",
+     "translit": "ḥummuṣ",
+     "qtd": 150,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "aipo (talos com folhas)",
+     "ar": "كرفس",
+     "translit": "karafs",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "tomate maduro ralado",
+     "ar": "طماطم",
+     "translit": "ṭamāṭim",
+     "qtd": 600,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "extrato de tomate",
+     "ar": "مركز الطماطم",
+     "translit": "murakkaz aṭ-ṭamāṭim",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "coentro e salsinha picados",
+     "ar": "قزبر",
+     "translit": "qusbur",
+     "qtd": 1,
+     "unid": "xicara",
+     "grupo": "ervas",
+     "glossario": true
+    },
+    {
+     "item": "gengibre em pó",
+     "ar": "سكنجبير",
+     "translit": "skinjbīr",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "cúrcuma",
+     "ar": "خرقوم",
+     "translit": "kharqūm",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "canela em pó",
+     "ar": "قرفة",
+     "translit": "qarfa",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "pimenta-do-reino",
+     "ar": "إبزار",
+     "translit": "ibzār",
+     "qtd": 0.5,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 2,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "aletria ou arroz",
+     "ar": "شعرية",
+     "translit": "shaʿriyya",
+     "qtd": 50,
+     "unid": "g",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "farinha de trigo (para a tadouira)",
+     "ar": "دقيق",
+     "translit": "daqīq",
+     "qtd": 60,
+     "unid": "g",
+     "grupo": "espessante",
+     "glossario": true
+    },
+    {
+     "item": "água",
+     "ar": "ماء",
+     "translit": "māʾ",
+     "qtd": 2500,
+     "unid": "ml",
+     "grupo": "base",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 2,
+     "unid": "colher-sopa",
+     "grupo": "base",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Numa panela grande, junte a carne, a cebola ralada, o aipo picado, metade das ervas, o azeite e todas as especiarias. Refogue mexendo até a carne perder a cor.",
+     "timer_s": 600,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Acrescente o tomate ralado, o grão-de-bico e 2 litros de água. Ferva e cozinhe tampado em fogo médio-baixo.",
+     "timer_s": 2400,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Junte a lentilha lavada e cozinhe até ficar macia.",
+     "timer_s": 1500,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Prepare a tadouira: bata a farinha com o extrato de tomate e 500 ml de água fria até não restarem grumos. Deixe descansar alguns minutos.",
+     "timer_s": 300,
+     "tecnica": "espessar",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Acrescente a aletria e o sal à sopa. Cozinhe até a aletria amolecer.",
+     "timer_s": 300,
+     "tecnica": "cozinhar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Despeje a tadouira em fio, mexendo sem parar para não empelotar. Mantenha a fervura baixa e continue mexendo até a sopa ganhar corpo sedoso.",
+     "timer_s": 600,
+     "tecnica": "espessar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Junte o restante das ervas, prove o sal e desligue.",
+     "timer_s": null,
+     "tecnica": "temperar",
+     "imagem": null
+    },
+    {
+     "n": 8,
+     "texto": "Sirva bem quente, com tâmaras, limão e ovos cozidos ao lado, como na quebra do jejum.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "حَرِير",
+     "translit": "ḥarīr",
+     "pt": "seda",
+     "audio": null
+    },
+    {
+     "ar": "رَمَضَان",
+     "translit": "ramaḍān",
+     "pt": "Ramadã",
+     "audio": null
+    },
+    {
+     "ar": "إِفْطَار",
+     "translit": "ifṭār",
+     "pt": "refeição que quebra o jejum",
+     "audio": null
+    }
+   ],
+   "historia_md": "A *ḥarīra* é a sopa do Ramadã no Marrocos: é com ela, ao lado de tâmaras, figos secos, ovos cozidos e doces de mel, que muitas famílias quebram o jejum no *ifṭār*. O nome vem de *ḥarīr*, \"seda\", pela textura lisa que a sopa ganha no fim.\n\nA base é tomate, lentilha, grão-de-bico, ervas frescas e um pouco de carne, perfumados com canela, gengibre e cúrcuma ou açafrão. O que dá o corpo é a *tadouira*, mistura de farinha e água (às vezes com extrato de tomate) despejada no fim do cozimento.\n\nO historiador da culinária Gil Marks, citado pela Wikipedia, situa a origem da harira no Marrocos.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "HARIRA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Harira. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Harira",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "publicado",
+   "a_conferir": [
+    "raiz ḥ-r-r em dicionário",
+    "grafias dialetais marroquinas dos temperos (سكنجبير, خرقوم, إبزار)"
+   ]
+  },
+  {
+   "id": "shakshouka",
+   "versao": 1,
+   "lote": "2026-12",
+   "adicionada_em": "2026-12-18",
+   "nome": {
+    "pt": "Shakshouka (ovos no molho de tomate e pimentão)",
+    "ar": "شكشوكة",
+    "translit": "shakshūka"
+   },
+   "raiz": null,
+   "regiao": "magreb",
+   "lugares": [],
+   "recipeCuisine": "Magreb (Tunísia, Argélia)",
+   "recipeCategory": "prato principal",
+   "ocasioes": [
+    "cafe-da-manha",
+    "dia-a-dia"
+   ],
+   "estacao": null,
+   "dificuldade": 1,
+   "prepTime": "PT10M",
+   "cookTime": "PT25M",
+   "totalTime": "PT35M",
+   "recipeYield": {
+    "porcoes": 3
+   },
+   "dieta": [
+    "vegetariano"
+   ],
+   "unesco": null,
+   "recipeIngredient": [
+    {
+     "item": "ovos",
+     "ar": "بيض",
+     "translit": "bayḍ",
+     "qtd": 6,
+     "unid": "un",
+     "grupo": "base",
+     "glossario": true
+    },
+    {
+     "item": "tomate maduro",
+     "ar": "طماطم",
+     "translit": "ṭamāṭim",
+     "qtd": 600,
+     "unid": "g",
+     "grupo": "molho",
+     "glossario": true
+    },
+    {
+     "item": "pimentão vermelho ou verde",
+     "ar": "فلفل",
+     "translit": "fulful",
+     "qtd": 2,
+     "unid": "un",
+     "grupo": "molho",
+     "glossario": true
+    },
+    {
+     "item": "cebola",
+     "ar": "بصل",
+     "translit": "baṣal",
+     "qtd": 1,
+     "unid": "un",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "dentes de alho",
+     "ar": "ثوم",
+     "translit": "thūm",
+     "qtd": 3,
+     "unid": "un",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "azeite de oliva",
+     "ar": "زيت زيتون",
+     "translit": "zayt zaytūn",
+     "qtd": 3,
+     "unid": "colher-sopa",
+     "grupo": "molho",
+     "glossario": false
+    },
+    {
+     "item": "cominho em pó",
+     "ar": "كمون",
+     "translit": "kammūn",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "páprica doce",
+     "ar": "فلفل أحمر حلو",
+     "translit": "fulful aḥmar ḥulw",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "harissa ou pimenta caiena (opcional)",
+     "ar": "هريسة",
+     "translit": "harīsa",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    },
+    {
+     "item": "sal",
+     "ar": "ملح",
+     "translit": "milḥ",
+     "qtd": 1,
+     "unid": "colher-cha",
+     "grupo": "temperos",
+     "glossario": false
+    }
+   ],
+   "recipeInstructions": [
+    {
+     "n": 1,
+     "texto": "Fatie a cebola e o pimentão em tiras finas, pique o alho e corte o tomate em cubos.",
+     "timer_s": null,
+     "tecnica": "cortar",
+     "imagem": null
+    },
+    {
+     "n": 2,
+     "texto": "Numa frigideira larga com tampa, aqueça o azeite e cozinhe a cebola e o pimentão em fogo médio até amolecerem.",
+     "timer_s": 480,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 3,
+     "texto": "Junte o alho, o cominho, a páprica e a harissa e mexa por um minuto.",
+     "timer_s": 60,
+     "tecnica": "refogar",
+     "imagem": null
+    },
+    {
+     "n": 4,
+     "texto": "Acrescente o tomate e o sal. Cozinhe sem tampa, mexendo às vezes, até virar um molho espesso.",
+     "timer_s": 720,
+     "tecnica": "reduzir",
+     "imagem": null
+    },
+    {
+     "n": 5,
+     "texto": "Com uma colher, abra seis cavidades no molho e quebre um ovo em cada uma.",
+     "timer_s": null,
+     "tecnica": "montar",
+     "imagem": null
+    },
+    {
+     "n": 6,
+     "texto": "Tampe e cozinhe em fogo baixo até as claras firmarem e as gemas continuarem moles.",
+     "timer_s": 360,
+     "tecnica": "escalfar",
+     "imagem": null
+    },
+    {
+     "n": 7,
+     "texto": "Sirva direto da frigideira, com pão para molhar.",
+     "timer_s": null,
+     "tecnica": "servir",
+     "imagem": null
+    }
+   ],
+   "palavras": [
+    {
+     "ar": "بَيْض",
+     "translit": "bayḍ",
+     "pt": "ovos",
+     "audio": null
+    },
+    {
+     "ar": "طَمَاطِم",
+     "translit": "ṭamāṭim",
+     "pt": "tomate",
+     "audio": null
+    },
+    {
+     "ar": "فُلْفُل",
+     "translit": "fulful",
+     "pt": "pimenta; pimentão",
+     "audio": null
+    }
+   ],
+   "historia_md": "A shakshouka é um prato do Magreb: ovos cozidos dentro de um molho de tomate, pimentão, cebola e alho, temperado com cominho, páprica e pimenta. O nome quer dizer \"mistura\" no árabe argelino e \"misturado\" no tunisiano; o dicionário Oxford o liga a um verbo onomatopeico magrebino que imita o chiado do molho no fogo.\n\nA Wikipedia aponta a \"África do Norte otomana\" como lugar de origem, e o estudioso Gil Marks sugere que ela evoluiu de um prato otomano de nome parecido. A Wikipedia registra também o modo egípcio, com os ovos quebrados no molho até as claras firmarem e as gemas ficarem moles.",
+   "fontes": [
+    {
+     "tipo": "enciclopedia",
+     "ref": "SHAKSHOUKA. In: WIKIPEDIA: the free encyclopedia. [S. l.]: Wikimedia Foundation, 2026. Disponível em: https://en.wikipedia.org/wiki/Shakshouka. Acesso em: 18 dez. 2026.",
+     "url": "https://en.wikipedia.org/wiki/Shakshouka",
+     "acesso": "2026-12-18",
+     "uso": "fatos"
+    }
+   ],
+   "licenca_texto": "texto próprio do Al-Mizan",
+   "status": "rascunho",
+   "a_conferir": [
+    "grafia árabe شكشوكة (a Wikipedia em inglês não traz o nome em árabe)"
+   ]
+  }
+ ]
+}

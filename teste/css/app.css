@@ -2307,3 +2307,163 @@
             .mapx-min { width: 24px; height: 24px; }
             .tab-section input[type="range"], #settings-modal input[type="range"] { min-height: 24px; }
         }
+
+        /* ===================== 3.9.0: aba Cozinha ===================== */
+        .coz-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        #sec-cozinha { --coz-ok: #4dbdb0; --coz-no: #e3707f; }
+        body.light-theme #sec-cozinha, body.light-theme .coz-ck { --coz-ok: #1f6b62; --coz-no: #a3243a; }
+        .coz-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 8px 0 4px; }
+        .coz-hero h1 { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1; color: var(--text-main); }
+        .coz-hero h1 span { font-size: .55em; color: var(--gold-alchemy); font-weight: 400; margin-inline-start: 10px; }
+        .coz-hero p { color: var(--text-muted); line-height: 1.6; max-width: 62ch; margin-top: 10px; }
+        .coz-novas { border: 1px solid var(--gold-alchemy); color: var(--gold-alchemy); border-radius: 999px; padding: 4px 12px; font-size: .82rem; min-height: 32px; background: transparent; }
+        .coz-novas[aria-pressed="true"] { background: var(--gold-alchemy); color: var(--on-gold, #101a3f); }
+        .coz-nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .coz-nav button { padding: 8px 16px; min-height: 40px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted); font-size: .92rem; }
+        .coz-nav button.is-on { background: var(--gold-alchemy); color: var(--on-gold, #101a3f); border-color: var(--gold-alchemy); font-weight: 600; }
+        .coz-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; min-height: 40px; border-radius: 10px; border: 1px solid var(--border-strong); color: var(--text-main); background: var(--bg-card); font-size: .9rem; line-height: 1.25; text-align: center; cursor: pointer; }
+        .coz-btn:hover:not([disabled]) { border-color: var(--gold-alchemy); }
+        .coz-btn.is-main { background: var(--gold-alchemy); border-color: var(--gold-alchemy); color: var(--on-gold, #101a3f); font-weight: 700; }
+        .coz-btn.is-ghost { background: transparent; border-color: var(--border-color); }
+        .coz-btn.is-sm { padding: 4px 10px; min-height: 32px; font-size: .82rem; border-radius: 8px; }
+        .coz-btn.is-big { min-height: 56px; padding: 12px 20px; font-size: 1.08rem; border-radius: 14px; }
+        .coz-btn[disabled] { opacity: .6; cursor: default; }
+        .coz-btn[aria-pressed="true"] { border-color: var(--gold-alchemy); box-shadow: inset 0 0 0 1px var(--gold-alchemy); }
+        .coz-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .coz-muted { color: var(--text-muted); font-size: .9rem; line-height: 1.55; }
+        .coz-state { text-align: center; padding: 28px 16px; border: 1px dashed var(--border-color); border-radius: 16px; display: grid; gap: 10px; justify-items: center; }
+        .coz-state h2 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--text-main); }
+        .coz-state p { color: var(--text-muted); max-width: 52ch; }
+        .coz-spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--border-color); border-top-color: var(--gold-alchemy); animation: cozSpin 1s linear infinite; }
+        @keyframes cozSpin { to { transform: rotate(360deg); } }
+        .coz-skel { margin-top: 16px; }
+        .coz-card.is-skel { min-height: 150px; background: var(--bg-card); border-radius: 16px; opacity: .55; }
+        .coz-filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
+        .coz-f { display: grid; gap: 4px; font-size: .8rem; color: var(--text-muted); }
+        .coz-f-q { grid-column: 1 / -1; }
+        .coz-f input[type="search"], .coz-f select, .coz-feito input, .coz-feito textarea { width: 100%; min-height: 42px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-main); font-size: 16px; }
+        .coz-f-chk { display: flex; align-items: center; gap: 8px; min-height: 42px; color: var(--text-main); font-size: .9rem; cursor: pointer; }
+        .coz-f-chk input, .coz-ing.is-check input { width: 22px; height: 22px; accent-color: var(--gold-alchemy); }
+        .coz-count { margin: 12px 0 8px; color: var(--text-muted); font-size: .88rem; }
+        .coz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+        .coz-card-btn { width: 100%; height: 100%; display: grid; gap: 4px; align-content: start; text-align: start; padding: 16px; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); }
+        .coz-card-btn:hover { border-color: var(--gold-alchemy); }
+        .coz-card-ar { font-family: var(--ar-font, 'Amiri'), 'Amiri', serif; font-size: 1.9rem; color: var(--gold-alchemy); line-height: 1.4; }
+        .coz-card-h { font-family: 'Amiri', serif; font-weight: 700; font-size: 1.35rem; line-height: 1.15; }
+        .coz-card-tr { font-style: italic; color: var(--text-muted); font-size: .9rem; }
+        .coz-card-meta { color: var(--text-muted); font-size: .85rem; margin-top: 4px; }
+        .coz-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+        .coz-tag { font-size: .74rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-main); }
+        .coz-tag.is-new { border-color: var(--gold-alchemy); color: var(--gold-alchemy); font-weight: 600; }
+        .coz-vazio { grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--text-muted); display: grid; gap: 10px; justify-items: center; }
+        .coz-vazio-t { color: var(--text-muted); font-size: .92rem; }
+        .coz-ficha { display: grid; gap: 18px; max-width: 860px; }
+        .coz-back { justify-self: start; }
+        .coz-ficha-ar { font-size: 2.4rem; color: var(--gold-alchemy); line-height: 1.3; }
+        .coz-ficha-head h2 { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; color: var(--text-main); }
+        .coz-ficha-head h2:focus { outline: none; }
+        .coz-ficha-tr { font-style: italic; color: var(--text-muted); margin-top: 2px; }
+        .coz-ficha-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 14px; color: var(--text-main); font-size: .92rem; }
+        .coz-ficha-meta b { color: var(--text-muted); font-weight: 600; margin-inline-end: 4px; }
+        .coz-feito { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-panel); }
+        .coz-feito label { display: grid; gap: 4px; font-size: .85rem; color: var(--text-muted); }
+        .coz-feito[hidden] { display: none; }
+        .coz-bloco { border-top: 1px solid var(--border-color); padding-top: 14px; display: grid; gap: 10px; }
+        .coz-bloco h3 { font-family: 'Amiri', serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+        .coz-bloco-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .coz-seg { display: inline-flex; gap: 4px; }
+        .coz-seg button { min-width: 48px; min-height: 40px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-main); font-weight: 600; }
+        .coz-seg button[aria-pressed="true"] { background: var(--gold-alchemy); color: var(--on-gold, #101a3f); border-color: var(--gold-alchemy); }
+        .coz-grupo { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin: 10px 0 4px; }
+        .coz-ing { display: grid; gap: 2px; }
+        .coz-ing li, .coz-ing li label { display: grid; grid-template-columns: minmax(84px, 7.5rem) 1fr; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--border-color); color: var(--text-main); }
+        .coz-ing.is-check li { padding: 0; }
+        .coz-ing.is-check li label { grid-template-columns: 28px minmax(76px, 7rem) 1fr; align-items: center; min-height: 44px; cursor: pointer; border-bottom: 0; }
+        .coz-ing.is-check input:checked ~ span { opacity: .5; text-decoration: line-through; }
+        .coz-q { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold-alchemy); }
+        .coz-ing-ar { font-size: 1.05em; color: var(--text-muted); margin-inline-start: 6px; }
+        .coz-passos { list-style: none; counter-reset: cozp; display: grid; gap: 10px; }
+        .coz-passos li { counter-increment: cozp; position: relative; padding-inline-start: 42px; color: var(--text-main); line-height: 1.6; }
+        .coz-passos li::before { content: counter(cozp); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold-alchemy); color: var(--gold-alchemy); font-weight: 700; font-size: .9rem; }
+        .coz-dur { display: inline-block; margin-top: 4px; font-size: .8rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-muted); }
+        .coz-hist p { color: var(--text-main); line-height: 1.7; max-width: 68ch; }
+        .coz-raiz { font-size: 1.6rem; color: var(--gold-alchemy); margin-inline-end: 8px; }
+        .coz-pal { display: grid; gap: 8px; }
+        .coz-pal li { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border-color); color: var(--text-main); }
+        .coz-pal-ar { font-size: 1.6rem; color: var(--gold-alchemy); min-width: 3.5em; text-align: center; }
+        .coz-pal-act { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+        @media (min-width: 640px) { .coz-pal li { grid-template-columns: auto 1fr auto; } .coz-pal-act { grid-column: auto; } }
+        .coz-fontes { list-style: decimal; padding-inline-start: 1.3em; display: grid; gap: 6px; color: var(--text-main); font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; }
+        .coz-fontes a { color: var(--gold-alchemy); text-decoration: underline; }
+        .coz-fontes small { color: var(--text-muted); }
+        /* jogos e caderno */
+        .coz-jogos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+        .coz-jogos > .coz-muted { grid-column: 1 / -1; }
+        .coz-jcard { display: grid; gap: 10px; align-content: start; padding: 18px; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-card); }
+        .coz-jcard h2, .coz-jogo h2, .coz-caderno h2 { font-family: 'Amiri', serif; font-size: 1.7rem; font-weight: 700; color: var(--text-main); }
+        .coz-jcard p { color: var(--text-muted); line-height: 1.55; }
+        .coz-jcard .coz-btn { justify-self: start; }
+        .coz-jogo { display: grid; gap: 12px; max-width: 760px; }
+        .coz-jogo h2:focus, .coz-caderno h2:focus { outline: none; }
+        .coz-jprato { display: grid; gap: 2px; padding: 16px; border-radius: 16px; border: 1px solid var(--border-strong); background: var(--bg-card); }
+        .coz-jprato b { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--text-main); }
+        .coz-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+        .coz-btn.is-opt { min-height: 52px; font-size: 1rem; }
+        .coz-reveal { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border-strong); border-inline-start: 5px solid var(--coz-no); background: var(--bg-card); display: grid; gap: 8px; color: var(--text-main); line-height: 1.6; }
+        .coz-reveal.is-ok { border-inline-start-color: var(--coz-ok); }
+        .coz-reveal:focus { outline: none; }
+        .coz-reveal-h { font-weight: 700; font-size: 1.1rem; }
+        .coz-jsair { justify-self: start; }
+        .coz-res { display: grid; gap: 8px; }
+        .coz-res li { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-color); border-inline-start: 5px solid var(--coz-no); color: var(--text-main); line-height: 1.6; }
+        .coz-res li.is-ok { border-inline-start-color: var(--coz-ok); }
+        .coz-ordem { list-style: none; display: grid; gap: 8px; }
+        .coz-ordem li { display: grid; grid-template-columns: 34px 1fr; gap: 8px 10px; align-items: start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-main); }
+        .coz-ordem li.is-ok { border-inline-start: 5px solid var(--coz-ok); }
+        .coz-ordem li.is-no { border-inline-start: 5px solid var(--coz-no); }
+        .coz-ordem-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold-alchemy); color: var(--gold-alchemy); font-weight: 700; }
+        .coz-ordem-t { line-height: 1.5; }
+        .coz-ordem-t small { display: block; color: var(--text-muted); margin-top: 2px; }
+        .coz-ordem-b, .coz-ordem-m { grid-column: 2; display: flex; gap: 6px; }
+        .coz-ordem-m { font-size: .82rem; color: var(--text-muted); }
+        .coz-ordem-ok { list-style: decimal; padding-inline-start: 1.3em; display: grid; gap: 4px; }
+        .coz-ordem-ok small { color: var(--text-muted); }
+        .coz-caderno { display: grid; gap: 12px; }
+        .coz-cad-cols { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+        .coz-cad-cols h3 { font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+        .coz-cad { display: grid; gap: 8px; }
+        .coz-cad li { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); }
+        .coz-cad li p { color: var(--text-main); white-space: pre-wrap; margin-top: 4px; font-size: .92rem; }
+        /* modo cozinhar: fica no body, fora das seções (nenhum ancestral com transform prende o fixed) */
+        body.coz-ck-open { overflow: hidden; }
+        .coz-ck { position: fixed; inset: 0; z-index: 9000; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-main); color: var(--text-main);
+            display: grid; grid-template-rows: auto auto auto auto 1fr auto auto auto; gap: 10px; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+        .coz-ck-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+        .coz-ck-k { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+        .coz-ck-top h2 { font-family: 'Amiri', serif; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+        .coz-ck-top h2 span { color: var(--gold-alchemy); margin-inline-start: 6px; }
+        .coz-ck-topb { display: flex; gap: 8px; flex-wrap: wrap; }
+        .coz-ck-wl { font-size: .82rem; color: var(--text-muted); min-height: 1em; }
+        .coz-ck-prog { height: 6px; border-radius: 99px; background: var(--bg-panel); overflow: hidden; }
+        .coz-ck-prog i { display: block; height: 100%; background: var(--gold-alchemy); }
+        .coz-ck-ing { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--bg-card); max-height: 45vh; overflow-y: auto; }
+        .coz-ck-ing[hidden] { display: none; }
+        .coz-ck-ing h3 { font-family: 'Amiri', serif; font-size: 1.25rem; font-weight: 700; }
+        .coz-ck-body { align-self: center; max-width: 900px; width: 100%; margin: 0 auto; display: grid; gap: 18px; padding: 8px 0; }
+        .coz-ck-body:focus { outline: none; }
+        .coz-ck-n { color: var(--gold-alchemy); font-weight: 700; font-size: 1.1rem; }
+        .coz-ck-n small { color: var(--text-muted); font-weight: 400; }
+        .coz-ck-txt { font-size: clamp(1.45rem, 5.2vw, 2.4rem); line-height: 1.4; color: var(--text-main); }
+        .coz-ck-txt small { font-size: .5em; color: var(--text-muted); }
+        .coz-ck-timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .coz-ck-timer .is-run { border-color: var(--gold-alchemy); }
+        .coz-ck-timer .is-pause { border-style: dashed; }
+        .coz-ck-tt { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.3em; }
+        .coz-btn.is-alarm { border-color: var(--coz-no, #e3707f); color: var(--text-main); font-weight: 700; }
+        .coz-ck-outros { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 0; }
+        .coz-ck-nav { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; max-width: 900px; width: 100%; margin: 0 auto; }
+        .coz-ck-dica { text-align: center; font-size: .78rem; color: var(--text-muted); }
+        @media (hover: none) { .coz-ck-dica { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .coz-spin { animation: none; } }
+        body.reduce-motion .coz-spin { animation: none; }
+        body.big-touch .coz-btn, body.big-touch .coz-nav button, body.big-touch .coz-seg button { min-height: 44px; }

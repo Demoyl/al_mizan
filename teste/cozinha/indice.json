@@ -1,0 +1,564 @@
+{
+ "versao": 1,
+ "ultimo_lote": "2026-12",
+ "atualizado_em": "2026-12-18",
+ "regioes": [
+  {
+   "id": "palestina",
+   "pt": "Palestina"
+  },
+  {
+   "id": "gaza",
+   "pt": "Gaza"
+  },
+  {
+   "id": "levante",
+   "pt": "Levante (Síria, Líbano, Jordânia)"
+  },
+  {
+   "id": "egito",
+   "pt": "Egito"
+  },
+  {
+   "id": "iraque",
+   "pt": "Iraque"
+  },
+  {
+   "id": "golfo",
+   "pt": "Golfo"
+  },
+  {
+   "id": "iemen",
+   "pt": "Iêmen"
+  },
+  {
+   "id": "magreb",
+   "pt": "Magreb"
+  }
+ ],
+ "receitas": [
+  {
+   "id": "musakhan",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Musakhan (frango com cebola e sumagre no pão)",
+    "ar": "مسخّن",
+    "translit": "musakhkhan"
+   },
+   "regiao": "palestina",
+   "dificuldade": 2,
+   "totalTime": "PT2H",
+   "dieta": [
+    "sem-lactose"
+   ],
+   "ocasioes": [
+    "colheita-oliva",
+    "ramada",
+    "festa"
+   ],
+   "vegetariano": false,
+   "status": "publicado"
+  },
+  {
+   "id": "maqluba",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Maqluba (arroz virado com berinjela e frango)",
+    "ar": "مقلوبة",
+    "translit": "maqlūba"
+   },
+   "regiao": "palestina",
+   "dificuldade": 2,
+   "totalTime": "PT2H15M",
+   "dieta": [
+    "sem-lactose"
+   ],
+   "ocasioes": [
+    "sexta-familia",
+    "ramada",
+    "festa"
+   ],
+   "vegetariano": false,
+   "status": "publicado"
+  },
+  {
+   "id": "mujaddara",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Mujaddara (lentilha com arroz e cebola frita)",
+    "ar": "مجدّرة",
+    "translit": "mujaddara"
+   },
+   "regiao": "palestina",
+   "dificuldade": 1,
+   "totalTime": "PT1H10M",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "dia-a-dia",
+    "inverno"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "knafeh-nabulsiyeh",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Knafeh nabulsiyeh (doce de queijo de Nablus)",
+    "ar": "كنافة نابلسية",
+    "translit": "kunāfa nābulsiyya"
+   },
+   "regiao": "palestina",
+   "dificuldade": 2,
+   "totalTime": "PT1H20M",
+   "dieta": [
+    "vegetariano"
+   ],
+   "ocasioes": [
+    "ramada",
+    "eid",
+    "festa"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "qidreh",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Qidreh (arroz com cordeiro, grão-de-bico e alho na panela de barro)",
+    "ar": "قدرة",
+    "translit": "qidra"
+   },
+   "regiao": "palestina",
+   "dificuldade": 3,
+   "totalTime": "PT3H",
+   "dieta": [
+    "sem-lactose"
+   ],
+   "ocasioes": [
+    "casamento",
+    "eid",
+    "ramada",
+    "sexta-familia",
+    "festa"
+   ],
+   "vegetariano": false,
+   "status": "publicado"
+  },
+  {
+   "id": "qalayet-bandora",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Qalayet bandora (tomate refogado no azeite)",
+    "ar": "قلاية بندورة",
+    "translit": "qalāyat bandūra"
+   },
+   "regiao": "palestina",
+   "dificuldade": 1,
+   "totalTime": "PT30M",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "colheita-oliva",
+    "dia-a-dia",
+    "cafe-da-manha",
+    "verao"
+   ],
+   "vegetariano": true,
+   "status": "rascunho"
+  },
+  {
+   "id": "sumaghiyyeh",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Sumaghiyyeh (ensopado de Gaza com sumagre, acelga e carne)",
+    "ar": "سماقية",
+    "translit": "summāqiyya"
+   },
+   "regiao": "gaza",
+   "dificuldade": 2,
+   "totalTime": "PT2H40M",
+   "dieta": [
+    "sem-lactose"
+   ],
+   "ocasioes": [
+    "ramada",
+    "eid",
+    "festa"
+   ],
+   "vegetariano": false,
+   "status": "rascunho"
+  },
+  {
+   "id": "zibdiyit-gambari",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Zibdiyit gambari (camarão na vasilha de barro, à moda de Gaza)",
+    "ar": "زبدية جمبري",
+    "translit": "zibdiyyat jambarī"
+   },
+   "regiao": "gaza",
+   "dificuldade": 2,
+   "totalTime": "PT55M",
+   "dieta": [
+    "sem-lactose",
+    "frutos-do-mar"
+   ],
+   "ocasioes": [
+    "dia-a-dia",
+    "verao"
+   ],
+   "vegetariano": false,
+   "status": "rascunho"
+  },
+  {
+   "id": "mansaf",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Mansaf (cordeiro no molho de jameed sobre arroz)",
+    "ar": "منسف",
+    "translit": "mansaf"
+   },
+   "regiao": "levante",
+   "dificuldade": 3,
+   "totalTime": "PT3H",
+   "dieta": [],
+   "ocasioes": [
+    "casamento",
+    "eid",
+    "festa"
+   ],
+   "vegetariano": false,
+   "status": "publicado"
+  },
+  {
+   "id": "hummus",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Hummus bi-tahina (pasta de grão-de-bico com tahine)",
+    "ar": "حمص بطحينة",
+    "translit": "ḥummuṣ bi-ṭaḥīna"
+   },
+   "regiao": "levante",
+   "dificuldade": 1,
+   "totalTime": "PT14H",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "dia-a-dia",
+    "cafe-da-manha"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "tabbouleh",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Tabule (salada de salsinha com trigo)",
+    "ar": "تبولة",
+    "translit": "tabbūla"
+   },
+   "regiao": "levante",
+   "dificuldade": 1,
+   "totalTime": "PT40M",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "dia-a-dia",
+    "verao",
+    "festa"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "muhammara",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Muhammara (pasta de pimentão e nozes)",
+    "ar": "محمرة",
+    "translit": "muḥammara"
+   },
+   "regiao": "levante",
+   "dificuldade": 1,
+   "totalTime": "PT50M",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "dia-a-dia",
+    "festa"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "maamoul",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Ma'amoul (biscoito recheado de tâmara)",
+    "ar": "معمول",
+    "translit": "maʿmūl"
+   },
+   "regiao": "levante",
+   "dificuldade": 2,
+   "totalTime": "PT2H30M",
+   "dieta": [
+    "vegetariano"
+   ],
+   "ocasioes": [
+    "eid",
+    "festa"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "koshari",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Koshari (arroz, lentilha e macarrão com molho de tomate)",
+    "ar": "كشري",
+    "translit": "kushari"
+   },
+   "regiao": "egito",
+   "dificuldade": 2,
+   "totalTime": "PT1H40M",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "dia-a-dia"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "ful-medames",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Ful medames (fava cozida lentamente)",
+    "ar": "فول مدمس",
+    "translit": "fūl midammis"
+   },
+   "regiao": "egito",
+   "dificuldade": 1,
+   "totalTime": "PT15H",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "cafe-da-manha",
+    "dia-a-dia"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "basbousa",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Basbousa (bolo de sêmola com calda)",
+    "ar": "بسبوسة",
+    "translit": "basbūsa"
+   },
+   "regiao": "egito",
+   "dificuldade": 1,
+   "totalTime": "PT1H30M",
+   "dieta": [
+    "vegetariano"
+   ],
+   "ocasioes": [
+    "festa",
+    "dia-a-dia"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "kleicha",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Kleicha (biscoito iraquiano de tâmara e cardamomo)",
+    "ar": "كليجة",
+    "translit": "klēcha"
+   },
+   "regiao": "iraque",
+   "dificuldade": 2,
+   "totalTime": "PT2H",
+   "dieta": [
+    "vegetariano"
+   ],
+   "ocasioes": [
+    "eid",
+    "casamento",
+    "festa"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "tepsi-baytinjan",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Tepsi baytinjan (berinjela com almôndegas no forno)",
+    "ar": "تبسي باذنجان",
+    "translit": "tibsī bētinjān"
+   },
+   "regiao": "iraque",
+   "dificuldade": 2,
+   "totalTime": "PT2H",
+   "dieta": [
+    "sem-lactose"
+   ],
+   "ocasioes": [
+    "dia-a-dia",
+    "sexta-familia"
+   ],
+   "vegetariano": false,
+   "status": "rascunho"
+  },
+  {
+   "id": "harees",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Harees (trigo com carne cozido até virar creme)",
+    "ar": "هريس",
+    "translit": "harīs"
+   },
+   "regiao": "golfo",
+   "dificuldade": 1,
+   "totalTime": "PT16H",
+   "dieta": [
+    "sem-lactose"
+   ],
+   "ocasioes": [
+    "ramada",
+    "eid",
+    "casamento"
+   ],
+   "vegetariano": false,
+   "status": "publicado"
+  },
+  {
+   "id": "luqaimat",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Luqaimat (bolinhos fritos com melaço de tâmara)",
+    "ar": "لقيمات",
+    "translit": "luqaymāt"
+   },
+   "regiao": "golfo",
+   "dificuldade": 1,
+   "totalTime": "PT1H45M",
+   "dieta": [
+    "vegetariano"
+   ],
+   "ocasioes": [
+    "ramada",
+    "festa"
+   ],
+   "vegetariano": true,
+   "status": "rascunho"
+  },
+  {
+   "id": "cuscuz-legumes",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Cuscuz magrebino com sete legumes",
+    "ar": "كسكس",
+    "translit": "kuskus"
+   },
+   "regiao": "magreb",
+   "dificuldade": 2,
+   "totalTime": "PT2H",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "sexta-familia",
+    "festa"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "harissa",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Harissa (pasta tunisiana de pimenta)",
+    "ar": "هريسة",
+    "translit": "harīsa"
+   },
+   "regiao": "magreb",
+   "dificuldade": 1,
+   "totalTime": "PT1H",
+   "dieta": [
+    "vegetariano",
+    "vegano"
+   ],
+   "ocasioes": [
+    "dia-a-dia"
+   ],
+   "vegetariano": true,
+   "status": "publicado"
+  },
+  {
+   "id": "harira",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Harira (sopa marroquina de lentilha, grão-de-bico e tomate)",
+    "ar": "الحريرة",
+    "translit": "al-ḥarīra"
+   },
+   "regiao": "magreb",
+   "dificuldade": 2,
+   "totalTime": "PT2H",
+   "dieta": [
+    "sem-lactose"
+   ],
+   "ocasioes": [
+    "ramada",
+    "inverno"
+   ],
+   "vegetariano": false,
+   "status": "publicado"
+  },
+  {
+   "id": "shakshouka",
+   "lote": "2026-12",
+   "nome": {
+    "pt": "Shakshouka (ovos no molho de tomate e pimentão)",
+    "ar": "شكشوكة",
+    "translit": "shakshūka"
+   },
+   "regiao": "magreb",
+   "dificuldade": 1,
+   "totalTime": "PT35M",
+   "dieta": [
+    "vegetariano"
+   ],
+   "ocasioes": [
+    "cafe-da-manha",
+    "dia-a-dia"
+   ],
+   "vegetariano": true,
+   "status": "rascunho"
+  }
+ ]
+}
