@@ -147,9 +147,9 @@
             const rows = ECO_LABOR_YEARS.map(y => `<tr><td class="font-mono-custom text-acid">${y}</td>${ECO_LABOR_COLS.map(c => {
                 const cell = ecoLaborCell(y, c.k);
                 if (!cell) return `<td class="eco-cell empty" onclick="ecoEditLaborCell(${y}, '${c.k}')" title="Clique para preencher">＋</td>`;
-                const yrNote = cell.ano && cell.ano !== y ? ` <span class="text-gray-400" style="font-size:10px;">(${cell.ano})</span>` : '';
+                const yrNote = cell.ano && cell.ano !== y ? ` <span class="text-gray-400" style="font-size:10px;">(${esc(cell.ano)})</span>` : '';
                 const mark = cell.user ? ' ' : '';
-                return `<td class="eco-cell" onclick="ecoEditLaborCell(${y}, '${c.k}')" title="Fonte: ${esc(cell.src || 'não informada')}">${String(cell.v).replace('.', ',')}${yrNote}${mark}</td>`;
+                return `<td class="eco-cell" onclick="ecoEditLaborCell(${y}, '${c.k}')" title="Fonte: ${esc(cell.src || 'não informada')}">${esc(String(cell.v).replace('.', ','))}${yrNote}${mark}</td>`;
             }).join('')}</tr>`).join('');
             t.innerHTML = head + `<tbody>${rows}</tbody>`;
             renderEcoCompChart();

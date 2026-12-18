@@ -484,7 +484,8 @@
             // 3.8.1: enquanto o caderno não abriu com o texto salvo, nada no campo é gravado,
             // para um campo vazio nunca apagar o grimório.
             if (!GRIM.loaded) {
-                if (!GRIM.warnedNotLoaded) { GRIM.warnedNotLoaded = true; showToast('O caderno ainda não abriu direito. Recarregue a página antes de escrever, para não perder nada.'); }
+                // segura a caixa de aviso, para o "adicionado ao grimório" de quem chamou não aparecer por cima
+                showToast('O caderno ainda não abriu direito e nada foi salvo. Recarregue a página antes de escrever.', 3500);
                 return;
             }
             SafeStorage.set(GRIM_KEY, grimText());
@@ -571,7 +572,7 @@
             if (!box) return;
             const vers = grimGetVersions();
             box.innerHTML = vers.length ? vers.map((v, i) => `
-                <li><span>${new Date(v.t).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}<small>${v.words} palavras</small></span>
+                <li><span>${new Date(v.t).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}<small>${Number(v.words) || 0} palavras</small></span>
                 <button onclick="grimRestore(${i})">Restaurar</button></li>`).join('')
                 : '<li class="grim-hint">Ainda não há versões. Elas são guardadas sozinhas a cada 15 min de escrita, ou com Ctrl+S.</li>';
         }

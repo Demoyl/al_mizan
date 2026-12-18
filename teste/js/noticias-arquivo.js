@@ -290,12 +290,12 @@
                     <!-- Contexto Climático e Cartográfico do Grimório no Momento -->
                     <div class="witch-panel p-3.5 border-l-4 border-blue-400 space-y-1">
                         <div class="text-xs font-mono-custom text-blue-300 font-bold">TELEMETRIA CLIMÁTICA E CARTOGRÁFICA NO MOMENTO DO ARQUIVAMENTO</div>
-                        <p class="text-xs text-gray-200"><strong>• Clima em Gaza:</strong> ${snap.gazaTemp} | <strong>El Niño:</strong> ${snap.ninoTemp}</p>
-                        <p class="text-xs text-gray-200"><strong>• Estações do Levante:</strong> ${snap.allStationsSummary}</p>
+                        <p class="text-xs text-gray-200"><strong>• Clima em Gaza:</strong> ${esc(snap.gazaTemp)} | <strong>El Niño:</strong> ${esc(snap.ninoTemp)}</p>
+                        <p class="text-xs text-gray-200"><strong>• Estações do Levante:</strong> ${esc(snap.allStationsSummary)}</p>
                     </div>
                 </div>
             `;
-            openDeepDiveModal(`ARQUIVO TIME MACHINE — ${v.source}`, v.title, `Preservado em ${v.savedAt}`, modalHtml, v.url || "");
+            openDeepDiveModal(`ARQUIVO TIME MACHINE — ${v.source}`, v.title, `Preservado em ${v.savedAt}`, modalHtml, v.url ? safeUrl(v.url) : "");
         }
 
         function downloadVaultPrintAsPNG(id) {

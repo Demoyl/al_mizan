@@ -164,21 +164,29 @@
             if (raw === null || raw === undefined || raw === '') return null;
             raw = String(raw);
             const base = key + '_resgate_';
-            const mine = [];
+            const rx = /^(\d{4}-\d{2}-\d{2})(?:-(\d{1,2}))?$/;
+            const mine = new Set();
             try {
-                for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(base)) mine.push(k); }
+                for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(base)) mine.add(k); }
             } catch (e) {}
-            Object.keys(SafeStorage.memory).forEach(k => { if (k.startsWith(base) && !mine.includes(k)) mine.push(k); });
-            if (mine.some(k => SafeStorage.get(k) === raw)) return null;   // essa mesma cópia já existe
-            let name = base + localYMD(), n = 2;
-            while (mine.includes(name)) name = base + localYMD() + '-' + (n++);
-            mine.sort();
-            while (mine.length >= 3) {
-                const old = mine.shift();
+            Object.keys(SafeStorage.memory).forEach(k => { if (k.startsWith(base)) mine.add(k); });
+            // ordem do tempo: data, depois o número do dia (sem número = 1)
+            const list = [...mine].map(k => { const m = k.slice(base.length).match(rx); return m ? { k, d: m[1], n: m[2] ? +m[2] : 1 } : null; })
+                .filter(Boolean).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.n - b.n);
+            if (list.some(x => SafeStorage.get(x.k) === raw)) return null;   // essa mesma cópia já existe
+            const today = localYMD();
+            const nToday = list.filter(x => x.d === today).reduce((m, x) => Math.max(m, x.n), 0);
+            if (nToday >= 99) return null;
+            const name = base + today + (nToday ? '-' + (nToday + 1) : '');
+            // grava a nova primeiro; só apaga a mais antiga depois que a nova ficou guardada de verdade
+            // se não deu para gravar (cheio), a cópia fica na memória desta visita e vai no backup;
+            // nenhuma cópia antiga é apagada
+            if (!SafeStorage.set(name, raw)) return name;
+            while (list.length >= 3) {
+                const old = list.shift().k;
                 try { localStorage.removeItem(old); } catch (e) {}
                 delete SafeStorage.memory[old]; delete SafeStorage.pending[old];
             }
-            SafeStorage.set(name, raw);
             return name;
         }
 
@@ -217,7 +225,12 @@
         // JSON põe aspas e barras certas; esc protege o atributo. O navegador decodifica &quot; antes de rodar.
         function jsq(v) { return esc(JSON.stringify(String(v === null || v === undefined ? '' : v))); }
 
-        function showToast(msg) {
+        // 3.8.1: um aviso importante pode segurar a caixa por alguns segundos (lock, em ms),
+        // para outro aviso logo depois não esconder o que importa.
+        function showToast(msg, lock) {
+            const now = Date.now();
+            if (!lock && now < (showToast.lockUntil || 0)) return;
+            if (lock) showToast.lockUntil = now + lock;
             const box = document.getElementById('toast-box');
             if (!box) return;
             box.textContent = msg;

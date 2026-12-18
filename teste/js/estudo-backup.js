@@ -481,7 +481,7 @@
                 }
             });
             if (typeof out.id !== 'string' || !VAULT_ID_RX.test(out.id)) out.id = 'imp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-            ['url', 'articlePhotoUrl', 'webPagePrintUrl'].forEach(k => {
+            ['url', 'articlePhotoUrl', 'webPagePrintUrl', 'snapshotImage'].forEach(k => {
                 if (typeof out[k] === 'string' && out[k] && !/^https?:\/\//i.test(out[k]) && !(k !== 'url' && /^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,]/i.test(out[k]))) delete out[k];
             });
             return out;
@@ -520,7 +520,7 @@
                 const inc = parse(extras.grimoireVersions, []);
                 if (Array.isArray(cur) && Array.isArray(inc)) {
                     const byT = new Map();
-                    [...cur, ...inc].forEach(v => { if (v && typeof v.t === 'number' && typeof v.text === 'string' && !byT.has(v.t)) byT.set(v.t, v); });
+                    [...cur, ...inc].forEach(v => { if (v && typeof v.t === 'number' && typeof v.text === 'string' && !byT.has(v.t)) byT.set(v.t, { t: v.t, text: v.text, words: Number(v.words) || 0 }); });
                     const all = [...byT.values()].sort((a, b) => b.t - a.t);
                     SafeStorage.set(K.grimoireVersions, JSON.stringify(typeof grimPruneVersions === 'function' ? grimPruneVersions(all) : all.slice(0, 15)));
                 }
@@ -586,15 +586,21 @@
                                 else if (cd && typeof cd === 'object' && typeof cd.v === 'number' && cd.v > 2) cardsNewer = true;
                             } catch (e) {}
                         }
+                        const cardsBad = typeof data.cartoesFsrs === 'string' && !!data.cartoesFsrs && !cardsOk && !cardsNewer;
                         const willCards = !!cardsOk || (!data.cartoesFsrs && typeof data.estudosArabe === 'string' && !!data.estudosArabe);
-                        const willTat = typeof data.tatreez === 'string' && !!data.tatreez;
+                        let tatGrid = null;
+                        if (typeof data.tatreez === 'string' && data.tatreez) { try { const g = JSON.parse(data.tatreez); if (Array.isArray(g) && g.length && g.every(x => Number.isInteger(x))) tatGrid = g; } catch (e) {} }
+                        const tatBad = typeof data.tatreez === 'string' && !!data.tatreez && !tatGrid;
+                        const willTat = !!tatGrid;
                         const willGrim = typeof data.grimoire === 'string';
                         const swaps = [willGrim ? 'grimório' : '', willCards ? 'cartões de estudo (o progresso das revisões)' : '', willTat ? 'bordado tatreez' : ''].filter(Boolean);
                         const msg = 'Restaurar este backup?\n\n'
                             + (swaps.length ? `• SUBSTITUI pelo do arquivo: ${swaps.join(', ')}. O que está aqui agora fica guardado como cópia de resgate (e o grimório, como versão do caderno), então dá para voltar.\n` : '')
                             + '• JUNTA sem apagar nada: cofre de notícias, citações, lista de filmes, versões do grimório e respostas das perguntas.\n'
                             + '• Ajustes e preferências do arquivo substituem os daqui.'
-                            + (cardsNewer ? '\n\nOs cartões deste arquivo são de uma versão mais nova do site e NÃO serão restaurados: atualize a página primeiro.' : '');
+                            + (cardsNewer ? '\n\nOs cartões deste arquivo são de uma versão mais nova do site e NÃO serão restaurados: atualize a página primeiro.' : '')
+                            + (cardsBad ? '\n\nOs cartões deste arquivo estão estragados e NÃO serão restaurados; os daqui ficam como estão.' : '')
+                            + (tatBad ? '\n\nO bordado deste arquivo está estragado e NÃO será restaurado; o daqui fica como está.' : '');
                         if (!confirm(msg)) { input.value = ''; return; }
                         if (typeof data.grimoire === 'string') {
                             if (typeof GRIM !== 'undefined' && !GRIM.loaded && typeof initGrimoireNotes === 'function') { try { initGrimoireNotes(); } catch (e) {} }
@@ -618,7 +624,19 @@
                         }
                         if (data.laborEdits && typeof data.laborEdits === 'object' && !Array.isArray(data.laborEdits)) {
                             Object.entries(data.laborEdits).forEach(([yr, cols]) => {
-                                if (cols && typeof cols === 'object' && !Array.isArray(cols)) ecoLaborEdits[yr] = { ...(ecoLaborEdits[yr] || {}), ...cols };
+                                if (!/^\d{4}$/.test(yr) || !cols || typeof cols !== 'object' || Array.isArray(cols)) return;
+                                const clean = {};
+                                Object.entries(cols).forEach(([k, cell]) => {
+                                    if (!/^[A-Za-z0-9_]{1,30}$/.test(k)) return;
+                                    if (cell === null) { clean[k] = null; return; }
+                                    if (!cell || typeof cell !== 'object' || !Number.isFinite(+cell.v)) return;
+                                    const c2 = { v: +cell.v };
+                                    if (Number.isInteger(+cell.ano)) c2.ano = +cell.ano;
+                                    if (typeof cell.src === 'string') c2.src = cell.src.slice(0, 300);
+                                    if (cell.user) c2.user = true;
+                                    clean[k] = c2;
+                                });
+                                ecoLaborEdits[yr] = { ...(ecoLaborEdits[yr] || {}), ...clean };
                             });
                             ecoSaveLaborEdits();
                             renderEcoLaborTable();
@@ -638,9 +656,7 @@
                             srsReload();
                         }
                         if (willTat) {
-                            let tatOk = false;
-                            try { const g = JSON.parse(data.tatreez); tatOk = Array.isArray(g) && g.every(x => Number.isInteger(x)); } catch (e) {}
-                            if (tatOk) {
+                            {
                                 keepRescue('almizan_tatreez_v1', SafeStorage.get('almizan_tatreez_v1'));
                                 SafeStorage.set('almizan_tatreez_v1', data.tatreez);
                                 if (typeof ATEL !== 'undefined' && ATEL.inited) { try { ATEL.grid = Int8Array.from(JSON.parse(data.tatreez)); tatDraw(); } catch (e) {} }
@@ -648,7 +664,13 @@
                         }
                         if (data.resgates && typeof data.resgates === 'object' && !Array.isArray(data.resgates)) {
                             // cópias de resgate do arquivo entram só se não existirem aqui (nunca sobrescreve)
-                            Object.entries(data.resgates).forEach(([k, v]) => { if (RESCUE_KEY_RX.test(k) && typeof v === 'string' && v && SafeStorage.get(k) === null) SafeStorage.set(k, v); });
+                            // no máximo 3 por chave, contando as que já existem aqui
+                            const have = backupRescueKeys(), baseOf = k => k.replace(/_[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]{1,2})?$/, '');
+                            Object.entries(data.resgates).forEach(([k, v]) => {
+                                if (!RESCUE_KEY_RX.test(k) || typeof v !== 'string' || !v || SafeStorage.get(k) !== null) return;
+                                if (have.filter(h => baseOf(h) === baseOf(k)).length >= 3) return;
+                                SafeStorage.set(k, v); have.push(k);   // se o navegador estiver cheio, fica na memória e no próximo backup
+                            });
                         }
                         if (data.extras && typeof data.extras === 'object') restoreBackupExtras(data.extras);
                         if (data.settings && typeof data.settings === 'object' && !Array.isArray(data.settings)) {
@@ -656,7 +678,8 @@
                             SafeStorage.set(SETTINGS_KEY, JSON.stringify(appSettings));
                             applySavedSettings();
                         }
-                        showToast(`Backup restaurado (${n} reportagens novas no cofre).` + (cardsNewer ? ' Os cartões não foram trocados.' : ''));
+                        const skipped = [(cardsNewer || cardsBad) ? 'os cartões' : '', tatBad ? 'o bordado' : ''].filter(Boolean);
+                        showToast(`Backup restaurado (${n} reportagens novas no cofre).` + (skipped.length ? ` Não foram trocados: ${skipped.join(' e ')}.` : ''));
                     }
                 } catch (err) {
                     showToast('Arquivo inválido. Use um backup .JSON exportado por este site.');
