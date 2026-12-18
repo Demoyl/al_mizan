@@ -11,7 +11,7 @@
         inited: false, idx: null, loading: false, erro: null,
         lotes: {}, lotesP: {},
         view: 'grade', f: { regiao: '', ocasiao: '', dif: '', tempo: '', veg: false, q: '', novas: false },
-        fichaId: null, fator: 1, novas: new Set(), novasLote: '',
+        fichaId: null, fator: 1, novas: new Set(), novasLote: '', fotos: {},
         ck: null, jogo: null, jcFocus: null
     };
     const ID_RX = /^[a-z0-9][a-z0-9-]{0,79}$/;
@@ -31,6 +31,194 @@
     const e = v => esc(v);
     const str = v => (typeof v === 'string' ? v : (typeof v === 'number' && isFinite(v) ? String(v) : ''));
     const reduce = () => (typeof motionOff === 'function' ? motionOff() : false);
+
+    // ---------------------------------------------------------------- 3.9.0 (2ª rodada): mapa, ícones, fotos e áudio do nome
+    // Mapa esquemático do mundo árabe: contorno de terra do Natural Earth 1:50m (domínio público), projeção equirretangular
+    // de 18,5° O a 61° L e de 8° N a 40,5° N, com x multiplicado por cos(24°). Simplificado para caber em ~3 KB.
+    const MAPA = { w: 726, h: 325, d: 'M387 50L404 52L405 54L409 52L408 55L396 56L385 52L384 50ZM383 15L389 19L391 23L394 24L393 25L390 24L389 21L378 17ZM484 49L479 52L480 55L471 59L468 59L464 54L469 53L470 51ZM198 7L201 8L198 12L193 9L191 9L194 6L198 5ZM258 -2L256 13L252 13L250 16L247 15L246 2L244 -2ZM311 23L307 30L309 34L307 38L286 29L283 27L285 23L295 25ZM660 279L667 279L660 282L656 280ZM553 238L554 239L552 238L551 235ZM536 248L538 249L535 248L534 246ZM423 46L422 43L424 42L427 41ZM407 23L405 22L407 19ZM410 12L412 15L408 15L409 13L406 12ZM12 76L17 77L15 79ZM20 121L17 125L15 121L22 119ZM39 123L37 124L41 118L42 121ZM28 124L28 127L25 126L26 123ZM6 120L5 117L7 117ZM182 16L181 15L184 14ZM357 21L359 24L356 23ZM352 11L349 8L351 7ZM728 -2L728 154L722 151L708 151L693 147L687 134L682 134L669 140L660 138L648 129L637 124L626 103L622 105L617 100L615 105L607 105L609 109L605 111L608 111L615 128L627 138L626 144L632 156L635 145L637 143L640 146L640 154L638 162L645 165L664 163L684 141L684 155L689 163L704 169L716 181L703 201L700 199L698 203L697 215L688 217L684 225L676 227L672 235L663 235L649 240L646 243L646 248L620 259L614 264L607 265L596 270L586 272L580 277L566 278L561 256L559 253L559 238L550 225L541 207L532 201L528 195L525 186L526 179L520 168L512 162L508 152L490 125L485 124L489 109L482 127L473 119L467 105L465 109L475 126L479 139L491 160L496 166L493 167L495 176L505 184L509 194L511 217L521 224L530 250L532 254L533 250L536 255L545 259L565 281L565 285L558 290L563 289L574 300L580 301L588 297L594 298L602 293L627 290L633 285L637 287L635 301L638 301L634 302L633 311L624 327L52 327L48 321L51 318L49 319L50 316L44 310L44 306L37 303L36 297L33 295L32 297L31 294L28 293L28 290L31 289L27 287L31 285L23 287L20 284L21 283L16 280L19 279L16 279L16 271L19 272L28 270L19 271L16 266L17 265L9 257L12 256L18 248L23 226L21 215L18 211L21 203L15 194L13 196L14 186L20 179L24 167L33 158L37 142L45 138L51 126L65 121L80 105L79 91L85 79L91 72L106 65L115 47L120 46L127 53L142 51L143 54L151 54L178 41L196 37L212 36L217 39L228 34L241 36L258 32L259 34L262 33L264 38L270 34L271 36L265 43L271 53L261 63L262 66L281 76L290 76L308 81L312 91L332 96L344 102L349 100L353 95L351 87L353 83L367 76L380 79L382 83L396 85L399 90L414 90L435 97L453 89L460 90L463 92L460 90L459 92L462 94L463 92L467 94L479 93L486 86L495 63L498 60L496 49L497 45L496 42L500 38L498 36L492 39L486 37L477 43L469 45L454 37L449 36L447 42L440 43L434 38L420 38L427 35L418 35L421 33L416 28L418 25L409 22L411 19L413 22L417 20L414 18L416 16L413 12L415 10L408 10L408 5L413 1L434 1L432 0L438 -2L418 -2L408 4L414 -1L386 -2L391 4L386 2L388 5L383 2L385 6L378 -1L376 0L375 5L382 13L378 12L380 15L375 16L388 22L389 27L384 25L380 26L384 30L381 32L377 30L381 41L377 37L374 41L371 35L369 38L368 36L367 31L362 26L368 22L378 25L381 24L374 21L362 21L359 16L362 15L354 12L350 5L346 2L346 -2L332 -2L338 3L337 7L332 2L324 0L320 8L325 11L326 15L321 17L316 26L313 26L312 23L317 16L312 5L306 3L304 -2L177 -2L166 10L167 14L171 17L164 22L162 29L154 31L149 38L129 38L118 45L111 39L112 36L111 37L106 32L97 35L87 35L88 21L90 21L85 21L84 18L89 14L86 18L82 17L89 -2Z' };
+    function proj(lat, lng) { return [Math.round((lng + 18.5) * 9.1355 * 10) / 10, Math.round((40.5 - lat) * 100) / 10]; }
+    // ponto real da região (p) e onde fica o marcador (m): Palestina e Gaza ficam a poucos px uma da outra,
+    // então os marcadores delas saem para o mar, ligados por uma linha ao ponto real.
+    const REG_XY = {
+        palestina: { p: [491, 86], m: [452, 58] }, gaza: { p: [483, 90], m: [446, 84] }, levante: { p: [507, 63], m: [507, 58] },
+        egito: { p: [454, 135], m: [454, 135] }, iraque: { p: [571, 75], m: [571, 75] }, golfo: { p: [639, 152], m: [646, 150] },
+        iemen: { p: [585, 250], m: [585, 250] }, magreb: { p: [187, 70], m: [187, 70] }
+    };
+    function mapaSVG(o) {
+        o = o || {};
+        const marcas = (o.marcas || []).filter(k => REG_XY[k.id]);
+        const lug = (o.lugares || []).filter(l => l.lat !== null && l.lng !== null).map(l => proj(l.lat, l.lng)).filter(([x, y]) => x > 0 && x < MAPA.w && y > 0 && y < MAPA.h);
+        let vb = `0 0 ${MAPA.w} ${MAPA.h}`;
+        if (o.zoom) {   // recorte em volta de um ponto: [cx, cy, largura]; a altura segue a proporção 5:3
+            const w = o.zoom[2], h = Math.round(w * .6);
+            const x = Math.max(0, Math.min(MAPA.w - w, o.zoom[0] - w / 2)), y = Math.max(0, Math.min(MAPA.h - h, o.zoom[1] - h / 2));
+            vb = `${Math.round(x)} ${Math.round(y)} ${w} ${h}`;
+        }
+        return `<svg class="coz-mapa${o.cls ? ' ' + o.cls : ''}" viewBox="${vb}" ${o.titulo ? `role="img" aria-label="${e(o.titulo)}"` : 'aria-hidden="true" focusable="false"'}>
+            <path class="coz-mapa-terra" d="${MAPA.d}"/>
+            ${marcas.map(k => { const { p } = REG_XY[k.id], m = o.real ? p : REG_XY[k.id].m; const sai = p[0] !== m[0] || p[1] !== m[1];
+                return `<g class="coz-mk rg-${e(k.id)}${k.cls ? ' ' + k.cls : ''}" data-rg="${e(k.id)}"${o.clicavel ? ` data-coz="mapa-rg" data-v="${e(k.id)}"` : ''}>
+                    ${sai ? `<line x1="${p[0]}" y1="${p[1]}" x2="${m[0]}" y2="${m[1]}"/><circle class="coz-mk-p" cx="${p[0]}" cy="${p[1]}" r="3"/>` : ''}
+                    <circle class="coz-mk-c" cx="${m[0]}" cy="${m[1]}" r="${k.r || 10}"/>
+                    ${k.txt != null ? `<text x="${m[0]}" y="${m[1] + 4}">${e(k.txt)}</text>` : ''}</g>`; }).join('')}
+            ${lug.map(([x, y]) => `<g class="coz-mk-lug"><circle cx="${x}" cy="${y}" r="${o.zoom ? 5.5 : 9}"/><circle cx="${x}" cy="${y}" r="${o.zoom ? 2 : 3.2}"/></g>`).join('')}
+        </svg>`;
+    }
+
+    // ícones próprios (traço de 1,6 na grade de 24, cor do texto em volta)
+    const IC = {
+        tempo: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+        fogo: '<path d="M12 3c.6 3.2 4.8 5.2 4.8 9.8A4.8 4.8 0 0 1 7.2 12.8c0-2.3 1.2-3.6 2.3-4.6.1 2 1 3.1 2 3.4-.4-2.9-.4-5.6.5-8.6z"/>',
+        forno: '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 8.5h17"/><rect x="7" y="11.5" width="10" height="5.5" rx="1"/><path d="M7.5 6.2h.01M11 6.2h.01"/>',
+        faca: '<path d="M20 4 8.5 15.5l-1 3.5 3.5-1L20 9.5c1-1.5 1-4 0-5.5z"/><path d="m8.5 15.5-4.5 4.5"/>',
+        tigela: '<path d="M3 11.5h18a9 7.5 0 0 1-18 0z"/><path d="M9 20.5h6M15.5 3.5l-3 8"/>',
+        camadas: '<path d="m3.5 8 8.5-4 8.5 4-8.5 4z"/><path d="m3.5 12 8.5 4 8.5-4M3.5 16l8.5 4 8.5-4"/>',
+        gota: '<path d="M12 3.5s6 6.8 6 10.7a6 6 0 0 1-12 0C6 10.3 12 3.5 12 3.5z"/>',
+        pilao: '<path d="M4.5 11.5h15l-2.2 8H6.7z"/><path d="M15.5 3.5 11 11.5"/><circle cx="16" cy="3.8" r="1.4"/>',
+        pausa: '<path d="M7 3.5h10M7 20.5h10M8 3.5v2.5l4 6-4 6v2.5M16 3.5v2.5l-4 6 4 6v2.5"/>',
+        prato: '<path d="M3 15.5h18M5 15.5a7 7 0 0 1 14 0M12 6.5v2M4.5 19h15"/>',
+        pessoas: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3M15.5 5.2a3 3 0 0 1 0 5.6M17 14.5c2 .6 3.5 2.3 3.5 5"/>',
+        folha: '<path d="M5 19c0-8.5 6-14 15-14 0 9-5.5 15-15 14z"/><path d="m5 19 8.5-8.5"/>',
+        pino: '<path d="M12 21s6.5-6.2 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.8 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+        som: '<path class="ic-fill" d="M4 9.2v5.6h3.6L12.5 19V5L7.6 9.2z"/><path class="ic-onda1" d="M15.4 9.3a3.8 3.8 0 0 1 0 5.4"/><path class="ic-onda2" d="M17.9 6.8a7.3 7.3 0 0 1 0 10.4"/>',
+        ocasiao: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>'
+    };
+    function ic(n, cls) { return `<svg class="coz-ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IC[n] || ''}</svg>`; }
+    function icDif(d) {   // três barras; as preenchidas dizem o nível
+        return `<svg class="coz-ic coz-ic-dif" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${[[5, 14, 6], [10.5, 10, 10], [16, 6, 14]].map(([x, y, h], k) => `<rect x="${x}" y="${y}" width="4" height="${h}" rx="1"${k < d ? ' class="is-on"' : ''}/>`).join('')}</svg>`;
+    }
+    // técnica do passo -> família de ícone (as ~60 técnicas dos lotes caem em 10 famílias)
+    const TEC = [
+        [/assar|forno|gratin|preaquec/, 'forno'], [/cort|pic|fati|descasc|desfi/, 'faca'], [/pil|tritur/, 'pilao'],
+        [/demolh|hidrat|lav|co[aá]r|escorr|molh|reg|escald|dessalg|calda|escalf/, 'gota'],
+        [/mont|camad|rech|model|mold|enrol|abrir|vir|pincel|solt/, 'camadas'],
+        [/descans|esfri|ferment|sec|desidrat|reserv|conserv|lento|estabil/, 'pausa'],
+        [/serv|porcion/, 'prato'], [/mistur|bat|tempe|marin|emuls|amass|macer|arenar|espess|engross/, 'tigela'],
+        [/cozin|frit|refog|tost|dour|aquec|reduz|vapor/, 'fogo']
+    ];
+    function tecIcone(t) { t = norm(t); if (!t) return ''; const m = TEC.find(([rx]) => rx.test(t)); return m ? m[1] : 'fogo'; }
+    function seloUnesco(ano) {   // selo desenhado aqui (não é o logotipo da UNESCO): estrela de oito pontas e o ano
+        return `<svg class="coz-selo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29.5"/><circle class="is-fino" cx="32" cy="32" r="25.5" stroke-dasharray="1.2 2.6"/>
+            <path d="M15.5 15.5h33v33h-33z"/><path d="M15.5 15.5h33v33h-33z" transform="rotate(45 32 32)"/><circle class="is-miolo" cx="32" cy="32" r="13"/>
+            ${ano ? `<text x="32" y="35">${e(ano)}</text>` : ''}</svg>`;
+    }
+    function unescoDe(u) {
+        if (!u || typeof u !== 'object') return null;
+        const ano = /^\d{4}$/.test(str(u.ano)) ? String(u.ano) : '';
+        const elemento = str(u.elemento).slice(0, 240), pais = str(u.pais).slice(0, 160);
+        const url = /^https:\/\//i.test(str(u.url)) ? str(u.url) : '';
+        return elemento ? { ano, elemento, pais, url } : null;
+    }
+
+    // fotos (cozinha/fotos.json, do Wikimedia Commons): só https de *.wikimedia.org nas imagens; crédito sempre junto
+    const IMG_RX = /^https:\/\/(upload|commons)\.wikimedia\.org\/[^\s"'<>]+$/i;
+    function limpaFotos(j) {
+        const out = {};
+        const F = j && typeof j === 'object' && j.fotos && typeof j.fotos === 'object' ? j.fotos : {};
+        Object.keys(F).forEach(id => {
+            if (!ID_RX.test(id) || !Array.isArray(F[id])) return;
+            const l = F[id].filter(f => f && typeof f === 'object' && IMG_RX.test(str(f.src))).slice(0, 8).map(f => ({
+                src: str(f.src), grande: IMG_RX.test(str(f.src_grande)) ? str(f.src_grande) : str(f.src),
+                pagina: /^https:\/\//i.test(str(f.pagina)) ? str(f.pagina) : '', autor: str(f.autor).replace(/\s+/g, ' ').trim().slice(0, 120) || 'autor no Wikimedia Commons',
+                licenca: str(f.licenca).slice(0, 60), licUrl: /^https:\/\//i.test(str(f.licenca_url)) ? str(f.licenca_url) : '',
+                alt: str(f.alt).slice(0, 300), papel: str(f.papel), w: +f.largura > 0 ? Math.round(+f.largura) : 0, h: +f.altura > 0 ? Math.round(+f.altura) : 0
+            }));
+            l.sort((a, b) => (b.papel === 'capa') - (a.papel === 'capa'));
+            if (l.length) out[id] = l;
+        });
+        return out;
+    }
+    function fotosDe(id) { return (C.fotos && C.fotos[id]) || []; }
+    function artHTML(r) {   // fundo próprio quando não há foto (ou ela falha): padrão de estrela na cor da região e o nome em árabe
+        return `<span class="coz-art rg-${e(r.regiao || 'x')}" aria-hidden="true"><svg class="coz-art-med" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M17 17h66v66H17z"/><path d="M17 17h66v66H17z" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="31"/></svg>${r.nome.ar ? `<span class="coz-art-ar${r.nome.ar.length > 9 ? ' is-longo' : ''}" lang="ar" dir="rtl">${e(r.nome.ar)}</span>` : ''}</span>`;
+    }
+    function imgHTML(f, grande, alt, cedo) {
+        const w = f.w || 4, h = f.h || 3;
+        return `<img src="${safeUrl(grande ? f.grande : f.src)}" alt="${e(alt != null ? alt : f.alt)}" width="${w}" height="${h}" decoding="async" ${cedo ? 'fetchpriority="high"' : 'loading="lazy"'} referrerpolicy="no-referrer" data-coz-img>`;
+    }
+    function creditoHTML(f, pre) {
+        const autor = f.pagina ? `<a href="${safeUrl(f.pagina)}" target="_blank" rel="noopener noreferrer">${e(f.autor)}</a>` : e(f.autor);
+        const lic = f.licenca ? (f.licUrl ? `<a href="${safeUrl(f.licUrl)}" target="_blank" rel="noopener noreferrer">${e(f.licenca)}</a>` : e(f.licenca)) : '';
+        return `${pre || 'Foto'}: ${autor}${lic ? ', ' + lic : ''}`;
+    }
+    // figura com foto (ou só o fundo ilustrado); o crédito vai na legenda e some junto se a imagem falhar
+    function figHTML(r, f, o) {
+        o = o || {};
+        return `<figure class="coz-fig ${o.cls || ''}${f ? '' : ' is-sem'}">
+            <span class="coz-ph">${artHTML(r)}${f ? imgHTML(f, o.grande, o.alt, o.cedo) : ''}</span>
+            ${f && !o.semCredito ? `<figcaption class="coz-cred">${creditoHTML(f)}</figcaption>` : ''}</figure>`;
+    }
+    function imgFalhou(ev) {
+        const img = ev.target;
+        if (!img || img.tagName !== 'IMG' || !img.hasAttribute('data-coz-img')) return;
+        const fig = img.closest('.coz-fig, .coz-thumb');
+        img.remove();
+        if (fig) fig.classList.add('is-sem', 'is-erro');
+    }
+
+    // áudio do nome do prato: gravação do lote (nome.audio) -> gravação do site (AUDIO_MAP) -> voz do navegador em árabe
+    const SOM = { btn: null, tok: 0, a: null };
+    function somPara() {
+        SOM.tok++;
+        if (SOM.a) { try { SOM.a.pause(); } catch (x) {} SOM.a = null; }
+        if (typeof audioStop === 'function') { try { audioStop(); } catch (x) {} }
+        try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (x) {}
+        if (SOM.btn) { SOM.btn.classList.remove('is-play'); SOM.btn.removeAttribute('aria-describedby'); SOM.btn = null; }
+    }
+    function vozAr() {
+        try {
+            if (typeof langVoice === 'function') { const v = langVoice(); if (v) return v; }
+            return ('speechSynthesis' in window) ? (speechSynthesis.getVoices() || []).find(v => /^ar/i.test(v.lang)) || null : null;
+        } catch (x) { return null; }
+    }
+    function ouvirNome(nome, btn) {
+        const tocando = SOM.btn === btn;
+        somPara();
+        if (tocando || !nome || !nome.ar) return;   // segundo toque no mesmo botão: para
+        const tok = SOM.tok;
+        SOM.btn = btn; if (btn) btn.classList.add('is-play');
+        const fim = () => { if (tok === SOM.tok && SOM.btn) { SOM.btn.classList.remove('is-play'); SOM.btn = null; } };
+        const voz = () => {
+            if (tok !== SOM.tok) return;
+            const v = vozAr();
+            if (v && 'speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance(nome.ar);
+                u.voice = v; u.lang = v.lang || 'ar';
+                u.rate = typeof langRate === 'function' ? langRate() : .8;
+                u.onend = fim; u.onerror = fim;
+                try { speechSynthesis.speak(u); } catch (x) { fim(); }
+                status('Tocando a pronúncia com a voz do aparelho.');
+                return;
+            }
+            // sem voz árabe no aparelho: o caminho de sempre do site (voz online)
+            if (typeof langSpeakTTS === 'function') { try { langSpeakTTS(nome.ar); } catch (x) {} }
+            else showToast('Este aparelho não tem voz em árabe instalada.');
+            setTimeout(fim, 2500);
+        };
+        const grava = (url, depois) => {
+            const a = new Audio(url);
+            SOM.a = a; if (typeof AUD !== 'undefined') AUD.a = a;
+            if (typeof langRate === 'function') a.playbackRate = Math.max(.6, langRate() / .8);
+            let caiu = false;
+            const cai = () => { if (caiu || tok !== SOM.tok) return; caiu = true; SOM.a = null; depois(); };
+            a.addEventListener('error', cai, { once: true });
+            a.addEventListener('ended', fim, { once: true });
+            const p = a.play();
+            if (p && p.catch) p.catch(er => { if (er && er.name === 'NotAllowedError') { showToast('Toque de novo para liberar o som.'); fim(); } else cai(); });
+        };
+        const doSite = () => {
+            if (tok !== SOM.tok) return;
+            const f = typeof audioFile === 'function' ? audioFile(nome.ar) : null;
+            if (f && typeof AUDIO_BASE === 'string') grava(AUDIO_BASE + f + '.mp3', voz); else voz();
+        };
+        const m = /^audio\/(ar\/[A-Za-z0-9_-]+)\.mp3$/.exec(nome.audio || '');
+        if (m && typeof AUDIO_BASE === 'string') grava(AUDIO_BASE + m[1] + '.mp3', doSite); else doSite();
+    }
+    function somBtn(nome, attrs) {
+        if (!nome || !nome.ar) return '';
+        const quem = nome.translit || nome.pt.replace(/\s*\(.*$/, '');
+        return `<button type="button" class="coz-aud" ${attrs} aria-label="Ouvir a pronúncia de ${e(quem)}" title="Ouvir a pronúncia">${ic('som')}</button>`;
+    }
 
     // ---------------------------------------------------------------- dados
     function cozVersao() { return (typeof APP_VERSION === 'string' ? APP_VERSION : '').replace(/-.*/, ''); }
@@ -54,7 +242,7 @@
     }
     function limpaNome(n) {
         n = n && typeof n === 'object' ? n : {};
-        return { pt: str(n.pt).slice(0, 160), ar: str(n.ar).slice(0, 160), translit: str(n.translit).slice(0, 160) };
+        return { pt: str(n.pt).slice(0, 160), ar: str(n.ar).slice(0, 160), translit: str(n.translit).slice(0, 160), audio: /^audio\/ar\/[A-Za-z0-9_-]+\.mp3$/.test(str(n.audio)) ? n.audio : '' };
     }
     function limpaIdx(j) {
         if (!j || typeof j !== 'object' || !Array.isArray(j.receitas)) { const er = new Error('formato'); er.kind = 'formato'; throw er; }
@@ -110,7 +298,7 @@
             id: r.id, lote: str(r.lote), nome: limpaNome(r.nome), regiao: str(r.regiao), raiz: (r.raiz && typeof r.raiz === 'object') ? r.raiz : null,
             lugares, cozinha: str(r.recipeCuisine), categoria: str(r.recipeCategory), ocasioes: arrStr(r.ocasioes), dificuldade: [1, 2, 3].includes(+r.dificuldade) ? +r.dificuldade : 0,
             prep: isoMin(r.prepTime), cook: isoMin(r.cookTime), total: isoMin(r.totalTime),
-            porcoes: (r.recipeYield && +r.recipeYield.porcoes > 0) ? +r.recipeYield.porcoes : null, dieta: arrStr(r.dieta), unesco: str(r.unesco),
+            porcoes: (r.recipeYield && +r.recipeYield.porcoes > 0) ? +r.recipeYield.porcoes : null, dieta: arrStr(r.dieta), unesco: unescoDe(r.unesco),
             ing, passos, palavras, historia: str(r.historia_md), fontes: (Array.isArray(r.fontes) ? r.fontes : []).filter(f => f && str(f.ref)), licenca: str(r.licenca_texto)
         };
     }
@@ -196,8 +384,11 @@
         C.loading = true; C.erro = null;
         estado('carregando');
         try {
+            // as fotos vêm junto, mas são opcionais: sem o arquivo (ou com defeito) a grade usa o fundo ilustrado
+            const pf = getJSON('cozinha/fotos.json?v=' + encodeURIComponent(cozVersao()), 8000).then(limpaFotos, () => ({}));
             const j = await getJSON('cozinha/indice.json?v=' + encodeURIComponent(cozVersao()));
             C.idx = limpaIdx(j);
+            C.fotos = await pf;
             const s = store();
             const visto = s.vistos_lote || '';
             C.novas = new Set(C.idx.receitas.filter(r => r.lote > visto).map(r => r.id));
@@ -213,7 +404,7 @@
     }
 
     function render() {
-        navUI();
+        navUI(); somPara();
         if (!C.idx) { if (!C.loading) carregar(); return; }
         if (C.view === 'ficha' && C.fichaId) return renderFicha(C.fichaId);
         if (C.view === 'jogos') return renderJogos();
@@ -246,7 +437,13 @@
         const cnt = (k, v) => R.filter(r => (k === 'regiao' ? r.regiao === v : r.ocasioes.includes(v))).length;
         const ocs = [...new Set(R.flatMap(r => r.ocasioes))].sort((a, b) => ocasiaoPt(a).localeCompare(ocasiaoPt(b), 'pt'));
         const regs = C.idx.regioes.filter(x => cnt('regiao', x.id));
-        m.innerHTML = `<form class="coz-filtros" role="search" aria-label="Filtrar receitas" data-coz-form="filtros">
+        m.innerHTML = `<section class="coz-atlas" aria-labelledby="coz-atlas-h">
+                <div class="coz-atlas-map">${mapaSVG({ clicavel: true, marcas: regs.filter(x => REG_XY[x.id]).map(x => ({ id: x.id, txt: cnt('regiao', x.id), cls: f.regiao === x.id ? 'is-on' : '' })) })}</div>
+                <div class="coz-atlas-txt"><h2 id="coz-atlas-h" class="coz-atlas-h">De onde vêm os pratos</h2>
+                <p class="coz-muted">O número no mapa é quantas receitas há de cada região. Toque numa região para ver só as dela.</p>
+                <div class="coz-chips" role="group" aria-label="Filtrar por região">${regs.map(x => `<button type="button" class="coz-chip rg-${e(x.id)}" data-coz="regiao-chip" data-v="${e(x.id)}" aria-pressed="${f.regiao === x.id}"><i aria-hidden="true"></i>${e(x.pt.replace(/\s*\(.*$/, ''))} <span class="coz-chip-n">${cnt('regiao', x.id)}</span></button>`).join('')}</div></div>
+            </section>
+            <form class="coz-filtros" role="search" aria-label="Filtrar receitas" data-coz-form="filtros">
                 <label class="coz-f coz-f-q"><span>Buscar</span><input id="coz-q" type="search" value="${e(f.q)}" placeholder="Nome em português, transliterado ou árabe" autocomplete="off" enterkeyhint="search"></label>
                 <label class="coz-f"><span>Região</span><select id="coz-f-regiao">${opt('', 'Todas', f.regiao)}${regs.map(x => opt(x.id, `${x.pt} (${cnt('regiao', x.id)})`, f.regiao)).join('')}</select></label>
                 <label class="coz-f"><span>Ocasião</span><select id="coz-f-ocasiao">${opt('', 'Todas', f.ocasiao)}${ocs.map(o => opt(o, `${ocasiaoPt(o)} (${cnt('ocasiao', o)})`, f.ocasiao)).join('')}</select></label>
@@ -268,14 +465,31 @@
             g.innerHTML = `<div class="coz-vazio"><p>Nenhuma receita com esses filtros.</p><button type="button" class="coz-btn" data-coz="limpar">Limpar filtros</button></div>`;
             return;
         }
-        g.innerHTML = list.map(({ r, quero, feito }) => `<article class="coz-card">
+        g.innerHTML = list.map(({ r, quero, feito }, k) => { const f = fotosDe(r.id)[0];
+            return `<article class="coz-card rg-${e(r.regiao || 'x')}">
+            ${figHTML(r, f, { alt: '', semCredito: true, cedo: k < 2 })}
+            <span class="coz-card-rg" aria-hidden="true"><i></i>${e(regiaoPt(r.regiao).replace(/\s*\(.*$/, ''))}</span>
+            ${r.nome.ar ? `<div class="coz-card-arl">${somBtn(r.nome, `data-coz="nome-ouvir" data-nome="${e(r.id)}"`)}<span class="coz-card-ar" lang="ar" dir="rtl">${e(r.nome.ar)}</span></div>` : ''}
             <button type="button" class="coz-card-btn" data-coz="abrir" data-id="${e(r.id)}" aria-label="${e(r.nome.pt)}${r.nome.translit ? ', ' + e(r.nome.translit) : ''}: abrir a ficha">
-                ${r.nome.ar ? `<span class="coz-card-ar" lang="ar" dir="rtl">${e(r.nome.ar)}</span>` : ''}
                 <span class="coz-card-h">${e(r.nome.pt)}</span>
                 ${r.nome.translit ? `<span class="coz-card-tr">${e(r.nome.translit)}</span>` : ''}
-                <span class="coz-card-meta">${e(regiaoPt(r.regiao))}${r.min != null ? ' · ' + e(fmtMin(r.min)) : ''}${r.dificuldade ? ' · ' + e(DIF[r.dificuldade]) : ''}</span>
-                <span class="coz-tags">${C.novas.has(r.id) ? '<span class="coz-tag is-new">nova</span>' : ''}${r.vegetariano ? '<span class="coz-tag">vegetariana</span>' : ''}${quero ? '<span class="coz-tag">quero fazer</span>' : ''}${feito ? '<span class="coz-tag">já cozinhei</span>' : ''}</span>
-            </button></article>`).join('');
+                <span class="coz-card-meta"><span class="coz-sr">${e(regiaoPt(r.regiao))}. </span>${r.min != null ? `<span>${ic('tempo')}${e(fmtMin(r.min))}</span>` : ''}${r.dificuldade ? `<span>${icDif(r.dificuldade)}${e(DIF[r.dificuldade])}</span>` : ''}${r.vegetariano ? `<span>${ic('folha')}vegetariana</span>` : ''}</span>
+                <span class="coz-tags">${C.novas.has(r.id) ? '<span class="coz-tag is-new">nova</span>' : ''}${quero ? '<span class="coz-tag">quero fazer</span>' : ''}${feito ? '<span class="coz-tag">já cozinhei</span>' : ''}</span>
+            </button>
+            ${f ? `<p class="coz-cred">${creditoHTML(f)}</p>` : ''}</article>`; }).join('');
+        mapaMarca();
+    }
+
+    function mapaMarca() {   // destaca no mapa e nos chips a região do filtro, sem redesenhar
+        document.querySelectorAll('#coz-main .coz-atlas .coz-mk').forEach(g => g.classList.toggle('is-on', g.dataset.rg === C.f.regiao));
+        document.querySelectorAll('#coz-main .coz-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === C.f.regiao)));
+        const a = document.querySelector('#coz-main .coz-atlas'); if (a) a.classList.toggle('has-on', !!C.f.regiao);
+    }
+    function filtraRegiao(v) {
+        C.f.regiao = C.f.regiao === v ? '' : v;
+        const sel = $('coz-f-regiao'); if (sel) sel.value = C.f.regiao;
+        renderCartoes();
+        status(C.f.regiao ? 'Mostrando só os pratos ' + daRegiao(C.f.regiao) + '.' : 'Mostrando todas as regiões.');
     }
 
     // ---------------------------------------------------------------- quantidades
@@ -374,11 +588,16 @@
             return typeof srsDeckCards === 'function' && srsDeckCards('palavras', '').some(c => c.id === 'W' + ar);
         } catch (x) { return false; }
     }
+    function zoomFicha(rc) {   // centro do recorte do mapa da ficha: a média dos lugares, ou o ponto da região
+        const pts = rc.lugares.filter(l => l.lat !== null && l.lng !== null).map(l => proj(l.lat, l.lng));
+        if (pts.length) return [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length, 300];
+        return REG_XY[rc.regiao] ? [REG_XY[rc.regiao].p[0], REG_XY[rc.regiao].p[1], 300] : null;
+    }
     function lugarAtlas(rc) { return rc.lugares.find(l => l.lat !== null && l.lng !== null) || null; }
 
     async function abrirFicha(id, foco) {
         if (!ID_RX.test(str(id))) return;
-        C.view = 'ficha'; C.fichaId = id; C.fator = 1; navUI();
+        C.view = 'ficha'; C.fichaId = id; C.fator = 1; navUI(); somPara();
         const m = main(); if (!m) return;
         if (!C.lotes[(C.idx.receitas.find(r => r.id === id) || {}).lote]) {
             m.setAttribute('aria-busy', 'true');
@@ -406,20 +625,32 @@
         const lug = lugarAtlas(rc), ri = raizIdx(rc.raiz), pal = palavrasDe(rc);
         const tempos = [rc.prep != null ? 'preparo ' + fmtMin(rc.prep) : '', rc.cook != null ? 'fogo ' + fmtMin(rc.cook) : '', rc.total != null ? 'total ' + fmtMin(rc.total) : ''].filter(Boolean).join(', ');
         const grupos = []; rc.ing.forEach(i => { const g = str(i.grupo); let G = grupos.find(x => x.g === g); if (!G) grupos.push(G = { g, l: [] }); G.l.push(i); });
-        m.innerHTML = `<article class="coz-ficha" aria-labelledby="coz-ficha-h">
+        const fotos = fotosDe(id), capa = fotos[0], meta = C.idx.receitas.find(x => x.id === id) || {};
+        const un = rc.unesco;
+        m.innerHTML = `<article class="coz-ficha rg-${e(rc.regiao || 'x')}" aria-labelledby="coz-ficha-h">
             <button type="button" class="coz-btn is-ghost coz-back" data-coz="voltar">← Todas as receitas</button>
+            <div class="coz-ficha-foto">
+                ${figHTML(rc, capa, { grande: true, cedo: true, cls: 'coz-hero-fig' })}
+                ${fotos.length > 1 ? `<div class="coz-thumbs" role="group" aria-label="Fotos do prato">${fotos.map((f, k) => `<button type="button" class="coz-thumb" data-coz="foto" data-k="${k}" aria-pressed="${k === 0}" aria-label="Ver a foto ${k + 1} de ${fotos.length}">${imgHTML(f, false, '')}</button>`).join('')}</div>
+                <p class="coz-cred coz-cred-todas">${fotos.map((f, k) => creditoHTML(f, 'Foto ' + (k + 1))).join('; ')}</p>` : ''}
+            </div>
             <header class="coz-ficha-head">
-                ${rc.nome.ar ? `<p class="coz-ficha-ar" lang="ar" dir="rtl">${e(rc.nome.ar)}</p>` : ''}
+                ${rc.nome.ar ? `<div class="coz-ficha-arl">${somBtn(rc.nome.audio ? rc.nome : Object.assign({}, rc.nome, { audio: (meta.nome || {}).audio || '' }), 'data-coz="nome-ouvir" data-nome="' + e(id) + '"')}<p class="coz-ficha-ar" lang="ar" dir="rtl">${e(rc.nome.ar)}</p></div>` : ''}
                 <h2 id="coz-ficha-h" tabindex="-1">${e(rc.nome.pt)}</h2>
                 ${rc.nome.translit ? `<p class="coz-ficha-tr">${e(rc.nome.translit)}</p>` : ''}
+                <div class="coz-ficha-info">
                 <ul class="coz-ficha-meta">
-                    <li><b>Região</b> ${e(regiaoPt(rc.regiao))}${rc.cozinha ? ` <small>(${e(rc.cozinha)})</small>` : ''}</li>
-                    ${tempos ? `<li><b>Tempo</b> ${e(tempos)}</li>` : ''}
-                    ${rc.dificuldade ? `<li><b>Dificuldade</b> ${e(DIF[rc.dificuldade])}</li>` : ''}
-                    ${rc.ocasioes.length ? `<li><b>Ocasião</b> ${rc.ocasioes.map(o => e(ocasiaoPt(o))).join(', ')}</li>` : ''}
-                    ${rc.dieta.length ? `<li><b>Dieta</b> ${rc.dieta.map(d => e(DIETAS[d] || rotulo(d))).join(', ')}</li>` : ''}
-                    ${rc.unesco ? `<li><b>UNESCO</b> ${e(rc.unesco)}</li>` : ''}
+                    <li>${ic('pino')}<span><b>Região</b> <span class="coz-rg-dot" aria-hidden="true"></span>${e(regiaoPt(rc.regiao))}${rc.cozinha ? ` <small>(${e(rc.cozinha)})</small>` : ''}</span></li>
+                    ${tempos ? `<li>${ic('tempo')}<span><b>Tempo</b> ${e(tempos)}</span></li>` : ''}
+                    ${rc.dificuldade ? `<li>${icDif(rc.dificuldade)}<span><b>Dificuldade</b> ${e(DIF[rc.dificuldade])}</span></li>` : ''}
+                    ${rc.porcoes ? `<li>${ic('pessoas')}<span><b>Porções</b> ${e(decimal(rc.porcoes, 1))}</span></li>` : ''}
+                    ${rc.ocasioes.length ? `<li>${ic('ocasiao')}<span><b>Ocasião</b> ${rc.ocasioes.map(o => e(ocasiaoPt(o))).join(', ')}</span></li>` : ''}
+                    ${rc.dieta.length ? `<li>${ic('folha')}<span><b>Dieta</b> ${rc.dieta.map(d => e(DIETAS[d] || rotulo(d))).join(', ')}</span></li>` : ''}
                 </ul>
+                ${REG_XY[rc.regiao] || lugarAtlas(rc) ? `<figure class="coz-ficha-mapa">${mapaSVG({ zoom: zoomFicha(rc), real: true, marcas: REG_XY[rc.regiao] && !lugarAtlas(rc) ? [{ id: rc.regiao, r: 5 }] : [], lugares: rc.lugares, titulo: 'Mapa: ' + regiaoPt(rc.regiao) + (rc.lugares.some(l => l.nome && l.lat !== null) ? ', com ' + rc.lugares.filter(l => l.nome && l.lat !== null).map(l => l.nome).join(', ') : '') })}
+                    <figcaption>${rc.lugares.some(l => l.lat !== null) ? `${ic('pino')}${e(rc.lugares.filter(l => l.lat !== null).map(l => l.nome).filter(Boolean).join(', ') || regiaoPt(rc.regiao))}` : e(regiaoPt(rc.regiao))}</figcaption></figure>` : ''}
+                </div>
+                ${un ? `<div class="coz-unesco">${seloUnesco(un.ano)}<p><b>Patrimônio Cultural Imaterial da UNESCO${un.ano ? ' desde ' + e(un.ano) : ''}</b>${un.url ? `<a href="${safeUrl(un.url)}" target="_blank" rel="noopener noreferrer" lang="en">${e(un.elemento)}</a>` : `<span lang="en">${e(un.elemento)}</span>`}${un.pais ? `<small>${e(un.pais)}</small>` : ''}</p></div>` : ''}
                 <div class="coz-acts">
                     <button type="button" class="coz-btn is-main" data-coz="cozinhar">Cozinhar agora</button>
                     <button type="button" class="coz-btn" data-coz="quero" aria-pressed="${quero}">${quero ? 'Na lista quero fazer' : 'Quero fazer'}</button>
@@ -444,7 +675,7 @@
 
             <section class="coz-bloco" aria-labelledby="coz-passos-h">
                 <h3 id="coz-passos-h">Modo de preparo</h3>
-                <ol class="coz-passos">${rc.passos.map(p => `<li><p>${e(p.texto)}</p>${p.timer_s ? `<span class="coz-dur">${e(fmtDur(p.timer_s))}</span>` : ''}</li>`).join('')}</ol>
+                <ol class="coz-passos">${rc.passos.map(p => { const t = tecIcone(p.tecnica); return `<li><span class="coz-passo-n" aria-hidden="true">${p.n}</span><div><p>${e(p.texto)}</p>${t || p.timer_s ? `<p class="coz-passo-x">${t ? `<span class="coz-tec">${ic(t)}${e(p.tecnica)}</span>` : ''}${p.timer_s ? `<span class="coz-dur">${ic('tempo')}${e(fmtDur(p.timer_s))}</span>` : ''}</p>` : ''}</div></li>`; }).join('')}</ol>
             </section>
 
             ${rc.historia ? `<section class="coz-bloco coz-hist" aria-labelledby="coz-hist-h"><h3 id="coz-hist-h">História</h3>${historiaHTML(rc.historia)}</section>` : ''}
@@ -466,7 +697,7 @@
                 <ol class="coz-fontes">${rc.fontes.map(f => `<li>${fonteHTML(f)}</li>`).join('')}</ol>
                 ${rc.licenca ? `<p class="coz-muted">${e(rc.licenca)}.</p>` : ''}</section>` : ''}
         </article>`;
-        C.ficha = rc; C.fichaPal = pal; C.fichaGrupos = grupos;
+        C.ficha = rc; C.fichaPal = pal; C.fichaGrupos = grupos; C.fichaFotos = fotos;
         if (foco !== false) { const h = $('coz-ficha-h'); if (h) h.focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, (m.getBoundingClientRect().top + window.scrollY) - 80), behavior: 'auto' }); }
     }
     function ingHTML(grupos, fator, marcavel) {
@@ -475,6 +706,13 @@
             if (marcavel) { const key = gi + '-' + k; return `<li><label><input type="checkbox" data-coz-ing="${key}"${C.ck && C.ck.ing[key] ? ' checked' : ''}><span class="coz-q">${e(q)}</span><span class="coz-i">${nome}</span></label></li>`; }
             return `<li><span class="coz-q">${e(q)}</span><span class="coz-i">${nome}</span></li>`;
         }).join('')}</ul>`).join('');
+    }
+    function trocaFoto(k) {
+        const f = (C.fichaFotos || [])[k], fig = document.querySelector('#coz-main .coz-hero-fig');
+        if (!f || !fig || !C.ficha) return;
+        fig.outerHTML = figHTML(C.ficha, f, { grande: true, cls: 'coz-hero-fig' });
+        document.querySelectorAll('#coz-main [data-coz="foto"]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
+        status(`Foto ${k + 1} de ${C.fichaFotos.length}.`);
     }
     function setFator(v) {
         if (![0.5, 1, 2, 3].includes(v) || !C.ficha) return;
@@ -621,6 +859,7 @@
         document.body.classList.add('coz-ck-open');
         ['header.atlas-header', 'main', 'footer'].forEach(sel => document.querySelectorAll(sel).forEach(el => { if (!el.inert) { el.inert = true; C.ck.inertes.push(el); } }));
         ov.addEventListener('click', ckClique);
+        ov.addEventListener('error', imgFalhou, true);
         ov.addEventListener('change', ev => { const k = ev.target && ev.target.dataset && ev.target.dataset.cozIng; if (k && C.ck) C.ck.ing[k] = ev.target.checked; });
         document.addEventListener('keydown', ckTecla, true);
         ckRender(true);
@@ -630,17 +869,19 @@
         const ck = C.ck; if (!ck) return;
         const rc = ck.rc, n = rc.passos.length, fim = ck.i >= n, p = rc.passos[ck.i];
         const t = p && ck.timers[ck.i];
+        const foto = fotosDe(rc.id)[0], tec = p ? tecIcone(p.tecnica) : '';
         ck.ov.innerHTML = `<div class="coz-ck-top">
-                <div><p class="coz-ck-k">Modo cozinhar</p><h2 id="coz-ck-h">${e(rc.nome.pt)}${rc.nome.ar ? ` <span lang="ar" dir="rtl">${e(rc.nome.ar)}</span>` : ''}</h2></div>
+                <div class="coz-ck-tit">${figHTML(rc, foto, { cedo: true, alt: '', semCredito: true, cls: 'coz-ck-foto' })}<div><p class="coz-ck-k">Modo cozinhar</p><h2 id="coz-ck-h">${e(rc.nome.pt)}${rc.nome.ar ? ` <span lang="ar" dir="rtl">${e(rc.nome.ar)}</span>` : ''}</h2>${somBtn(rc.nome, 'data-ck="ouvir-nome"')}</div></div>
                 <div class="coz-ck-topb"><button type="button" class="coz-btn" data-ck="painel" aria-expanded="${ck.painel}" aria-controls="coz-ck-ing">Ingredientes</button><button type="button" class="coz-btn" data-ck="sair">Sair <small>(Esc)</small></button></div>
             </div>
             <p class="coz-ck-wl" id="coz-ck-wl" aria-live="polite">${e(ck.wlTxt || '')}</p>
-            <div class="coz-ck-prog" role="progressbar" aria-label="Progresso da receita" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Math.min(ck.i + 1, n)}"><i style="width:${Math.round(Math.min(ck.i + (fim ? 0 : 1), n) / n * 100)}%"></i></div>
+            <div class="coz-ck-prog" role="progressbar" aria-label="Progresso da receita" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Math.min(ck.i + 1, n)}" aria-valuetext="${fim ? 'Todos os passos feitos' : `Passo ${ck.i + 1} de ${n}`}">${rc.passos.map((q, k) => `<i class="${k < ck.i ? 'is-feito' : k === ck.i ? 'is-agora' : ''}${q.timer_s ? ' has-t' : ''}${ck.timers[k] ? (ck.timers[k].fim ? ' is-alarme' : ' is-conta') : ''}"></i>`).join('')}</div>
+            ${foto ? `<p class="coz-ck-cred coz-cred">${creditoHTML(foto)}</p>` : ''}
             <div class="coz-ck-ing" id="coz-ck-ing" ${ck.painel ? '' : 'hidden'}><h3>Ingredientes${rc.porcoes ? ` <small>(${e(decimal(rc.porcoes * C.fator, 1))} porções)</small>` : ''}</h3><p class="coz-muted">Marque o que já separou.</p>${ingHTML(C.fichaGrupos, C.fator, true)}</div>
             <div class="coz-ck-body" id="coz-ck-body" tabindex="-1" aria-live="polite">
                 ${fim ? `<p class="coz-ck-n">Pronto</p><p class="coz-ck-txt">Bom apetite! <span lang="ar" dir="rtl">بالهنا والشفا</span> <small>(bil-hanā wa-sh-shifā)</small></p>
                     <div class="coz-acts"><button type="button" class="coz-btn is-main is-big" data-ck="anotar">Anotar no caderno: já cozinhei</button></div>`
-                : `<p class="coz-ck-n">Passo ${ck.i + 1} <small>de ${n}</small></p>
+                : `<p class="coz-ck-n">${tec ? ic(tec) : ''}Passo ${ck.i + 1} <small>de ${n}${p.tecnica ? `: ${e(p.tecnica)}` : ''}</small></p>
                     <p class="coz-ck-txt">${e(p.texto)}</p>
                     ${p.timer_s ? `<div class="coz-ck-timer"><button type="button" class="coz-btn is-big${t ? (t.pausa != null ? ' is-pause' : ' is-run') : ''}" data-ck="timer" aria-describedby="coz-ck-tdesc">${t ? (t.fim && !t.pausa && t.ate <= Date.now() ? 'Tempo esgotado' : `<span class="coz-ck-tt" data-ck-t="${ck.i}">${fmtSeg(t.pausa != null ? t.pausa : (t.ate - Date.now()) / 1000)}</span> ${t.pausa != null ? '· continuar' : '· pausar'}`) : `Iniciar timer de ${e(fmtDur(p.timer_s))}`}</button>
                         ${t ? '<button type="button" class="coz-btn" data-ck="timer-zera">Zerar timer</button>' : ''}<span id="coz-ck-tdesc" class="coz-sr">Toque para iniciar ou pausar a contagem deste passo.</span></div>` : ''}`}
@@ -714,6 +955,7 @@
         if (a === 'prox') ckIr(C.ck.i + 1);
         else if (a === 'ant') ckIr(C.ck.i - 1);
         else if (a === 'sair') ckSair();
+        else if (a === 'ouvir-nome') ouvirNome(C.ck.rc.nome, b);
         else if (a === 'timer') ckTimer(C.ck.i);
         else if (a === 'timer-zera') { delete C.ck.timers[C.ck.i]; ckRender(false); }
         else if (a === 'ir') ckIr(+b.dataset.i);
@@ -736,7 +978,7 @@
     }
     function ckSair() {
         const ck = C.ck; if (!ck) return;
-        C.ck = null;
+        C.ck = null; somPara();
         if (ck.tick) clearInterval(ck.tick);
         if (ck.wl) { try { ck.wl.release().catch(() => {}); } catch (x) {} }
         document.removeEventListener('keydown', ckTecla, true);
@@ -815,19 +1057,22 @@
         const rc = receitaMem(J.fila[J.i]);
         const cab = `<p class="coz-muted">Prato ${J.i + 1} de ${J.fila.length}</p>
             <h2 id="coz-jogo-h" tabindex="-1">De onde é esse prato?</h2>
-            <div class="coz-jprato">${rc.nome.ar ? `<span class="coz-card-ar" lang="ar" dir="rtl">${e(rc.nome.ar)}</span>` : ''}<b>${e(rc.nome.pt)}</b>${rc.nome.translit ? `<span class="coz-card-tr">${e(rc.nome.translit)}</span>` : ''}</div>`;
+            <div class="coz-jprato">${figHTML(Object.assign({}, rc, { regiao: 'x' }), fotosDe(rc.id)[0], { alt: 'Foto do prato ' + rc.nome.pt, cedo: true })}
+                <div class="coz-jprato-t">${rc.nome.ar ? `<div class="coz-card-arl">${somBtn(rc.nome, 'data-coz="nome-ouvir" data-nome="' + e(rc.id) + '"')}<span class="coz-card-ar" lang="ar" dir="rtl">${e(rc.nome.ar)}</span></div>` : ''}<b>${e(rc.nome.pt)}</b>${rc.nome.translit ? `<span class="coz-card-tr">${e(rc.nome.translit)}</span>` : ''}</div></div>`;
+        const okR = rc.regiao, mapaJ = (fase) => `<div class="coz-jmapa">${mapaSVG({ marcas: J.opcoes.map((o, k) => ({ id: o, txt: k + 1, r: 12,
+            cls: fase === 'revelado' ? (o === okR ? 'is-certo' : o === J.escolha ? 'is-errado' : 'is-apaga') : (o === J.escolha ? 'is-on' : '') })), lugares: fase === 'revelado' ? rc.lugares : [] })}</div>`;
         let corpo = '';
         if (J.fase === 'escolher') {
-            corpo = `<div class="coz-opcoes" role="group" aria-label="Regiões">${J.opcoes.map(o => `<button type="button" class="coz-btn is-opt" data-coz="j-reg" data-v="${e(o)}">${e(regiaoPt(o))}</button>`).join('')}</div>`;
+            corpo = `${mapaJ('escolher')}<div class="coz-opcoes" role="group" aria-label="Regiões">${J.opcoes.map((o, k) => `<button type="button" class="coz-btn is-opt rg-${e(o)}" data-coz="j-reg" data-v="${e(o)}"><span class="coz-opt-n" aria-hidden="true">${k + 1}</span>${e(regiaoPt(o))}</button>`).join('')}</div>`;
         } else if (J.fase === 'certeza') {
-            corpo = `<p>Você marcou <b>${e(regiaoPt(J.escolha))}</b>. Quanta certeza você tem?</p>
+            corpo = `${mapaJ('certeza')}<p>Você marcou <b>${e(regiaoPt(J.escolha))}</b>. Quanta certeza você tem?</p>
                 <div class="coz-opcoes" role="group" aria-label="Certeza">${[[0, 'Chutei'], [1, 'Acho que sim'], [2, 'Tenho certeza']].map(([v, l]) => `<button type="button" class="coz-btn is-opt" data-coz="j-cert" data-v="${v}">${l}</button>`).join('')}</div>
                 <button type="button" class="coz-btn is-ghost" data-coz="j-troca">Trocar a região</button>`;
         } else {
             const ok = J.escolha === rc.regiao;
             const lug = rc.lugares.map(l => l.nome).filter(Boolean);
             const porque = primeirasFrases(rc.historia, 2);
-            corpo = `<div class="coz-reveal ${ok ? 'is-ok' : 'is-no'}" role="status">
+            corpo = `${mapaJ('revelado')}<div class="coz-reveal ${ok ? 'is-ok' : 'is-no'}" role="status">
                     <p class="coz-reveal-h">${ok ? `Isso: é ${e(daRegiao(rc.regiao))}.` : `Não é ${e(daRegiao(J.escolha))}: é ${e(daRegiao(rc.regiao))}.`}</p>
                     <p><b>Por quê:</b> ${rc.cozinha ? `cozinha ${e(rc.cozinha)}` : `região ${e(regiaoPt(rc.regiao))}`}${lug.length ? `; ${lug.length === 1 ? 'lugar' : 'lugares'}: ${e(lug.join(', '))}` : ''}.${porque ? ' ' + e(porque) : ''}</p>
                     ${!ok && J.certeza === 2 ? '<p>Você tinha certeza: erro com certeza alta costuma ser o mais bem lembrado depois de corrigido. Vale abrir a ficha.</p>' : ''}
@@ -927,6 +1172,9 @@
         else if (a === 'limpar') { C.f = { regiao: '', ocasiao: '', dif: '', tempo: '', veg: false, q: '', novas: false }; seloNovas(); renderGrade(); }
         else if (a === 'novas') { C.f.novas = !C.f.novas; seloNovas(); C.view = 'grade'; C.fichaId = null; render(); }
         else if (a === 'fator') setFator(+b.dataset.v);
+        else if (a === 'nome-ouvir') { const r = C.idx.receitas.find(x => x.id === b.dataset.nome); ouvirNome(r ? r.nome : (C.ficha && C.ficha.nome), b); }
+        else if (a === 'regiao-chip' || a === 'mapa-rg') filtraRegiao(b.dataset.v);
+        else if (a === 'foto') trocaFoto(+b.dataset.k);
         else if (a === 'cozinhar') cozinhar();
         else if (a === 'quero') alternaQuero();
         else if (a === 'feito-form') abreFeito();
@@ -984,6 +1232,7 @@
             sec.addEventListener('input', digita);
             sec.addEventListener('submit', envia);
             sec.addEventListener('keydown', teclaSec);
+            sec.addEventListener('error', imgFalhou, true);   // erro de imagem não sobe: captura
         }
         if (!C.idx && !C.loading) carregar();
         else if (C.idx) render();
