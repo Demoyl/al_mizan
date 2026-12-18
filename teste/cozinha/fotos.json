@@ -1,1 +1,418 @@
-{"versao":1,"atualizado_em":"2026-12-18","fotos":{}}
+{
+ "versao": 1,
+ "atualizado_em": "2026-12-18",
+ "fonte": "Wikimedia Commons (API, conferido visualmente)",
+ "fotos": {
+  "musakhan": [
+   {
+    "arquivo": "File:Mushakhan Dish.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mushakhan_Dish.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mushakhan_Dish.jpg/960px-Mushakhan_Dish.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mushakhan_Dish.jpg/1920px-Mushakhan_Dish.jpg",
+    "autor": "Kokaly",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Musakhan: pães cobertos de frango, cebola e sumagre, com pinoli",
+    "papel": "capa",
+    "largura": 4928,
+    "altura": 3264
+   },
+   {
+    "arquivo": "File:Musakhan served in Jerusalem, Israel.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Musakhan_served_in_Jerusalem,_Israel.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Musakhan_served_in_Jerusalem%2C_Israel.jpg/960px-Musakhan_served_in_Jerusalem%2C_Israel.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/8/87/Musakhan_served_in_Jerusalem%2C_Israel.jpg",
+    "autor": "Tom Bahar",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Musakhan (outra foto)",
+    "papel": "extra",
+    "largura": 1536,
+    "altura": 2048
+   }
+  ],
+  "maqluba": [
+   {
+    "arquivo": "File:Image-ce08b1a9976a0eef9843a738f19a6b98a9b61d2986cd6e5d3a1d94965e15f065-V.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Image-ce08b1a9976a0eef9843a738f19a6b98a9b61d2986cd6e5d3a1d94965e15f065-V.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Image-ce08b1a9976a0eef9843a738f19a6b98a9b61d2986cd6e5d3a1d94965e15f065-V.jpg/960px-Image-ce08b1a9976a0eef9843a738f19a6b98a9b61d2986cd6e5d3a1d94965e15f065-V.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Image-ce08b1a9976a0eef9843a738f19a6b98a9b61d2986cd6e5d3a1d94965e15f065-V.jpg",
+    "autor": "Mohammad Ali Huzam",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Maqluba virada no prato, com berinjela e batata por cima do arroz",
+    "papel": "capa",
+    "largura": 1280,
+    "altura": 768
+   }
+  ],
+  "mujaddara": [
+   {
+    "arquivo": "File:Liat Portal for Foodie Disorder - Mujaddara.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Mujaddara.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Liat_Portal_for_Foodie_Disorder_-_Mujaddara.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Mujaddara.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Liat_Portal_for_Foodie_Disorder_-_Mujaddara.jpg/1920px-Liat_Portal_for_Foodie_Disorder_-_Mujaddara.jpg",
+    "autor": "HaJunkiyada",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Mujaddara: arroz com lentilha numa panela",
+    "papel": "capa",
+    "largura": 3024,
+    "altura": 4032
+   },
+   {
+    "arquivo": "File:Ailin13VeganRiceAndLentil.JPG",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ailin13VeganRiceAndLentil.JPG",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Ailin13VeganRiceAndLentil.JPG/960px-Ailin13VeganRiceAndLentil.JPG",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Ailin13VeganRiceAndLentil.JPG/1920px-Ailin13VeganRiceAndLentil.JPG",
+    "autor": "AilinParsa",
+    "licenca": "CC0",
+    "licenca_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Mujaddara (outra foto)",
+    "papel": "extra",
+    "largura": 4000,
+    "altura": 3000
+   }
+  ],
+  "knafeh-nabulsiyeh": [
+   {
+    "arquivo": "File:Kanafeh in Isfiya.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Kanafeh_in_Isfiya.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Kanafeh_in_Isfiya.jpg/960px-Kanafeh_in_Isfiya.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/4/45/Kanafeh_in_Isfiya.jpg",
+    "autor": "ס.ג'יבלי",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Knafeh com a massa dourada e pistache picado",
+    "papel": "capa",
+    "largura": 1200,
+    "altura": 1600
+   },
+   {
+    "arquivo": "File:Knafeh in Jaffa cafe.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Knafeh_in_Jaffa_cafe.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Knafeh_in_Jaffa_cafe.jpg/960px-Knafeh_in_Jaffa_cafe.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Knafeh_in_Jaffa_cafe.jpg/1920px-Knafeh_in_Jaffa_cafe.jpg",
+    "autor": "Artem.G",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Knafeh com a massa dourada e pistache picado (outra foto)",
+    "papel": "extra",
+    "largura": 2865,
+    "altura": 2944
+   }
+  ],
+  "qidreh": [
+   {
+    "arquivo": "File:Qidreh.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Qidreh.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Qidreh.jpg/960px-Qidreh.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Qidreh.jpg/1920px-Qidreh.jpg",
+    "autor": "بلال الدويك",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Qidreh de Hebron: arroz com grão-de-bico e carne",
+    "papel": "capa",
+    "largura": 2048,
+    "altura": 1536
+   },
+   {
+    "arquivo": "File:Qedra (1).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Qedra_(1).jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Qedra_%281%29.jpg/960px-Qedra_%281%29.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Qedra_%281%29.jpg/1920px-Qedra_%281%29.jpg",
+    "autor": "علاء",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Qidreh de Hebron (outra foto)",
+    "papel": "extra",
+    "largura": 5184,
+    "altura": 3456
+   }
+  ],
+  "mansaf": [
+   {
+    "arquivo": "File:Jordan 3082.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Jordan_3082.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Jordan_3082.jpg/960px-Jordan_3082.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Jordan_3082.jpg/1920px-Jordan_3082.jpg",
+    "autor": "Avery Jensen",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Mansaf com molho de jameed, arroz e carne",
+    "papel": "capa",
+    "largura": 4320,
+    "altura": 3240
+   },
+   {
+    "arquivo": "File:Al-Mansaf 2.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Al-Mansaf_2.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Al-Mansaf_2.jpg/960px-Al-Mansaf_2.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Al-Mansaf_2.jpg/1920px-Al-Mansaf_2.jpg",
+    "autor": "Aseel zm",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Mansaf com molho de jameed, arroz e carne (outra foto)",
+    "papel": "extra",
+    "largura": 3472,
+    "altura": 4624
+   }
+  ],
+  "hummus": [
+   {
+    "arquivo": "File:Du hummus au Kotopo.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Du_hummus_au_Kotopo.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Du_hummus_au_Kotopo.jpg/960px-Du_hummus_au_Kotopo.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Du_hummus_au_Kotopo.jpg/1920px-Du_hummus_au_Kotopo.jpg",
+    "autor": "Benoît Prieur",
+    "licenca": "CC0",
+    "licenca_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Tigela de homus com pão",
+    "papel": "capa",
+    "largura": 4032,
+    "altura": 3024
+   }
+  ],
+  "tabbouleh": [
+   {
+    "arquivo": "File:Flickr - cyclonebill - Tabbouleh.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flickr_-_cyclonebill_-_Tabbouleh.jpg/960px-Flickr_-_cyclonebill_-_Tabbouleh.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flickr_-_cyclonebill_-_Tabbouleh.jpg/1920px-Flickr_-_cyclonebill_-_Tabbouleh.jpg",
+    "autor": "cyclonebill",
+    "licenca": "CC BY-SA 2.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "alt": "Prato de tabule com salsinha, triguilho e tomate",
+    "papel": "capa",
+    "largura": 3264,
+    "altura": 2448
+   }
+  ],
+  "muhammara": [
+   {
+    "arquivo": "File:Antakya usulü Muhammara.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Antakya_usul%C3%BC_Muhammara.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Antakya_usul%C3%BC_Muhammara.jpg/960px-Antakya_usul%C3%BC_Muhammara.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Antakya_usul%C3%BC_Muhammara.jpg",
+    "autor": "Masisoz",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Muhammara, pasta de pimentão vermelho e nozes",
+    "papel": "capa",
+    "largura": 1536,
+    "altura": 2048
+   },
+   {
+    "arquivo": "File:Muhammara, pita, zaatar.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Muhammara,_pita,_zaatar.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Muhammara%2C_pita%2C_zaatar.jpg/960px-Muhammara%2C_pita%2C_zaatar.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/5/55/Muhammara%2C_pita%2C_zaatar.jpg",
+    "autor": "Alpha @ Flickr",
+    "licenca": "CC BY-SA 2.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "alt": "Muhammara, pasta de pimentão vermelho e nozes (outra foto)",
+    "papel": "extra",
+    "largura": 1370,
+    "altura": 2048
+   }
+  ],
+  "maamoul": [
+   {
+    "arquivo": "File:Aleppo Baker 1 0122.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Aleppo_Baker_1_0122.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Aleppo_Baker_1_0122.jpg/960px-Aleppo_Baker_1_0122.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Aleppo_Baker_1_0122.jpg/1920px-Aleppo_Baker_1_0122.jpg",
+    "autor": "Dosseman",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Bandejas de maamoul e ka'ak numa padaria de Alepo",
+    "papel": "capa",
+    "largura": 4256,
+    "altura": 2832
+   },
+   {
+    "arquivo": "File:Eid Hospitality (sweets).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Eid_Hospitality_(sweets).jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Eid_Hospitality_%28sweets%29.jpg/960px-Eid_Hospitality_%28sweets%29.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Eid_Hospitality_%28sweets%29.jpg/1920px-Eid_Hospitality_%28sweets%29.jpg",
+    "autor": "نمير أبو منشار",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Bandejas de maamoul e ka'ak numa padaria de Alepo (outra foto)",
+    "papel": "extra",
+    "largura": 2976,
+    "altura": 3968
+   }
+  ],
+  "koshari": [
+   {
+    "arquivo": "File:Egyptian food Koshary.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/960px-Egyptian_food_Koshary.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/1920px-Egyptian_food_Koshary.jpg",
+    "autor": "Dina Said",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Koshari com arroz, lentilha, macarrão, grão-de-bico e cebola frita",
+    "papel": "capa",
+    "largura": 3031,
+    "altura": 2101
+   },
+   {
+    "arquivo": "File:Koshary, small plate.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Koshary,_small_plate.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Koshary%2C_small_plate.jpg/960px-Koshary%2C_small_plate.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Koshary%2C_small_plate.jpg/1920px-Koshary%2C_small_plate.jpg",
+    "autor": "Miwie",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Koshari com arroz, lentilha, macarrão, grão-de-bico e cebola frita (outra foto)",
+    "papel": "extra",
+    "largura": 3000,
+    "altura": 4000
+   }
+  ],
+  "ful-medames": [
+   {
+    "arquivo": "File:Breakfast in Cairo.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Breakfast_in_Cairo.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Breakfast_in_Cairo.jpg/960px-Breakfast_in_Cairo.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Breakfast_in_Cairo.jpg/1920px-Breakfast_in_Cairo.jpg",
+    "autor": "H. Hakan Atik",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Café da manhã no Cairo com prato de ful medames e pão",
+    "papel": "capa",
+    "largura": 3120,
+    "altura": 4160
+   }
+  ],
+  "basbousa": [
+   {
+    "arquivo": "File:Basbosa.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Basbosa.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Basbosa.jpg/960px-Basbosa.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Basbosa.jpg/1920px-Basbosa.jpg",
+    "autor": "Aseel zm",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Basbousa assada com pistache",
+    "papel": "capa",
+    "largura": 4624,
+    "altura": 3472
+   },
+   {
+    "arquivo": "File:Basbousa2.JPG",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Basbousa2.JPG",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Basbousa2.JPG/960px-Basbousa2.JPG",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Basbousa2.JPG",
+    "autor": "Aldousari",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Basbousa assada com pistache (outra foto)",
+    "papel": "extra",
+    "largura": 1595,
+    "altura": 1819
+   }
+  ],
+  "harees": [
+   {
+    "arquivo": "File:Al fanar harees (7797136886).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Al_fanar_harees_(7797136886).jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Al_fanar_harees_%287797136886%29.jpg/960px-Al_fanar_harees_%287797136886%29.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/2/24/Al_fanar_harees_%287797136886%29.jpg",
+    "autor": "Krista",
+    "licenca": "CC BY 2.0",
+    "licenca_url": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Tigela de harees",
+    "papel": "capa",
+    "largura": 1000,
+    "altura": 666
+   }
+  ],
+  "cuscuz-legumes": [
+   {
+    "arquivo": "File:Couscous with vegetables كسكس بالخضرة TN.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Couscous_with_vegetables_%D9%83%D8%B3%D9%83%D8%B3_%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A9_TN.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Couscous_with_vegetables_%D9%83%D8%B3%D9%83%D8%B3_%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A9_TN.jpg/960px-Couscous_with_vegetables_%D9%83%D8%B3%D9%83%D8%B3_%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A9_TN.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Couscous_with_vegetables_%D9%83%D8%B3%D9%83%D8%B3_%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A9_TN.jpg",
+    "autor": "Meriem Mach",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Cuscuz tunisiano com legumes",
+    "papel": "capa",
+    "largura": 1600,
+    "altura": 1200
+   },
+   {
+    "arquivo": "File:Couscous traditionnel Tunisie.JPG",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Couscous_traditionnel_Tunisie.JPG",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Couscous_traditionnel_Tunisie.JPG/960px-Couscous_traditionnel_Tunisie.JPG",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Couscous_traditionnel_Tunisie.JPG/1920px-Couscous_traditionnel_Tunisie.JPG",
+    "autor": "Mohatatou",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Cuscuz tunisiano com legumes (outra foto)",
+    "papel": "extra",
+    "largura": 3264,
+    "altura": 2448
+   }
+  ],
+  "harissa": [
+   {
+    "arquivo": "File:Harissa Sauce.JPG",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Harissa_Sauce.JPG",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Harissa_Sauce.JPG/960px-Harissa_Sauce.JPG",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Harissa_Sauce.JPG/1920px-Harissa_Sauce.JPG",
+    "autor": "Miansari66",
+    "licenca": "CC0",
+    "licenca_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Harissa num prato cercado de pimentas secas",
+    "papel": "capa",
+    "largura": 2816,
+    "altura": 2112
+   },
+   {
+    "arquivo": "File:Harissa in a jar (vertical).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Harissa_in_a_jar_(vertical).jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Harissa_in_a_jar_%28vertical%29.jpg/960px-Harissa_in_a_jar_%28vertical%29.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Harissa_in_a_jar_%28vertical%29.jpg/1920px-Harissa_in_a_jar_%28vertical%29.jpg",
+    "autor": "Jules (jules:stonesoup)",
+    "licenca": "CC BY 3.0",
+    "licenca_url": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "Harissa num prato cercado de pimentas secas (outra foto)",
+    "papel": "extra",
+    "largura": 2832,
+    "altura": 2124
+   }
+  ],
+  "harira": [
+   {
+    "arquivo": "File:Harira vegetarisch.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Harira_vegetarisch.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Harira_vegetarisch.jpg/960px-Harira_vegetarisch.jpg",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Harira_vegetarisch.jpg/1920px-Harira_vegetarisch.jpg",
+    "autor": "-ani",
+    "licenca": "FAL",
+    "licenca_url": "https://artlibre.org/licence/lal/en",
+    "alt": "Tigela de harira com grão-de-bico e coentro",
+    "papel": "capa",
+    "largura": 2960,
+    "altura": 2054
+   },
+   {
+    "arquivo": "File:Harira..JPG",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Harira..JPG",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Harira..JPG/960px-Harira..JPG",
+    "src_grande": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Harira..JPG/1920px-Harira..JPG",
+    "autor": "Miansari66",
+    "licenca": "CC0",
+    "licenca_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Tigela de harira com grão-de-bico e coentro (outra foto)",
+    "papel": "extra",
+    "largura": 2816,
+    "altura": 2112
+   }
+  ]
+ }
+}
