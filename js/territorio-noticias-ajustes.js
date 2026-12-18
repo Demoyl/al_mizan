@@ -25,14 +25,15 @@
             [{ t: 'Em julho de 2024, a Corte Internacional de Justiça declara ilegal a ocupação dos territórios palestinos e pede seu fim o mais rápido possível.' },
              { t: 'O cessar-fogo de outubro de 2025 traça a Linha Amarela; a população se espreme na faixa a oeste da linha.', at: [31.42, 34.38, 11], pin: 'Linha Amarela' }]
         ];
+        // 3.8.2: explicações que dão consequência e contexto (antes só repetiam a frase); Oslo com as datas certas
         const H_QUIZ = [
-            ['Em 1945, a maior parte da terra da Palestina era de propriedade judaica.', false, 'Falso: eram cerca de 6% da área total.'],
-            ['O Plano de Partilha da ONU chegou a ser aplicado.', false, 'Falso: foi rejeitado pela liderança árabe e nunca aplicado; a guerra definiu as linhas.'],
-            ['Cerca de 750 mil palestinos foram expulsos ou fugiram na guerra de 1948.', true, 'Verdadeiro: é a Nakba, a "catástrofe".'],
-            ['A ONU e a Corte Internacional de Justiça tratam a Cisjordânia e Gaza como territórios ocupados.', true, 'Verdadeiro: ocupação militar desde 1967.'],
-            ['Pelos Acordos de Oslo, a Área A, de controle palestino, cobria a maior parte da Cisjordânia.', false, 'Falso: a Área A era 18%; a Área C, sob controle israelense, 60%.'],
-            ['Israel retirou os colonos de Gaza em 2005.', true, 'Verdadeiro, mas manteve o controle das fronteiras, do mar e do ar.'],
-            ['A Linha Amarela foi traçada no cessar-fogo de outubro de 2025.', true, 'Verdadeiro: no início, 53% de Gaza ficou do lado israelense.']
+            ['Em 1945, a maior parte da terra da Palestina era de propriedade judaica.', false, 'Falso: eram cerca de 6% da área total. O resto era de donos árabes ou terra pública do Mandato. Por isso a Partilha de 1947, que deu 56% ao Estado judeu, pareceu injusta aos palestinos.'],
+            ['O Plano de Partilha da ONU chegou a ser aplicado.', false, 'Falso: a liderança árabe rejeitou o plano e ele nunca foi aplicado. As fronteiras de fato saíram da guerra de 1948 e das linhas de armistício de 1949.'],
+            ['Cerca de 750 mil palestinos foram expulsos ou fugiram na guerra de 1948.', true, 'Verdadeiro: é a Nakba, a "catástrofe". Os refugiados e seus descendentes nunca puderam voltar, e por isso o direito de retorno segue no centro da questão.'],
+            ['A ONU e a Corte Internacional de Justiça tratam a Cisjordânia e Gaza como territórios ocupados.', true, 'Verdadeiro: desde 1967. A Corte reafirmou isso em 2004 (no parecer sobre o Muro) e em 2024, quando declarou a ocupação ilegal, inclusive em Gaza, onde Israel manteve o controle das fronteiras, do mar e do ar.'],
+            ['Pelos Acordos de Oslo, a Área A, de controle palestino, cobria a maior parte da Cisjordânia.', false, 'Falso: a Área A é a menor e reúne só as cidades. Em 1995 era cerca de 3%; desde 2000, cerca de 18%. A Área C, sob controle israelense, ficou com cerca de 60% e é a única contínua.'],
+            ['Israel retirou os colonos de Gaza em 2005.', true, 'Verdadeiro, mas não foi o fim do controle: Israel manteve as fronteiras, o mar e o espaço aéreo, e a partir de 2007 veio o bloqueio.'],
+            ['A Linha Amarela foi traçada no cessar-fogo de outubro de 2025.', true, 'Verdadeiro: no início, cerca de 53% de Gaza ficou do lado israelense da linha, e a população foi empurrada para a faixa a oeste dela.']
         ];
         const HSTORY = { on: false, i: 0, flat: [], timer: null, pin: null, paused: false };
         const HCMP = { on: false, map: null, groups: {}, labels: null, b: 6, x: 50 };
@@ -63,7 +64,7 @@
             const q = H_QUIZ[HIST.era], r = document.getElementById('hist-quiz-r'); if (!q || !r) return;
             const ok = v === q[1];
             r.className = 'hq-r ' + (ok ? 'is-ok' : 'is-bad');
-            r.textContent = (ok ? 'Isso! ' : 'Quase. ') + q[2];
+            r.textContent = (ok ? 'Isso! ' : 'Não. ') + q[2];   // 3.8.2: num verdadeiro ou falso não existe "quase"
             if (!ok && srsAddErr(`${q[0]} Verdadeiro ou falso?`, q[2], `Território no tempo, ${H_ERAS[HIST.era] ? H_ERAS[HIST.era].year : ''}`)) r.textContent += ' Virou cartão em Erros e volta amanhã.';
             document.querySelectorAll('#hist-quiz .hq-b button').forEach(b => b.disabled = true);
         }
@@ -464,7 +465,8 @@
 
         // velocidade de todas as animações CSS
         function prefSpeedHook(ev) {
-            const sp = +appSettings.animSpeed || 1;
+            // 3.8.2: animações que começam antes de estudo-backup.js carregar disparavam ReferenceError (appSettings ainda não existe)
+            const sp = (typeof appSettings !== 'undefined' && appSettings) ? (+appSettings.animSpeed || 1) : 1;
             if (sp === 1 || !ev.target || !ev.target.getAnimations) return;
             try { ev.target.getAnimations().forEach(an => { an.playbackRate = sp; }); } catch (e) {}
         }

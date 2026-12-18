@@ -21,18 +21,19 @@
                 { q: 'O que o bloqueio ao campo de gás Gaza Marine tirou dos palestinos?', a: 'A soberania energética e fiscal. O texto liga a guerra à disputa pelo gás da Bacia do Levante e pelos corredores de comércio, e cita a saída da italiana Eni do consórcio da Zona G em março de 2026.' }
             ],
             'cap:klein_urbicidio': [
-                { q: 'O que é urbicídio, e o que Naomi Klein chama de capitalismo de desastre?', a: 'Urbicídio é destruir de propósito a cidade como lugar de vida coletiva, memória e reprodução social. Capitalismo de desastre é quando fundos, empreiteiras e consórcios usam a destruição para projetar negócios, de zonas tampão automatizadas a empreendimentos na orla.' }
+                // 3.8.2: "urbicídio" não é conceito de Naomi Klein; a resposta agora diz de onde vem cada termo
+                { q: 'O que é urbicídio, e o que Naomi Klein chama de capitalismo de desastre?', a: 'Urbicídio é destruir de propósito a cidade como lugar de vida coletiva, memória e reprodução social. O termo não é de Klein: circula desde os anos 1960 e ganhou força com arquitetos de Mostar e Sarajevo nos anos 1990 e, depois, com Martin Coward e Stephen Graham. Capitalismo de desastre, este sim de Klein, é quando fundos, empreiteiras e consórcios usam a destruição para impor negócios, de zonas tampão automatizadas a empreendimentos na orla.' }
             ],
             'th:ibnsina': [
                 { q: 'O que o "homem voador" de Ibn Sina quer mostrar?', a: 'Que alguém suspenso no ar, de olhos vendados e sem sentir o próprio corpo, ainda saberia que existe: a consciência de si não depende dos sentidos. A ideia antecipa o cogito moderno em mais de 600 anos.' },
                 { q: 'Em quem, para Ibn Sina, a essência e a existência são a mesma coisa?', a: 'Só no Necessariamente Existente (Wajib al-Wujud). Em todos os outros seres, o que a coisa é se separa do fato de ela existir.' }
             ],
             'th:ibnkhaldun': [
-                { q: 'Como o lugar onde se vive muda a ʿaṣabiyya, a coesão do grupo, para Ibn Khaldun?', a: 'No campo e no deserto (badawa) a coesão é forte. Na cidade (hadara) crescem o luxo, as ciências e os ofícios, mas a coesão política se desgasta em três a quatro gerações.' },
+                { q: 'Como o lugar onde se vive muda a ʿaṣabiyya, a coesão do grupo, para Ibn Khaldun?', a: 'No campo e no deserto (badawa) a coesão é forte. Na cidade (hadara) crescem o luxo, as ciências e os ofícios, mas a coesão política se desgasta: uma dinastia dura em geral três gerações, cerca de 120 anos.' },
                 { q: 'Por que é um erro ler "valor-trabalho" na Muqaddimah?', a: 'Porque Ibn Khaldun descreve riqueza concreta e tributo numa economia mercantil-tributária do século XIV. Valor-trabalho, capital e trabalho abstrato são conceitos da modernidade capitalista dos séculos XVIII e XIX.' }
             ],
             'th:alfarabi': [
-                { q: 'Que outras cidades Al-Farabi opõe à Cidade Virtuosa?', a: 'A cidade da conquista militar (Madina al-Taghallub) e a cidade da acumulação de riqueza (Madina al-Nadhala). Na virtuosa, os habitantes cooperam para o florescimento intelectual e humano.' }
+                { q: 'Que outras cidades Al-Farabi opõe à Cidade Virtuosa?', a: 'Várias "cidades ignorantes", entre elas a cidade da dominação (Madina al-Taghallub) e a da acumulação de riqueza (Madina al-Nadhala), além das que buscam só o prazer ou a honra. Na Cidade Virtuosa, os habitantes cooperam para o florescimento intelectual e humano.' }
             ],
             'th:said': [
                 { q: 'Para Edward Said, com que armas se trava a luta pela geografia?', a: 'Não só com soldados e canhões, mas com ideias, formas, imagens e imaginários. Por isso ele trata o imperialismo como um ato de violência geográfica.' }
@@ -53,7 +54,7 @@
                 { q: 'Em 1945, que parte da população da Palestina era árabe palestina?', a: 'Cerca de dois terços. A terra de propriedade judaica era por volta de 6% do total, concentrada na planície costeira, no vale de Jezreel e na Galileia oriental.' }
             ],
             'era:1947': [
-                { q: 'Quanto do território o Plano de Partilha da ONU dava a cada Estado?', a: '56,5% ao Estado judeu e 42,9% ao Estado árabe, com Jerusalém e Belém sob regime internacional, quando os judeus eram menos de um terço da população. O plano nunca foi aplicado.' }
+                { q: 'Por que o Plano de Partilha da ONU pareceu injusto aos palestinos?', a: 'Porque dava 56,5% do território ao Estado judeu e 42,9% ao árabe, quando os judeus eram cerca de um terço da população e tinham uns 6% da terra. Jerusalém e Belém ficariam sob regime internacional. O plano nunca foi aplicado.' }
             ],
             'era:1949': [
                 { q: 'Quantos palestinos foram expulsos ou fugiram na guerra de 1948?', a: 'Cerca de 750 mil, e centenas de aldeias foram despovoadas. A Cisjordânia ficou com a Jordânia e Gaza com o Egito.' }
@@ -62,7 +63,8 @@
                 { q: 'O que Israel ocupa na guerra de junho de 1967?', a: 'A Cisjordânia, Jerusalém Oriental e Gaza, além do Golã e do Sinai, que foi devolvido ao Egito em 1982. Aldeias como Imwas e Yalu são destruídas e começam os assentamentos.' }
             ],
             'era:1995': [
-                { q: 'Como Oslo II dividiu a Cisjordânia?', a: 'Área A, 18%, sob controle palestino; Área B, 22%, controle compartilhado; e Área C, 60%, cercando as outras duas.' }
+                // 3.8.2: 18/22/60 só vale desde 2000; em 1995 a Área A era cerca de 3%
+                { q: 'Como Oslo II dividiu a Cisjordânia?', a: 'Em três áreas. Na A, a Autoridade Palestina tem o controle civil e o da segurança; na B, só o civil, e a segurança fica com Israel; na C, Israel controla tudo. Em 1995 a Área A era só cerca de 3% (as cidades). Depois das retiradas de 1998 a 2000, a A chegou a cerca de 18%, a B a 22% e a C a 60%, cercando as outras duas.' }
             ],
             'era:2007': [
                 { q: 'O que muda em Gaza entre 2005 e 2007?', a: 'Israel retira os colonos de Gaza em 2005 e, a partir de 2007, impõe um bloqueio por terra, mar e ar.' }
@@ -216,7 +218,9 @@
             bs.forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('is-ok'); else if (j === k) b.classList.add('is-bad'); });
             const fb = box.querySelector('.qz-fb');
             fb.className = 'qz-fb ' + (right ? 'is-ok' : 'is-bad');
-            fb.innerHTML = `<p><b>${right ? 'Certo!' : 'Não é essa.'}</b> ${q.explain}</p>${q.tip ? `<p class="qz-tip">${q.tip}</p>` : ''}${q.carded ? qzCardNote(id) : ''}
+            // 3.8.2: B03 — retorno por pergunta (q.fb diz por que é certo e o que a opção marcada tem de diferente); a dica geral só no erro
+            const body = typeof q.fb === 'function' ? q.fb(k, right) : q.explain;
+            fb.innerHTML = `<p><b>${right ? 'Certo!' : 'Não é essa.'}</b> ${body}</p>${q.tip && !right ? `<details class="qz-tip"><summary>Como separar todas as opções deste tema</summary><p>${q.tip}</p></details>` : ''}${q.carded ? qzCardNote(id) : ''}
                 <div class="qz-conf"><span>Quanta certeza você tinha?</span><button onclick="qzConf('${id}', 2)">Certeza</button><button onclick="qzConf('${id}', 1)">Acho</button><button onclick="qzConf('${id}', 0)">Chutei</button></div>
                 <button class="nv-btn is-main" onclick="qzNext('${id}')">${c.i + 1 < c.qs.length ? 'Próxima pergunta' : 'Ver resultado'}</button>`;
             const nb = fb.querySelector('button'); if (nb) nb.focus({ preventScroll: true });
@@ -228,7 +232,9 @@
                 const right = get.answer(it);
                 const wrong = qzShuffle(items.filter(x => get.answer(x) !== right)).slice(0, nOpts - 1).map(get.answer);
                 const opts = qzShuffle([right, ...wrong]);
-                return { prompt: get.prompt(it), opts, a: opts.indexOf(right), explain: get.explain(it), card: get.card ? get.card(it) : null };
+                // 3.8.2: get.fb(it, opts) opcional, para o retorno dizer o que a opção marcada quer dizer
+                return { prompt: get.prompt(it), opts, a: opts.indexOf(right), explain: get.explain(it), card: get.card ? get.card(it) : null,
+                    fb: get.fb ? get.fb(it, opts) : undefined };
             });
         }
 
@@ -311,47 +317,112 @@
         }
 
         // ================= 3.8.0: treino misturado (proposta 12) =================
-        // Conteúdo tirado do próprio site (Pensamento, Capital, Atlas). Áreas de Oslo: Acordo de Oslo II (1995), proporções da OCHA.
+        // Conteúdo tirado do próprio site (Pensamento, Capital, Atlas).
+        // 3.8.2: B03 + revisão das perguntas (.claude/relatorios/revisao-perguntas.md). Cada item é { t, a, why }:
+        // why diz por que a resposta é aquela; id[nome] diz do que trata cada opção, para explicar a opção errada marcada.
+        // Perguntas de compreensão no lugar de número solto; Harvey e Sara Roy separados; Áreas de Oslo com datas certas
+        // (em 1995 a Área A era cerca de 3%; 18/22/60 só desde 2000) e com 3 itens por área (chutar C não compensa).
         const MIX_FAMS = [
             { th: 'Pensadores árabes e palestinos', tag: 'Pensadores', ask: 'Quem pensou ou escreveu isto?',
-              tip: 'Para separar: Al-Farabi, a cidade virtuosa; Ibn Sina, essência e existência; Ibn Khaldun, a ʿaṣabiyya e as dinastias. Kanafani deu nome à literatura de resistência; Darwish e Barghouti escrevem o exílio; Said, o orientalismo.',
-              items: () => TH_GAME.map(([t, id]) => { const p = TH_PEOPLE.find(x => x.id === id); return p ? [t, p.n] : null; }).filter(Boolean) },
+              tip: 'Al-Farabi, a cidade virtuosa. Ibn Sina, essência e existência. Ibn Khaldun, a ʿaṣabiyya e as dinastias. Said, o orientalismo. Kanafani, a resistência e o refugiado. Darwish, a identidade e a aldeia perdida. Barghouti, a volta. Tuqan, a poeta de Nablus. Habibi, a sátira de quem ficou. Shibli, o arquivo apagado.',
+              get id() { const m = {}; TH_PEOPLE.forEach(p => { m[p.n] = p.idf; }); return m; },
+              items: () => TH_GAME.map(([t, pid, why]) => { const p = TH_PEOPLE.find(x => x.id === pid); return p ? { t, a: p.n, why } : null; }).filter(Boolean) },
             { th: 'Crítica do valor e economia política', tag: 'Crítica do valor', ask: 'De quem é esta ideia?',
-              tip: 'Para separar: Kurz, o colapso do trabalho e as massas supérfluas; Mészáros, o desperdício militar como saída da crise; Harvey e Roy, o roubo de terras e água; Loewenstein, a ocupação como vitrine de armas; Klein, a destruição da cidade como negócio.',
+              tip: 'Kurz, o trabalho que acaba e as pessoas que "sobram". Mészáros, o desperdício (a arma) como saída da crise. Harvey, tomar terra e água pela força. Sara Roy, a economia de Gaza impedida de crescer. Loewenstein, a ocupação como vitrine de armas. Klein, o desastre como negócio.',
+              id: {
+                'Robert Kurz': 'o colapso da sociedade do trabalho e as pessoas que "sobram" para o capital',
+                'István Mészáros': 'o desperdício como saída da crise: produtos feitos para durar pouco e a indústria de armas',
+                'David Harvey': 'a acumulação por espoliação: tomar terras, água e bens comuns pela força',
+                'Sara Roy': 'o des-desenvolvimento de Gaza: uma economia impedida de crescer de propósito',
+                'Antony Loewenstein': 'a ocupação como laboratório e vitrine da indústria de armas e vigilância',
+                'Naomi Klein': 'o capitalismo de desastre: a catástrofe como oportunidade de negócio'
+              },
               items: () => [
-                ['A automação expulsa o trabalho vivo e deixa populações inteiras supérfluas para o capital.', 'Robert Kurz'],
-                ['O colapso da modernização: o valor-trabalho chega ao seu limite histórico.', 'Robert Kurz'],
-                ['O capital troca o consumo produtivo pelo desperdício: a guerra e a indústria militar escoam a superacumulação.', 'István Mészáros'],
-                ['A "taxa decrescente de utilização" dos produtos, em "Para Além do Capital" (1995).', 'István Mészáros'],
-                ['A acumulação primitiva continua hoje: cercamento de terras no Vale do Jordão e controle dos aquíferos.', 'David Harvey e Sara Roy'],
-                ['Des-desenvolvimento: uma economia impedida de crescer de propósito.', 'David Harvey e Sara Roy'],
-                ['Os territórios ocupados como "laboratório": armas e vigilância vendidas como testadas em combate.', 'Antony Loewenstein'],
-                ['Capitalismo de desastre: a destruição da cidade (urbicídio) abre espaço para reconstrução e especulação.', 'Naomi Klein']
+                { t: 'A automação expulsa o trabalho humano e deixa populações inteiras "sobrando" para o capital.', a: 'Robert Kurz',
+                  why: 'Para Kurz, só o trabalho humano cria valor. Quando a máquina o substitui no mundo todo, o capital perde a própria base e passa a tratar milhões de pessoas como sobra, que é preciso conter.' },
+                { t: 'Quanto mais a sociedade produz com menos trabalho, menos valor ela cria, até a modernização entrar em colapso.', a: 'Robert Kurz',
+                  why: 'É a tese de "O colapso da modernização" (1991). A crise não é erro de governo: é o limite da própria forma-valor. O capital tenta adiar esse limite com dívida e especulação.' },
+                { t: 'O capital em crise prefere produtos que se gastam rápido. A arma, que se "consome" ao explodir, é o caso perfeito.', a: 'István Mészáros',
+                  why: 'É a "taxa decrescente de utilização" de Mészáros: quanto mais curta a vida do produto, mais cedo ele precisa ser comprado de novo. A arma leva isso ao extremo.' },
+                { t: 'O Estado compra, com dinheiro público, coisas feitas para serem destruídas, e isso garante lucros que o mercado comum já não dá.', a: 'István Mészáros',
+                  why: 'Em "Para Além do Capital" (1995), Mészáros vê o gasto militar como saída para a crise: o desperdício deixa de ser exceção e passa a mover o sistema.' },
+                { t: 'Acumular não só produzindo, mas tomando: terras, água e bens comuns passam ao capital pela força militar e pela lei.', a: 'David Harvey',
+                  why: 'É a "acumulação por espoliação" de Harvey ("O novo imperialismo", 2003): o roubo que Marx viu na origem do capitalismo continua hoje. O site usa o conceito para ler o confisco de terras na Área C e o controle da água.' },
+                { t: 'Quando sobra capital sem onde render, ele avança sobre novos territórios e lucra tomando o que era de outros.', a: 'David Harvey',
+                  why: 'Para Harvey, o excesso de capital parado (a sobreacumulação) empurra a busca por terras, recursos e mercados novos. A espoliação é uma das saídas dessa crise.' },
+                { t: 'Des-desenvolvimento: uma economia impedida de crescer de propósito, e não apenas atrasada.', a: 'Sara Roy',
+                  why: 'Sara Roy criou o termo estudando Gaza (artigo de 1987, livro de 1995). Não é falta de desenvolvimento: é uma política que desmonta a base produtiva, tira terra e água e cria dependência.' },
+                { t: 'Gaza não é pobre por acaso: virou mão de obra barata e mercado cativo de Israel, sem poder produzir por conta própria.', a: 'Sara Roy',
+                  why: 'É o diagnóstico de Roy: a dependência foi produzida. Gaza virou reserva de trabalho e de consumo para Israel, e a chance de crescer sozinha foi bloqueada.' },
+                { t: 'Os territórios ocupados como "laboratório": armas e vigilância vendidas como "testadas em combate".', a: 'Antony Loewenstein',
+                  why: 'Em "O Laboratório Palestina" (2023), Loewenstein mostra como drones, programas espiões e câmeras usados contra palestinos são vendidos a governos, fronteiras e polícias do mundo.' },
+                { t: 'Guerras e catástrofes viram oportunidade para impor negócios e reformas que ninguém aceitaria em tempos normais.', a: 'Naomi Klein',
+                  why: 'É a "doutrina do choque" de Naomi Klein (2007), que ela chama de capitalismo de desastre. No meio do caos, fundos e empreiteiras reconstroem do seu jeito, como nos projetos imobiliários para a orla de Gaza.' }
               ] },
-            { th: 'Áreas A, B e C (Oslo)', tag: 'Áreas de Oslo', ask: 'Em qual área da Cisjordânia, pelo Acordo de Oslo II (1995)?',
-              tip: 'Para separar: na Área A, a Autoridade Palestina cuida de tudo; na B, cuida da administração civil e Israel da segurança; na C, Israel controla tudo. Proporções: cerca de 18%, 21% e 60%.',
+            { th: 'Áreas A, B e C (Oslo)', tag: 'Áreas de Oslo', ask: 'Em qual área da Cisjordânia, na divisão criada por Oslo II (1995)?',
+              tip: 'A: a AP cuida de tudo, nas cidades. B: a AP cuida da vida civil e Israel da segurança, nas vilas. C: Israel cuida de tudo, inclusive da terra, da água e das licenças, e é a única área contínua. Em 1995 a A era só cerca de 3%; desde 2000 as três ficam em cerca de 18%, 22% e 60%.',
+              id: {
+                'Área A': 'o controle palestino da vida civil e da segurança, nas cidades',
+                'Área B': 'a administração civil palestina com segurança israelense, nas vilas',
+                'Área C': 'o controle israelense total da terra, da água, das licenças e dos assentamentos'
+              },
               items: () => [
-                ['A Autoridade Palestina tem o controle civil e o da segurança.', 'Área A'],
-                ['Cerca de 18% da Cisjordânia, com as maiores cidades palestinas.', 'Área A'],
-                ['Administração civil palestina, mas a segurança fica com Israel.', 'Área B'],
-                ['Cerca de 21% da Cisjordânia, quase sempre vilas em volta das cidades.', 'Área B'],
-                ['Israel tem o controle civil e militar, inclusive das licenças de construção.', 'Área C'],
-                ['Cerca de 60% da Cisjordânia, com a maior parte das terras agrícolas e da água.', 'Área C'],
-                ['Onde fica quase todo o Vale do Jordão e os assentamentos.', 'Área C']
+                { t: 'A Autoridade Palestina cuida da administração civil e também da polícia e da segurança.', a: 'Área A',
+                  why: 'A Área A é a única em que a AP tem as duas coisas: a vida civil e a segurança. Mesmo assim, o exército israelense entra nela em operações.' },
+                { t: 'Aqui ficam as grandes cidades palestinas, como Ramallah, Nablus e Jenin.', a: 'Área A',
+                  why: 'Oslo deu à AP o controle pleno onde havia mais gente e menos terra: os centros urbanos. Por isso a Área A tem muita gente e a menor parte do território.' },
+                { t: 'Placas vermelhas na entrada avisam que a lei israelense proíbe seus cidadãos de entrar ali.', a: 'Área A',
+                  why: 'As placas vermelhas marcam a entrada da Área A, sob controle palestino pleno. A proibição vale para civis israelenses; o exército entra mesmo assim.' },
+                { t: 'A AP cuida de escolas, saúde e documentos, mas a segurança fica com Israel.', a: 'Área B',
+                  why: 'A Área B é o meio-termo de Oslo: a administração civil é palestina e a segurança é israelense.' },
+                { t: 'As vilas em volta das cidades: gente e governo local palestinos, mas o exército israelense manda na segurança.', a: 'Área B',
+                  why: 'Na Área B ficam centenas de vilas. Como a segurança é israelense, a polícia palestina precisa combinar com Israel para agir.' },
+                { t: 'Uma escola palestina pode ser construída com licença da própria AP, mas quem faz as prisões é o exército israelense.', a: 'Área B',
+                  why: 'Na Área B a licença de construção é palestina (na C, é israelense), mas a segurança é de Israel. É um controle dividido.' },
+                { t: 'Para construir uma casa ou cavar um poço, o palestino precisa de licença israelense, e quase nunca consegue.', a: 'Área C',
+                  why: 'Na Área C, Israel controla também o planejamento. Como as licenças quase nunca saem, construir vira "ilegal" e as demolições se multiplicam.' },
+                { t: 'É a única área contínua: as outras duas formam ilhas cercadas por ela.', a: 'Área C',
+                  why: 'As Áreas A e B são cerca de 165 manchas separadas, e a Área C as envolve. Quem controla a C controla as estradas entre as cidades palestinas.' },
+                { t: 'Aqui fica a maior parte das terras de plantio, das pastagens e da água, quase todo o Vale do Jordão e os assentamentos.', a: 'Área C',
+                  why: 'Oslo deixou fora das Áreas A e B quase tudo que não era cidade palestina: a terra produtiva, a água e os assentamentos. É aí que Oslo encontra o des-desenvolvimento.' }
               ] },
             { th: 'Regiões da Palestina', tag: 'Regiões', ask: 'De qual região do Atlas é isto?',
-              tip: 'Para separar: Cisjordânia, as montanhas e o aquífero; Gaza, a planície costeira; Jerusalém, o divisor de águas e o sagrado; Gaza Marine, o gás no fundo do mar; Al-Birwa, as aldeias de 1948 na Galileia.',
+              tip: 'Cisjordânia: as colinas, o Aquífero da Montanha e o mosaico de Oslo. Gaza: a planície no litoral, o aquífero salgado e o bloqueio. Jerusalém: a cidade no divisor de águas, sagrada e anexada. Gaza Marine: o gás no mar que os palestinos não podem explorar. Al-Birwa e a Galileia: as aldeias de 1948 e a terra de Darwish e Kanafani.',
+              id: {
+                'Cisjordânia': 'as colinas, o Aquífero da Montanha e o mosaico de Oslo',
+                'Faixa de Gaza': 'a planície no litoral, o aquífero salgado e o bloqueio',
+                'Jerusalém': 'a cidade no divisor de águas, os lugares santos e a anexação que a ONU não reconhece',
+                'Gaza Marine e Leviatã': 'o gás no fundo do mar e a disputa pelas fronteiras no mar',
+                'Al-Birwa e a Galileia': 'as aldeias perdidas em 1948 e a terra da literatura palestina'
+              },
               items: () => [
-                ['5.655 km², 60% na Área C.', 'Cisjordânia'],
-                ['Montanhas calcárias que recarregam o Aquífero da Montanha.', 'Cisjordânia'],
-                ['365 km² e cerca de 2,1 milhões de pessoas no fim de 2025.', 'Faixa de Gaza'],
-                ['Planície costeira, quase toda entre 0 e 105 m de altitude.', 'Faixa de Gaza'],
-                ['Divisor de águas da Judeia, a 754 m; o Monte das Oliveiras chega a 826 m.', 'Jerusalém'],
-                ['Campos de gás no fundo do mar: Gaza Marine a 610 m, Leviatã a 1.645 m.', 'Gaza Marine e Leviatã'],
-                ['Aldeia despovoada em 1948, onde nasceu Mahmoud Darwish.', 'Al-Birwa e a Galileia'],
-                ['Geografia literária: os lugares de Darwish e Kanafani entre Acre e Haifa.', 'Al-Birwa e a Galileia']
+                { t: 'A chuva que cai nas suas colinas de calcário enche o maior reservatório de água subterrânea da região. Quem controla esse solo controla a água.', a: 'Cisjordânia',
+                  why: 'O Aquífero da Montanha se recarrega sobretudo sob as colinas da Cisjordânia. Por isso a Área C pesa tanto: a água nasce em terra palestina e é Israel quem a distribui.' },
+                { t: 'Um território picado em ilhas: cidades sob a Autoridade Palestina, cercadas por terra sob controle israelense e por assentamentos.', a: 'Cisjordânia',
+                  why: 'A divisão de Oslo em Áreas A, B e C vale só para a Cisjordânia. O resultado é um mosaico de manchas palestinas dentro da Área C.' },
+                { t: 'Uma faixa estreita e plana à beira-mar, onde cerca de dois milhões de pessoas vivem cercadas por terra, mar e ar desde 2007.', a: 'Faixa de Gaza',
+                  why: 'Gaza é uma planície no litoral e está sob bloqueio desde 2007. Pouco espaço, muita gente e fronteiras fechadas explicam a crise humanitária.' },
+                { t: 'Por ser baixa, plana e arenosa, depende de um aquífero no litoral que, bombeado demais, foi invadido pela água do mar.', a: 'Faixa de Gaza',
+                  why: 'O Aquífero Costeiro é quase a única fonte de água de Gaza. Tirou-se mais água do que a chuva repõe, o mar entrou, e a maior parte ficou imprópria para beber.' },
+                { t: 'Cidade no alto da serra, onde a chuva se divide entre o Mediterrâneo e o Mar Morto, com lugares santos das três religiões.', a: 'Jerusalém',
+                  why: 'Jerusalém fica sobre o divisor de águas: logo a leste do Monte das Oliveiras começa o deserto. A posição alta e central ajuda a explicar por que foi, por milênios, lugar de culto e de disputa.' },
+                { t: 'A parte oriental foi ocupada em 1967 e anexada por Israel, numa anexação que a ONU declarou nula.', a: 'Jerusalém',
+                  why: 'Israel anexou a parte oriental por lei em 1980. O Conselho de Segurança da ONU (Resolução 478) declarou a anexação nula, e essa parte segue tratada como território ocupado.' },
+                { t: 'Uma riqueza no fundo do mar, perto da costa, que os palestinos nunca puderam explorar.', a: 'Gaza Marine e Leviatã',
+                  why: 'O campo Gaza Marine foi achado por volta de 2000 e nunca começou a produzir. Sem controle do próprio mar, os palestinos perderam essa fonte de energia e de receita.' },
+                { t: 'Aqui a guerra também é disputa por fronteiras no mar e por contratos de energia.', a: 'Gaza Marine e Leviatã',
+                  why: 'A Bacia do Levante tem grandes campos, como o Leviatã. A Zona G, que Israel ofereceu a empresas em 2023, avança sobre o mar que a Palestina declara seu, e a italiana Eni deixou o consórcio em 2026.' },
+                { t: 'Aldeia esvaziada em 1948, onde nasceu um poeta que passou a vida escrevendo sobre a volta.', a: 'Al-Birwa e a Galileia',
+                  why: 'Al-Birwa, perto de Acre, foi esvaziada em 1948. Darwish, que nasceu ali, virou "presente ausente" no próprio país, e a aldeia perdida é um centro da sua poesia.' },
+                { t: 'A paisagem entre Acre e Haifa que Darwish e Kanafani perderam ainda crianças.', a: 'Al-Birwa e a Galileia',
+                  why: 'Kanafani nasceu em Acre e Darwish em Al-Birwa. Os dois saíram em 1948, ainda crianças, e essa Galileia volta sempre nos seus textos.' }
               ] }
         ];
+        // 3.8.2: retorno do erro — "Você marcou Y, que é sobre …. Esta frase é sobre …."
+        function qzWrongLine(marked, ans, ID) {
+            if (!ID || !ID[marked] || !ID[ans] || marked === ans) return '';
+            return `<span class="qz-wrong">Você marcou <b>${esc(marked)}</b>, que é sobre ${esc(ID[marked])}. Esta frase é sobre ${esc(ID[ans])}.</span>`;
+        }
         // Intercala os temas: nunca duas perguntas seguidas do mesmo tema; opções só do mesmo tema (as que se confundem).
         function mixMake(n) {
             n = n || 10;
@@ -362,12 +433,15 @@
                 if (!cand.length) break;
                 const i = cand[Math.floor(Math.random() * cand.length)], P = pools[i];
                 if (!P.left.length) P.left = qzShuffle(P.all);
-                const [t, ans] = P.left.pop();
-                const names = [...new Set(P.all.map(x => x[1]))];
+                const it = P.left.pop(), t = it.t, ans = it.a, why = it.why || '';
+                const names = [...new Set(P.all.map(x => x.a))];
                 const opts = qzShuffle([ans, ...qzShuffle(names.filter(x => x !== ans)).slice(0, 3)]);
+                const ID = P.f.id || {};
                 out.push({ th: P.f.th, prompt: `<span class="mix-fam">${esc(P.f.tag)}</span><p class="qz-idea"><small>${esc(P.f.ask)}</small><br>${esc(t)}</p>`,
-                    opts, a: opts.indexOf(ans), explain: `É <b>${esc(ans)}</b>.`, tip: esc(P.f.tip),
-                    card: { f: `${P.f.ask} ${t}`, b: `${ans}. ${P.f.tip}`, s: 'Treino misturado' } });
+                    opts, a: opts.indexOf(ans), explain: `É <b>${esc(ans)}</b>. ${esc(why)}`, tip: esc(P.f.tip),
+                    fb: (k, right) => right ? `É <b>${esc(ans)}</b>. ${esc(why)}`
+                        : `A resposta é <b>${esc(ans)}</b>. ${esc(why)}${qzWrongLine(opts[k], ans, ID)}`,
+                    card: { f: `${P.f.ask} ${t}`, b: `${ans}. ${why}`, s: 'Treino misturado' } });   // 3.8.2: o cartão leva o porquê, não a dica geral
                 last = i;
             }
             return out;
@@ -383,8 +457,27 @@
 
         // exemplos reais para cada palavra dos nomes de lugar
         const AR_TOPO_EX = { 'بيت': 'Bayt Laḥm (Belém)', 'بئر': 'Biʾr as-Sabʿ (Beersheba)', 'عين': 'ʿAyn Kārim, perto de Jerusalém', 'دير': 'Dayr al-Balaḥ, em Gaza', 'خربة': 'Khirbat al-Mafjar, o palácio de Hisham em Jericó',
-            'تل': 'Tall as-Sulṭān, o sítio da Jericó antiga', 'جبل': 'Jabal al-Mukabbir, em Jerusalém', 'وادي': 'Wādī ʿĀra, na Galileia', 'كفر': 'Kafr Qāsim', 'مجدل': 'al-Majdal (Asqalan)', 'رأس': 'Raʾs al-ʿAmūd, em Jerusalém',
-            'مرج': 'Marj Ibn ʿĀmir, o vale de Jezreel', 'خان': 'Khān Yūnis', 'طور': 'aṭ-Ṭūr, no Monte das Oliveiras', 'نهر': 'Nahr al-ʿAwjā (Yarkon)', 'قلعة': 'as fortalezas das cidades antigas' };
+            'تل': 'Tall as-Sulṭān, o sítio da Jericó antiga', 'جبل': 'Jabal al-Mukabbir, em Jerusalém', 'وادي': 'Wādī ʿĀra, entre a planície costeira e o vale de Jezreel', 'كفر': 'Kafr Qāsim', 'مجدل': 'al-Majdal (Asqalan)', 'رأس': 'Raʾs al-ʿAmūd, em Jerusalém',
+            'مرج': 'Marj Ibn ʿĀmir, o vale de Jezreel', 'خان': 'Khān Yūnis', 'طور': 'aṭ-Ṭūr, no Monte das Oliveiras', 'نهر': 'Nahr al-ʿAwjā (Yarkon)', 'قلعة': 'Qalʿat al-Burāk, o forte otomano junto às Piscinas de Salomão, perto de Belém' };   // 3.8.2: Wadi ʿAra fora da Galileia; qalʿa com um lugar real
+        // 3.8.2: contraste para o retorno de erro do desafio "leia o mapa" (o que quer dizer a palavra que ela marcou)
+        const AR_TOPO_DIFF = {
+            'بيت': 'bayt é a casa ou o lugar onde se mora: Bayt Laḥm, Beit Sahour.',
+            'بئر': 'biʾr é o poço cavado, não a nascente (ʿayn).',
+            'عين': 'ʿayn é a nascente, a água que brota sozinha; a mesma palavra quer dizer "olho".',
+            'دير': 'dayr é o mosteiro, um lugar religioso, não uma aldeia comum.',
+            'خربة': 'khirba é a aldeia em ruína, abandonada; kafr é a aldeia viva.',
+            'تل': 'tall é a colina que cresceu com as ruínas empilhadas de cidades antigas; jabal é montanha natural.',
+            'جبل': 'jabal é a montanha natural, a palavra comum do árabe.',
+            'وادي': 'wādī é o vale ou o leito seco que só enche com a chuva; nahr é rio que corre o ano todo.',
+            'كفر': 'kafr é aldeia habitada, palavra que veio do aramaico.',
+            'مجدل': 'majdal é a torre de vigia; qalʿa é a fortaleza inteira.',
+            'رأس': 'raʾs é cabeça e, na paisagem, o cume ou o cabo que avança no mar.',
+            'مرج': 'marj é o prado ou a planície verde, terra baixa e fértil.',
+            'خان': 'khān é a pousada de caravanas na estrada: Khān Yūnis nasceu de uma.',
+            'طور': 'ṭūr é o monte das palavras antigas e sagradas (aṭ-Ṭūr, o Monte das Oliveiras); jabal é a palavra comum.',
+            'نهر': 'nahr é rio que corre; wādī é leito que seca.',
+            'قلعة': 'qalʿa é a fortaleza; majdal é só a torre.'
+        };
         function langQuizNew() {
             if (!QZ['lang-quiz']) qzRegister('lang-quiz', {
                 theme: 'Nomes de lugar em árabe',
@@ -393,6 +486,12 @@
                     answer: p => p[2],
                     prompt: p => `<span lang="ar" class="qz-big">${p[0]}</span><small>${esc(p[1])}</small>`,
                     explain: p => `<b lang="ar">${p[0]}</b> (${esc(p[1])}) quer dizer <b>${esc(p[2])}</b>.${AR_TOPO_EX[p[0]] ? ' Exemplo: ' + esc(AR_TOPO_EX[p[0]]) + '.' : ''}`,
+                    fb: (p, opts) => (k, right) => {   // 3.8.2: no erro, diz o que quer dizer a palavra marcada
+                        const base = `<b lang="ar">${p[0]}</b> (${esc(p[1])}) quer dizer <b>${esc(p[2])}</b>.${AR_TOPO_EX[p[0]] ? ' Exemplo: ' + esc(AR_TOPO_EX[p[0]]) + '.' : ''}`;
+                        if (right) return base;
+                        const m = AR_TOPO_PARTS.find(x => x[2] === opts[k]);
+                        return base + (m && AR_TOPO_DIFF[m[0]] ? `<span class="qz-wrong">Você marcou <b>${esc(opts[k])}</b>: ${esc(AR_TOPO_DIFF[m[0]])}</span>` : '');
+                    },
                     card: p => ({ f: `Num nome de lugar, o que quer dizer ${p[0]} (${p[1]})?`, b: `${p[2]}.${AR_TOPO_EX[p[0]] ? ' Exemplo: ' + AR_TOPO_EX[p[0]] + '.' : ''}`, s: 'Desafio dos nomes de lugar' })
                 })
             });

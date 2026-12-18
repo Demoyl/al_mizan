@@ -416,6 +416,13 @@
             qzLog: 'almizan_qz_log_v1'                   // acertos e certeza de cada resposta (painel O que você sabe)
         };
 
+        // 3.8.2: B01 — o backup é o caminho de fuga: se uma parte do site não carregou (variável que não existe)
+        // ou tem dado ruim, ele usa o que está guardado no navegador em vez de parar com erro.
+        function bkPart(get, key, fallback) {
+            try { const v = get(); if (v !== undefined) return v; } catch (e) {}
+            if (key) { const raw = SafeStorage.get(key); if (raw) { try { return JSON.parse(raw); } catch (e) { return raw; } } }
+            return fallback;
+        }
         function exportFullBackup() {
             const extras = {};
             Object.entries(BACKUP_EXTRA_KEYS).forEach(([name, key]) => {
@@ -436,10 +443,10 @@
                 siteVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : ''),
                 exportedAt: new Date().toISOString(),
                 grimoire: grimNow,
-                vault: timeMachineVault,
-                customCitations: customCitations,
-                laborEdits: ecoLaborEdits,
-                settings: appSettings,
+                vault: bkPart(() => timeMachineVault.filter(v => v && typeof v === 'object'), 'almizan_tm_vault_v9', []),   // 3.8.2
+                customCitations: bkPart(() => customCitations, 'almizan_custom_citations_v9', []),
+                laborEdits: bkPart(() => ecoLaborEdits, 'almizan_labor_edits_v10', {}),
+                settings: bkPart(() => appSettings, SETTINGS_KEY, {}),
                 estudosArabe: SafeStorage.get('almizan_srs_v1') || '',   // progresso antigo (caixas), guardado como resgate
                 cartoesFsrs: SafeStorage.get('almizan_srs_v2') || '',   // progresso atual dos cartões (3.5.0+)
                 tatreez: SafeStorage.get('almizan_tatreez_v1') || '',
@@ -565,6 +572,12 @@
             }
         }
 
+        // 3.8.2: B09 — é um backup do Al-Mizan? Os de hoje têm app: 'Al-Mizan'; os antigos, pelo menos uma das partes conhecidas.
+        function bkLooksLikeBackup(d) {
+            if (!d || typeof d !== 'object' || Array.isArray(d)) return false;
+            if (d.app === 'Al-Mizan') return true;
+            return ['grimoire', 'vault', 'customCitations', 'cartoesFsrs', 'estudosArabe', 'tatreez', 'extras', 'settings'].some(k => k in d);
+        }
         function importFullBackup(event) {
             const input = event.target;
             const file = input.files && input.files[0];
@@ -575,7 +588,10 @@
                     const data = JSON.parse(e.target.result);
                     if (Array.isArray(data)) {
                         const n = mergeVaultItems(data);
-                        showToast(`${n} reportagens restauradas (backup antigo, só do cofre).`);
+                        showToast(`${n} ${n === 1 ? 'reportagem restaurada' : 'reportagens restauradas'} (backup antigo, só do cofre).`);
+                    } else if (!bkLooksLikeBackup(data)) {
+                        // 3.8.2: B09 — "42", {"foo":1} e outros JSON que não são backup não pedem confirmação nem dizem "restaurado"
+                        showToast('Este arquivo não é um backup do Al-Mizan. Nada foi mudado.');
                     } else {
                         // 3.8.1: confere os cartões do arquivo antes de perguntar
                         let cardsOk = null, cardsNewer = false;
@@ -679,7 +695,7 @@
                             applySavedSettings();
                         }
                         const skipped = [(cardsNewer || cardsBad) ? 'os cartões' : '', tatBad ? 'o bordado' : ''].filter(Boolean);
-                        showToast(`Backup restaurado (${n} reportagens novas no cofre).` + (skipped.length ? ` Não foram trocados: ${skipped.join(' e ')}.` : ''));
+                        showToast(`Backup restaurado (${n} ${n === 1 ? 'reportagem nova' : 'reportagens novas'} no cofre).` + (skipped.length ? ` Não foram trocados: ${skipped.join(' e ')}.` : ''));
                     }
                 } catch (err) {
                     showToast('Arquivo inválido. Use um backup .JSON exportado por este site.');
@@ -711,7 +727,7 @@
                     if (k.startsWith('almizan_grimoire')) grim += n;
                 }
             } catch (e) { el.textContent = 'Não foi possível medir o espaço usado neste navegador.'; return; }
-            autoN = timeMachineVault.filter(v => v && v.autoSaved).length;
+            try { autoN = timeMachineVault.filter(v => v && v.autoSaved).length; } catch (e) { autoN = 0; }   // 3.8.2: B01
             const kb = b => (b / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' KB';
             el.textContent = `Espaço usado neste navegador: ${kb(total)} (cofre ${kb(vault)}, grimório e versões ${kb(grim)}). Notícias guardadas sozinhas: ${autoN} de no máximo ${AUTO_VAULT_LIMIT}.`;
             updatePersistNote();

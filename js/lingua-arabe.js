@@ -86,10 +86,10 @@
         // toponímia: as palavras que formam os nomes de lugar
         const AR_TOPO_PARTS = [
             ['بيت', 'bayt / beit', 'casa'], ['بئر', 'biʾr / bir', 'poço'], ['عين', 'ʿayn / ein', 'nascente (e olho)'], ['دير', 'dayr / deir', 'mosteiro, convento'],
-            ['خربة', 'khirba / khirbet', 'ruína, aldeia arruinada'], ['تل', 'tall / tell', 'colina de ruínas, monte'], ['جبل', 'jabal / jebel', 'montanha'], ['وادي', 'wādī', 'vale, leito de rio seco'],
-            ['كفر', 'kafr / kfar', 'aldeia (do aramaico)'], ['مجدل', 'majdal', 'torre (do aramaico)'], ['رأس', 'raʾs / ras', 'cabo, topo'], ['مرج', 'marj', 'prado, planície verde'],
-            ['خان', 'khān', 'caravançará, pousada de caravanas'], ['طور', 'ṭūr', 'monte (do aramaico)'], ['نهر', 'nahr', 'rio'], ['قلعة', 'qalʿa', 'fortaleza']
-        ];
+            ['خربة', 'khirba / khirbet', 'ruína de aldeia abandonada'], ['تل', 'tall / tell', 'colina feita de camadas de ruínas (sítio antigo)'], ['جبل', 'jabal / jebel', 'montanha'], ['وادي', 'wādī', 'vale, leito de rio seco'],
+            ['كفر', 'kafr / kfar', 'aldeia habitada'], ['مجدل', 'majdal', 'torre de vigia'], ['رأس', 'raʾs / ras', 'cabeça; cabo ou cume'], ['مرج', 'marj', 'prado, planície verde'],
+            ['خان', 'khān', 'caravançará, pousada de caravanas'], ['طور', 'ṭūr', 'monte sagrado ou antigo (palavra aramaica)'], ['نهر', 'nahr', 'rio'], ['قلعة', 'qalʿa', 'fortaleza']
+        ];   // 3.8.2: significados que não se sobrepõem (antes "monte" e "aldeia/ruína" apareciam em várias opções)
         // q: 1 = origem bem estabelecida · 2 = provável/discutida · 3 = incerta
         const AR_TOPO = [
             { ar: 'القدس', n: 'Al-Quds', pt: 'Jerusalém', e: '"A Santa", de al-Bayt al-Muqaddas, a Casa Santa. Raiz ق د س.', q: 1, lat: 31.778, lng: 35.235 },
@@ -693,7 +693,7 @@
                 if (onFail) t.onerror = onFail;
                 document.head.appendChild(t);
             };
-            add('vendor/ts-fsrs.umd.js', 'srs-lib', () => add(SRS_LIB_ABS, 'srs-lib-2'));
+            add((typeof SITE_BASE === 'string' ? SITE_BASE : '') + 'vendor/ts-fsrs.umd.js', 'srs-lib', () => add(SRS_LIB_ABS, 'srs-lib-2'));   // 3.8.2: ../vendor/ no teste
         }
         function srsRet() { const r = +(appSettings && appSettings.srsRetention); return r >= 0.7 && r <= 0.97 ? r : 0.9; }
         function srsF() {

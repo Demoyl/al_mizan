@@ -2,13 +2,13 @@
 // Parte 14 de 18. As partes carregam em ordem pelo index.html e dividem as mesmas variáveis globais.
         // ================= 3.2.0: aba Pensamento viva =================
         const TH_PEOPLE = [
-            { id: 'alfarabi', db: 'alfarabi', n: 'Al-Farabi', ar: 'الفارابي', b: 870, d: 950, c: 'f', born: 'Farab, na Ásia Central (c. 870)', k: 'A cidade virtuosa',
+            { id: 'alfarabi', db: 'alfarabi', n: 'Al-Farabi', ar: 'الفارابي', b: 870, d: 950, c: 'f', born: 'Farab, na Ásia Central', k: 'A cidade virtuosa',
               p: ['Chamado de "o Segundo Mestre", depois de Aristóteles.', 'Imaginou a cidade virtuosa: uma comunidade organizada para alcançar a felicidade, guiada por quem conhece o bem.', 'Buscou mostrar que Platão e Aristóteles concordavam no essencial.'] },
             { id: 'ibnsina', db: 'ibnsina', n: 'Ibn Sina (Avicena)', ar: 'ابن سينا', b: 980, d: 1037, c: 'f', born: 'Afshana, perto de Bukhara', k: 'Essência e existência',
               p: ['Separou o que uma coisa é (essência, māhiyya) do fato de ela existir (wujūd).', 'Propôs o "homem voador": alguém suspenso no ar, sem sentir nada, ainda saberia que existe.', 'Seu Cânone da Medicina foi manual nas universidades europeias até o século XVII.'] },
             { id: 'ibnkhaldun', db: 'ibnkhaldun', n: 'Ibn Khaldun', ar: 'ابن خلدون', b: 1332, d: 1406, c: 'f', born: 'Túnis', k: 'ʿAṣabiyya e ʿumrān',
               p: ['Criou uma ciência da sociedade humana, o ʿilm al-ʿumrān.', 'A ʿaṣabiyya, a coesão do grupo, explica a subida e a queda das dinastias, que duravam cerca de três gerações.', 'Opôs a vida do campo e do deserto (badāwa) à vida da cidade (ḥaḍāra).'] },
-            { id: 'tuqan', db: 'tuqan', n: 'Fadwa Tuqan', ar: 'فدوى طوقان', b: 1917, d: 2003, c: 'l', born: 'Nablus', ll: [32.22, 35.26], k: 'A poeta da Palestina',
+            { id: 'tuqan', db: 'tuqan', f: 1, n: 'Fadwa Tuqan', ar: 'فدوى طوقان', b: 1917, d: 2003, c: 'l', born: 'Nablus', ll: [32.22, 35.26], k: 'A poeta da Palestina',
               p: ['Aprendeu poesia com o irmão, o poeta Ibrahim Tuqan, numa casa que mantinha as mulheres fechadas.', 'Contou essa história na autobiografia "Uma jornada na montanha, uma jornada difícil" (1985).', 'Depois de 1967 escreveu sobre a vida sob ocupação em Nablus.'] },
             { id: 'habibi', db: 'habibi_shibli', n: 'Emile Habibi', ar: 'إميل حبيبي', b: 1922, d: 1996, c: 'l', born: 'Haifa', ll: [32.80, 34.99], k: 'O riso amargo',
               p: ['Escreveu "O Pessotimista" (1974), sátira sobre um palestino que ficou em Israel depois de 1948.', 'Editou o jornal al-Ittihad, em Haifa, e foi deputado pelo Partido Comunista.', 'Recebeu o Prêmio Jerusalém da OLP (1990) e o Prêmio Israel (1992).'] },
@@ -20,7 +20,7 @@
               p: ['Escreveu "Carteira de identidade" (1964), um dos poemas mais conhecidos da Palestina.', 'Redigiu a Declaração de Independência palestina de 1988.', 'Sua aldeia natal, Al-Birwa, foi despovoada em 1948.'] },
             { id: 'barghouti', db: 'tuqan', n: 'Mourid Barghouti', ar: 'مريد البرغوثي', b: 1944, d: 2021, c: 'l', born: 'Dayr Ghassana, perto de Ramallah', k: 'A volta depois de trinta anos',
               p: ['Em "Eu vi Ramallah" (1997) conta a volta à Palestina depois de 30 anos de exílio.', 'O livro recebeu a Medalha Naguib Mahfouz e saiu em inglês com prefácio de Edward Said.', 'Foi casado com a escritora egípcia Radwa Ashour.'] },
-            { id: 'shibli', db: 'habibi_shibli', n: 'Adania Shibli', ar: 'عدنية شبلي', b: 1974, d: null, c: 'l', born: 'Palestina (1974)', k: 'O detalhe menor',
+            { id: 'shibli', db: 'habibi_shibli', f: 1, n: 'Adania Shibli', ar: 'عدنية شبلي', b: 1974, d: null, c: 'l', born: 'Palestina', bornIn: 'na Palestina', k: 'O detalhe menor',
               p: ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'O livro entrou na lista do International Booker de 2021.', 'Sua escrita trabalha o silêncio e os detalhes que o arquivo apagou.'] }
         ];
         const TH_LINKS = [
@@ -43,23 +43,58 @@
             ['أدب المقاومة', 'adab al-muqāwama', 'literatura de resistência', 'Nome dado por Kanafani em 1966 à literatura dos palestinos sob domínio israelense.', 'kanafani'],
             ['منفى', 'manfā', 'exílio', 'Lugar de quem não pode voltar. Tema central de Darwish, Said e Barghouti.', 'darwish']
         ];
+        // 3.8.2: B03 — cada frase traz o porquê (why) e cada pessoa uma identidade curta (idf), usados no retorno do desafio
+        // e do treino misturado. Frases que só cobravam título e ano viraram frases de compreensão.
         const TH_GAME = [
-            ['A cidade virtuosa: uma comunidade organizada para alcançar a felicidade.', 'alfarabi'],
-            ['Chamado de "o Segundo Mestre", depois de Aristóteles.', 'alfarabi'],
-            ['O "homem voador": alguém suspenso no ar, sem sentir nada, ainda saberia que existe.', 'ibnsina'],
-            ['O que uma coisa é (a essência) não garante que ela exista.', 'ibnsina'],
-            ['A coesão do grupo, a ʿaṣabiyya, faz e desfaz dinastias em cerca de três gerações.', 'ibnkhaldun'],
-            ['Fundou uma ciência da sociedade humana, o ʿilm al-ʿumrān.', 'ibnkhaldun'],
-            ['Escreveu a autobiografia "Uma jornada na montanha, uma jornada difícil" (1985).', 'tuqan'],
-            ['Escreveu "O Pessotimista" (1974), sátira sobre um palestino que ficou em Israel.', 'habibi'],
-            ['Em "Orientalismo" (1978), o Oriente aparece como invenção do saber ocidental.', 'said'],
-            ['Em "Homens ao sol" (1963), três refugiados morrem num tanque de água na fronteira.', 'kanafani'],
-            ['Em 1966 deu o nome de "literatura de resistência" à poesia palestina sob domínio israelense.', 'kanafani'],
-            ['Escreveu o poema "Carteira de identidade" (1964).', 'darwish'],
-            ['Redigiu a Declaração de Independência palestina de 1988.', 'darwish'],
-            ['Em "Eu vi Ramallah" (1997) conta a volta depois de 30 anos de exílio.', 'barghouti'],
-            ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'shibli']
+            ['A cidade virtuosa: uma comunidade organizada para alcançar a felicidade.', 'alfarabi',
+             'A "cidade virtuosa" (al-madīna al-fāḍila) é a obra política de Al-Farabi: a cidade como um corpo ordenado para a felicidade, guiado por quem conhece o bem, como o filósofo-rei de Platão.'],
+            ['Ganhou o apelido de "o Segundo Mestre": o primeiro era Aristóteles.', 'alfarabi',
+             'Al-Farabi recebeu o título por organizar em árabe a lógica e a filosofia de Aristóteles. Ibn Sina contou que só entendeu a Metafísica depois de ler um tratado dele.'],
+            ['O "homem voador": alguém suspenso no ar, sem sentir nada, ainda saberia que existe.', 'ibnsina',
+             'É o experimento mental de Ibn Sina: sem nenhum dado dos sentidos, a alma ainda sabe que existe. Então a consciência de si não vem do corpo.'],
+            ['O que uma coisa é (a essência) não garante que ela exista.', 'ibnsina',
+             'É a distinção central de Ibn Sina entre māhiyya (o que a coisa é) e wujūd (o fato de existir). Só no Ser Necessário as duas coincidem.'],
+            ['A coesão do grupo, a ʿaṣabiyya, faz e desfaz dinastias em cerca de três gerações.', 'ibnkhaldun',
+             'A ʿaṣabiyya é o conceito-chave da Muqaddima de Ibn Khaldun: a solidariedade criada na vida dura do deserto leva um grupo ao poder, e o luxo da cidade a desgasta.'],
+            ['Fundou uma ciência da sociedade humana, o ʿilm al-ʿumrān.', 'ibnkhaldun',
+             'Ibn Khaldun propôs estudar o ʿumrān, a vida em sociedade, como objeto de uma ciência própria, com causas que se repetem. Por isso é lido como precursor da sociologia.'],
+            ['Aprendeu poesia às escondidas, com o irmão, numa casa de Nablus que mantinha as mulheres fechadas, e contou isso numa autobiografia.', 'tuqan',
+             'É Fadwa Tuqan. Em "Uma jornada na montanha, uma jornada difícil" (1985), ela conta como o irmão Ibrahim a ensinou a fazer versos apesar do confinamento das mulheres da família.'],
+            ['Inventou um herói que é ao mesmo tempo pessimista e otimista para rir, com amargura, da vida dos palestinos que ficaram dentro de Israel depois de 1948.', 'habibi',
+             'É Emile Habibi. "O Pessotimista" (1974) junta as duas palavras no nome do herói e usa a sátira para mostrar o absurdo de ser cidadão de segunda classe no próprio país.'],
+            ['Em "Orientalismo" (1978), o Oriente aparece como invenção do saber ocidental.', 'said',
+             'Edward Said mostra que o "Oriente" dos livros, mapas e romances europeus é uma construção que servia à dominação colonial, e não uma descrição neutra.'],
+            ['Em "Homens ao sol" (1963), três refugiados morrem num tanque de água na fronteira.', 'kanafani',
+             'É o romance de Ghassan Kanafani. Os refugiados morrem calados, e a pergunta final ("por que vocês não bateram nas paredes do tanque?") critica o silêncio e a passividade depois de 1948.'],
+            ['Em 1966 deu o nome de "literatura de resistência" à poesia palestina sob domínio israelense.', 'kanafani',
+             'Kanafani, crítico e militante, criou a expressão "adab al-muqāwama" num livro que apresentou ao mundo árabe os poetas palestinos que viviam dentro de Israel, entre eles Darwish.'],
+            ['Num poema, um palestino dita seus dados a um funcionário e repete: "Registre! Eu sou árabe".', 'darwish',
+             'É "Carteira de identidade" (1964), de Mahmoud Darwish: a ficha da repartição vira afirmação de identidade diante do Estado que tentava apagá-la.'],
+            ['O poeta foi chamado para escrever o texto da Declaração de Independência palestina, lida em Argel em 1988.', 'darwish',
+             'Darwish, então no Comitê Executivo da OLP, redigiu a Declaração: a voz da memória e do exílio deu forma ao documento que funda o Estado da Palestina.'],
+            ['Em "Eu vi Ramallah" (1997), conta a volta depois de 30 anos de exílio.', 'barghouti',
+             'É Mourid Barghouti. Ele atravessa a ponte sobre o Jordão depois de 30 anos e descobre que voltar não desfaz a ausência. A ponte vira o lugar onde um carimbo decide quem se é.'],
+            ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'shibli',
+             'É Adania Shibli. O romance põe lado a lado o crime de 1949, contado com frieza, e a busca de uma pesquisadora de Ramallah pelo que o arquivo apagou.']
         ];
+        const TH_IDF = {
+            alfarabi:   'a cidade virtuosa e a política pensada pela filosofia (século X)',
+            ibnsina:    'a metafísica (essência e existência, o "homem voador") e a medicina',
+            ibnkhaldun: 'a ʿaṣabiyya, o ciclo das dinastias e a ciência da sociedade (século XIV)',
+            tuqan:      'a poesia de uma mulher de Nablus contra o confinamento e, depois de 1967, contra a ocupação',
+            habibi:     'a sátira dos palestinos que ficaram em Israel depois de 1948',
+            said:       'o orientalismo: como o Ocidente inventou o "Oriente" para dominá-lo',
+            kanafani:   'a literatura de resistência e o romance do refugiado',
+            darwish:    'a poesia da identidade, da aldeia perdida e do exílio',
+            barghouti:  'a volta a Ramallah depois de 30 anos de exílio',
+            shibli:     'o silêncio, o arquivo apagado e o crime de 1949 no Naqab'
+        };
+        TH_PEOPLE.forEach(p => { p.idf = TH_IDF[p.id] || p.k; });
+        // 3.8.2: B10 — "nascida" para as autoras, sem ano repetido e com o artigo certo ("na Palestina")
+        function thBornLine(p) {
+            const nome = p.n.replace(/\s*\(([^)]+)\)\s*$/, ', ou $1');   // "Ibn Sina (Avicena)" vira "Ibn Sina, ou Avicena"
+            return `${nome}, ${p.b}–${p.d || 'hoje'}, nascid${p.f ? 'a' : 'o'} ${p.bornIn || 'em ' + p.born}.`;
+        }
         const TH = { cur: null, inited: false };
 
         function thInit() {
@@ -69,12 +104,16 @@
             qzRegister('th-game', {
                 theme: 'Pensadores árabes e palestinos',
                 ask: 'Leia a ideia e toque em quem a escreveu ou a pensou.',
-                make: () => qzShuffle(TH_GAME).slice(0, 8).map(([t, id]) => {
+                make: () => qzShuffle(TH_GAME).slice(0, 8).map(([t, id, why]) => {
                     const p = TH_PEOPLE.find(x => x.id === id);
-                    const wrong = qzShuffle(TH_PEOPLE.filter(x => x !== p)).slice(0, 3).map(x => x.n);
-                    const opts = qzShuffle([p.n, ...wrong]);
-                    return { prompt: `<p class="qz-idea">${esc(t)}</p>`, opts, a: opts.indexOf(p.n), explain: `É <b>${esc(p.n)}</b> (${p.b}–${p.d || 'hoje'}), nascido em ${esc(p.born)}. Tema: ${esc(p.k.toLowerCase())}.`,
-                        card: { f: `Quem pensou ou escreveu isto? ${t}`, b: `${p.n} (${p.b}–${p.d || 'hoje'}). Tema: ${p.k.toLowerCase()}.`, s: 'Desafio: quem pensou isso?' } };
+                    const optP = qzShuffle([p, ...qzShuffle(TH_PEOPLE.filter(x => x !== p)).slice(0, 3)]);
+                    const opts = optP.map(x => x.n);
+                    const bio = `<small class="qz-bio">${esc(thBornLine(p))}</small>`;
+                    // 3.8.2: B03 — o retorno diz por que a frase é daquela pessoa e do que trata a pessoa marcada
+                    return { prompt: `<p class="qz-idea">${esc(t)}</p>`, opts, a: opts.indexOf(p.n), explain: `${esc(why)} ${bio}`,
+                        fb: (k, right) => right ? `${esc(why)} ${bio}`
+                            : `A resposta é <b>${esc(p.n)}</b>. ${esc(why)}${qzWrongLine(optP[k].n, p.n, { [optP[k].n]: optP[k].idf, [p.n]: p.idf })} ${bio}`,
+                        card: { f: `Quem pensou ou escreveu isto? ${t}`, b: `${p.n}. ${why}`, s: 'Desafio: quem pensou isso?' } };
                 })
             });
             qzStart('th-game');

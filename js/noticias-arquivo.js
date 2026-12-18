@@ -97,7 +97,7 @@
                 webPagePrintUrl: "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.btselem.org/",
                 imageUrl: "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.btselem.org/",
                 summary: "O cercamento das terras agrícolas do Vale do Jordão, o monopólio do Aquífero da Montanha e a retenção fiscal sob o Protocolo de Paris exemplificam a 'Acumulação por Espoliação' (David Harvey).",
-                fullContent: "RELATÓRIO DE ECONOMIA POLÍTICA DA CISJORDÂNIA (ÁREA C):\nPelo Acordo de Oslo II (1995), as Áreas A e B foram fragmentadas em 165 enclaves cercados pela Área C (60% da Cisjordânia). O controle exclusivo sobre as terras férteis do Vale do Jordão, pedreiras e minerais do Mar Morto, somado à união aduaneira assimétrica do Protocolo de Paris (1994), impede a soberania produtiva e monetária palestina.",
+                fullContent: "RELATÓRIO DE ECONOMIA POLÍTICA DA CISJORDÂNIA (ÁREA C):\nO Acordo de Oslo II (1995) dividiu a Cisjordânia em Áreas A, B e C; desde 2000, as Áreas A e B formam 165 enclaves cercados pela Área C (cerca de 60% da Cisjordânia). O controle exclusivo sobre as terras férteis do Vale do Jordão, pedreiras e minerais do Mar Morto, somado à união aduaneira assimétrica do Protocolo de Paris (1994), impede a soberania produtiva e monetária palestina.",
                 url: "https://www.btselem.org/"
             }
         ];
@@ -180,6 +180,24 @@
                 setTimeout(() => showToast('O cofre de notícias salvo estava corrompido. Guardei uma cópia de resgate e abri o cofre inicial.'), 1200);
             }
         }
+        // 3.8.2: B01 — item que não é objeto (null, número, texto, lista) derrubava este arquivo inteiro e o backup.
+        // Agora ele é deixado de fora; a lista original vai para a cópia de resgate (que entra no backup) antes de qualquer gravação.
+        if (Array.isArray(rawSavedVault)) {
+            const okItem = v => v && typeof v === 'object' && !Array.isArray(v);
+            const bad = rawSavedVault.filter(v => !okItem(v)).length;
+            if (bad) {
+                try {
+                    if (!SafeStorage.get('almizan_tm_vault_rescue')) SafeStorage.set('almizan_tm_vault_rescue', JSON.stringify(rawSavedVault));
+                } catch (e) {}
+                rawSavedVault = rawSavedVault.filter(okItem);
+                setTimeout(() => { try { showToast(bad === 1 ? 'Um item estragado do cofre de notícias foi deixado de fora. Guardei uma cópia de resgate.' : bad + ' itens estragados do cofre de notícias foram deixados de fora. Guardei uma cópia de resgate.'); } catch (e) {} }, 1200);
+            }
+            rawSavedVault = rawSavedVault.map(v => {
+                const o = { ...v };
+                ['url', 'webPagePrintUrl', 'articlePhotoUrl', 'snapshotImage'].forEach(k => { if (o[k] != null && typeof o[k] !== 'string') delete o[k]; });
+                return o;
+            });
+        }
         let timeMachineVault = Array.isArray(rawSavedVault)
             ? rawSavedVault.map(v => ({
                 ...v,
@@ -192,7 +210,7 @@
             timeMachineVault = [...INITIAL_CLEAN_VAULT];
         }
         // v9: troca o item antigo com número incorreto (US$ 71,5 bi atribuído à UNCTAD) pelo RDNA conferido
-        timeMachineVault = timeMachineVault.map(v => v.id === 'SHA-UNCTAD1' ? { ...INITIAL_CLEAN_VAULT[0] } : v);
+        timeMachineVault = timeMachineVault.map(v => v && v.id === 'SHA-UNCTAD1' ? { ...INITIAL_CLEAN_VAULT[0] } : v);
 
         function cleanIrrelevantVaultItems() {
             const toRemove = timeMachineVault.filter(v => v.autoSaved && !isRelevantToPalestineStudies(v.title, v.body));
@@ -756,6 +774,7 @@
                 ? 'nenhuma fonte respondeu e não há notícias guardadas: abaixo, matérias de referência (não são de hoje) · nova tentativa em 5 min'
                 : `nenhuma fonte respondeu agora · mostrando as últimas recebidas em ${quando} · nova tentativa em 5 min`);
             renderNewsAndTimeMachine();
+            try { if (typeof renderHoje === 'function') renderHoje(); } catch (e) {}   // 3.8.2: B04 — o Hoje também mostra o aviso de sem conexão
         }
 
         function highlightNewsSourceButton() {
