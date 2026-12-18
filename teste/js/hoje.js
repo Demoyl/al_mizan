@@ -148,6 +148,10 @@
                     const when = t ? (t.toDateString() === now.toDateString() ? hhmm(t) : t.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })) : '';
                     return `<li><time>${when}</time><div><a class="hn-title" href="${safeUrl(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>${n.isNew ? ' <span class="new-pill">nova</span>' : ''}<div class="hn-meta">${esc(n.source)}</div></div></li>`;
                 }).join('');
+                // 3.8.2: B04 — sem conexão, avisar que não são notícias de agora (a aba Notícias já avisava, o Hoje não)
+                const st = (typeof newsStale !== 'undefined') ? newsStale : null;
+                if (st && st.from === 'ref') list.insertAdjacentHTML('afterbegin', '<li class="hoje-muted hn-stale" role="note">Sem conexão: mostrando matérias de referência, que não são de hoje.</li>');
+                else if (st && st.from === 'saved' && st.at) list.insertAdjacentHTML('afterbegin', `<li class="hoje-muted hn-stale" role="note">Sem conexão: estas são as últimas notícias recebidas, em ${esc(new Date(st.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}.</li>`);
             }
 
             const gEl = document.getElementById('hoje-grimoire');

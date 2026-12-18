@@ -54,7 +54,7 @@
                 subtitle: "Divisor de Águas da Judeia, Geografia Sagrada e Engenharia Demográfica",
                 area: "125 km² (Município expandido)",
                 capitalMetric: "Turismo, Imobiliário & Tech",
-                elev: "+754m (Monte das Oliveiras +826m)",
+                elev: "+754m (Monte das Oliveiras +818m)",   // 3.8.2: 826 m é o Monte Scopus
                 coords: [31.778, 35.235],
                 zoom: 12,
                 geoShort: "Situada exatamente na linha de cumeada que divide a bacia do Mediterrâneo (a oeste) da depressão abrupta do Deserto da Judeia e Mar Morto (a leste). Dividida em 1948 (Linha Verde) e anexada unilateralmente após a guerra de 1967.",
@@ -145,7 +145,7 @@
             {
                 id: "harvey_roy",
                 badge: "03. ESPOLIAÇÃO & DES-DESENVOLVIMENTO",
-                title: "David Harvey & Sara Roy: Acumulação por Espoliação",
+                title: "David Harvey (espoliação) & Sara Roy (des-desenvolvimento)",   // 3.8.2: dois conceitos, dois autores
                 subtitle: "Cercamento da Área C (60%), Protocolo de Paris e destruição produtiva em Gaza",
                 summary: "A 'acumulação primitiva' de Marx não ficou no passado: ela se repete continuamente como Acumulação por Espoliação (roubo de aquíferos, terras agrícolas no Vale do Jordão e bloqueio fiscal), combinada ao 'Des-desenvolvimento' deliberado da economia de Gaza (Sara Roy).",
                 deepDive: `<h4>David Harvey & Sara Roy: Geografia da Despossessão</h4>
@@ -172,11 +172,11 @@
             {
                 id: "klein_urbicidio",
                 badge: "06. URBICÍDIO & DESASTRE",
-                title: "Naomi Klein: Urbicídio & Capitalismo de Desastre em Gaza",
+                title: "Urbicídio em Gaza & o Capitalismo de Desastre (Naomi Klein)",   // 3.8.2: urbicídio não é conceito de Klein
                 subtitle: "A destruição da maior parte do tecido urbano e projetos de especulação costeira",
                 summary: "A destruição sistemática de moradias, universidades, hospitais, arquivos históricos e redes elétricas ('Urbicídio') cria uma 'tábula rasa': o RDNA (ONU, UE e Banco Mundial, abr/2026) estimou US$ 71,4 bilhões em necessidades de reconstrução, abrindo espaço a projetos de reengenharia imobiliária e securitária.",
                 deepDive: `<h4>Urbicídio e Doutrina do Choque (Naomi Klein)</h4>
-                <p>O conceito de <strong>Urbicídio</strong> descreve a destruição deliberada da cidade enquanto ecossistema de vida coletiva, memória histórica e reprodução social. Em Gaza, a destruição da maior parte das estruturas civis abre espaço para o que Naomi Klein denomina <em>Capitalismo de Desastre</em>: consórcios financeiros, fundos imobiliários e empreiteiras que projetam desde zonas tampão automatizadas até empreendimentos sobre a orla devastada.</p>`
+                <p>O conceito de <strong>Urbicídio</strong> descreve a destruição deliberada da cidade enquanto ecossistema de vida coletiva, memória histórica e reprodução social. O termo não é de Klein: circula desde os anos 1960, ganhou força com Bogdan Bogdanović e os arquitetos de Mostar e Sarajevo nos anos 1990 e foi desenvolvido depois por Martin Coward e Stephen Graham. Em Gaza, a destruição da maior parte das estruturas civis abre espaço para o que Naomi Klein denomina <em>Capitalismo de Desastre</em>: consórcios financeiros, fundos imobiliários e empreiteiras que projetam desde zonas tampão automatizadas até empreendimentos sobre a orla devastada.</p>`
             }
         ];
 

@@ -5,6 +5,9 @@
         // Ordem de busca: cópia no próprio site (vendor/), o mesmo arquivo pelo endereço completo do site e, por último, a CDN.
         // O integrity confere que o arquivo é exatamente o da versão esperada, venha de onde vier.
         const LIB_SITE = 'https://demoyl.github.io/al_mizan/';
+        // 3.8.2: a página de teste (/teste/) usa as bibliotecas da raiz (../vendor/), sem cópia duplicada.
+        // Na raiz isto vale '' e nada muda, então o mesmo arquivo serve nas duas páginas.
+        const SITE_BASE = /\/teste\/[^/]*$/.test(location.pathname) ? '../' : '';
         const LIBS = {
             leaflet: {
                 test: () => typeof window.L !== 'undefined' && typeof window.L.map === 'function',
@@ -29,9 +32,9 @@
             });
         }
         function libTry(kind, spec) {
-            const srcs = [spec.file];
+            const srcs = [SITE_BASE + spec.file];   // 3.8.2: ../vendor/ na página de teste
             const abs = LIB_SITE + spec.file;
-            if (new URL(spec.file, location.href).href !== abs) srcs.push(abs);
+            if (new URL(SITE_BASE + spec.file, location.href).href !== abs) srcs.push(abs);
             srcs.push(spec.cdn);
             return srcs.reduce((p, src) => p.catch(() => libTag(kind, src, spec.sri)), Promise.reject());
         }
@@ -75,9 +78,14 @@
         }
         function swInit() {
             if (!('serviceWorker' in navigator) || location.protocol !== 'https:' || !location.pathname.startsWith('/al_mizan/')) return;
+            // 3.8.2: B07 — a página de teste não registra service worker. Registrar o da raiz daqui fazia o teste ser
+            // controlado por ele; e um sw.js próprio do teste teria os caches "almizan-*" apagados pelo activate do sw.js da
+            // raiz (e vice-versa). O teste roda sempre pela rede; o modo offline se testa na raiz (.claude/qa/sw_https.py).
+            if (SITE_BASE) return;
             navigator.serviceWorker.register('/al_mizan/sw.js', { scope: '/al_mizan/', updateViaCache: 'none' }).catch(() => {});
         }
         async function pwaOfflineText() {
+            if (SITE_BASE) return 'Esta é a página de teste: aqui o modo sem internet fica desligado de propósito. Ele funciona no site principal.';   // 3.8.2: B07
             if (!('serviceWorker' in navigator) || !('caches' in window)) return 'Este navegador não guarda o site para usar sem internet.';
             try {
                 const keys = await caches.keys();
