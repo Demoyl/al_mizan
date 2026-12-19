@@ -16,7 +16,7 @@
               p: ['Em "Orientalismo" (1978) mostrou como o Ocidente construiu uma imagem do Oriente que servia à dominação.', 'Escreveu "A Questão da Palestina" (1979).', 'Foi professor de literatura na Universidade Columbia, em Nova York.'] },
             { id: 'kanafani', db: 'kanafani', n: 'Ghassan Kanafani', ar: 'غسان كنفاني', b: 1936, d: 1972, c: 'l', born: 'Akka', ll: [32.92, 35.07], k: 'Literatura de resistência',
               p: ['Em "Homens ao sol" (1963), três refugiados morrem num tanque de água na fronteira.', 'Em 1966 deu o nome de "literatura de resistência" à poesia escrita pelos palestinos sob domínio israelense.', 'Porta-voz da FPLP, foi morto num atentado a bomba em Beirute em 1972.'] },
-            { id: 'darwish', db: 'darwish', n: 'Mahmoud Darwish', ar: 'محمود درويش', b: 1941, d: 2008, c: 'l', born: 'Al-Birwa, aldeia despovoada em 1948', ll: [32.905, 35.18], k: 'A memória e o exílio',
+            { id: 'darwish', db: 'darwish', nk: 'Q2914542', n: 'Mahmoud Darwish', ar: 'محمود درويش', b: 1941, d: 2008, c: 'l', born: 'Al-Birwa, aldeia despovoada em 1948', ll: [32.905, 35.18], k: 'A memória e o exílio',
               p: ['Escreveu "Carteira de identidade" (1964), um dos poemas mais conhecidos da Palestina.', 'Redigiu a Declaração de Independência palestina de 1988.', 'Sua aldeia natal, Al-Birwa, foi despovoada em 1948.'] },
             { id: 'barghouti', db: 'tuqan', n: 'Mourid Barghouti', ar: 'مريد البرغوثي', b: 1944, d: 2021, c: 'l', born: 'Dayr Ghassana, perto de Ramallah', k: 'A volta depois de trinta anos',
               p: ['Em "Eu vi Ramallah" (1997) conta a volta à Palestina depois de 30 anos de exílio.', 'O livro recebeu a Medalha Naguib Mahfouz e saiu em inglês com prefácio de Edward Said.', 'Foi casado com a escritora egípcia Radwa Ashour.'] },
@@ -151,6 +151,7 @@
         }
         function thToAtlas(id) {
             const p = TH_PEOPLE.find(x => x.id === id); if (!p || !p.ll) return;
+            if (p.nk && typeof nakbaIrQid === 'function') { nakbaIrQid(p.nk); return; }   // aldeia da camada da Nakba: abre a ficha dela
             switchTab('mapa');
             setTimeout(() => { try { if (typeof mapxGoTo === 'function' && MAPX.ctrl.get(map)) mapxGoTo(map, { lat: p.ll[0], lng: p.ll[1], name: p.born.split(',')[0], ar: p.ar, kind: 'Onde nasceu ' + p.n, desc: p.k }); else map.flyTo(p.ll, 11); } catch (e) { map.setView(p.ll, 11); } }, 450);
         }

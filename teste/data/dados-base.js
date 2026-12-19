@@ -303,7 +303,7 @@
                 works: "Folhas de Oliveira (1964), Menos Rosas (1986), Por que deixaste o cavalo só? (1995), Estado de Sítio (2002)",
                 summary: "O poeta nacional palestino, nascido na aldeia destruída de Al-Birwa. Sua obra transforma a linguagem poética árabe em uma 'pátria portátil' e em um contra-mapa lírico onde a terra, o trigo, as oliveiras, a chuva de outono e a história antiga da Palestina resistem ao apagamento.",
                 deepDive: `<h4>Mahmoud Darwish: 'Sobre esta terra há o que merece a vida'</h4>
-                <p>Darwish articulou como ninguém a relação entre espaço geográfico perdido e linguagem poética: <em>'Sobre esta terra há o que merece a vida: a hesitação de abril, o cheiro do pão na alvorada, as opiniões de uma mulher sobre os homens, os escritos de Ésquilo, o começo do amor, a erva sobre a pedra, as mães erguidas sobre um fio de flauta e o medo que os invasores têm das lembranças'</em>.</p>`,
+                <p>Darwish articulou como ninguém a relação entre espaço geográfico perdido e linguagem poética: no poema que começa com <em>'Sobre esta terra há o que merece a vida'</em>, ele enumera coisas pequenas e concretas do cotidiano (o pão de manhã, a primavera, o começo do amor) e termina lembrando que até a memória assusta quem ocupa a terra. (Poema completo nas antologias traduzidas; ver a ficha de leitura.)</p>`,
                 fullTextUrl: "https://www.poetryfoundation.org/poets/mahmoud-darwish"
             },
             {
@@ -697,10 +697,10 @@
                 year: "2012",
                 abnt: "DARWISH, Mahmoud. A terra nos é estreita e outros poemas. Tradução de Paulo Daniel Farah. São Paulo: Bibliaspa, 2012.",
                 apa: "Darwish, M. (2012). A terra nos é estreita e outros poemas (P. D. Farah, Trad.). Bibliaspa.",
-                excerpt: "«A terra nos é estreita. Ela nos encurrala no último desfiladeiro, e nós nos despimos de nossos membros para passar... Para onde iremos depois das últimas fronteiras? Onde voarão os pássaros depois do último céu?»",
+                excerpt: "«Para onde iremos depois das últimas fronteiras?» O poema que dá nome à antologia descreve um povo encurralado, sem lugar para onde ir, e pergunta o que vem depois do último limite.",
                 extraExcerpts: [
-                    "«Sobre esta terra há o que merece a vida: a hesitação de abril, o cheiro do pão na alvorada, os escritos de Ésquilo, o começo do amor, a erva sobre a pedra e o medo que os invasores têm das lembranças.»",
-                    "«Registra! Eu sou árabe. Roubaste os pomares de meus avós e a terra que eu cultivava com meus filhos, e não deixaste nada para nós exceto estas pedras...» (Carteira de Identidade, 1964)"
+                    "«Sobre esta terra há o que merece a vida»: o poema lista pequenas coisas do cotidiano que justificam viver e resistir.",
+                    "«Registra! Eu sou árabe.» (Carteira de Identidade, 1964): diante do funcionário que preenche sua ficha, o narrador transforma o registro burocrático em afirmação de identidade e denuncia a perda das terras da família."
                 ],
                 context: "Antologia traduzida do árabe por Paulo Daniel Farah (Bibliaspa, 2012). Outras edições brasileiras: 'Onze astros' (trad. Michel Sleiman, Tabla) e 'Diário da tristeza comum' (trad. Safa Jubran, Tabla). Percorre a poética geográfica de Darwish, da aldeia natal destruída (Al-Birwa) ao exílio.",
                 chapters: "Seleção de poemas de diferentes fases — conferir o sumário e a grafia do nome do autor na edição.",
@@ -713,9 +713,9 @@
                 year: "2023 [1963]",
                 abnt: "KANAFANI, Ghassan. Homens ao sol. Tradução de Safa Jubran. São Paulo: Tabla, 2023. 104 p.",
                 apa: "Kanafani, G. (2023). Homens ao sol (S. Jubran, Trad.). Tabla.",
-                excerpt: "«Você sabe o que é a pátria, Safiyya? A pátria é fazer com que nada disso aconteça... O ser humano, no fim das contas, é uma causa.» (Retorno a Haifa, 1969)",
+                excerpt: "«Você sabe o que é a pátria, Safiyya?» (Retorno a Haifa, 1969): Said responde à própria pergunta dizendo que pátria é impedir que aquela perda se repita, e o romance termina com a ideia de que o ser humano é, afinal, uma causa.",
                 extraExcerpts: [
-                    "«Por que vocês não bateram nas paredes do tanque?! Por que não disseram nada?! Por quê?! E o deserto inteiro começou a ecoar de repente a sua voz...» (Final de Homens ao Sol, 1962)"
+                    "«Por que vocês não bateram nas paredes do tanque?» (final de Homens ao Sol, 1963): o grito do motorista ecoa no deserto e vira pergunta sobre o silêncio dos refugiados."
                 ],
                 context: "Obras-primas do criador do conceito de 'Literatura de Resistência na Palestina Ocupada' (Adab al-Muqawama, 1966). Nascido em Acre ('Akka) em 1936, Kanafani renovou a narrativa árabe moderna com técnicas polifônicas e crítica social marxista.",
                 chapters: "Homens ao sol (Tabla, 2023): Abu Qais | Asaad | Marwan | O acordo | O caminho | Sol e sombra | O túmulo. 'Retorno a Haifa', 'Umm Saad' e 'O que lhes restou' também saíram pela Tabla.",
