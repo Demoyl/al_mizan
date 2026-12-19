@@ -190,10 +190,32 @@
                 status('Tocando a pronúncia com a voz do aparelho.');
                 return;
             }
-            // sem voz árabe no aparelho: o caminho de sempre do site (voz online)
-            if (typeof langSpeakTTS === 'function') { try { langSpeakTTS(nome.ar); } catch (x) {} }
-            else showToast('Este aparelho não tem voz em árabe instalada.');
-            setTimeout(fim, 2500);
+            // sem voz árabe no aparelho: tenta a voz online; se falhar, lê a transliteração
+            // com a voz do próprio aparelho. Nunca abre outra página.
+            const translit = () => {
+                if (tok !== SOM.tok) return;
+                const t = (nome.translit || nome.pt || '').replace(/[ʿʾ'’]/g, '');
+                if (!t || !('speechSynthesis' in window)) { showToast('Este aparelho não tem voz para tocar a pronúncia.'); fim(); return; }
+                const vs = speechSynthesis.getVoices() || [];
+                const u = new SpeechSynthesisUtterance(t);
+                const v = vs.find(x => /^pt[-_]BR/i.test(x.lang)) || vs.find(x => /^pt/i.test(x.lang)) || null;
+                if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'pt-BR';
+                u.rate = .85; u.onend = fim; u.onerror = fim;
+                try { speechSynthesis.speak(u); } catch (x) { fim(); }
+                status('Sem voz árabe neste aparelho: lendo a transliteração.');
+            };
+            try {
+                const a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=' + encodeURIComponent(nome.ar.slice(0, 120)));
+                SOM.a = a;
+                let ok = false;
+                const falhou = () => { if (ok || tok !== SOM.tok) return; ok = true; SOM.a = null; translit(); };
+                a.addEventListener('ended', () => { ok = true; fim(); }, { once: true });
+                a.addEventListener('error', falhou, { once: true });
+                const lim = setTimeout(() => { if (a.paused || a.readyState < 2) { try { a.pause(); } catch (x) {} falhou(); } }, 4000);
+                a.addEventListener('playing', () => { ok = true; clearTimeout(lim); }, { once: true });
+                const p = a.play();
+                if (p && p.catch) p.catch(falhou);
+            } catch (x) { translit(); }
         };
         const grava = (url, depois) => {
             const a = new Audio(url);
@@ -792,18 +814,9 @@
     }
     function ouvir(k) {
         const p = (C.fichaPal || [])[k]; if (!p) return;
-        const falar = () => { if (typeof langSpeak === 'function') { try { langSpeak(p.ar); } catch (x) {} } };
-        const m = /^audio\/(ar\/[A-Za-z0-9_-]+)\.mp3$/.exec(p.audio || '');
-        if (m && typeof AUDIO_BASE === 'string') {
-            if (typeof audioStop === 'function') audioStop();
-            const a = new Audio(AUDIO_BASE + m[1] + '.mp3');
-            if (typeof AUD !== 'undefined') AUD.a = a;
-            let caiu = false; const cai = () => { if (!caiu) { caiu = true; falar(); } };
-            a.addEventListener('error', cai, { once: true });
-            const pr = a.play(); if (pr && pr.catch) pr.catch(cai);
-            return;
-        }
-        falar();
+        // mesmo caminho do nome do prato: gravação, voz árabe, voz online, transliteração. Nunca abre página.
+        const b = document.querySelector(`#coz-main [data-k="${k}"][data-coz^="ouv"]`) || { classList: { add() {}, remove() {} }, removeAttribute() {} };
+        ouvirNome({ ar: p.ar, translit: p.translit, pt: p.pt, audio: p.audio }, b);
     }
     function irAtlas() {
         const rc = C.ficha, l = rc && lugarAtlas(rc); if (!l) return;
