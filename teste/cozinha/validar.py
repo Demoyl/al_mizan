@@ -124,8 +124,8 @@ def validar_receita(r, lote_nome):
             err(w, f"palavra {i} incompleta")
         a = p.get("audio")
         if a is not None:
-            caminho = os.path.normpath(os.path.join(BASE, "..", "..", a))
-            if not os.path.isfile(caminho):
+            # a pasta audio/ fica na raiz do repo: um nível acima de cozinha/ ou dois de teste/cozinha/
+            if not any(os.path.isfile(os.path.normpath(os.path.join(BASE, *[".."] * n, a))) for n in (1, 2)):
                 err(w, f"palavra {i}: áudio inexistente {a}")
     h = r.get("historia_md", "")
     if len([x for x in h.split("\n\n") if x.strip()]) < 2:

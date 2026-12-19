@@ -13,14 +13,14 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=3.8.3">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=3.9.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=3.8.3">
+    <link rel="stylesheet" href="css/app.css?v=3.9.0">
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -44,6 +44,7 @@
                 <button onclick="switchTab('filosofia')" id="tabbtn-filosofia" class="atlas-tab tab-nav-btn">Pensamento</button>
                 <button onclick="switchTab('arabe')" id="tabbtn-arabe" class="atlas-tab tab-nav-btn" title="Língua árabe">Árabe</button>
                 <button onclick="switchTab('artes')" id="tabbtn-artes" class="atlas-tab tab-nav-btn" title="Cinema, música e ateliê">Artes</button>
+                <button onclick="switchTab('cozinha')" id="tabbtn-cozinha" class="atlas-tab tab-nav-btn" title="Receitas árabes passo a passo">Cozinha</button>
                 <button onclick="switchTab('clemesha')" id="tabbtn-clemesha" class="atlas-tab tab-nav-btn" title="Arlene Clemesha agora">Clemesha</button>
                 <button onclick="switchTab('clima')" id="tabbtn-clima" class="atlas-tab tab-nav-btn">Clima</button>
                 <button onclick="switchTab('biblioteca')" id="tabbtn-biblioteca" class="atlas-tab tab-nav-btn">Grimório</button>
@@ -1050,6 +1051,27 @@
             </section>
         </section>
 
+        <!-- ================================================================= -->
+        <!-- COZINHA (3.9.0): o código (js/cozinha.js) e as receitas (cozinha/) -->
+        <!-- só são baixados quando a aba abre, por cozinhaAbrir()              -->
+        <!-- ================================================================= -->
+        <section id="sec-cozinha" class="tab-section" aria-labelledby="coz-h1">
+            <header class="coz-hero">
+                <div>
+                    <h1 id="coz-h1">Cozinha <span lang="ar" dir="rtl">المطبخ</span></h1>
+                    <p>Receitas árabes passo a passo, com a história de cada prato, as palavras da cozinha e o lugar de onde ele vem. Escolha um prato, ajuste as porções e cozinhe com a tela acesa.</p>
+                </div>
+                <button type="button" id="coz-novas" class="coz-novas" data-coz="novas" aria-pressed="false" hidden></button>
+            </header>
+            <nav class="coz-nav" aria-label="Partes da cozinha">
+                <button type="button" data-coz="view" data-v="grade" class="is-on" aria-pressed="true">Receitas</button>
+                <button type="button" data-coz="view" data-v="jogos" aria-pressed="false">Jogos</button>
+                <button type="button" data-coz="view" data-v="caderno" aria-pressed="false">Meu caderno</button>
+            </nav>
+            <p id="coz-status" class="coz-sr" role="status" aria-live="polite"></p>
+            <div id="coz-main" aria-busy="true"><div class="coz-state is-busy" role="status"><span class="coz-spin" aria-hidden="true"></span><h2>Abrindo a cozinha…</h2></div></div>
+        </section>
+
         <section id="sec-clemesha" class="tab-section space-y-10">
             <header class="clem-hero">
                 <div class="clem-hero-txt">
@@ -1428,23 +1450,23 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/base.js?v=3.8.3"></script>
-    <script src="data/dados-base.js?v=3.8.3"></script>
-    <script src="js/atlas-mapas.js?v=3.8.3"></script>
-    <script src="js/atlas-dossie-capital.js?v=3.8.3"></script>
-    <script src="js/clima-elnino.js?v=3.8.3"></script>
-    <script src="js/noticias-arquivo.js?v=3.8.3"></script>
-    <script src="js/tarot-grimorio.js?v=3.8.3"></script>
-    <script src="js/navegacao.js?v=3.8.3"></script>
-    <script src="js/cinema-musica.js?v=3.8.3"></script>
-    <script src="js/lingua-arabe.js?v=3.8.3"></script>
-    <script src="js/atelie-rede.js?v=3.8.3"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=3.8.3"></script>
-    <script src="js/perguntas.js?v=3.8.3"></script>
-    <script src="js/pensamento-agua.js?v=3.8.3"></script>
-    <script src="js/estudo-backup.js?v=3.8.3"></script>
-    <script src="js/economia.js?v=3.8.3"></script>
-    <script src="js/hoje.js?v=3.8.3"></script>
-    <script src="js/territorio-tempo-inicio.js?v=3.8.3"></script>
+    <script src="js/base.js?v=3.9.0"></script>
+    <script src="data/dados-base.js?v=3.9.0"></script>
+    <script src="js/atlas-mapas.js?v=3.9.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=3.9.0"></script>
+    <script src="js/clima-elnino.js?v=3.9.0"></script>
+    <script src="js/noticias-arquivo.js?v=3.9.0"></script>
+    <script src="js/tarot-grimorio.js?v=3.9.0"></script>
+    <script src="js/navegacao.js?v=3.9.0"></script>
+    <script src="js/cinema-musica.js?v=3.9.0"></script>
+    <script src="js/lingua-arabe.js?v=3.9.0"></script>
+    <script src="js/atelie-rede.js?v=3.9.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=3.9.0"></script>
+    <script src="js/perguntas.js?v=3.9.0"></script>
+    <script src="js/pensamento-agua.js?v=3.9.0"></script>
+    <script src="js/estudo-backup.js?v=3.9.0"></script>
+    <script src="js/economia.js?v=3.9.0"></script>
+    <script src="js/hoje.js?v=3.9.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=3.9.0"></script>
 </body>
 </html>

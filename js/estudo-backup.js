@@ -291,7 +291,7 @@
             const targetSec = document.getElementById('sec-' + tabKey);
             if (targetSec) targetSec.classList.add('active');
 
-            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
+            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
                 const btn = document.getElementById('tabbtn-' + k);
                 if (!btn) return;
                 btn.classList.toggle('is-active', k === tabKey);
@@ -305,6 +305,7 @@
             if (tabKey === 'arabe') setTimeout(langInit, 40);
             if (tabKey === 'filosofia') setTimeout(thInit, 40);
             if (tabKey === 'clima') setTimeout(() => { agInit(); setTimeout(agFill, 300); }, 60);
+            if (tabKey === 'cozinha') setTimeout(cozinhaAbrir, 40);   // 3.9.0: script e receitas só agora
             if (tabKey === 'artes') setTimeout(artsInit, 40);
             else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
             if (tabKey === 'territorio') setTimeout(histInit, 80);
@@ -413,8 +414,61 @@
             vaultRescue: 'almizan_tm_vault_rescue',      // cópia de resgate de um cofre corrompido
             preQ: 'almizan_preq_v1',                     // palpites e respostas das perguntas antes do texto
             qzThink: 'almizan_qz_think',                 // pensar antes das opções ligado/desligado
-            qzLog: 'almizan_qz_log_v1'                   // acertos e certeza de cada resposta (painel O que você sabe)
+            qzLog: 'almizan_qz_log_v1',                  // acertos e certeza de cada resposta (painel O que você sabe)
+            cozinha: 'almizan_cozinha_v1'                // 3.9.0: caderno da aba Cozinha (já cozinhei, quero fazer, jogos)
         };
+
+        // 3.9.0: caderno da aba Cozinha. Ficam aqui (e não em cozinha.js, que só carrega quando a aba abre)
+        // para o backup e a restauração funcionarem mesmo sem a aba ter sido aberta.
+        // Formato: { cozinhei: [{id, data, nota, t}], quero: [ids], vistos_lote: 'AAAA-MM' | null, quiz_hist: [{d, j, id, ok, c}] }
+        const COZ_KEY = 'almizan_cozinha_v1';
+        const COZ_ID_RX = /^[a-z0-9][a-z0-9-]{0,79}$/;
+        function cozStoreClean(v) {
+            v = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+            const out = { cozinhei: [], quero: [], vistos_lote: null, quiz_hist: [] };
+            (Array.isArray(v.cozinhei) ? v.cozinhei : []).forEach(c => {
+                if (!c || typeof c !== 'object' || !COZ_ID_RX.test(String(c.id)) || !/^\d{4}-\d{2}-\d{2}$/.test(String(c.data))) return;
+                const x = { id: c.id, data: c.data, nota: typeof c.nota === 'string' ? c.nota.slice(0, 2000) : '' };
+                if (typeof c.t === 'number' && isFinite(c.t)) x.t = c.t;
+                out.cozinhei.push(x);
+            });
+            out.cozinhei = out.cozinhei.slice(0, 1000);
+            const q = new Set();
+            (Array.isArray(v.quero) ? v.quero : []).forEach(id => { if (typeof id === 'string' && COZ_ID_RX.test(id)) q.add(id); });
+            out.quero = [...q].slice(0, 500);
+            if (typeof v.vistos_lote === 'string' && /^\d{4}-\d{2}$/.test(v.vistos_lote)) out.vistos_lote = v.vistos_lote;
+            (Array.isArray(v.quiz_hist) ? v.quiz_hist : []).forEach(h => {
+                if (!h || typeof h !== 'object' || typeof h.d !== 'number' || !isFinite(h.d) || !COZ_ID_RX.test(String(h.id))) return;
+                out.quiz_hist.push({ d: h.d, j: h.j === 'ordem' ? 'ordem' : 'regiao', id: h.id, ok: h.ok ? 1 : 0, c: [0, 1, 2].includes(h.c) ? h.c : null });
+            });
+            out.quiz_hist = out.quiz_hist.slice(-500);
+            return out;
+        }
+        function cozStoreRead() {
+            const raw = SafeStorage.get(COZ_KEY);
+            if (raw === null || raw === '') return cozStoreClean(null);
+            let v;
+            try { v = JSON.parse(raw); } catch (e) { v = undefined; }
+            if (!v || typeof v !== 'object' || Array.isArray(v)) { keepRescue(COZ_KEY, raw); return cozStoreClean(null); }   // estragado vira cópia de resgate
+            return cozStoreClean(v);
+        }
+        function cozStoreWrite(s) {
+            try { return SafeStorage.set(COZ_KEY, JSON.stringify(cozStoreClean(s))); } catch (e) { return false; }
+        }
+        // junta dois cadernos sem perder nada: anotações sem repetir, listas unidas, o lote visto mais recente
+        function cozStoreMerge(cur, inc) {
+            cur = cozStoreClean(cur); inc = cozStoreClean(inc);
+            const key = c => c.id + '|' + c.data + '|' + c.nota;
+            const seen = new Set(cur.cozinhei.map(key));
+            inc.cozinhei.forEach(c => { if (!seen.has(key(c))) { cur.cozinhei.push(c); seen.add(key(c)); } });
+            cur.cozinhei.sort((a, b) => (b.data > a.data ? 1 : b.data < a.data ? -1 : (b.t || 0) - (a.t || 0)));
+            cur.quero = [...new Set(cur.quero.concat(inc.quero))];
+            if (inc.vistos_lote && (!cur.vistos_lote || inc.vistos_lote > cur.vistos_lote)) cur.vistos_lote = inc.vistos_lote;
+            const ds = new Set(cur.quiz_hist.map(h => h.d));
+            inc.quiz_hist.forEach(h => { if (!ds.has(h.d)) { cur.quiz_hist.push(h); ds.add(h.d); } });
+            cur.quiz_hist.sort((a, b) => a.d - b.d);
+            return cozStoreClean(cur);
+        }
 
         // 3.8.2: B01 — o backup é o caminho de fuga: se uma parte do site não carregou (variável que não existe)
         // ou tem dado ruim, ele usa o que está guardado no navegador em vez de parar com erro.
@@ -570,6 +624,14 @@
                     qzLogSave();
                 }
             }
+            // 3.9.0: caderno da Cozinha, JUNTADO com o daqui (backup antigo sem a chave não mexe em nada)
+            if (str(extras.cozinha)) {
+                const inc = parse(extras.cozinha, null);
+                if (inc && typeof inc === 'object' && !Array.isArray(inc)) {
+                    cozStoreWrite(cozStoreMerge(cozStoreRead(), inc));
+                    if (typeof cozAfterRestore === 'function') { try { cozAfterRestore(); } catch (e) {} }
+                }
+            }
         }
 
         // 3.8.2: B09 — é um backup do Al-Mizan? Os de hoje têm app: 'Al-Mizan'; os antigos, pelo menos uma das partes conhecidas.
@@ -612,7 +674,7 @@
                         const swaps = [willGrim ? 'grimório' : '', willCards ? 'cartões de estudo (o progresso das revisões)' : '', willTat ? 'bordado tatreez' : ''].filter(Boolean);
                         const msg = 'Restaurar este backup?\n\n'
                             + (swaps.length ? `• SUBSTITUI pelo do arquivo: ${swaps.join(', ')}. O que está aqui agora fica guardado como cópia de resgate (e o grimório, como versão do caderno), então dá para voltar.\n` : '')
-                            + '• JUNTA sem apagar nada: cofre de notícias, citações, lista de filmes, versões do grimório e respostas das perguntas.\n'
+                            + '• JUNTA sem apagar nada: cofre de notícias, citações, lista de filmes, versões do grimório, respostas das perguntas e caderno da cozinha.\n'
                             + '• Ajustes e preferências do arquivo substituem os daqui.'
                             + (cardsNewer ? '\n\nOs cartões deste arquivo são de uma versão mais nova do site e NÃO serão restaurados: atualize a página primeiro.' : '')
                             + (cardsBad ? '\n\nOs cartões deste arquivo estão estragados e NÃO serão restaurados; os daqui ficam como estão.' : '')

@@ -3,6 +3,20 @@
         // =====================================================================
         // 12. NAVEGAÇÃO DE ABAS, CONFIGURAÇÕES E ACESSIBILIDADE
         // =====================================================================
+        // 3.9.0: a aba Cozinha baixa o próprio código (js/cozinha.js) só na primeira vez que abre
+        function cozinhaAbrir() {
+            if (typeof cozInit === 'function') { cozInit(); return; }
+            if (document.getElementById('coz-js')) return;
+            const t = document.createElement('script');
+            t.id = 'coz-js';
+            t.src = 'js/cozinha.js?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, ''));
+            t.onerror = () => {
+                t.remove();
+                const m = document.getElementById('coz-main');
+                if (m) m.innerHTML = '<div class="coz-state is-err" role="alert"><h2>A cozinha não abriu</h2><p>' + (navigator.onLine ? 'O código da aba não chegou.' : 'Sem internet agora.') + '</p><button type="button" class="coz-btn is-main" onclick="cozinhaAbrir()">Tentar de novo</button></div>';
+            };
+            document.body.appendChild(t);
+        }
         function switchTab(tabKey) {
             const reduce = document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
             const current = document.querySelector('.tab-section.active');
@@ -293,8 +307,10 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.8.3';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz
+        const APP_VERSION = '3.9.0';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['3.9.0', '18/12/2026', 'Cozinha mais visual: cada prato ganhou foto (do Wikimedia Commons, com autor e licença embaixo) e, quando não há foto, um quadro próprio com o nome em árabe na cor da região. Um botão de alto-falante ao lado do nome árabe toca a pronúncia (gravação do site quando existe, senão a voz do aparelho). No alto das receitas, um mapa do mundo árabe mostra quantos pratos há de cada região e filtra com um toque. A ficha mostra ícones de tempo, dificuldade e porções, o lugar do prato no mapa, o selo da UNESCO quando o prato é patrimônio, e o ícone da técnica em cada passo. O modo cozinhar traz a foto e uma barra com um traço por passo, marcando os que têm timer; o jogo De onde é esse prato? mostra a foto e as regiões no mapa.'],
+            ['3.9.0', '18/12/2026', 'Nova aba Cozinha: receitas árabes passo a passo, com a história de cada prato, as palavras da cozinha (com áudio e um toque para virar cartão), a raiz do nome e o lugar no Atlas. Ingredientes em ½, 1, 2 ou 3 vezes a receita; o modo cozinhar mostra um passo por tela, em letra grande, mantém a tela acesa e abre um timer ao tocar na duração. Dois jogos curtos, De onde é esse prato? e Ordene os passos, sem pontos: cada resposta explica o porquê. E o caderno de cozinha (já cozinhei, com data e nota, e quero fazer), que entra no backup completo. As receitas só são baixadas quando a aba abre.'],
             ['3.8.3', '18/12/2026', 'Treine o traço mais justo: pintar por cima da letra não dá mais estrelas. Agora é preciso cobrir a letra e manter o traço dentro dela ao mesmo tempo.'],
             ['3.8.2', '18/12/2026', 'Perguntas que explicam: no Treino misturado e no desafio do Pensamento, cada resposta diz por que está certa e, quando você erra, o que a opção marcada tem de diferente; o cartão que vai para Erros leva essa explicação. Perguntas reescritas para pedir compreensão, não números decorados, e sem a resposta escondida no enunciado. Fatos corrigidos: "des-desenvolvimento" é de Sara Roy (não de Harvey), "urbicídio" não é conceito de Naomi Klein, as Áreas A, B e C de Oslo com as datas certas (em 1995 a Área A era cerca de 3%; 18%, 22% e 60% só desde 2000), o Monte das Oliveiras tem 818 m e Wadi ʿAra não fica na Galileia. Também: a tela cheia do grimório e dos mapas volta a cobrir a tela toda; um item estragado no cofre de notícias não trava mais o backup; o Hoje avisa quando está sem internet; restaurar recusa arquivo que não é backup do Al-Mizan; mais contraste nos temas claros.'],
             ['3.8.1', '17/12/2026', 'Seus dados mais seguros: restaurar um backup guarda antes uma cópia dos cartões, do bordado e do grimório, e o aviso diz o que é trocado; se o navegador ficar sem espaço, aparece uma faixa com o botão Baixar backup agora e o backup sai com o que você acabou de fazer; o grimório abre primeiro e nunca é gravado vazio; dados estragados viram cópia de resgate em vez de sumir; textos vindos de outros sites não viram código na página; o site pede ao navegador para não apagar seus dados sozinho; e o arquivo do backup leva a data daqui.'],
