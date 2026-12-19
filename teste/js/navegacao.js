@@ -17,6 +17,42 @@
             };
             document.body.appendChild(t);
         }
+        // 3.11.0: Soberania vertical (Atlas). O código (js/soberania.js) só baixa quando a seção #sv chega perto da tela.
+        function svArmar() {
+            const box = document.getElementById('sv');
+            if (!box || svArmar.ok) return;
+            svArmar.ok = true;
+            if (!('IntersectionObserver' in window)) { svCarregar(); return; }
+            const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); svCarregar(); } }, { rootMargin: '600px 0px' });
+            io.observe(box);
+        }
+        function svCarregar() {
+            if (typeof svInit === 'function') { svInit(); return; }
+            if (document.getElementById('sv-js')) return;
+            const corpo = document.getElementById('sv-corpo');
+            const t = document.createElement('script');
+            t.id = 'sv-js';
+            t.src = 'js/soberania.js?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, ''));
+            t.onerror = () => {
+                t.remove();
+                if (!corpo) return;
+                corpo.setAttribute('aria-busy', 'false');
+                corpo.innerHTML = '<div class="sv-estado is-erro" role="alert"><p>' + (navigator.onLine ? 'O código do corte não chegou.' : 'Sem internet agora: o corte vertical não foi baixado.') + '</p><button type="button" class="sv-btn" id="sv-tentar">Tentar de novo</button></div>';
+                const b = document.getElementById('sv-tentar');
+                if (b) b.addEventListener('click', () => { corpo.setAttribute('aria-busy', 'true'); corpo.innerHTML = '<p class="sv-estado" role="status">Preparando o corte…</p>'; svCarregar(); });
+            };
+            document.body.appendChild(t);
+        }
+        function svIr() {
+            const box = document.getElementById('sv');
+            if (!box) return;
+            const reduce = document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+            box.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+            svCarregar();
+            const foca = () => { const b = document.getElementById('sv-b-sup') || document.getElementById('sv-h'); if (b) b.focus({ preventScroll: true }); };
+            if (typeof svInit === 'function') setTimeout(foca, reduce ? 0 : 400);
+            else { const t = document.getElementById('sv-js'); if (t) t.addEventListener('load', () => setTimeout(foca, 60), { once: true }); }
+        }
         function switchTab(tabKey) {
             const reduce = document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
             const current = document.querySelector('.tab-section.active');
@@ -307,8 +343,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.10.1-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '3.11.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['3.11.0', '19/12/2026', 'Soberania vertical no Atlas: um corte da Cisjordânia em três faixas, o céu e as frequências, a terra das Áreas A, B e C e a água do Aquífero da Montanha. Toque numa faixa para ver o que diz o Acordo Interino de 1995 (Oslo II), o que as fontes documentam (OCHA, ONU-ESCWA e BGR, Banco Mundial), cada número com fonte e data, uma pergunta para pensar e o botão Guardar no grimório. Na terra, dá para comparar a Área A de 1995 com a de 2000. É um esquema sem escala, não um mapa de fronteiras.'],
             ['3.10.1', '19/12/2026', 'Darwish e Kanafani no lugar certo: a ficha de Al-Birwa no mapa da Nakba conta que Mahmoud Darwish nasceu ali e leva ao card dele no Pensamento e ao dossiê Al-Birwa & Haifa; no Pensamento, Ver Al-Birwa no Atlas abre direto a ficha da aldeia. O painel Sobre esta camada ganhou uma parte curta sobre a Nakba na literatura. As citações longas de poemas e romances foram encurtadas para um trecho breve, com o resto explicado em palavras nossas e a obra citada.'],
             ['3.10.0', '18/12/2026', 'Contra-cartografia da Nakba no Atlas: a nova camada Aldeias despovoadas mostra 427 aldeias palestinas despovoadas, a partir da Wikidata (domínio público). Cada ponto abre uma ficha com o nome em árabe e a pronúncia, o nome em inglês, o subdistrito do Mandato Britânico, a população de 1945 quando há registro, links para a Wikipédia e a Wikidata e o botão Guardar no grimório. Dá para buscar a aldeia pelo nome em árabe, inglês ou português (sem se preocupar com vogais, hamza ou acentos), filtrar por subdistrito e ligar os nomes em árabe no mapa. O painel Sobre esta camada explica de onde vêm os dados, por que as contagens variam entre as fontes e o que ficou de fora. A lista só é baixada quando a camada é ligada.'],
             ['3.9.0', '18/12/2026', 'Cozinha mais visual: cada prato ganhou foto (do Wikimedia Commons, com autor e licença embaixo) e, quando não há foto, um quadro próprio com o nome em árabe na cor da região. Um botão de alto-falante ao lado do nome árabe toca a pronúncia (gravação do site quando existe, senão a voz do aparelho). No alto das receitas, um mapa do mundo árabe mostra quantos pratos há de cada região e filtra com um toque. A ficha mostra ícones de tempo, dificuldade e porções, o lugar do prato no mapa, o selo da UNESCO quando o prato é patrimônio, e o ícone da técnica em cada passo. O modo cozinhar traz a foto e uma barra com um traço por passo, marcando os que têm timer; o jogo De onde é esse prato? mostra a foto e as regiões no mapa.'],

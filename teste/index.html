@@ -13,14 +13,14 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=3.10.1">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=3.11.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=3.10.1">
+    <link rel="stylesheet" href="css/app.css?v=3.11.0">
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -326,6 +326,7 @@
                             </div>
                         </div>
                         <p id="dossier-src" class="num-src-line"></p>
+                        <button type="button" id="sv-atalho" class="sv-atalho" onclick="svIr()">Ver o corte vertical: céu, terra e água</button>
 
                         <!-- 3 Cards Interativos que abrem Pop-up com a História Completa -->
                         <div class="space-y-2.5">
@@ -365,6 +366,19 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 3.11.0: Soberania vertical da Cisjordânia (o código, js/soberania.js, só baixa quando a seção chega perto da tela) -->
+            <section id="sv" class="sv" aria-labelledby="sv-h" aria-describedby="sv-aviso">
+                <header class="sv-head">
+                    <h3 id="sv-h" class="sv-h">Soberania vertical da Cisjordânia <span lang="ar" dir="rtl">السيادة العمودية</span></h3>
+                    <p class="sv-intro">Oslo II não dividiu só o chão. Este corte separa três camadas de controle: o céu e as frequências, a terra das Áreas A, B e C e a água no subsolo. Toque numa faixa para ver o que diz o acordo, o que as fontes documentam e de onde vem cada número. A ideia de ler a ocupação em altura é do arquiteto Eyal Weizman, em <i>Hollow Land</i> (2007).</p>
+                    <p id="sv-aviso" class="sv-aviso"><span class="sv-aviso-marca" aria-hidden="true"></span>Esquema didático, sem escala; não é mapa de fronteiras.</p>
+                </header>
+                <div id="sv-corpo" class="sv-corpo" aria-busy="true">
+                    <p class="sv-estado" role="status">Preparando o corte…</p>
+                </div>
+                <p id="sv-status" class="sv-sr" role="status" aria-live="polite"></p>
+            </section>
 
             <!-- PAINEL RÁPIDO: MONITORAMENTO DE GAZA EM TEMPO REAL (POR SETOR GEOGRÁFICO) -->
             <div class="witch-card p-4 space-y-3">
@@ -1479,23 +1493,23 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/base.js?v=3.10.1"></script>
-    <script src="data/dados-base.js?v=3.10.1"></script>
-    <script src="js/atlas-mapas.js?v=3.10.1"></script>
-    <script src="js/atlas-dossie-capital.js?v=3.10.1"></script>
-    <script src="js/clima-elnino.js?v=3.10.1"></script>
-    <script src="js/noticias-arquivo.js?v=3.10.1"></script>
-    <script src="js/tarot-grimorio.js?v=3.10.1"></script>
-    <script src="js/navegacao.js?v=3.10.1"></script>
-    <script src="js/cinema-musica.js?v=3.10.1"></script>
-    <script src="js/lingua-arabe.js?v=3.10.1"></script>
-    <script src="js/atelie-rede.js?v=3.10.1"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=3.10.1"></script>
-    <script src="js/perguntas.js?v=3.10.1"></script>
-    <script src="js/pensamento-agua.js?v=3.10.1"></script>
-    <script src="js/estudo-backup.js?v=3.10.1"></script>
-    <script src="js/economia.js?v=3.10.1"></script>
-    <script src="js/hoje.js?v=3.10.1"></script>
-    <script src="js/territorio-tempo-inicio.js?v=3.10.1"></script>
+    <script src="js/base.js?v=3.11.0"></script>
+    <script src="data/dados-base.js?v=3.11.0"></script>
+    <script src="js/atlas-mapas.js?v=3.11.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=3.11.0"></script>
+    <script src="js/clima-elnino.js?v=3.11.0"></script>
+    <script src="js/noticias-arquivo.js?v=3.11.0"></script>
+    <script src="js/tarot-grimorio.js?v=3.11.0"></script>
+    <script src="js/navegacao.js?v=3.11.0"></script>
+    <script src="js/cinema-musica.js?v=3.11.0"></script>
+    <script src="js/lingua-arabe.js?v=3.11.0"></script>
+    <script src="js/atelie-rede.js?v=3.11.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=3.11.0"></script>
+    <script src="js/perguntas.js?v=3.11.0"></script>
+    <script src="js/pensamento-agua.js?v=3.11.0"></script>
+    <script src="js/estudo-backup.js?v=3.11.0"></script>
+    <script src="js/economia.js?v=3.11.0"></script>
+    <script src="js/hoje.js?v=3.11.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=3.11.0"></script>
 </body>
 </html>

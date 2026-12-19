@@ -2755,3 +2755,142 @@
 .nk-inline { color: inherit; border-color: currentColor; font-size: .85rem; }
 .nk-f-gente button:hover { background: rgba(244,194,79,.16); }
 .nk-f-gente button:focus-visible, .nk-inline:focus-visible { outline: 2px solid var(--gold, #d4af37); outline-offset: 2px; }
+
+/* 3.11.0: Soberania vertical da Cisjordânia (Atlas). Esquema em três faixas; a informação está no texto, o SVG é decorativo. */
+        .sv { --sv-ceu1: #0b1433; --sv-ceu2: #2a4a86; --sv-onda: rgba(224,165,38,.6); --sv-rota: rgba(243,236,220,.7); --sv-estrela: #f3ecdc;
+              --sv-ar: #2a4a86; --sv-longe: #67704a; --sv-perto: #8a7442; --sv-terraco: rgba(16,26,63,.35); --sv-oliva: #3d5527;
+              --sv-rocha: #3a3249; --sv-estrato: #4b4159; --sv-carste: #241f30; --sv-agua: #3b8fd0; --sv-gota: rgba(255,255,255,.5);
+              --sv-a: #e0a526; --sv-b: #4dbdb0; --sv-c: #e3707f; --sv-seg-ink: #101a3f; --sv-israel: #e3707f; --sv-pal: #4dbdb0;
+              border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 12px; padding: 16px 14px 18px; color: var(--text-main);
+              font: 14.5px/1.55 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; }
+        body.light-theme .sv, body.angelic-theme .sv { --sv-ceu1: #c7d6f4; --sv-ceu2: #eef2fb; --sv-onda: rgba(146,64,14,.55); --sv-rota: rgba(30,27,75,.55); --sv-estrela: transparent;
+              --sv-ar: #e4ebf8; --sv-longe: #b8ae7c; --sv-perto: #c9a96a; --sv-terraco: rgba(30,27,75,.25); --sv-oliva: #5b6b2e;
+              --sv-rocha: #ddd3ea; --sv-estrato: #cbbfdc; --sv-carste: #b4a6c8; --sv-agua: #2f73b8; --sv-gota: rgba(255,255,255,.7);
+              --sv-a: #92400e; --sv-b: #1f6b62; --sv-c: #9d174d; --sv-seg-ink: #ffffff; --sv-israel: #9d174d; --sv-pal: #1f6b62; }
+        .sv-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        .sv-head { max-width: 72ch; }
+        .sv-h { margin: 0; font: 700 23px/1.2 'Cormorant Garamond', Georgia, serif; color: var(--text-main); }
+        .sv-h span[lang="ar"] { display: inline-block; font: 400 20px/1.3 var(--ar-font, 'Amiri'), 'Amiri', serif; color: var(--gold-alchemy); margin-inline-start: 6px; }
+        .sv-intro { margin: 6px 0 0; color: var(--text-main); }
+        .sv-aviso { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 12px; padding: 5px 12px 5px 8px; border: 1px dashed var(--gold-alchemy); border-radius: 8px; font-weight: 700; font-size: 13.5px; color: var(--text-main); }
+        .sv-aviso-marca { flex: none; width: 14px; height: 14px; border: 2px solid var(--gold-alchemy); border-radius: 50%; background: repeating-linear-gradient(45deg, var(--gold-alchemy) 0 2px, transparent 2px 5px); }
+        .sv-estado { margin: 0; padding: 18px 12px; color: var(--text-muted); }
+        .sv-estado.is-erro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 1px solid var(--pixie-pink); border-radius: 10px; color: var(--text-main); }
+        .sv-estado.is-erro p { margin: 0; }
+
+        .sv-grade { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+        .sv-prumo { display: none; }
+        .sv-dica { display: none; }
+        .sv-faixa { position: relative; display: block; width: 100%; min-height: 118px; padding: 0; margin: 0; border: 0; border-radius: 0; overflow: hidden; text-align: start; color: var(--text-main); background: var(--bg-panel); cursor: pointer; transition: min-height .28s ease; }
+        .sv-faixa-ceu { border-radius: 10px 10px 0 0; }
+        .sv-faixa-sub { border-radius: 0 0 10px 10px; }
+        .sv-faixa.is-on { min-height: 168px; }
+        .sv-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .sv-faixa::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; right: 26px; width: 2px; background: var(--gold-alchemy); opacity: .9; }
+        .sv-faixa-sub::after { content: ""; position: absolute; z-index: 1; right: 20px; bottom: 16px; width: 14px; height: 14px; background: var(--gold-alchemy); transform: rotate(45deg); }
+        .sv-b-txt { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; max-width: min(78%, 360px); margin: 12px 0 12px 12px; padding: 9px 12px 10px; border-radius: 9px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+        .sv-b-nome { font: 700 18px/1.2 'Cormorant Garamond', Georgia, serif; }
+        .sv-b-ar { font: 400 17px/1.2 var(--ar-font, 'Amiri'), 'Amiri', serif; color: var(--gold-alchemy); margin-inline-start: 4px; }
+        .sv-b-gancho { font-size: 13.5px; }
+        .sv-b-acao { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--gold-alchemy); text-decoration: underline; text-underline-offset: 3px; }
+        .sv-faixa:hover .sv-b-txt { border-color: var(--gold-alchemy); }
+        .sv-faixa:focus-visible { outline: 3px solid var(--gold-alchemy); outline-offset: -3px; z-index: 3; }
+        .sv-faixa.is-on .sv-b-txt { border-color: var(--gold-alchemy); box-shadow: 0 0 0 1px var(--gold-alchemy), 0 2px 10px rgba(0,0,0,.2); }
+        .tem-aberta .sv-faixa:not(.is-on) .sv-art { filter: saturate(.55) brightness(.9); }
+        /* cores do desenho */
+        .sv-c-ceu1 { stop-color: var(--sv-ceu1); } .sv-c-ceu2 { stop-color: var(--sv-ceu2); }
+        .sv-estrelas circle { fill: var(--sv-estrela); opacity: .8; }
+        .sv-ondas path { stroke: var(--sv-onda); stroke-width: 2; }
+        .sv-mastro { stroke: var(--sv-onda); stroke-width: 3; }
+        .sv-rota { stroke: var(--sv-rota); stroke-width: 2; stroke-dasharray: 7 7; }
+        .sv-aviao { fill: var(--sv-rota); }
+        .sv-f-ar { fill: var(--sv-ar); }
+        .sv-f-longe { fill: var(--sv-longe); } .sv-f-perto { fill: var(--sv-perto); }
+        .sv-f-terraco path { stroke: var(--sv-terraco); stroke-width: 2; }
+        .sv-f-oliva circle { fill: var(--sv-oliva); }
+        .sv-f-linha { fill: var(--gold-alchemy); opacity: .7; }
+        .sv-s-rocha { fill: var(--sv-rocha); } .sv-s-estrato { fill: var(--sv-estrato); }
+        .sv-s-carste ellipse { fill: var(--sv-carste); }
+        .sv-s-agua path { fill: var(--sv-agua); } .sv-s-gota { fill: var(--sv-gota); }
+        /* régua de proporção e bacias dentro das faixas (decorativas: o texto do cartão diz o mesmo) */
+        .sv-b-regua, .sv-b-bacias { position: absolute; z-index: 2; left: 12px; right: 44px; bottom: 8px; display: flex; gap: 2px; }
+        .sv-b-regua .sv-seg { height: 18px; }
+        .sv-faixa-sup .sv-b-txt, .sv-faixa-sub .sv-b-txt { margin-bottom: 36px; }
+        .sv-b-bacias span { flex: 1 1 0; text-align: center; font-size: 11.5px; font-weight: 700; padding: 1px 4px; border-radius: 999px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sv-seg { display: flex; align-items: center; justify-content: center; min-width: 22px; border-radius: 3px; color: var(--sv-seg-ink); font-size: 12px; }
+        .sv-seg-a { background: var(--sv-a); } .sv-seg-b { background: var(--sv-b); } .sv-seg-c { background: var(--sv-c); }
+
+        /* cartão */
+        .sv-card { position: relative; margin: 0 0 10px; padding: 14px 14px 16px; border: 1px solid var(--border-strong); border-top: 4px solid var(--gold-alchemy); border-radius: 0 0 10px 10px; background: var(--bg-panel); }
+        .sv-card[hidden] { display: none !important; }
+        .sv-c-h { margin: 0 0 6px; font: 700 21px/1.25 'Cormorant Garamond', Georgia, serif; outline: none; }
+        .sv-c-h span[lang="ar"] { font: 400 19px/1.2 var(--ar-font, 'Amiri'), 'Amiri', serif; color: var(--gold-alchemy); }
+        .sv-c-h small { font: 400 13px/1.3 'Plus Jakarta Sans', sans-serif; color: var(--text-muted); }
+        .sv-c-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 18px; }
+        .sv-c-bloco { margin-top: 10px; }
+        .sv-c-bloco h5 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; color: var(--gold-alchemy); }
+        .sv-c-bloco ul { margin: 0; padding-inline-start: 18px; }
+        .sv-c-bloco li { margin: 0 0 6px; }
+        .sv-c-bloco p { margin: 0; }
+        .sv-orig { display: block; font-size: 12.5px; color: var(--text-muted); font-style: italic; }
+        .sv-fd { display: block; font-size: 12.5px; color: var(--text-muted); }
+        .sv-vazio { font-size: 13.5px; color: var(--text-muted); font-style: italic; margin: 4px 0 0 !important; }
+        .sv-c-bloco ul.sv-nums { list-style: none; padding: 0; display: grid; gap: 10px; }
+        .sv-num { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-left: 3px solid var(--gold-alchemy); background: var(--bg-card); border-radius: 0 8px 8px 0; margin: 0 !important; }
+        .sv-num-v { font: 700 25px/1.15 'Cormorant Garamond', Georgia, serif; color: var(--text-main); }
+        .sv-num-l { font-size: 13.5px; }
+        .sv-prop { margin: 2px 0 10px; }
+        .sv-barra { display: flex; gap: 2px; }
+        .sv-barra .sv-seg { height: 26px; font-size: 13px; }
+        .sv-prop figcaption { margin-top: 4px; font-size: 12.5px; color: var(--text-muted); }
+        .sv-split { display: flex; gap: 2px; margin-top: 6px; height: 24px; }
+        .sv-split-a { display: flex; align-items: center; padding-inline-start: 8px; background: var(--sv-israel); color: var(--sv-seg-ink); font-size: 12.5px; font-weight: 700; border-radius: 3px; }
+        .sv-split-b { background: var(--sv-pal); border-radius: 3px; min-width: 8px; }
+        .sv-split-leg { font-size: 12.5px; font-weight: 700; }
+        .sv-split-leg::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 2px; background: var(--sv-pal); vertical-align: -1px; }
+        .sv-c-pensa { padding: 10px 12px; border-radius: 8px; border: 1px dashed var(--border-strong); }
+        .sv-c-pensa p { font: 600 italic 17px/1.4 'Cormorant Garamond', Georgia, serif; }
+        .sv-c-ref { margin-top: 10px; font-size: 13px; }
+        .sv-c-ref summary { display: inline-flex; align-items: center; min-height: 36px; cursor: pointer; font-weight: 700; color: var(--text-main); }
+        .sv-c-ref ol { margin: 4px 0 0; padding-inline-start: 20px; }
+        .sv-c-ref li { margin-bottom: 6px; overflow-wrap: anywhere; }
+        .sv-c-ref a, .sv a { color: var(--gold-alchemy); text-decoration: underline; text-underline-offset: 2px; }
+        .sv-c-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .sv-btn, .sv-grim, .sv-atalho { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 16px; border-radius: 8px; font: 700 14px/1.2 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+        .sv-btn { border: 1px solid var(--border-strong); background: transparent; color: var(--text-main); }
+        .sv-btn:hover, .sv-btn[aria-pressed="true"] { background: rgba(224,165,38,.14); border-color: var(--gold-alchemy); }
+        .sv-grim { border: 1px solid var(--gold-alchemy); background: var(--gold-alchemy); color: var(--on-gold, #101a3f); }
+        .sv-grim.is-ok { background: transparent; color: var(--text-main); }
+        .sv-atalho { margin-top: 6px; width: 100%; border: 1px dashed var(--gold-alchemy); background: transparent; color: var(--text-main); font-size: 13px; min-height: 40px; }
+        .sv-atalho:hover { background: rgba(224,165,38,.12); }
+        .sv-atalho[hidden] { display: none !important; }
+        .sv button:focus-visible, .sv a:focus-visible, .sv summary:focus-visible, .sv-atalho:focus-visible { outline: 2px solid var(--gold-alchemy); outline-offset: 2px; }
+        .sv-cmp { margin-top: 10px; }
+        .sv-cmp-box { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-color); }
+        .sv-cmp-box[hidden] { display: none !important; }
+        .sv-cmp-t { font-weight: 700; margin: 0 0 8px !important; }
+        .sv-cmp-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+        .sv-cmp-lado { display: flex; flex-direction: column; gap: 3px; }
+        .sv-cmp-rot { flex: 1 0 auto; font-size: 12.5px; color: var(--text-muted); }
+        .sv-cmp-v { font: 700 24px/1.1 'Cormorant Garamond', Georgia, serif; white-space: nowrap; }
+        .sv-cmp-trilho { display: block; height: 14px; border-radius: 3px; background: repeating-linear-gradient(45deg, var(--border-color) 0 3px, transparent 3px 7px); border: 1px solid var(--border-color); overflow: hidden; }
+        .sv-cmp-trilho span { display: block; height: 100%; background: var(--sv-a); }
+
+        @media (min-width: 640px) {
+            .sv { padding: 18px 18px 20px; }
+            .sv-c-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        }
+        @media (min-width: 900px) {
+            .sv-grade { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto auto 1fr; column-gap: 20px; align-items: start; }
+            .sv-faixa { grid-column: 1; min-height: 150px; }
+            .sv-faixa.is-on { min-height: 196px; }
+            .sv-faixa-ceu { grid-row: 1; } .sv-faixa-sup { grid-row: 2; } .sv-faixa-sub { grid-row: 3; }
+            .sv-card, .sv-dica { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; border-radius: 10px; }
+            .sv-card { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; }
+            .sv-dica { display: block; padding: 16px; border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--text-muted); }
+            .sv-dica p { margin: 0 0 6px; }
+            .sv-dica b { color: var(--text-main); }
+        }
+        @media (prefers-reduced-motion: reduce) { .sv-faixa { transition: none; } }
+        body.reduce-motion .sv-faixa { transition: none; }
+        body.big-touch .sv-atalho { min-height: 44px; }
