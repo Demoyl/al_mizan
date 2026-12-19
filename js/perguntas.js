@@ -39,7 +39,7 @@
                 { q: 'Para Edward Said, com que armas se trava a luta pela geografia?', a: 'Não só com soldados e canhões, mas com ideias, formas, imagens e imaginários. Por isso ele trata o imperialismo como um ato de violência geográfica.' }
             ],
             'th:darwish': [
-                { q: 'No poema de Darwish, o que "merece a vida" sobre esta terra?', a: 'Coisas pequenas e concretas: a hesitação de abril, o cheiro do pão na alvorada, o começo do amor, a erva sobre a pedra, e até o medo que os invasores têm das lembranças.' }
+                { q: 'No poema de Darwish, o que "merece a vida" sobre esta terra?', a: 'Coisas pequenas e concretas do cotidiano, como o pão de manhã, a primavera e o começo do amor, e até a memória, que assusta quem ocupa a terra.' }
             ],
             'th:kanafani': [
                 { q: 'Em "Homens ao sol", onde os três refugiados se escondem para cruzar a fronteira?', a: 'Dentro de um caminhão-pipa vazio, sob o sol de agosto, tentando passar do Iraque para o Kuwait. O caminhão fica preso na burocracia da fronteira, e a história termina com o grito de Abul Khaizuran: "Por que vocês não bateram nas paredes do tanque?!"' }

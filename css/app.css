@@ -2746,3 +2746,12 @@
         #real-map.nk-ficha-on .leaflet-top.leaflet-left, #real-map.nk-ficha-on .heat-ctrl, #real-map.nk-ficha-on .night-ctrl { visibility: hidden; }
         .nk-ficha-on > #atlas-legend { visibility: hidden; }
         .nk-panel input[type="search"]:disabled { opacity: .7; }
+
+/* 3.10.1: ligação aldeia ↔ literatura na camada da Nakba */
+.nk-f-gente { margin: .75rem 0 .25rem; padding: .7rem .8rem; border-left: 3px solid var(--gold, #d4af37); background: rgba(212,175,55,.07); border-radius: 6px; }
+.nk-f-gente p { margin: 0 0 .5rem; line-height: 1.45; }
+.nk-f-gente b { display: block; font-size: .78rem; letter-spacing: .02em; opacity: .85; margin-bottom: .15rem; }
+.nk-f-gente button, .nk-inline { min-height: 32px; padding: 3px 11px; border: 1px solid rgba(244,194,79,.55); border-radius: 999px; background: transparent; color: #f4c24f; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; margin: .15rem .3rem .15rem 0; }
+.nk-inline { color: inherit; border-color: currentColor; font-size: .85rem; }
+.nk-f-gente button:hover { background: rgba(244,194,79,.16); }
+.nk-f-gente button:focus-visible, .nk-inline:focus-visible { outline: 2px solid var(--gold, #d4af37); outline-offset: 2px; }

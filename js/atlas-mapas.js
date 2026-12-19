@@ -1279,6 +1279,34 @@
         }
 
         // ----- ficha da aldeia -----
+        // Pessoas que o site já apresenta e que têm ligação documentada com uma aldeia da camada
+        const NK_PESSOAS = {
+            Q2914542: { id: 'darwish', n: 'Mahmoud Darwish', dossie: 'birwa',
+                txt: 'Mahmoud Darwish nasceu aqui em 1941. Em 1948 a família fugiu para o Líbano; voltou no ano seguinte e foi registrada como "presente-ausente": vivendo no país, mas sem direito às terras da aldeia, que foi destruída.' }
+        };
+        function nakbaVerPessoa(id) {
+            switchTab('filosofia');
+            setTimeout(() => {
+                if (typeof thPick === 'function') thPick(id);
+                const b = document.getElementById('th-panel');
+                if (b) b.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+            }, 350);
+        }
+        function nakbaVerDossie(k) {
+            if (map) map.closePopup();
+            if (typeof selectRegionDossier === 'function') selectRegionDossier(k);
+        }
+        // abre o Atlas com a camada ligada e a ficha de uma aldeia (usado pelo Pensamento)
+        function nakbaIrQid(qid) {
+            switchTab('mapa');
+            setTimeout(async () => {
+                const t = nkEl('nk-toggle');
+                if (t && !t.checked) { t.checked = true; await nakbaCamada(true); }
+                else if (!NK.data) await nakbaCamada(true);
+                const i = (NK.data || []).findIndex(x => x.qid === qid);
+                if (i >= 0) nakbaAbrir(i, true);
+            }, 450);
+        }
         function nakbaFicha(it) {
             const nomeLa = nakbaLatim(it);
             const quem = nomeLa || nakbaSemParen(it.ar);
@@ -1302,6 +1330,7 @@
                     ${it.pop ? `<div><dt>População em 1945</dt><dd>${it.pop.toLocaleString('pt-BR')} habitantes <small>(Village Statistics 1945)</small></dd></div>` : ''}
                     <div><dt>Coordenadas (Wikidata)</dt><dd>${it.lat.toFixed(4).replace('.', ',')}° N, ${it.lng.toFixed(4).replace('.', ',')}° L</dd></div>
                 </dl>
+                ${NK_PESSOAS[it.qid] ? `<div class="nk-f-gente"><p><b>Na literatura</b> ${esc(NK_PESSOAS[it.qid].txt)}</p><div class="nk-f-links"><button type="button" onclick="nakbaVerPessoa('${NK_PESSOAS[it.qid].id}')">Ver ${esc(NK_PESSOAS[it.qid].n)} no Pensamento</button>${NK_PESSOAS[it.qid].dossie ? `<button type="button" onclick="nakbaVerDossie('${NK_PESSOAS[it.qid].dossie}')">Dossiê Al-Birwa &amp; Haifa</button>` : ''}</div></div>` : ''}
                 ${links.length ? `<div class="nk-f-links">${links.join('')}</div>` : ''}
                 <button type="button" class="nk-f-grim" onclick="nakbaGrim(${it.i}, this)">Guardar no grimório</button>
             </article>`;
@@ -1435,6 +1464,8 @@
                 ${m.excluidos ? `<h4>O que foi tirado</h4><p>${esc(m.excluidos)}</p>` : ''}
                 <h4>Cuidado com os detalhes</h4>
                 <p>Coordenadas e grafias vêm de fontes variadas: o ponto pode não marcar o lugar exato e a mesma aldeia aparece escrita de jeitos diferentes. Para pesquisa, confira na fonte de cada ficha.</p>
+                <h4>Na literatura</h4>
+                <p>A perda das aldeias atravessa a literatura palestina. Mahmoud Darwish nasceu em Al-Birwa, que está no mapa; Ghassan Kanafani nasceu em Acre e, em <i>Retorno a Haifa</i> (1969), conta a visita de um casal à casa que perdeu em 1948. <button type="button" class="nk-inline" onclick="nakbaIrQid('Q2914542')">Abrir Al-Birwa</button> <button type="button" class="nk-inline" onclick="nakbaVerPessoa('kanafani')">Ver Kanafani no Pensamento</button></p>
                 <h4>Para ler mais</h4>
                 <p>${NK_SITES.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}<span class="nk-sr"> (abre em nova aba)</span></a>`).join(' · ')}. Os dados deste mapa não vêm desses sites.</p>`;
         }
