@@ -2666,3 +2666,83 @@
         body.reduce-motion .coz-aud.is-play .ic-onda1, body.reduce-motion .coz-aud.is-play .ic-onda2 { animation: none; }
         body.big-touch .coz-aud { width: 44px; height: 44px; }
         body.big-touch .coz-chip { min-height: 44px; }
+
+/* 3.10.0: Contra-cartografia da Nakba (camada do Atlas) */
+        .nk-layer-lbl { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 10px 2px 8px; border: 1px solid var(--border-strong); border-radius: 999px; }
+        .nk-layer-lbl:focus-within { outline: 2px solid var(--gold-alchemy); outline-offset: 2px; }
+        .nk-dot { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: #f8fafc; border: 2px solid #111827; box-shadow: 0 0 0 1px rgba(248,250,252,.55); }
+        .nk-leg { display: flex; align-items: center; gap: 8px; }
+        .nk-leg[hidden], .nk-panel[hidden], .nk-state[hidden], .nk-res[hidden], .nk-about[hidden] { display: none !important; }
+        .nk-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        .nk-panel { border: 1px solid var(--border-strong); background: var(--bg-panel); border-radius: 10px; padding: 12px 14px; color: var(--text-main); font: 14px/1.5 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; }
+        .nk-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+        .nk-title { margin: 0; font: 700 19px/1.25 'Cormorant Garamond', Georgia, serif; color: var(--text-main); }
+        .nk-title span[lang="ar"] { font-family: var(--ar-font, 'Amiri'), 'Amiri', serif; font-weight: 400; color: var(--gold-alchemy); font-size: 18px; margin-inline-start: 6px; white-space: nowrap; }
+        .nk-count { margin: 0; font: 700 12.5px/1.4 'Space Mono', monospace; color: var(--gold-alchemy); }
+        .nk-state { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: 13.5px; }
+        .nk-state.is-erro, .nk-state.is-offline { border-color: var(--pixie-pink); }
+        .nk-spin { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid var(--border-strong); border-top-color: var(--gold-alchemy); animation: nk-gira .8s linear infinite; }
+        @keyframes nk-gira { to { transform: rotate(360deg); } }
+        .nk-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+        @media (min-width: 640px) { .nk-tools { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
+        .nk-lbl { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+        .nk-panel input[type="search"], .nk-panel select { display: block; width: 100%; min-height: 42px; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-main); font: 16px/1.3 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; }
+        .nk-panel input[type="search"]::placeholder { color: var(--text-muted); opacity: 1; }
+        .nk-panel input:focus-visible, .nk-panel select:focus-visible, .nk-panel button:focus-visible, .nk-panel a:focus-visible { outline: 2px solid var(--gold-alchemy); outline-offset: 2px; }
+        .nk-panel select:disabled { opacity: .7; }
+        .nk-res { list-style: none; margin: 6px 0 0; padding: 4px; max-height: 320px; overflow-y: auto; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); }
+        .nk-hit { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 8px; text-align: start; color: var(--text-main); background: transparent; cursor: pointer; }
+        .nk-hit:hover, .nk-hit:focus-visible { background: rgba(224,165,38,.16); }
+        .nk-hit-ar { flex: none; min-width: 4.5em; font: 700 19px/1.3 var(--ar-font, 'Amiri'), 'Amiri', serif; color: var(--gold-alchemy); text-align: right; }
+        .nk-hit-la { display: flex; flex-direction: column; font-weight: 600; font-size: 14px; }
+        .nk-hit-la small { font-weight: 400; font-size: 12px; color: var(--text-muted); }
+        .nk-res-msg { padding: 8px 10px; font-size: 13px; color: var(--text-muted); }
+        .nk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; }
+        .nk-sw { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 700; cursor: pointer; }
+        .nk-sw input { width: 18px; height: 18px; accent-color: var(--gold-alchemy); }
+        .nk-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-main); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+        .nk-btn:hover { background: rgba(224,165,38,.14); }
+        .nk-hint { flex-basis: 100%; margin: 0; font-size: 12.5px; color: var(--text-muted); }
+        .nk-hint:empty { display: none; }
+        .nk-about { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-color); max-width: 68ch; }
+        .nk-about h4 { margin: 10px 0 2px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--gold-alchemy); }
+        .nk-about p { margin: 0 0 6px; font-size: 13.5px; color: var(--text-main); }
+        .nk-about a { color: var(--gold-alchemy); text-decoration: underline; text-underline-offset: 2px; font-weight: 700; }
+        /* rótulos fixos e dica no mapa */
+        .nk-label { pointer-events: none; }
+        .nk-label span { display: inline-block; white-space: nowrap; padding: 1px 7px 2px; border-radius: 6px; font: 700 15px/1.35 var(--ar-font, 'Amiri'), 'Amiri', serif; color: #fff; background: rgba(12,10,28,.8); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+        .leaflet-tooltip.nk-tip { background: #101a3f; color: #f3ecdc; border: 1px solid rgba(244,194,79,.6); border-radius: 8px; padding: 3px 9px; box-shadow: 0 4px 14px rgba(0,0,0,.4); font: 13px/1.35 'IBM Plex Sans Arabic', sans-serif; }
+        .leaflet-tooltip.nk-tip::before { border-top-color: rgba(244,194,79,.6); }
+        .leaflet-tooltip.nk-tip span[lang="ar"] { font: 700 16px/1.3 var(--ar-font, 'Amiri'), 'Amiri', serif; color: #f4c24f; }
+        .leaflet-tooltip.nk-tip small { color: #d6cfbb; font-size: 12px; }
+        /* ficha (popup do Leaflet: fundo escuro em todos os temas) */
+        .nk-popup .leaflet-popup-content { margin: 12px 14px 14px; }
+        .nk-ficha { color: #f3ecdc; font: 13.5px/1.45 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; outline: none; }
+        .nk-popup .nk-ficha p { margin: 0; }
+        .nk-f-kind { font: 700 10.5px/1.4 'Space Mono', monospace; letter-spacing: .05em; text-transform: uppercase; color: #c9c1aa; padding-right: 18px; }
+        .nk-f-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+        .nk-f-ar { margin: 0; font: 700 32px/1.35 var(--ar-font, 'Amiri'), 'Amiri', serif; color: #f4c24f; overflow-wrap: anywhere; }
+        .nk-aud { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(244,194,79,.7); background: rgba(244,194,79,.1); color: #f4c24f; cursor: pointer; }
+        .nk-aud:hover { background: rgba(244,194,79,.22); }
+        .nk-aud.is-play { background: #f4c24f; color: #101a3f; }
+        .nk-f-en { font-size: 16.5px; font-weight: 700; }
+        .nk-f-en.is-vazio { font-size: 13px; font-weight: 400; font-style: italic; color: #c9c1aa; }
+        .nk-f-pt { font-size: 13px; color: #d6cfbb; }
+        .nk-f-dados { display: grid; gap: 5px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid rgba(244,194,79,.22); }
+        .nk-f-dados dt { font-size: 11.5px; color: #c9c1aa; }
+        .nk-f-dados dd { margin: 0; }
+        .nk-f-dados dd small { color: #c9c1aa; }
+        .nk-f-dados span[lang="ar"] { font-family: var(--ar-font, 'Amiri'), 'Amiri', serif; font-size: 15px; }
+        .nk-f-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .nk-popup .nk-f-links a { display: inline-flex; align-items: center; min-height: 32px; padding: 3px 11px; border-radius: 999px; border: 1px solid rgba(244,194,79,.55); color: #f4c24f; text-decoration: none; font-size: 12.5px; font-weight: 600; }
+        .nk-popup .nk-f-links a:hover { background: rgba(244,194,79,.16); }
+        .nk-f-grim { display: block; width: 100%; min-height: 40px; margin-top: 10px; border-radius: 8px; border: 1px solid #f4c24f; background: #f4c24f; color: #101a3f; font-weight: 700; font-size: 14px; cursor: pointer; }
+        .nk-f-grim.is-ok { background: transparent; color: #f4c24f; }
+        .nk-ficha button:focus-visible, .nk-ficha a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .nk-popup .leaflet-popup-close-button { width: 32px !important; height: 32px !important; font-size: 22px !important; line-height: 30px !important; color: #f3ecdc !important; }
+        body.reduce-motion .nk-spin { animation: none; }
+        @media (prefers-reduced-motion: reduce) { .nk-spin { animation: none; } }
+        .nk-f-ar.is-latim { font: 700 24px/1.3 'Cormorant Garamond', Georgia, serif; }
+        #real-map.nk-ficha-on .leaflet-top.leaflet-left, #real-map.nk-ficha-on .heat-ctrl, #real-map.nk-ficha-on .night-ctrl { visibility: hidden; }
+        .nk-ficha-on > #atlas-legend { visibility: hidden; }
+        .nk-panel input[type="search"]:disabled { opacity: .7; }

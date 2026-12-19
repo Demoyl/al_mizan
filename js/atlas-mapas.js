@@ -932,3 +932,509 @@
             }
         }
 
+
+        // =====================================================================
+        // CONTRA-CARTOGRAFIA DA NAKBA (3.10.0)
+        // Aldeias palestinas despovoadas, a partir da Wikidata (CC0). O arquivo
+        // data/nakba-aldeias.geojson (~146 KB, ~20 KB comprimido) só é baixado
+        // quando a camada é ligada pela primeira vez e fica guardado na memória.
+        // Só o que a Wikidata documenta: nome, subdistrito, população de 1945, links.
+        // Pontos em canvas (um só <canvas> para 427 pontos, leve no celular).
+        // =====================================================================
+        const NK = {
+            url: 'data/nakba-aldeias.geojson', timeout: 15000,
+            data: null, meta: null, loading: null, on: false,
+            layer: null, labels: null, renderer: null, markers: [],
+            sub: '', labelsOn: false, labelZoom: 11, hits: [], selIdx: -1, drawRaf: 0, ctx: null
+        };
+        const NK_COR = { miolo: '#f8fafc', borda: '#111827', sel: '#f4c24f' };
+        const NK_SITES = [['Zochrot', 'https://www.zochrot.org/'], ['Palestine Remembered', 'https://www.palestineremembered.com/']];
+        const NK_ICON_SOM = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+        function nkEl(id) { return document.getElementById(id); }
+        // busca: ignora harakat, tatweel, variantes do alif (أ إ آ ٱ), ى/ي, ة/ه, hamza sobre و/ي e acentos latinos
+        function nakbaNorm(t) {
+            return String(t || '')
+                .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+                .replace(/[\u0622\u0623\u0625\u0671-\u0673]/g, '\u0627')
+                .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[ʿʾ'’‘`´]/g, '')
+                .replace(/[^a-z0-9\u0621-\u064A ]+/g, ' ')
+                .replace(/\s+/g, ' ').trim();
+        }
+        function nakbaStr(v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 120) : ''; }
+        function nakbaWikiUrl(u, lang) {
+            u = nakbaStr(u, 500);
+            return new RegExp('^https://' + lang + '\\.wikipedia\\.org/wiki/[^\\s"\'<>]+$').test(u) ? u : '';
+        }
+        function nakbaLatim(it) { return it.pt || it.en || ''; }
+        function nakbaSemParen(t) { return String(t || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || String(t || ''); }
+
+        function nakbaLimpa(j) {
+            const ruim = () => { const e = new Error('formato'); e.kind = 'json'; return e; };
+            if (!j || j.type !== 'FeatureCollection' || !Array.isArray(j.features)) throw ruim();
+            const items = [], vistos = new Set();
+            j.features.forEach(f => {
+                const p = f && f.properties, g = f && f.geometry;
+                if (!p || typeof p !== 'object' || !g || g.type !== 'Point' || !Array.isArray(g.coordinates)) return;
+                const lng = +g.coordinates[0], lat = +g.coordinates[1];
+                if (!isFinite(lat) || !isFinite(lng) || lat < 29 || lat > 34 || lng < 34 || lng > 36.6) return;
+                const ar = nakbaStr(p.ar, 90), en0 = nakbaStr(p.en, 100);
+                if (!ar && !en0) return;   // 3.10.0: um item (Madahil) não tem rótulo árabe na Wikidata; fica com o nome em inglês
+                const qid = typeof p.qid === 'string' && /^Q\d{1,12}$/.test(p.qid) ? p.qid : '';
+                if (qid && vistos.has(qid)) return;
+                if (qid) vistos.add(qid);
+                const pop = (typeof p.pop1945 === 'number' || (typeof p.pop1945 === 'string' && /^\d+$/.test(p.pop1945))) && +p.pop1945 > 0 ? Math.round(+p.pop1945) : null;
+                const it = {
+                    i: items.length, lat, lng, qid, ar,
+                    en: en0, pt: nakbaStr(p.pt, 100),
+                    sub: nakbaStr(p.sub, 60), subAr: nakbaStr(p.sub_ar, 60), pop,
+                    arwiki: nakbaWikiUrl(p.arwiki, 'ar'), enwiki: nakbaWikiUrl(p.enwiki, 'en'), ptwiki: nakbaWikiUrl(p.ptwiki, 'pt')
+                };
+                it.key = nakbaNorm([it.ar, it.en, it.pt].join(' '));
+                items.push(it);
+            });
+            if (!items.length) throw ruim();
+            const m = j.meta && typeof j.meta === 'object' ? j.meta : {};
+            const num = v => (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.round(v) : null;
+            const meta = {
+                fonte: nakbaStr(m.fonte, 300), populacao: nakbaStr(m.populacao, 300),
+                consulta: typeof m.consulta === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(m.consulta) ? m.consulta : '',
+                total: num(m.total_wikidata), comCoord: num(m.com_coordenadas),
+                nota: nakbaStr(m.nota, 800), excluidos: nakbaStr(m.excluidos, 800)
+            };
+            return { items, meta };
+        }
+
+        function nakbaBaixar() {
+            if (NK.data) return Promise.resolve(NK.data);
+            if (NK.loading) return NK.loading;
+            const p = (async () => {
+                const ctl = new AbortController();
+                const t = setTimeout(() => ctl.abort(), NK.timeout);
+                try {
+                    const v = typeof APP_VERSION === 'string' ? APP_VERSION.replace(/-.*/, '') : '';
+                    const r = await fetch(NK.url + (v ? '?v=' + encodeURIComponent(v) : ''), { signal: ctl.signal });
+                    if (!r.ok) { const e = new Error('http ' + r.status); e.status = r.status; throw e; }
+                    const txt = await r.text();
+                    let j;
+                    try { j = JSON.parse(txt); } catch (x) { const e = new Error('json'); e.kind = 'json'; throw e; }
+                    const d = nakbaLimpa(j);
+                    NK.data = d.items; NK.meta = d.meta;
+                    return NK.data;
+                } finally { clearTimeout(t); }
+            })();
+            NK.loading = p;
+            p.catch(() => {}).then(() => { if (NK.loading === p) NK.loading = null; });
+            return p;
+        }
+        function nakbaErroTexto(er) {
+            if (!navigator.onLine) return 'Sem internet agora. A camada precisa baixar a lista das aldeias uma vez; ligue de novo quando a conexão voltar.';
+            if (er && er.name === 'AbortError') return 'A conexão está lenta: a lista das aldeias não chegou em ' + Math.round(NK.timeout / 1000) + ' segundos.';
+            if (er && er.kind === 'json') return 'O arquivo das aldeias chegou com defeito. Tente de novo mais tarde.';
+            if (er && er.status) return 'O servidor não entregou a lista das aldeias (erro ' + er.status + ').';
+            return 'Não deu para baixar a lista das aldeias (falha de rede).';
+        }
+        function nakbaEstado(tipo, msg) {
+            const el = nkEl('nk-state');
+            if (!el) return;
+            el.className = 'nk-state' + (tipo ? ' is-' + tipo : '');
+            el.hidden = !tipo;
+            el.innerHTML = !tipo ? '' : tipo === 'carregando'
+                ? `<span class="nk-spin" aria-hidden="true"></span><span>${esc(msg)}</span>`
+                : `<span>${esc(msg)}</span> <button type="button" class="nk-btn" onclick="nakbaTentar()">Tentar de novo</button>`;
+            const panel = nkEl('nk-panel');
+            if (panel) panel.setAttribute('aria-busy', String(tipo === 'carregando'));
+        }
+        function nakbaTentar() {
+            const cb = nkEl('nk-toggle');
+            if (cb) cb.checked = true;
+            nakbaCamada(true);
+        }
+
+        function nakbaPassa(it) { return !NK.sub || (NK.sub === '__sem' ? !it.sub : it.sub === NK.sub); }
+        function nakbaVisiveis() { return (NK.data || []).filter(nakbaPassa); }
+
+        function nakbaMontar() {
+            if (NK.layer || !map || !NK.data) return;
+            if (!map.getPane('nkRotulos')) {
+                const pane = map.createPane('nkRotulos');
+                pane.style.zIndex = 450;
+                pane.style.pointerEvents = 'none';
+                pane.setAttribute('aria-hidden', 'true');
+            }
+            NK.renderer = L.canvas({ padding: 0.3, tolerance: 8 });
+            NK.layer = L.layerGroup();
+            NK.labels = L.layerGroup();
+            const touch = !!(L.Browser && (L.Browser.mobile || L.Browser.touch && !L.Browser.pointer));
+            NK.markers = NK.data.map(it => {
+                const m = L.circleMarker([it.lat, it.lng], {
+                    renderer: NK.renderer, radius: 5, weight: 1.6,
+                    color: NK_COR.borda, fillColor: NK_COR.miolo, fillOpacity: 0.95, bubblingMouseEvents: false
+                });
+                m.bindPopup(() => nakbaFicha(it), { maxWidth: 300, minWidth: 230, className: 'nk-popup', autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 24] });
+                if (!touch) m.bindTooltip(() => `${it.ar ? `<span lang="ar" dir="rtl">${esc(nakbaSemParen(it.ar))}</span>` : ''}${nakbaLatim(it) ? ` <small>${esc(nakbaLatim(it))}</small>` : ''}`, { direction: 'top', offset: [0, -6], className: 'nk-tip', opacity: 1 });
+                // com a ficha aberta, a legenda e os botões do canto escondem para não cobrir a ficha
+                m.on('popupopen', () => { nakbaMarca(it.i); nakbaPalco(true); });
+                m.on('popupclose', () => { if (NK.selIdx === it.i) { nakbaMarca(-1); nakbaPalco(false); } nakbaSomPara(); });
+                return m;
+            });
+            nakbaFiltroOpcoes();
+            nakbaPreencheMarcadores();
+            const redesenha = () => { cancelAnimationFrame(NK.drawRaf); NK.drawRaf = requestAnimationFrame(nakbaRotulosDesenhar); };
+            map.on('zoomend moveend resize', redesenha);
+        }
+        function nakbaPalco(on) {
+            if (!map) return;
+            const c = map.getContainer(), w = c.parentElement;
+            c.classList.toggle('nk-ficha-on', on);
+            if (w) w.classList.toggle('nk-ficha-on', on);
+        }
+        function nakbaPreencheMarcadores() {
+            if (!NK.layer) return;
+            NK.layer.clearLayers();
+            nakbaVisiveis().forEach(it => NK.markers[it.i].addTo(NK.layer));
+            nakbaContar();
+        }
+        function nakbaMarca(i) {
+            if (NK.selIdx >= 0 && NK.markers[NK.selIdx]) NK.markers[NK.selIdx].setStyle({ fillColor: NK_COR.miolo, radius: 5 });
+            NK.selIdx = i;
+            if (i >= 0 && NK.markers[i]) { NK.markers[i].setStyle({ fillColor: NK_COR.sel, radius: 7 }); NK.markers[i].bringToFront(); }
+        }
+        function nakbaContar() {
+            const el = nkEl('nk-count');
+            if (!el || !NK.data) return;
+            const n = nakbaVisiveis().length, t = NK.data.length;
+            const qual = NK.sub === '__sem' ? ' (sem subdistrito na Wikidata)' : NK.sub ? ` (subdistrito de ${NK.sub})` : '';
+            el.textContent = n === t ? `${t} aldeias no mapa` : `${n} de ${t} aldeias no mapa${qual}`;
+        }
+
+        async function nakbaCamada(on) {
+            NK.on = !!on;
+            const panel = nkEl('nk-panel'), leg = nkEl('nk-legend');
+            if (panel) panel.hidden = !NK.on;
+            if (leg) leg.hidden = !NK.on;
+            if (!NK.on) {
+                nakbaSomPara();
+                if (map) {
+                    if (NK.layer && map.hasLayer(NK.layer)) map.removeLayer(NK.layer);
+                    if (NK.labels && map.hasLayer(NK.labels)) map.removeLayer(NK.labels);
+                    if (NK.selIdx >= 0) map.closePopup();
+                    nakbaPalco(false);
+                }
+                return;
+            }
+            if (!map) {
+                nakbaEstado('carregando', 'Abrindo o mapa…');
+                if (typeof L === 'undefined') {
+                    try { await libLoad('leaflet'); } catch (e) { if (NK.on) nakbaEstado('erro', 'O mapa não carregou (sem internet?).'); return; }
+                }
+                try { initRealMap(); } catch (e) {}
+                if (!map) { if (NK.on) nakbaEstado('erro', 'O mapa não abriu nesta página.'); return; }
+            }
+            if (!NK.data) {
+                nakbaEstado('carregando', 'Baixando a lista das aldeias (cerca de 150 KB)…');
+                try { await nakbaBaixar(); }
+                catch (er) { if (NK.on && !NK.data) nakbaEstado(navigator.onLine ? 'erro' : 'offline', nakbaErroTexto(er)); return; }
+                if (!NK.on) { nakbaEstado('', ''); return; }
+            }
+            nakbaEstado('', '');
+            nakbaMontar();
+            if (!map.hasLayer(NK.layer)) NK.layer.addTo(map);
+            if (!map.hasLayer(NK.labels)) NK.labels.addTo(map);
+            nakbaContar();
+            nakbaRotulosDesenhar();
+            nakbaSobreRender();
+            const q = nkEl('nk-q');
+            if (q) { q.disabled = false; if (q.value.trim()) nakbaBuscar(q.value); }
+        }
+
+        // ----- filtro por subdistrito -----
+        function nakbaFiltroOpcoes() {
+            const sel = nkEl('nk-sub');
+            if (!sel || !NK.data) return;
+            const cont = new Map();
+            let sem = 0;
+            NK.data.forEach(it => { if (it.sub) cont.set(it.sub, (cont.get(it.sub) || 0) + 1); else sem++; });
+            const subs = [...cont.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+            sel.innerHTML = `<option value="">Todos os subdistritos (${NK.data.length})</option>`
+                + subs.map(s => `<option value="${esc(s)}">${esc(s)} (${cont.get(s)})</option>`).join('')
+                + (sem ? `<option value="__sem">Sem subdistrito na Wikidata (${sem})</option>` : '');
+            sel.value = NK.sub;
+            sel.disabled = false;
+        }
+        function nakbaFiltro(v, semEnquadrar) {
+            NK.sub = typeof v === 'string' ? v : '';
+            const sel = nkEl('nk-sub');
+            if (sel && sel.value !== NK.sub) sel.value = NK.sub;
+            if (NK.selIdx >= 0 && NK.data && !nakbaPassa(NK.data[NK.selIdx]) && map) map.closePopup();
+            nakbaPreencheMarcadores();
+            nakbaRotulosDesenhar();
+            const vis = nakbaVisiveis();
+            if (!semEnquadrar && map && vis.length) {
+                const b = L.latLngBounds(vis.map(it => [it.lat, it.lng]));
+                map.fitBounds(b, { padding: [28, 28], maxZoom: 12, animate: !motionOff() });
+            }
+        }
+
+        // ----- nomes em árabe (rótulos fixos, só com zoom alto e sem encavalar) -----
+        function nakbaRotulos(on) {
+            NK.labelsOn = !!on;
+            nakbaRotulosDesenhar();
+        }
+        function nakbaLarguraTexto(t) {
+            try {
+                if (!NK.ctx) NK.ctx = document.createElement('canvas').getContext('2d');
+                const fam = (getComputedStyle(document.documentElement).getPropertyValue('--ar-font') || "'Amiri'").trim();
+                NK.ctx.font = `700 15px ${fam}, serif`;
+                return NK.ctx.measureText(t).width;
+            } catch (e) { return t.length * 8; }
+        }
+        function nakbaRotulosDesenhar() {
+            const hint = nkEl('nk-labels-hint');
+            if (NK.labels) NK.labels.clearLayers();
+            if (!NK.on || !NK.labelsOn || !map || !NK.data || !NK.labels) { if (hint) hint.textContent = ''; return; }
+            if (map.getZoom() < NK.labelZoom) {
+                if (hint) hint.textContent = 'Aproxime o mapa para ver os nomes fixos. Até lá, toque (ou passe o mouse) num ponto.';
+                return;
+            }
+            const b = map.getBounds().pad(0.05), size = map.getSize(), placed = [];
+            const vis = nakbaVisiveis().filter(it => it.ar && b.contains([it.lat, it.lng]));
+            vis.sort((a, c) => (a.i === NK.selIdx ? -1 : c.i === NK.selIdx ? 1 : 0) || (c.pop || 0) - (a.pop || 0));
+            let escondidos = 0;
+            vis.forEach(it => {
+                const nome = nakbaSemParen(it.ar);
+                const p = map.latLngToContainerPoint([it.lat, it.lng]);
+                const w = nakbaLarguraTexto(nome) + 16, h = 26;
+                const r = { x1: p.x + 7, y1: p.y - h / 2, x2: p.x + 7 + w, y2: p.y + h / 2 };
+                if (r.x2 < -40 || r.x1 > size.x + 40 || r.y2 < -20 || r.y1 > size.y + 20) return;
+                if (placed.some(q => !(r.x2 + 3 < q.x1 || r.x1 > q.x2 + 3 || r.y2 + 2 < q.y1 || r.y1 > q.y2 + 2))) { escondidos++; return; }
+                placed.push(r);
+                L.marker([it.lat, it.lng], {
+                    pane: 'nkRotulos', interactive: false, keyboard: false,
+                    icon: L.divIcon({ className: 'nk-label', html: `<span lang="ar" dir="rtl">${esc(nome)}</span>`, iconSize: null, iconAnchor: [-7, 13] })
+                }).addTo(NK.labels);
+            });
+            if (hint) hint.textContent = escondidos ? `${placed.length} nomes à vista; ${escondidos} ficam escondidos para não encavalar. Aproxime mais para ver todos.` : '';
+        }
+
+        // ----- busca -----
+        function nakbaBuscar(q) {
+            const box = nkEl('nk-res'), live = nkEl('nk-q-live');
+            if (!box) return;
+            const nq = nakbaNorm(q);
+            if (!NK.data || nq.length < 2) { NK.hits = []; box.hidden = true; box.innerHTML = ''; if (live) live.textContent = ''; return; }
+            const achados = [];
+            NK.data.forEach(it => {
+                const k = it.key, at = k.indexOf(nq);
+                if (at < 0) return;
+                achados.push([at === 0 || k[at - 1] === ' ' ? 0 : 1, at, it]);
+            });
+            achados.sort((a, c) => a[0] - c[0] || a[1] - c[1] || a[2].key.length - c[2].key.length);
+            NK.hits = achados.slice(0, 8).map(a => a[2]);
+            box.hidden = false;
+            box.innerHTML = NK.hits.length
+                ? NK.hits.map(it => `<li><button type="button" class="nk-hit" onclick="nakbaAbrir(${it.i}, true)">`
+                    + `<span class="nk-hit-ar" lang="ar" dir="rtl">${esc(it.ar || '—')}</span>`
+                    + `<span class="nk-hit-la">${esc(nakbaLatim(it) || 'sem nome em inglês')}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span></button></li>`).join('')
+                : '<li class="nk-res-msg">Nenhuma aldeia com esse nome nesta camada. Tente outra grafia (ex.: Deir Yassin ou دير ياسين).</li>';
+            if (live) live.textContent = NK.hits.length ? `${achados.length > 8 ? 'Mais de 8' : achados.length} ${achados.length === 1 ? 'aldeia encontrada' : 'aldeias encontradas'}. Use a seta para baixo para escolher.` : 'Nenhuma aldeia encontrada.';
+        }
+        function nakbaBuscaTecla(e) {
+            const box = nkEl('nk-res');
+            if (e.key === 'ArrowDown') { const b = box && box.querySelector('.nk-hit'); if (b) { e.preventDefault(); b.focus(); } }
+            else if (e.key === 'Enter') { if (NK.hits[0]) { e.preventDefault(); nakbaAbrir(NK.hits[0].i, true); } }
+            else if (e.key === 'Escape') { if (box) box.hidden = true; }
+        }
+        function nakbaListaTecla(e) {
+            const bs = [...document.querySelectorAll('#nk-res .nk-hit')], i = bs.indexOf(document.activeElement);
+            if (i < 0) return;
+            if (e.key === 'ArrowDown') { e.preventDefault(); (bs[i + 1] || bs[i]).focus(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); if (i === 0) nkEl('nk-q').focus(); else bs[i - 1].focus(); }
+            else if (e.key === 'Escape') { e.preventDefault(); nkEl('nk-res').hidden = true; nkEl('nk-q').focus(); }
+        }
+        function nakbaAbrir(i, foco) {
+            const it = NK.data && NK.data[i];
+            if (!it || !map || !NK.markers[i]) return;
+            if (!nakbaPassa(it)) nakbaFiltro('', true);
+            const box = nkEl('nk-res');
+            if (box) box.hidden = true;
+            const m = NK.markers[i];
+            const z = Math.max(map.getZoom(), 13);
+            let feito = false;
+            const abre = () => {
+                if (feito) return; feito = true;
+                m.openPopup();
+                if (foco) {
+                    const f = m.getPopup() && m.getPopup().getElement() && m.getPopup().getElement().querySelector('.nk-ficha');
+                    if (f) try { f.focus({ preventScroll: true }); } catch (x) { f.focus(); }
+                }
+            };
+            const mapEl = map.getContainer(), rc = mapEl.getBoundingClientRect();
+            if (rc.top < 0 || rc.bottom > (window.innerHeight || 800)) mapEl.scrollIntoView({ block: 'center', behavior: motionOff() ? 'auto' : 'smooth' });
+            if (motionOff()) { map.setView([it.lat, it.lng], z, { animate: false }); abre(); }
+            else { map.once('moveend', abre); map.flyTo([it.lat, it.lng], z, { duration: 0.9 }); setTimeout(abre, 1600); }
+        }
+
+        // ----- ficha da aldeia -----
+        function nakbaFicha(it) {
+            const nomeLa = nakbaLatim(it);
+            const quem = nomeLa || nakbaSemParen(it.ar);
+            const titulo = it.ar ? `<h3 class="nk-f-ar" lang="ar" dir="rtl">${esc(it.ar)}</h3>` : `<h3 class="nk-f-ar is-latim" lang="en">${esc(nomeLa)}</h3>`;
+            const lk = (href, txt, lang) => `<a href="${safeUrl(href)}" target="_blank" rel="noopener noreferrer"${lang ? ` hreflang="${lang}"` : ''}>${txt}<span class="nk-sr"> (abre em nova aba)</span></a>`;
+            const links = [];
+            if (it.arwiki) links.push(lk(it.arwiki, 'Wikipédia (ar)', 'ar'));
+            if (it.enwiki) links.push(lk(it.enwiki, 'Wikipedia (en)', 'en'));
+            if (it.ptwiki) links.push(lk(it.ptwiki, 'Wikipédia (pt)', 'pt'));
+            if (it.qid) links.push(lk('https://www.wikidata.org/wiki/' + it.qid, 'Wikidata', ''));
+            return `<article class="nk-ficha" tabindex="-1" aria-label="Aldeia ${esc(quem)}">
+                <p class="nk-f-kind">Aldeia palestina despovoada · Nakba</p>
+                <div class="nk-f-top">
+                    ${titulo}
+                    <button type="button" class="nk-aud" onclick="nakbaOuvir(${it.i}, this)" aria-label="Ouvir a pronúncia de ${esc(quem)}" title="Ouvir a pronúncia">${NK_ICON_SOM}</button>
+                </div>
+                ${!it.ar ? '<p class="nk-f-en is-vazio">Sem nome em árabe na Wikidata</p>' : it.en ? `<p class="nk-f-en" lang="en">${esc(it.en)}</p>` : '<p class="nk-f-en is-vazio">Sem nome em inglês na Wikidata</p>'}
+                ${it.pt && it.pt !== it.en ? `<p class="nk-f-pt">Em português: ${esc(it.pt)}</p>` : ''}
+                <dl class="nk-f-dados">
+                    ${it.sub || it.subAr ? `<div><dt>Subdistrito (Mandato Britânico)</dt><dd>${esc(it.sub || '')}${it.sub && it.subAr ? ' · ' : ''}${it.subAr ? `<span lang="ar" dir="rtl">${esc(it.subAr)}</span>` : ''}</dd></div>` : ''}
+                    ${it.pop ? `<div><dt>População em 1945</dt><dd>${it.pop.toLocaleString('pt-BR')} habitantes <small>(Village Statistics 1945)</small></dd></div>` : ''}
+                    <div><dt>Coordenadas (Wikidata)</dt><dd>${it.lat.toFixed(4).replace('.', ',')}° N, ${it.lng.toFixed(4).replace('.', ',')}° L</dd></div>
+                </dl>
+                ${links.length ? `<div class="nk-f-links">${links.join('')}</div>` : ''}
+                <button type="button" class="nk-f-grim" onclick="nakbaGrim(${it.i}, this)">Guardar no grimório</button>
+            </article>`;
+        }
+
+        // ----- pronúncia: o mesmo caminho da Cozinha, que nunca abre página -----
+        // gravação do site -> voz árabe do aparelho -> voz online -> nome latino com a voz do aparelho
+        const NK_SOM = { btn: null, tok: 0, a: null };
+        function nakbaSomPara() {
+            NK_SOM.tok++;
+            if (NK_SOM.a) { try { NK_SOM.a.pause(); } catch (x) {} NK_SOM.a = null; }
+            if (typeof audioStop === 'function') { try { audioStop(); } catch (x) {} }
+            try { if ('speechSynthesis' in window && NK_SOM.btn) speechSynthesis.cancel(); } catch (x) {}
+            if (NK_SOM.btn) { NK_SOM.btn.classList.remove('is-play'); NK_SOM.btn = null; }
+        }
+        function nakbaVozAr() {
+            try {
+                if (typeof langVoice === 'function') { const v = langVoice(); if (v) return v; }
+                return ('speechSynthesis' in window) ? (speechSynthesis.getVoices() || []).find(v => /^ar/i.test(v.lang)) || null : null;
+            } catch (x) { return null; }
+        }
+        function nakbaOuvir(i, btn) {
+            const it = NK.data && NK.data[i];
+            const tocando = btn && NK_SOM.btn === btn;
+            nakbaSomPara();
+            if (tocando || !it) return;
+            const tok = NK_SOM.tok, ar = nakbaSemParen(it.ar);
+            NK_SOM.btn = btn || null;
+            if (btn) btn.classList.add('is-play');
+            const fim = () => { if (tok === NK_SOM.tok && NK_SOM.btn) { NK_SOM.btn.classList.remove('is-play'); NK_SOM.btn = null; } };
+            const latim = () => {
+                if (tok !== NK_SOM.tok) return;
+                const t = nakbaLatim(it).replace(/[ʿʾ'’]/g, '');
+                if (!t || !('speechSynthesis' in window)) { showToast(t ? 'Este aparelho não tem voz para tocar a pronúncia.' : 'Sem voz árabe neste aparelho e sem nome latino para ler.'); fim(); return; }
+                const vs = speechSynthesis.getVoices() || [];
+                const u = new SpeechSynthesisUtterance(t);
+                const v = vs.find(x => /^pt[-_]BR/i.test(x.lang)) || vs.find(x => /^pt/i.test(x.lang)) || null;
+                if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'pt-BR';
+                u.rate = .85; u.onend = fim; u.onerror = fim;
+                try { speechSynthesis.speak(u); } catch (x) { fim(); }
+                showToast(ar ? 'Sem voz árabe neste aparelho: lendo o nome em letras latinas.' : 'Sem nome árabe na Wikidata: lendo o nome em letras latinas.');
+            };
+            const voz = () => {
+                if (tok !== NK_SOM.tok) return;
+                const v = nakbaVozAr();
+                if (v && 'speechSynthesis' in window) {
+                    const u = new SpeechSynthesisUtterance(ar);
+                    u.voice = v; u.lang = v.lang || 'ar';
+                    u.rate = typeof langRate === 'function' ? langRate() : .8;
+                    u.onend = fim; u.onerror = fim;
+                    try { speechSynthesis.speak(u); } catch (x) { fim(); }
+                    return;
+                }
+                try {
+                    const a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=' + encodeURIComponent(ar.slice(0, 120)));
+                    NK_SOM.a = a;
+                    let ok = false;
+                    const falhou = () => { if (ok || tok !== NK_SOM.tok) return; ok = true; NK_SOM.a = null; latim(); };
+                    a.addEventListener('ended', () => { ok = true; fim(); }, { once: true });
+                    a.addEventListener('error', falhou, { once: true });
+                    const lim = setTimeout(() => { if (a.paused || a.readyState < 2) { try { a.pause(); } catch (x) {} falhou(); } }, 4000);
+                    a.addEventListener('playing', () => { ok = true; clearTimeout(lim); }, { once: true });
+                    const p = a.play();
+                    if (p && p.catch) p.catch(falhou);
+                } catch (x) { latim(); }
+            };
+            if (!ar) { latim(); return; }
+            const f = typeof audioFile === 'function' ? audioFile(ar) : null;
+            if (f && typeof AUDIO_BASE === 'string') {
+                const a = new Audio(AUDIO_BASE + f + '.mp3');
+                NK_SOM.a = a;
+                let caiu = false;
+                const cai = () => { if (caiu || tok !== NK_SOM.tok) return; caiu = true; NK_SOM.a = null; voz(); };
+                a.addEventListener('error', cai, { once: true });
+                a.addEventListener('ended', fim, { once: true });
+                const p = a.play();
+                if (p && p.catch) p.catch(er => { if (er && er.name === 'NotAllowedError') { showToast('Toque de novo para liberar o som.'); fim(); } else cai(); });
+            } else voz();
+        }
+
+        // ----- grimório: ficha nova "=== Aldeia: ... ===" -----
+        function nakbaLinha(t) { return String(t || '').replace(/\s+/g, ' ').replace(/={3,}/g, '=').trim(); }
+        function nakbaTag(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+        function nakbaGrim(i, btn) {
+            const it = NK.data && NK.data[i];
+            if (!it) return;
+            const n = document.getElementById('grimoire-notes');
+            if (!n || typeof saveGrimoireNotes !== 'function') { showToast('O grimório não abriu nesta página.'); return; }
+            if (typeof GRIM !== 'undefined' && !GRIM.loaded && typeof initGrimoireNotes === 'function') { try { initGrimoireNotes(); } catch (x) {} }
+            const la = nakbaLatim(it);
+            const titulo = `=== Aldeia: ${nakbaLinha(la || it.ar)}${la && it.ar ? ' (' + nakbaLinha(it.ar) + ')' : ''} ===`;
+            const marca = () => { if (btn) { btn.textContent = 'Guardada no grimório'; btn.classList.add('is-ok'); } };
+            if (n.value.includes(titulo)) { showToast('Esta aldeia já está no grimório.'); marca(); return; }
+            const fontes = [it.qid ? `Wikidata ${it.qid}: https://www.wikidata.org/wiki/${it.qid}` : '', it.arwiki ? `Wikipédia (ar): ${it.arwiki}` : '', it.enwiki ? `Wikipedia (en): ${it.enwiki}` : '', it.ptwiki ? `Wikipédia (pt): ${it.ptwiki}` : ''].filter(Boolean);
+            const tag = nakbaTag(it.sub);
+            n.value += `\n\n${titulo}\n`
+                + `• Aldeia palestina despovoada (Nakba), segundo a Wikidata\n`
+                + (it.sub || it.subAr ? `• Subdistrito (Mandato Britânico): ${nakbaLinha([it.sub, it.subAr].filter(Boolean).join(' · '))}\n` : '')
+                + (it.pop ? `• População em 1945: ${it.pop.toLocaleString('pt-BR')} (Village Statistics 1945, via Wikidata)\n` : '')
+                + `• Coordenadas (Wikidata): ${it.lat.toFixed(4)}, ${it.lng.toFixed(4)}\n`
+                + (fontes.length ? `• Fontes:\n${fontes.map(f => '  ◦ ' + nakbaLinha(f)).join('\n')}\n` : '')
+                + `• Minha leitura: \n#nakba${tag ? ' #' + tag : ''}\n`;
+            saveGrimoireNotes();
+            showToast('Aldeia guardada no grimório, como uma ficha nova.');
+            marca();
+        }
+
+        // ----- painel "Sobre esta camada" -----
+        function nakbaSobre(forcar) {
+            const btn = nkEl('nk-about-btn'), box = nkEl('nk-about');
+            if (!btn || !box) return;
+            const abrir = typeof forcar === 'boolean' ? forcar : box.hidden;
+            nakbaSobreRender();
+            box.hidden = !abrir;
+            btn.setAttribute('aria-expanded', String(abrir));
+            btn.textContent = abrir ? 'Fechar o “Sobre”' : 'Sobre esta camada';
+        }
+        function nakbaSobreRender() {
+            const box = nkEl('nk-about');
+            if (!box) return;
+            const m = NK.meta || {};
+            const data = m.consulta ? m.consulta.split('-').reverse().join('/') : '';
+            const semCoord = m.total != null && m.comCoord != null && m.total >= m.comCoord ? m.total - m.comCoord : null;
+            box.innerHTML = `
+                <h4>De onde vêm os dados</h4>
+                <p>${m.fonte ? esc(m.fonte.replace(/([^.!?])$/, '$1.')) : 'Wikidata (CC0, domínio público).'}${data ? ` Consulta feita em ${esc(data)}.` : ''}</p>
+                ${m.total != null && m.comCoord != null ? `<p>A Wikidata tinha ${m.total} itens nessa classe; os ${m.comCoord} que têm coordenadas estão no mapa${semCoord ? ` (${semCoord} ficaram de fora por não ter coordenadas)` : ''}.</p>` : ''}
+                ${m.populacao ? `<p>População de 1945: ${esc(m.populacao)}. Aparece só quando a Wikidata traz o número.</p>` : ''}
+                <h4>Por que a contagem varia</h4>
+                <p>Cada levantamento usa critérios próprios sobre o que conta como aldeia e que período considerar. Contagens citadas: 418 (Walid Khalidi, <i>All That Remains</i>, 1992), cerca de 400 (Benny Morris) e cerca de 500 (Zochrot). Aqui estão os itens da Wikidata com coordenadas, não uma lista oficial.</p>
+                ${m.excluidos ? `<h4>O que foi tirado</h4><p>${esc(m.excluidos)}</p>` : ''}
+                <h4>Cuidado com os detalhes</h4>
+                <p>Coordenadas e grafias vêm de fontes variadas: o ponto pode não marcar o lugar exato e a mesma aldeia aparece escrita de jeitos diferentes. Para pesquisa, confira na fonte de cada ficha.</p>
+                <h4>Para ler mais</h4>
+                <p>${NK_SITES.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}<span class="nk-sr"> (abre em nova aba)</span></a>`).join(' · ')}. Os dados deste mapa não vêm desses sites.</p>`;
+        }
