@@ -2756,16 +2756,24 @@
 .nk-f-gente button:hover { background: rgba(244,194,79,.16); }
 .nk-f-gente button:focus-visible, .nk-inline:focus-visible { outline: 2px solid var(--gold, #d4af37); outline-offset: 2px; }
 
-/* 3.11.0: Soberania vertical da Cisjordânia (Atlas). Esquema em três faixas; a informação está no texto, o SVG é decorativo. */
-        .sv { --sv-ceu1: #0b1433; --sv-ceu2: #2a4a86; --sv-onda: rgba(224,165,38,.6); --sv-rota: rgba(243,236,220,.7); --sv-estrela: #f3ecdc;
-              --sv-ar: #2a4a86; --sv-longe: #67704a; --sv-perto: #8a7442; --sv-terraco: rgba(16,26,63,.35); --sv-oliva: #3d5527;
-              --sv-rocha: #3a3249; --sv-estrato: #4b4159; --sv-carste: #241f30; --sv-agua: #3b8fd0; --sv-gota: rgba(255,255,255,.5);
+/* 3.11.0: Soberania vertical da Cisjordânia (Atlas). Corte oeste-leste; a informação está no texto, o SVG é decorativo. */
+        .sv { --sv-ceu1: #0a1130; --sv-ceu2: #274079; --sv-ceu3: #6f6f9c; --sv-estrela: #f6efdf; --sv-neutro: #f3ecdc; --sv-onda: #f2bd4b;
+              --sv-hach: rgba(243,236,220,.13); --sv-mar: #1f5f8f; --sv-solo: #a9bd6c; --sv-terraco: #8a7a4a; --sv-oliva: #6f8f45; --sv-tronco: #4d3a26;
+              --sv-calc: #b39a6d; --sv-calc-j: #947d53; --sv-giz: #8d8168; --sv-giz-p: #b3a78d; --sv-sed: #8a6446; --sv-sed-t: #b08a66; --sv-base: #38304a;
+              --sv-agua: #2f8fd6; --sv-agua-o: #bfe4ff; --sv-fluxo: #ffffff; --sv-falha: #1b1526;
+              --sv-casa: #e9dcc0; --sv-casa-s: #bda983; --sv-janela: #3a4a78; --sv-telha: #cf4f3a; --sv-parede: #f7f1e6; --sv-muro: #b9bcc4; --sv-muro-e: #868a96;
+              --sv-verde: #7fe08f; --sv-nuvem: #cfd8ec; --sv-chuva: #a9d8ff;
+              --sv-rot: #fdf8ec; --sv-halo: rgba(8,12,32,.82); --sv-rot-agua: #d6efff; --sv-pilula: rgba(10,14,36,.9); --sv-pilula-t: #fdf8ec;
               --sv-a: #e0a526; --sv-b: #4dbdb0; --sv-c: #e3707f; --sv-seg-ink: #101a3f; --sv-israel: #e3707f; --sv-pal: #4dbdb0;
               border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 12px; padding: 16px 14px 18px; color: var(--text-main);
               font: 14.5px/1.55 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; }
-        body.light-theme .sv, body.angelic-theme .sv { --sv-ceu1: #c7d6f4; --sv-ceu2: #eef2fb; --sv-onda: rgba(146,64,14,.55); --sv-rota: rgba(30,27,75,.55); --sv-estrela: transparent;
-              --sv-ar: #e4ebf8; --sv-longe: #b8ae7c; --sv-perto: #c9a96a; --sv-terraco: rgba(30,27,75,.25); --sv-oliva: #5b6b2e;
-              --sv-rocha: #ddd3ea; --sv-estrato: #cbbfdc; --sv-carste: #b4a6c8; --sv-agua: #2f73b8; --sv-gota: rgba(255,255,255,.7);
+        body.light-theme .sv, body.angelic-theme .sv { --sv-ceu1: #8db9e6; --sv-ceu2: #cfe3f5; --sv-ceu3: #fbf1dc; --sv-estrela: transparent; --sv-neutro: #2a2a55; --sv-onda: #a34a08;
+              --sv-hach: rgba(42,42,85,.12); --sv-mar: #3f8fc4; --sv-solo: #6f8a3a; --sv-terraco: #c3a868; --sv-oliva: #5d7a33; --sv-tronco: #5b4429;
+              --sv-calc: #e2cd9f; --sv-calc-j: #c7ae7a; --sv-giz: #efe6d0; --sv-giz-p: #cbbd9c; --sv-sed: #d3a981; --sv-sed-t: #b18558; --sv-base: #b9adc9;
+              --sv-agua: #5fb0e6; --sv-agua-o: #ffffff; --sv-fluxo: #0b3a66; --sv-falha: #5a4a6e;
+              --sv-casa: #fbf3e0; --sv-casa-s: #d3c09a; --sv-janela: #5a6a98; --sv-telha: #c0402c; --sv-parede: #ffffff; --sv-muro: #8e929d; --sv-muro-e: #686c78;
+              --sv-verde: #14652a; --sv-nuvem: #ffffff; --sv-chuva: #2b78b5;
+              --sv-rot: #1e1b3a; --sv-halo: rgba(255,252,244,.88); --sv-rot-agua: #0b3a66; --sv-pilula: rgba(255,255,255,.95); --sv-pilula-t: #1e1b3a;
               --sv-a: #92400e; --sv-b: #1f6b62; --sv-c: #9d174d; --sv-seg-ink: #ffffff; --sv-israel: #9d174d; --sv-pal: #1f6b62; }
         .sv-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
         .sv-head { max-width: 72ch; }
@@ -2778,50 +2786,97 @@
         .sv-estado.is-erro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 1px solid var(--pixie-pink); border-radius: 10px; color: var(--text-main); }
         .sv-estado.is-erro p { margin: 0; }
 
-        .sv-grade { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
-        .sv-prumo { display: none; }
-        .sv-dica { display: none; }
-        .sv-faixa { position: relative; display: block; width: 100%; min-height: 118px; padding: 0; margin: 0; border: 0; border-radius: 0; overflow: hidden; text-align: start; color: var(--text-main); background: var(--bg-panel); cursor: pointer; transition: min-height .28s ease; }
-        .sv-faixa-ceu { border-radius: 10px 10px 0 0; }
-        .sv-faixa-sub { border-radius: 0 0 10px 10px; }
-        .sv-faixa.is-on { min-height: 168px; }
-        .sv-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-        .sv-faixa::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; right: 26px; width: 2px; background: var(--gold-alchemy); opacity: .9; }
-        .sv-faixa-sub::after { content: ""; position: absolute; z-index: 1; right: 20px; bottom: 16px; width: 14px; height: 14px; background: var(--gold-alchemy); transform: rotate(45deg); }
-        .sv-b-txt { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; max-width: min(78%, 360px); margin: 12px 0 12px 12px; padding: 9px 12px 10px; border-radius: 9px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
-        .sv-b-nome { font: 700 18px/1.2 'Cormorant Garamond', Georgia, serif; }
-        .sv-b-ar { font: 400 17px/1.2 var(--ar-font, 'Amiri'), 'Amiri', serif; color: var(--gold-alchemy); margin-inline-start: 4px; }
-        .sv-b-gancho { font-size: 13.5px; }
-        .sv-b-acao { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--gold-alchemy); text-decoration: underline; text-underline-offset: 3px; }
-        .sv-faixa:hover .sv-b-txt { border-color: var(--gold-alchemy); }
-        .sv-faixa:focus-visible { outline: 3px solid var(--gold-alchemy); outline-offset: -3px; z-index: 3; }
-        .sv-faixa.is-on .sv-b-txt { border-color: var(--gold-alchemy); box-shadow: 0 0 0 1px var(--gold-alchemy), 0 2px 10px rgba(0,0,0,.2); }
-        .tem-aberta .sv-faixa:not(.is-on) .sv-art { filter: saturate(.55) brightness(.9); }
+        /* palco: desenho na largura toda; etiquetas na borda de cada camada; cartão embaixo */
+        .sv-palco { position: relative; }
+        .sv-corte { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--sv-ceu1); }
+        .sv-faixa { position: absolute; z-index: 2; top: 0; left: var(--px); margin: var(--py) 0 0; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 11px 4px 9px; border: 1.5px solid var(--gold-alchemy); border-radius: 999px; background: var(--sv-pilula); color: var(--sv-pilula-t); font: 700 13px/1.1 'Plus Jakarta Sans', sans-serif; white-space: nowrap; cursor: pointer; }
+        .sv-b-ico { flex: none; width: 15px; height: 15px; color: var(--gold-alchemy); }
+        .sv-b-ico svg, .sv-c-ico svg { display: block; width: 100%; height: 100%; }
+        .sv-b-ar { font: 400 16px/1 var(--ar-font, 'Amiri'), 'Amiri', serif; }
+        .sv-b-seta { flex: none; width: 7px; height: 7px; margin: -3px 1px 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        .sv-faixa.is-on .sv-b-seta { transform: rotate(225deg); margin-top: 4px; }
+        .sv-faixa:hover, .sv-faixa.is-on { background: var(--gold-alchemy); color: var(--on-gold, #101a3f); }
+        .sv-faixa:hover .sv-b-ico, .sv-faixa.is-on .sv-b-ico { color: inherit; }
+        .sv .sv-faixa:focus-visible { outline: 3px solid var(--sv-neutro); outline-offset: 2px; z-index: 3; }
+        /* celular: as etiquetas saem de cima do desenho e viram uma fileira logo abaixo dele */
+        .sv-palco-m { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 6px; }
+        .sv-palco-m > .sv-corte, .sv-palco-m > .sv-leg, .sv-palco-m > .sv-card { grid-column: 1 / -1; }
+        .sv-palco-m > .sv-corte { order: 0; } .sv-palco-m > .sv-faixa { order: 1; } .sv-palco-m > .sv-card { order: 2; } .sv-palco-m > .sv-leg { order: 3; }
+        .sv-palco-m > .sv-faixa { position: relative; left: auto; margin: 8px 0 0; flex-direction: column; justify-content: center; gap: 3px; min-height: 66px; padding: 7px 4px; border-radius: 12px; white-space: normal; text-align: center; font-size: 12.5px; }
+        .sv-palco-m.tem-aberta .sv-leg-dica { display: none; }
+        .sv-palco-m .sv-b-ar { font-size: 15px; } .sv-palco-m .sv-b-seta { display: none; }
+        /* camada escolhida em destaque; as outras recuam */
+        .sv-l { transition: opacity .25s ease; }
+        .on-ceu .sv-l-sup:not(.sv-rot), .on-ceu .sv-l-sub:not(.sv-rot), .on-sup .sv-l-ceu:not(.sv-rot), .on-sup .sv-l-sub:not(.sv-rot), .on-sub .sv-l-ceu:not(.sv-rot), .on-sub .sv-l-sup:not(.sv-rot) { opacity: .5; }
+        .on-ceu .sv-rot:not(.sv-l-ceu), .on-sup .sv-rot:not(.sv-l-sup), .on-sub .sv-rot:not(.sv-l-sub) { opacity: .25; }
+        .sv-z { fill: transparent; cursor: pointer; }
+        .sv-z:hover { fill: rgba(255,255,255,.07); }
         /* cores do desenho */
-        .sv-c-ceu1 { stop-color: var(--sv-ceu1); } .sv-c-ceu2 { stop-color: var(--sv-ceu2); }
-        .sv-estrelas circle { fill: var(--sv-estrela); opacity: .8; }
-        .sv-ondas path { stroke: var(--sv-onda); stroke-width: 2; }
-        .sv-mastro { stroke: var(--sv-onda); stroke-width: 3; }
-        .sv-rota { stroke: var(--sv-rota); stroke-width: 2; stroke-dasharray: 7 7; }
-        .sv-aviao { fill: var(--sv-rota); }
-        .sv-f-ar { fill: var(--sv-ar); }
-        .sv-f-longe { fill: var(--sv-longe); } .sv-f-perto { fill: var(--sv-perto); }
-        .sv-f-terraco path { stroke: var(--sv-terraco); stroke-width: 2; }
-        .sv-f-oliva circle { fill: var(--sv-oliva); }
-        .sv-f-linha { fill: var(--gold-alchemy); opacity: .7; }
-        .sv-s-rocha { fill: var(--sv-rocha); } .sv-s-estrato { fill: var(--sv-estrato); }
-        .sv-s-carste ellipse { fill: var(--sv-carste); }
-        .sv-s-agua path { fill: var(--sv-agua); } .sv-s-gota { fill: var(--sv-gota); }
-        /* régua de proporção e bacias dentro das faixas (decorativas: o texto do cartão diz o mesmo) */
-        .sv-b-regua, .sv-b-bacias { position: absolute; z-index: 2; left: 12px; right: 44px; bottom: 8px; display: flex; gap: 2px; }
-        .sv-b-regua .sv-seg { height: 18px; }
-        .sv-faixa-sup .sv-b-txt, .sv-faixa-sub .sv-b-txt { margin-bottom: 36px; }
-        .sv-b-bacias span { flex: 1 1 0; text-align: center; font-size: 11.5px; font-weight: 700; padding: 1px 4px; border-radius: 999px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sv-corte path, .sv-corte line { fill: none; }
+        .sv-c-ceu1 { stop-color: var(--sv-ceu1); } .sv-c-ceu2 { stop-color: var(--sv-ceu2); } .sv-c-ceu3 { stop-color: var(--sv-ceu3); }
+        .sv-estrelas circle { fill: var(--sv-estrela); opacity: .75; }
+        .sv-hach { stroke: var(--sv-hach); stroke-width: 1.4; }
+        .sv-espaco-teto { stroke: var(--sv-neutro); stroke-width: 1.3; opacity: .7; }
+        .sv-rastro { stroke: var(--sv-neutro); stroke-width: 1.6; opacity: .45; stroke-linecap: round; }
+        .sv-corte .sv-aviao path { fill: var(--sv-neutro); }
+        .sv-drone { fill: var(--sv-neutro); } .sv-drone-braco { stroke: var(--sv-neutro); stroke-width: 1.6; }
+        .sv-torre path, .sv-mastro { stroke: var(--sv-neutro); stroke-width: 1.3; stroke-linejoin: round; }
+        .sv-torre .sv-torre-prato { stroke-width: 2.4; } .sv-luz { fill: var(--sv-telha); }
+        .sv-ondas path { stroke: var(--sv-onda); stroke-width: 1.8; stroke-linecap: round; }
+        .sv-corte .sv-mar { fill: var(--sv-mar); } .sv-corte .sv-rio { fill: var(--sv-agua); }
+        .sv-corte .sv-terraco path { fill: var(--sv-terraco); }
+        .sv-oliva ellipse { fill: var(--sv-oliva); } .sv-corte .sv-tronco { stroke: var(--sv-tronco); stroke-width: 1.6; }
+        .sv-palma { stroke: var(--sv-oliva); stroke-width: 2; stroke-linecap: round; }
+        .sv-campo { stroke: var(--sv-oliva); stroke-width: 4; stroke-dasharray: 3 3; }
+        .sv-muro rect { fill: var(--sv-muro); } .sv-muro .sv-muro-escuro { fill: var(--sv-muro-e); } .sv-corte .sv-janela { fill: var(--sv-janela); }
+        .sv-check rect { fill: var(--sv-muro); } .sv-check .sv-check-cabine { fill: var(--sv-muro-e); } .sv-check-poste { stroke: var(--sv-muro-e); stroke-width: 2; } .sv-cancela { stroke: var(--sv-telha); stroke-width: 2; }
+        .sv-casa rect { fill: var(--sv-casa); } .sv-casa .sv-casa-sombra { fill: var(--sv-casa-s); } .sv-casa .sv-caixa { fill: var(--sv-muro-e); } .sv-corte .sv-minarete path { fill: var(--sv-solo); }
+        .sv-ass-parede { fill: var(--sv-parede); } .sv-corte .sv-telha { fill: var(--sv-telha); } .sv-cerca { stroke: var(--sv-muro-e); stroke-width: 1.2; stroke-dasharray: 2 2; }
+        .sv-estrada { stroke: #4a4654; stroke-width: 5; } .sv-estrada-faixa { stroke: #f3ecdc; stroke-width: 1; stroke-dasharray: 5 4; }
+        .sv-bomba rect, .sv-bomba circle { fill: var(--sv-muro); } .sv-corte .sv-bomba path { fill: var(--sv-muro-e); }
+        .sv-corte .sv-base { fill: var(--sv-base); }
+        .sv-calc-fundo { fill: var(--sv-calc); } .sv-calc-junta { stroke: var(--sv-calc-j); stroke-width: 1; }
+        .sv-giz-fundo { fill: var(--sv-giz); } .sv-giz-ponto { fill: var(--sv-giz-p); }
+        .sv-sed-fundo { fill: var(--sv-sed); } .sv-sed-traco { stroke: var(--sv-sed-t); stroke-width: 1.2; }
+        .sv-corte .sv-calc, .sv-corte .sv-giz, .sv-corte .sv-sed, .sv-corte .sv-espaco, .sv-corte .sv-aquif-trama { fill: revert-layer; }
+        .sv-corte .sv-aquif { fill: var(--sv-agua); opacity: .72; } .sv-agua-onda { stroke: var(--sv-agua-o); stroke-width: 1; opacity: .4; }
+        .sv-nivel { stroke: var(--sv-agua-o); stroke-width: 1.8; stroke-dasharray: 7 4; }
+        .sv-falha { stroke: var(--sv-falha); stroke-width: 2; stroke-dasharray: 9 4; }
+        .sv-corte .sv-nuvem path { fill: var(--sv-nuvem); } .sv-chuva { stroke: var(--sv-chuva); stroke-width: 1.5; stroke-linecap: round; }
+        .sv-infil path { stroke: var(--sv-agua-o); stroke-width: 1.6; stroke-dasharray: 4 3; } .sv-corte .sv-seta-i { fill: var(--sv-agua-o); }
+        .sv-fluxo { stroke: var(--sv-fluxo); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 14 9; } .sv-corte .sv-seta { fill: var(--sv-fluxo); }
+        .sv-corte .sv-nascente { fill: var(--sv-agua); stroke: var(--sv-agua-o); stroke-width: .8; }
+        .sv-ne circle { fill: none; stroke: var(--sv-fluxo); stroke-width: 2; } .sv-ne .sv-ne-ponto { fill: var(--sv-fluxo); }
+        .sv-poco { stroke: var(--sv-parede); stroke-width: 3; } .sv-poco-filtro { stroke: var(--sv-falha); stroke-width: 3; stroke-dasharray: 2 3; }
+        .sv-corte .sv-cisterna path { fill: var(--sv-falha); } .sv-corte .sv-cisterna .sv-cisterna-agua { fill: var(--sv-agua); }
+        .sv-solo { stroke: var(--sv-solo); stroke-width: 3; stroke-linejoin: round; }
+        .sv-linhaverde { stroke: var(--sv-verde); stroke-width: 2.2; stroke-dasharray: 8 5; }
+        .sv-eixo { stroke: var(--sv-neutro); stroke-width: 1; opacity: .6; } .sv-mar0 { stroke: var(--sv-neutro); stroke-width: 1; stroke-dasharray: 2 6; opacity: .45; }
+        /* rótulos com halo */
+        .sv-t { font: 600 var(--sv-fs, 12px)/1 'Plus Jakarta Sans', sans-serif; fill: var(--sv-rot); paint-order: stroke; stroke: var(--sv-halo); stroke-width: 3.2px; stroke-linejoin: round; }
+        .sv-corte .sv-fio { stroke: var(--sv-rot); stroke-width: 1; opacity: .75; }
+        .sv-t-lugar { font-weight: 800; } .sv-t-titulo { font-weight: 800; font-size: calc(var(--sv-fs) * 1.3); } .sv-t-forte { font-weight: 800; }
+        .sv-t-agua { fill: var(--sv-rot-agua); } .sv-t-verde { fill: var(--sv-verde); font-weight: 800; }
+        .sv-t-eixo, .sv-t-esc { font-weight: 500; font-size: calc(var(--sv-fs) * .9); }
+        /* água correndo e ondas de rádio: só com movimento permitido */
+        @media (prefers-reduced-motion: no-preference) {
+            body:not(.reduce-motion) .sv-fluxo { animation: svFluxo 2.6s linear infinite; }
+            body:not(.reduce-motion) .sv-ondas path { animation: svOnda 3s ease-in-out infinite; }
+            body:not(.reduce-motion) .sv-ondas .sv-onda-1 { animation-delay: .35s; } body:not(.reduce-motion) .sv-ondas .sv-onda-2 { animation-delay: .7s; }
+        }
+        @keyframes svFluxo { to { stroke-dashoffset: -46; } }
+        @keyframes svOnda { 0%, 100% { opacity: .9; } 50% { opacity: .25; } }
+        .sv-leg { margin-top: 10px; }
+        .sv-leg .sv-prop { margin: 0; }
+        .sv-leg-dica { margin: 6px 0 0; font-weight: 700; font-size: 13.5px; }
         .sv-seg { display: flex; align-items: center; justify-content: center; min-width: 22px; border-radius: 3px; color: var(--sv-seg-ink); font-size: 12px; }
         .sv-seg-a { background: var(--sv-a); } .sv-seg-b { background: var(--sv-b); } .sv-seg-c { background: var(--sv-c); }
 
         /* cartão */
-        .sv-card { position: relative; margin: 0 0 10px; padding: 14px 14px 16px; border: 1px solid var(--border-strong); border-top: 4px solid var(--gold-alchemy); border-radius: 0 0 10px 10px; background: var(--bg-panel); }
+        .sv-card { position: relative; margin: 12px 0 0; padding: 14px 14px 16px; border: 1px solid var(--border-strong); border-top: 4px solid var(--gold-alchemy); border-radius: 10px; background: var(--bg-panel); }
+        .sv-c-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .sv-c-ico { display: inline-block; width: 18px; height: 18px; margin-inline-end: 7px; vertical-align: -2px; color: var(--gold-alchemy); }
+        .sv-fechar { flex: none; min-height: 36px; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--text-main); font: 700 13px/1.2 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
         .sv-card[hidden] { display: none !important; }
         .sv-c-h { margin: 0 0 6px; font: 700 21px/1.25 'Cormorant Garamond', Georgia, serif; outline: none; }
         .sv-c-h span[lang="ar"] { font: 400 19px/1.2 var(--ar-font, 'Amiri'), 'Amiri', serif; color: var(--gold-alchemy); }
@@ -2881,16 +2936,10 @@
             .sv-c-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
         }
         @media (min-width: 900px) {
-            .sv-grade { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto auto 1fr; column-gap: 20px; align-items: start; }
-            .sv-faixa { grid-column: 1; min-height: 150px; }
-            .sv-faixa.is-on { min-height: 196px; }
-            .sv-faixa-ceu { grid-row: 1; } .sv-faixa-sup { grid-row: 2; } .sv-faixa-sub { grid-row: 3; }
-            .sv-card, .sv-dica { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; border-radius: 10px; }
-            .sv-card { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; }
-            .sv-dica { display: block; padding: 16px; border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--text-muted); }
-            .sv-dica p { margin: 0 0 6px; }
-            .sv-dica b { color: var(--text-main); }
+            .sv { padding: 22px 22px 24px; }
+            .sv-faixa { min-height: 38px; font-size: 14px; padding: 5px 14px 5px 11px; }
+            .sv-card { padding: 18px 22px 20px; }
+            .sv-c-bloco ul.sv-nums { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+            .sv-leg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; }
         }
-        @media (prefers-reduced-motion: reduce) { .sv-faixa { transition: none; } }
-        body.reduce-motion .sv-faixa { transition: none; }
         body.big-touch .sv-atalho { min-height: 44px; }
