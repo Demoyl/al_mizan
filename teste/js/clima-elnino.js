@@ -8,7 +8,7 @@
             { name: "Ramallah & Montanhas (Cisjordânia)", lat: 31.90, lon: 35.20, zoom: 10, elev: "Altitude: +880m (Cordilheira)", live: false, temp: 14.8, surface: null, rad: 0, hum: 54, wind: 8.5, note: "Cordilheira Calcária (+880m)", desc: "Por estar a quase 900 metros de altitude no topo da cadeia calcária, o ar em Ramallah, Nablus e Hebron é mais frio e úmido no inverno, funcionando como a caixa d'água natural que abastece o Aquífero da Montanha." },
             { name: "Jericó & Fossa do Mar Morto", lat: 31.86, lon: 35.46, zoom: 10, elev: "Altitude: -258m a -440m (Fossa)", live: false, temp: 21.4, surface: null, rad: 0, hum: 41, wind: 4.9, note: "Fossa Tectônica (-258m)", desc: "Ponto continental mais baixo da Terra. Quando o ar desce das montanhas de Jerusalém (+800m) para o Vale do Jordão (-440m), a pressão atmosférica aumenta e comprime o ar, aquecendo Jericó em +6°C a +10°C acima das cidades vizinhas!" },
             { name: "Haifa, Acre & Galileia", lat: 32.82, lon: 34.99, zoom: 10, elev: "Altitude: 0m a +546m (Carmelo)", live: false, temp: 17.9, surface: null, rad: 0, hum: 83, wind: 5.4, note: "Litoral Norte / Monte Carmelo", desc: "Litoral norte banhado pelas águas da Bacia do Levante (o Mediterrâneo Oriental vem aquecendo mais rápido que a média dos oceanos), combinando brisa marítima úmida com o relevo florestal do Monte Carmelo e as colinas de Al-Birwa." },
-            { name: "Deserto do Naqab (Beersheba)", lat: 31.25, lon: 34.79, zoom: 9, elev: "Altitude: +280m (Deserto)", live: false, temp: 13.5, surface: null, rad: 0, hum: 80, wind: 6.6, note: "Semiárido / Sombra de Chuva", desc: "Como não tem cobertura vegetal nem nuvens, o solo árido do deserto do Naqab esquenta intensamente sob o sol do meio-dia (>35°C) e perde todo o calor para o espaço durante a madrugada, gerando noites frias." }
+            { name: "Deserto do Naqab (Beersheba)", lat: 31.25, lon: 34.79, zoom: 9, elev: "Altitude: +280m (Deserto)", live: false, temp: 13.5, surface: null, rad: 0, hum: 80, wind: 6.6, note: "Semiárido / borda do deserto", desc: "Beersheba fica na borda do cinturão de desertos do Saara e da Arábia. Chove pouco (cerca de 200 mm por ano), a vegetação é rala e o céu costuma ficar limpo: o solo esquenta muito de dia e perde calor rápido à noite. É diferente do Deserto da Judeia, seco porque a serra barra a chuva." }
         ];
         // 3.4.3: sem conexão, usa a última leitura real guardada neste navegador (com data e hora),
         // em vez dos valores de exemplo. Os valores de exemplo só aparecem se nunca houve leitura real aqui.
@@ -24,10 +24,12 @@
                 }
             } catch (e) {}
         }
+        // 4.0.0: número só com leitura de verdade (ao vivo ou guardada); sem ela, a tela diz "sem leitura"
+        const wxOk = s => !!(s && (s.live || s.cached)), wxT = s => (wxOk(s) ? `${s.temp}°C` : 'sem leitura');
         function weatherBadgeText(s, short) {
             if (s.live) return `Open-Meteo ${s.fetchedAt}`;
             if (s.cached) return short ? `última leitura ${s.fetchedAt}` : `última leitura real (Open-Meteo, ${s.fetchedAt})`;
-            return short ? 'valor de exemplo' : 'valor de exemplo (sem conexão)';
+            return short ? 'sem leitura' : 'sem leitura (sem conexão)';
         }
         let currentThermalTargetIdx = 0;
         let thermalMap = null;
@@ -91,14 +93,14 @@
             if (!thermalMap || !thermalZonesLayerGroup) return;
             thermalZonesLayerGroup.clearLayers();
 
-            const gazaTemp = liveStationsData[0] ? liveStationsData[0].temp : 15.6;
+            const gazaTemp = wxT(liveStationsData[0]);
             L.circle([31.52, 34.47], {
                 radius: 7500,
                 color: '#ef4444',
                 weight: 2,
                 fillColor: '#f59e0b',
                 fillOpacity: 0.42
-            }).bindPopup(`<b>Ilha de Calor Urbana (Norte de Gaza & Cidade de Gaza):</b><br>Ar: ${gazaTemp}°C | Solo/superfície: ${fmtT(liveStationsData[0] && liveStationsData[0].surface)}<br>Perda de grande parte das áreas verdes e retenção térmica no concreto demolido.`).addTo(thermalZonesLayerGroup);
+            }).bindPopup(`<b>Ilha de Calor Urbana (Norte de Gaza & Cidade de Gaza):</b><br>Ar: ${gazaTemp} | Solo/superfície: ${fmtT(liveStationsData[0] && liveStationsData[0].surface)}<br>Perda de grande parte das áreas verdes e retenção térmica no concreto demolido.`).addTo(thermalZonesLayerGroup);
 
             L.circle([31.34, 34.28], {
                 radius: 7000,
@@ -106,10 +108,10 @@
                 weight: 2,
                 fillColor: '#38bdf8',
                 fillOpacity: 0.38
-            }).bindPopup(`<b>Zona Costeira de Al-Mawasi & Khan Younis:</b><br>Alta umidade marítima (${liveStationsData[0]?.hum || 90}%) sobre tendas improvisadas nas dunas costeiras e poços salinizados.`).addTo(thermalZonesLayerGroup);
+            }).bindPopup(`<b>Zona Costeira de Al-Mawasi & Khan Younis:</b><br>Alta umidade marítima${wxOk(liveStationsData[0]) ? ` (${liveStationsData[0].hum}%)` : ''} sobre tendas improvisadas nas dunas costeiras e poços salinizados.`).addTo(thermalZonesLayerGroup);
 
             liveStationsData.forEach((s, idx) => {
-                const col = getTempHexColor(s.temp);
+                const col = wxOk(s) ? getTempHexColor(s.temp) : '#94a3b8';
                 L.circle([s.lat, s.lon], {
                     radius: 15000,
                     color: col,
@@ -120,7 +122,7 @@
 
                 const badgeHtml = `
                     <div style="background:rgba(14,6,26,0.92);border:2px solid ${col};color:#fff;padding:3px 8px;border-radius:8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,0.7);">
-                        <span style="color:${col};">● ${s.temp}°C</span> ${['Gaza', 'Ramallah', 'Jericó', 'Haifa', 'Naqab'][idx] || s.name.split(' ')[0]}
+                        <span style="color:${col};">● ${wxT(s)}</span> ${['Gaza', 'Ramallah', 'Jericó', 'Haifa', 'Naqab'][idx] || s.name.split(' ')[0]}
                     </div>`;
                 const left = idx === 1;
                 const icon = L.divIcon({ className: '', html: `<div style="display:inline-block;transform:translate(${left ? 'calc(-100% - 14px)' : '14px'},-50%)">${badgeHtml}</div>`, iconSize: null });
@@ -185,7 +187,7 @@
 
             if (grid) {
                 grid.innerHTML = liveStationsData.map((s, idx) => {
-                    const col = getTempHexColor(s.temp);
+                    const col = wxOk(s) ? getTempHexColor(s.temp) : '#94a3b8';
                     const isSelected = idx === currentThermalTargetIdx;
                     return `
                         <div onclick="changeThermalCameraTarget(${idx})" class="witch-panel p-3 space-y-1 cursor-pointer transition-all ${isSelected ? 'border-2 border-green-400' : 'hover:border-purple-400'}">
@@ -193,9 +195,9 @@
                                 <span class="text-xs font-mono-custom text-acid font-bold">${s.name}</span>
                                 <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${col};"></span>
                             </div>
-                            <div class="text-2xl font-witch font-bold text-white">${s.temp}°C</div>
+                            <div class="text-2xl font-witch font-bold text-white">${wxT(s)}</div>
                             <div class="text-xs font-mono-custom text-red-300">Solo: ${fmtT(s.surface)}</div>
-                            <div class="text-xs font-mono-custom text-blue-300">${s.hum}% | ${s.wind} km/h</div>
+                            <div class="text-xs font-mono-custom text-blue-300">${wxOk(s) ? `${s.hum}% | ${s.wind} km/h` : ''}</div>
                             <div class="text-xs text-purple-300 pt-1">${s.note}</div>
                             <div><span class="data-badge ${s.live ? 'db-real' : 'db-ref'}">${weatherBadgeText(s, false)}</span></div>
                         </div>
@@ -230,17 +232,18 @@
             const elevEl = document.getElementById('thermal-elevation-badge');
             if (elevEl) elevEl.textContent = s.elev || 'Altitude: 0m';
 
-            document.getElementById('th-metric-temp').textContent = `${s.temp}°C`;
+            document.getElementById('th-metric-temp').textContent = wxT(s);
             document.getElementById('th-metric-surface').textContent = fmtT(s.surface);
             const lb = document.getElementById('thermal-live-badge');
             if (lb) { lb.className = 'data-badge ' + (s.live ? 'db-real' : 'db-ref'); lb.textContent = weatherBadgeText(s, true); }
             const isDay = s.rad > 10;
-            document.getElementById('th-metric-rad').textContent = isDay ? `${s.rad} W/m² (Dia Solar)` : `${s.rad} W/m² (Noite no Levante)`;
-            document.getElementById('th-metric-hum').textContent = `${s.hum}% | ${s.wind} km/h`;
+            document.getElementById('th-metric-rad').textContent = !wxOk(s) ? 'sem leitura' : isDay ? `${s.rad} W/m² (Dia Solar)` : `${s.rad} W/m² (Noite no Levante)`;
+            document.getElementById('th-metric-hum').textContent = wxOk(s) ? `${s.hum}% | ${s.wind} km/h` : 'sem leitura';
             document.getElementById('thermal-station-desc').textContent = s.desc;
 
             const timeInd = document.getElementById('thermal-time-indicator');
-            if (timeInd) {
+            if (timeInd && !wxOk(s)) timeInd.textContent = 'Sem internet e sem leitura guardada. Os números aparecem quando a conexão voltar.';
+            else if (timeInd) {
                 timeInd.textContent = isDay ? "Período Diurno na Palestina (Aquecimento Solar Ativo)" : "Período Noturno na Palestina (Resfriamento Radiativo)";
             }
         }
@@ -248,13 +251,14 @@
         function saveCurrentClimateToGrimoire() {
             const s = liveStationsData[currentThermalTargetIdx] || liveStationsData[0];
             if (!s) return;
+            if (!wxOk(s)) { showToast('Ainda não há leitura para guardar. Conecte à internet e tente de novo.'); return; }
             const notes = document.getElementById('grimoire-notes');
-            notes.value += `\n\n--- BOLETIM CLIMÁTICO & TERMOGRÁFICO: ${s.name.toUpperCase()} ---\n• Temperatura do Ar (2m): ${s.temp}°C | Temperatura do Solo/Superfície: ${fmtT(s.surface)}\n• Umidade: ${s.hum}% | Vento: ${s.wind} km/h | Radiação Solar: ${s.rad} W/m²\n• Diagnóstico Geográfico: ${s.desc}\n• Fonte: ${s.live ? 'Open-Meteo, consultado às ' + s.fetchedAt + ' de ' + new Date().toLocaleDateString('pt-BR') : 'valor de exemplo (sem conexão)'}\n`;
+            notes.value += `\n\n--- BOLETIM CLIMÁTICO & TERMOGRÁFICO: ${s.name.toUpperCase()} ---\n• Temperatura do Ar (2m): ${s.temp}°C | Temperatura do Solo/Superfície: ${fmtT(s.surface)}\n• Umidade: ${s.hum}% | Vento: ${s.wind} km/h | Radiação Solar: ${s.rad} W/m²\n• Diagnóstico Geográfico: ${s.desc}\n• Fonte: modelo Open-Meteo, ${s.live ? 'consultado às ' + s.fetchedAt + ' de ' + new Date().toLocaleDateString('pt-BR') : 'última leitura guardada (' + s.fetchedAt + ')'}\n`;
             saveGrimoireNotes();
             showToast(`Boletim climático de "${s.name}" salvo no Grimório!`);
         }
 
-        // ONI oficial (NOAA/CPC). Série conferida em dez/2026; o site tenta atualizar ao vivo.
+        // ONI (NOAA/CPC); desde fev/2026 o índice oficial é o RONI. Série conferida em dez/2026; o site tenta atualizar ao vivo.
         let ONI_SERIES = [
             ['OND 2024', -0.29], ['NDJ 2024', -0.43], ['DJF 2025', -0.46], ['JFM 2025', -0.22], ['FMA 2025', -0.08], ['MAM 2025', 0.02],
             ['AMJ 2025', -0.04], ['MJJ 2025', -0.02], ['JJA 2025', -0.11], ['JAS 2025', -0.26], ['ASO 2025', -0.43], ['SON 2025', -0.57],

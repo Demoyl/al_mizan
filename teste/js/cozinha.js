@@ -892,7 +892,7 @@
             ${foto ? `<p class="coz-ck-cred coz-cred">${creditoHTML(foto)}</p>` : ''}
             <div class="coz-ck-ing" id="coz-ck-ing" ${ck.painel ? '' : 'hidden'}><h3>Ingredientes${rc.porcoes ? ` <small>(${e(decimal(rc.porcoes * C.fator, 1))} porções)</small>` : ''}</h3><p class="coz-muted">Marque o que já separou.</p>${ingHTML(C.fichaGrupos, C.fator, true)}</div>
             <div class="coz-ck-body" id="coz-ck-body" tabindex="-1" aria-live="polite">
-                ${fim ? `<p class="coz-ck-n">Pronto</p><p class="coz-ck-txt">Bom apetite! <span lang="ar" dir="rtl">بالهنا والشفا</span> <small>(bil-hanā wa-sh-shifā)</small></p>
+                ${fim ? `<p class="coz-ck-n">Pronto</p><p class="coz-ck-txt">Bom apetite! <span lang="ar" dir="rtl">بالهنا والشفا</span> <small>(bil-hanā wa-sh-shifā, como se fala; no árabe padrão, bi-l-hanāʾ wa-sh-shifāʾ)</small></p>
                     <div class="coz-acts"><button type="button" class="coz-btn is-main is-big" data-ck="anotar">Anotar no caderno: já cozinhei</button></div>`
                 : `<p class="coz-ck-n">${tec ? ic(tec) : ''}Passo ${ck.i + 1} <small>de ${n}${p.tecnica ? `: ${e(p.tecnica)}` : ''}</small></p>
                     <p class="coz-ck-txt">${e(p.texto)}</p>

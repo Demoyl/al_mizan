@@ -300,28 +300,29 @@
 
             if (tabKey === 'timemachine') { unseenNewsCount = 0; updateNewsTabBadge(); }
             motionAfterTab(tabKey);
-            if (tabKey === 'economia') setTimeout(ecoInit, 60);
-            if (tabKey === 'clemesha') setTimeout(clemInit, 40);
-            if (tabKey === 'arabe') setTimeout(langInit, 40);
-            if (tabKey === 'filosofia') setTimeout(thInit, 40);
-            if (tabKey === 'clima') setTimeout(() => { agInit(); setTimeout(agFill, 300); }, 60);
-            if (tabKey === 'cozinha') setTimeout(cozinhaAbrir, 40);   // 3.9.0: script e receitas só agora
-            if (tabKey === 'artes') setTimeout(artsInit, 40);
+            if (typeof pecasArmar === 'function') depoisDaTroca(() => { pecasArmar(tabKey); listasCurtas(); }, 60);
+            if (tabKey === 'economia') depoisDaTroca(ecoInit, 20);
+            if (tabKey === 'clemesha') depoisDaTroca(clemInit, 20);
+            if (tabKey === 'arabe') depoisDaTroca(langInit, 20);
+            if (tabKey === 'filosofia') depoisDaTroca(thInit, 20);
+            if (tabKey === 'clima') depoisDaTroca(() => { agInit(); setTimeout(agFill, 300); }, 20);
+            if (tabKey === 'cozinha') depoisDaTroca(cozinhaAbrir, 20);   // 3.9.0: script e receitas só agora
+            if (tabKey === 'artes') depoisDaTroca(artsInit, 20);
             else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
-            if (tabKey === 'territorio') setTimeout(histInit, 80);
+            if (tabKey === 'territorio') depoisDaTroca(histInit, 20);
             else { if (typeof HIST !== 'undefined' && HIST.play) histTogglePlay(); if (typeof HSTORY !== 'undefined' && HSTORY.on) histStoryStop(); }
-            if (tabKey === 'mapa') setTimeout(() => { if (typeof svArmar === 'function') svArmar(); if (typeof rcArmar === 'function') rcArmar(); }, 200);   // 3.11.0: soberania vertical
+            if (tabKey === 'mapa') depoisDaTroca(() => { if (typeof svArmar === 'function') svArmar(); if (typeof rcArmar === 'function') rcArmar(); }, 120);   // 3.11.0: soberania vertical
             if (tabKey === 'mapa' && map) {
-                setTimeout(() => map.invalidateSize(), 120);
+                depoisDaTroca(() => map.invalidateSize(), 0);
             } else if (tabKey === 'mapa') {
                 initRealMap();
             }
             if (tabKey === 'clima') {
-                setTimeout(() => {
+                depoisDaTroca(() => {
                     initThermalSectorMap();
                     if (thermalMap) thermalMap.invalidateSize();
                     drawElNinoChart();
-                }, 120);
+                }, 40);
             }
         }
 
@@ -331,16 +332,18 @@
             if (m.classList.contains('hidden') && typeof prefRenderPanel === 'function') prefRenderPanel();
             m.classList.toggle('hidden');
             m.classList.toggle('flex');
+            if (m.classList.contains('hidden')) janelaSolta(m); else janelaFoco(m);
         }
 
         const SETTINGS_KEY = 'almizan_settings_v9';
         let appSettings = readJSON(SETTINGS_KEY, {}, 'obj');   // 3.8.1: tipo conferido, estragado vira resgate
-        function saveSetting(k, v) { appSettings[k] = v; SafeStorage.set(SETTINGS_KEY, JSON.stringify(appSettings)); }
+        function saveSetting(k, v) { try { Object.assign(appSettings, JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}); } catch (e) {} appSettings[k] = v; SafeStorage.set(SETTINGS_KEY, JSON.stringify(appSettings)); }
 
         function setVisualTheme(theme, silent = false) {
-            document.body.classList.remove('oliveira-theme', 'tatreez-theme', 'mediterraneo-theme', 'roma-theme', 'areia-theme', 'witch-theme', 'light-theme', 'high-contrast-theme', 'oled-theme', 'amber-theme', 'druid-theme', 'gothic-theme', 'angelic-theme', 'demonic-theme');
+            document.body.classList.remove('oliveira-theme', 'tatreez-theme', 'mediterraneo-theme', 'roma-theme', 'areia-theme', 'anil-theme', 'calcario-theme', 'witch-theme', 'light-theme', 'high-contrast-theme', 'oled-theme', 'amber-theme', 'druid-theme', 'gothic-theme', 'angelic-theme', 'demonic-theme');
             const map = { witch: 'witch-theme', light: 'light-theme', 'high-contrast': 'high-contrast-theme', oled: 'oled-theme', amber: 'amber-theme', druid: 'druid-theme', gothic: 'gothic-theme', angelic: 'angelic-theme', demonic: 'demonic-theme' };
             if (map[theme]) document.body.classList.add(map[theme]);
+            else if (theme !== 'noite' && !PREF_EXTRA_THEMES.includes(theme + '-theme')) document.body.classList.add('anil-theme');   // 4.0.0: a cara padrão é o Anil de Majdal
             saveSetting('theme', theme);
             if (typeof ecoOnThemeChange === 'function') ecoOnThemeChange();
             if (typeof prefApply === 'function') prefApply();

@@ -104,6 +104,15 @@
             openDeepDiveModal("ARCANO SECRETO ∞ — A ESTRELA DE JULHA", "De Vitor para Julha ", "Dedicação Especial do Grimório Al-Mizan & Al-Kimiya", secretBody, "");
         }
 
+        // 4.0.0: o foco do teclado entra na janela, dá a volta dentro dela e volta para onde estava
+        function janelaFoco(m) {
+            if (m._volta === undefined) m._volta = document.activeElement;
+            const lista = () => [...m.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]')].filter(e => !e.disabled && e.offsetParent !== null);
+            if (!m._tab) { m._tab = ev => { if (ev.key !== 'Tab') return; const l = lista(); if (!l.length) return; const a = l[0], z = l[l.length - 1]; if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); } }; m.addEventListener('keydown', m._tab); }
+            setTimeout(() => { if (m.classList.contains('hidden') || m.contains(document.activeElement)) return; const l = lista(); if (l[0]) l[0].focus({ preventScroll: true }); }, 30);
+        }
+        function janelaSolta(m) { const v = m._volta; m._volta = undefined; if (v && v.isConnected && v.focus) v.focus({ preventScroll: true }); }
+
         function openDeepDiveModal(category, title, subtitle, htmlBody, externalUrl, pqKey) {
             document.getElementById('modal-category').textContent = category;
             document.getElementById('modal-title').textContent = title;
@@ -126,12 +135,14 @@
             const modal = document.getElementById('deep-dive-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            janelaFoco(modal);
         }
 
         function closeDeepDiveModal() {
             const modal = document.getElementById('deep-dive-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            janelaSolta(modal);
             stopSpeech();
         }
 

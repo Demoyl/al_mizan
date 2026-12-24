@@ -11,7 +11,7 @@
         const TATREEZ_MOTIFS = {
             najma: { n: 'Estrela de oito pontas (najma)', d: 'A estrela, quase sempre em oito pontas, aparece em todas as regiões: no peito, nas mangas e nas barras.', p: [
                 '........#........', '.......###.......', '......#####......', '...++.#####.++...', '...+++.###.+++...', '....+++.#.+++....', '..##.++.#.++.##..', '.####..+#+..####.', '#################', '.####..+#+..####.', '..##.++.#.++.##..', '....+++.#.+++....', '...+++.###.+++...', '...++.#####.++...', '......#####......', '.......###.......', '........#........'] },
-            saru: { n: 'Cipreste (sarū)', d: 'O motivo mais popular do tatreez. A tradição associa os ciprestes aos vestidos de Hebron.', p: [
+            saru: { n: 'Cipreste (sarū)', d: 'Um dos motivos mais comuns do tatreez. Aparece em toda a Palestina, e cada aldeia tem sua versão. Desenho nosso, inspirado no motivo.', p: [
                 '.....#.....', '....###....', '....#+#....', '...##+##...', '...#.+.#...', '..##.+.##..', '....#+#....', '...##+##...', '..##.+.##..',
                 '.##..+..##.', '#....+....#', '...##+##...', '..##.+.##..', '.##..+..##.', '##...+...##', '.....+.....', '....+++....', '...+++++...'] },
             losango: { n: 'Losango', d: 'Losangos encadeados enchem barras e painéis; mudam de nome e de leitura de aldeia para aldeia.', p: [

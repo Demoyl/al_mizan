@@ -241,7 +241,7 @@
             const targets = root.matches && root.matches('.font-mono-custom, #modal-category') ? [root] : [];
             root.querySelectorAll && root.querySelectorAll('.font-mono-custom, #modal-category').forEach(el => targets.push(el));
             targets.forEach(el => {
-                if (el.closest('.logo-title, textarea, script, style, .pt-map-label')) return;
+                if (el.closest('.logo-title, #coord-display, textarea, script, style, .pt-map-label')) return;
                 const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
                 let n;
                 while ((n = walker.nextNode())) {

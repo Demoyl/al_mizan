@@ -18,6 +18,44 @@
             document.body.appendChild(t);
         }
         // 3.12.0: Rotas do capital (Atlas). js/rotas.js e css/rotas.css só baixam quando a seção #rc chega perto da tela.
+        // 4.0.0: filme mês a mês e cortina de fotos do mapa do tempo. Baixa quando o mapa histórico abre.
+        function tempoCarregar() {
+            if (typeof tempoInit === 'function') { tempoInit(); return; }
+            if (document.getElementById('tp-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, ''));
+            if (!document.getElementById('tp-css')) { const l = document.createElement('link'); l.id = 'tp-css'; l.rel = 'stylesheet'; l.href = 'css/tempo.css' + v; document.head.appendChild(l); }
+            const t = document.createElement('script'); t.id = 'tp-js'; t.src = 'js/tempo.js' + v;
+            t.onerror = () => t.remove();   // sem o filme, o mapa por fases segue igual
+            document.body.appendChild(t);
+        }
+        // 4.0.0: lista longa mostra o começo e um botão "ver mais"; nada sai da página, e a busca do navegador e os filtros continuam valendo.
+        const LISTAS = [['#arts-films', 6, 9, 'filmes'], ['#cmed-grid', 4, 6, 'filmes do festival'], ['#corporate-stocks-grid', 2, 6, 'empresas'], ['#thinkers-grid', 2, 4, 'autores'], ['#lang-topo-places', 6, 12, 'lugares'], ['#lang-calli', 2, 6, 'estilos'], ['#citations-library-list', 3, 4, 'obras']];
+        function listasCurtas() {
+            LISTAS.forEach(([q, cel, pc, nome]) => {
+                const el = document.querySelector(q); if (!el || el._lc) return; el._lc = true;
+                const b = document.createElement('button'); b.type = 'button'; b.className = 'ver-mais'; el.after(b);
+                let aberta = false;
+                const arruma = () => {
+                    const n = innerWidth < 760 ? cel : pc, vis = [...el.children].filter(x => x.style.display !== 'none' && !x.hidden), resto = vis.length - n;
+                    vis.forEach((x, k) => x.classList.toggle('lc-fora', !aberta && k >= n && resto > 1)); [...el.children].forEach(x => { if (!vis.includes(x)) x.classList.remove('lc-fora'); });
+                    b.hidden = resto <= 1; b.textContent = aberta ? 'Mostrar menos' : `Ver mais ${resto} ${nome}`; b.setAttribute('aria-expanded', aberta);
+                };
+                b.addEventListener('click', () => { const primeiro = el.querySelector('.lc-fora'); aberta = !aberta; arruma(); if (aberta && primeiro) { const f = primeiro.matches('a,button,[tabindex]') ? primeiro : primeiro.querySelector('a,button,[tabindex]'); if (f) f.focus({ preventScroll: true }); if (window.anime === undefined && primeiro.animate && !document.body.classList.contains('reduce-motion')) [...el.children].slice([...el.children].indexOf(primeiro)).slice(0, 8).forEach((x, k) => x.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: k * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); } else if (!aberta) el.scrollIntoView({ block: 'nearest' }); });
+                new MutationObserver(arruma).observe(el, { childList: true }); addEventListener('resize', arruma, { passive: true }); arruma();
+            });
+        }
+        // mostra um item que está na parte recolhida (chamado por quem leva até ele)
+        // 4.0.0: ideias em cena e trilhas de leitura. Baixa quando uma aba que tem peças abre; a animação (vendor/anime) vem junto.
+        function pecasArmar(aba) {
+            if (!document.querySelector('#sec-' + aba + ' .pc-faixa, #sec-' + aba + ' #lt')) return;
+            if (typeof pecasInit === 'function') { pecasInit(); return; }
+            if (document.getElementById('pc-css')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, ''));
+            const l = document.createElement('link'); l.id = 'pc-css'; l.rel = 'stylesheet'; l.href = 'css/pecas.css' + v; document.head.appendChild(l);
+            if (!document.getElementById('tp-css')) { const t = document.createElement('link'); t.id = 'tp-css'; t.rel = 'stylesheet'; t.href = 'css/tempo.css' + v; document.head.appendChild(t); }
+            const cai = () => { l.remove(); document.querySelectorAll('.pc-script').forEach(s => s.remove()); };
+            ['vendor/anime/anime-5.1.0.min.js', 'js/pecas-cenas.js', 'js/pecas.js'].forEach(f => { const s = document.createElement('script'); s.className = 'pc-script'; s.async = false; s.src = f + v; if (f === 'js/pecas.js') s.onerror = cai; document.body.appendChild(s); });
+        }
         function rcCarregar() {
             if (typeof rcInit === 'function') { rcInit(); return; }
             if (document.getElementById('rc-js')) return;
@@ -82,13 +120,19 @@
             if (typeof svInit === 'function') setTimeout(foca, reduce ? 0 : 400);
             else { const t = document.getElementById('sv-js'); if (t) t.addEventListener('load', () => setTimeout(foca, 60), { once: true }); }
         }
+        // 4.0.0: mapa, gráfico e lista grande só começam a montar quando a animação da troca de aba termina
+        const TROCA = { fim: null };
+        function depoisDaTroca(fn, ms) { const ir = () => setTimeout(fn, ms || 0); if (TROCA.fim) TROCA.fim.then(ir); else ir(); }
+        if (document.startViewTransition) document.documentElement.classList.add('tem-vt');
         function switchTab(tabKey) {
             const reduce = document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
             const current = document.querySelector('.tab-section.active');
             if (current && current.id === 'sec-' + tabKey) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
-            const run = () => { switchTabInner(tabKey); window.scrollTo({ top: 0 }); };
-            if (document.startViewTransition && !reduce) { const vt = document.startViewTransition(run); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {})); }
-            else run();
+            const run = () => { switchTabInner(tabKey); window.scrollTo({ top: 0, behavior: 'instant' }); };
+            if (document.startViewTransition && !reduce) {
+                const vt = document.startViewTransition(run); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {}));
+                TROCA.fim = Promise.race([vt.finished.catch(() => {}), new Promise(r => setTimeout(r, 700))]);
+            } else { TROCA.fim = null; run(); }
         }
 
         // =====================================================================
@@ -372,8 +416,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.12.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.0.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.0.0', '24/12/2026', 'A maior atualização até aqui. Ideias em cena: cartões que abrem em tela própria, com um desenho animado por vez e pouco texto, sobre a Resolução 242, as porcentagens de terra, o valor e a máquina, a terra comum das aldeias (mushāʿ), a mesa de Marx, um poço sob cinco governos, um texto árabe de verdade e outras. Leituras com um fio, no Grimório: cinco trilhas com 55 textos abertos, cada um com o motivo de vir naquela hora e três perguntas. A Palestina no tempo foi refeita: 17 fases, de 1878 a hoje, a Nakba mês a mês, os assentamentos ano a ano e uma cortina com fotos aéreas dos anos 1940. Cara nova: a paleta Anil de Majdal, a paleta clara Calcário e oliveira, bordados em ponto de cruz e trocas de aba mais leves. Textos longos viraram caixas que abrem, e listas compridas mostram o começo. Correções: cerca de 70 trechos revistos com fonte, entre eles o que é de Robert Kurz e o que é leitura do site, frases que estavam entre aspas sem ser do autor, os números do Muro, de Gaza e do El Niño, e a transliteração do árabe. Duas abas abertas não apagam mais as anotações e os cartões uma da outra, e o clima só mostra número quando há leitura.'],
             ['3.12.0', '24/12/2026', 'Rotas do capital, no Atlas: um mapa em cinco quadros sobre o gás que não sai de Gaza, o gás vizinho que corre, para quem ele é vendido, o Canal de Suez e o corredor prometido (IMEC), com números, fontes, ressalvas e leituras. O duto de Ashkelon a el-Arish tem um botão para ver o fluxo antes e depois da inversão. No fim, um mapa mudo para testar a memória, com o porquê de cada resposta. Correções: os textos sobre a Zona G, o Porto de Haifa, o IMEC e a exportação de gás foram conferidos e acertados, e os campos Leviatã e Gaza Marine foram para a posição certa no mapa do Atlas. Os mapas também mudaram de base: Gaza, a Cisjordânia, as Áreas A, B e C, Jerusalém Oriental, o Muro, a Partilha de 1947, o Rio Jordão e os gasodutos agora seguem traçados publicados, e o que não tem traçado aberto (Linha Amarela, terras de 1945, dutos da Jordânia) deixou de ser desenhado, com aviso na tela.'],
             ['3.11.1', '24/12/2026', 'Soberania vertical no Atlas: um corte grande da Cisjordânia, do Mediterrâneo ao Rio Jordão, com a serra, a Linha Verde, as falhas do vale e o aquífero, em três camadas: o céu e as frequências, a terra das Áreas A, B e C e a água do Aquífero da Montanha. Toque numa camada para ver o que diz o Acordo Interino de 1995 (Oslo II), o que as fontes documentam (OCHA, ONU-ESCWA e BGR, Banco Mundial), cada número com fonte e data, uma pergunta para pensar e o botão Guardar no grimório. Na terra, dá para comparar a Área A de 1995 com a de 2000. É um esquema com a altura exagerada, não um mapa de fronteiras.'],
             ['3.10.1', '19/12/2026', 'Darwish e Kanafani no lugar certo: a ficha de Al-Birwa no mapa da Nakba conta que Mahmoud Darwish nasceu ali e leva ao card dele no Pensamento e ao dossiê Al-Birwa & Haifa; no Pensamento, Ver Al-Birwa no Atlas abre direto a ficha da aldeia. O painel Sobre esta camada ganhou uma parte curta sobre a Nakba na literatura. As citações longas de poemas e romances foram encurtadas para um trecho breve, com o resto explicado em palavras nossas e a obra citada.'],
@@ -381,7 +426,7 @@
             ['3.9.0', '18/12/2026', 'Cozinha mais visual: cada prato ganhou foto (do Wikimedia Commons, com autor e licença embaixo) e, quando não há foto, um quadro próprio com o nome em árabe na cor da região. Um botão de alto-falante ao lado do nome árabe toca a pronúncia (gravação do site quando existe, senão a voz do aparelho). No alto das receitas, um mapa do mundo árabe mostra quantos pratos há de cada região e filtra com um toque. A ficha mostra ícones de tempo, dificuldade e porções, o lugar do prato no mapa, o selo da UNESCO quando o prato é patrimônio, e o ícone da técnica em cada passo. O modo cozinhar traz a foto e uma barra com um traço por passo, marcando os que têm timer; o jogo De onde é esse prato? mostra a foto e as regiões no mapa.'],
             ['3.9.0', '18/12/2026', 'Nova aba Cozinha: receitas árabes passo a passo, com a história de cada prato, as palavras da cozinha (com áudio e um toque para virar cartão), a raiz do nome e o lugar no Atlas. Ingredientes em ½, 1, 2 ou 3 vezes a receita; o modo cozinhar mostra um passo por tela, em letra grande, mantém a tela acesa e abre um timer ao tocar na duração. Dois jogos curtos, De onde é esse prato? e Ordene os passos, sem pontos: cada resposta explica o porquê. E o caderno de cozinha (já cozinhei, com data e nota, e quero fazer), que entra no backup completo. As receitas só são baixadas quando a aba abre.'],
             ['3.8.3', '18/12/2026', 'Treine o traço mais justo: pintar por cima da letra não dá mais estrelas. Agora é preciso cobrir a letra e manter o traço dentro dela ao mesmo tempo.'],
-            ['3.8.2', '18/12/2026', 'Perguntas que explicam: no Treino misturado e no desafio do Pensamento, cada resposta diz por que está certa e, quando você erra, o que a opção marcada tem de diferente; o cartão que vai para Erros leva essa explicação. Perguntas reescritas para pedir compreensão, não números decorados, e sem a resposta escondida no enunciado. Fatos corrigidos: "des-desenvolvimento" é de Sara Roy (não de Harvey), "urbicídio" não é conceito de Naomi Klein, as Áreas A, B e C de Oslo com as datas certas (em 1995 a Área A era cerca de 3%; 18%, 22% e 60% só desde 2000), o Monte das Oliveiras tem 818 m e Wadi ʿAra não fica na Galileia. Também: a tela cheia do grimório e dos mapas volta a cobrir a tela toda; um item estragado no cofre de notícias não trava mais o backup; o Hoje avisa quando está sem internet; restaurar recusa arquivo que não é backup do Al-Mizan; mais contraste nos temas claros.'],
+            ['3.8.2', '18/12/2026', 'Perguntas que explicam: no Treino misturado e no desafio do Pensamento, cada resposta diz por que está certa e, quando você erra, o que a opção marcada tem de diferente; o cartão que vai para Erros leva essa explicação. Perguntas reescritas para pedir compreensão, não números decorados, e sem a resposta escondida no enunciado. Fatos corrigidos: "des-desenvolvimento" é de Sara Roy (não de Harvey), "urbicídio" não é conceito de Naomi Klein, as Áreas A, B e C de Oslo com as datas certas (em 1995 a Área A era cerca de 3%; 18%, 22% e 60% só desde 2000), o Monte das Oliveiras tem 818 m e Wādī ʿĀra não fica na Galileia. Também: a tela cheia do grimório e dos mapas volta a cobrir a tela toda; um item estragado no cofre de notícias não trava mais o backup; o Hoje avisa quando está sem internet; restaurar recusa arquivo que não é backup do Al-Mizan; mais contraste nos temas claros.'],
             ['3.8.1', '17/12/2026', 'Seus dados mais seguros: restaurar um backup guarda antes uma cópia dos cartões, do bordado e do grimório, e o aviso diz o que é trocado; se o navegador ficar sem espaço, aparece uma faixa com o botão Baixar backup agora e o backup sai com o que você acabou de fazer; o grimório abre primeiro e nunca é gravado vazio; dados estragados viram cópia de resgate em vez de sumir; textos vindos de outros sites não viram código na página; o site pede ao navegador para não apagar seus dados sozinho; e o arquivo do backup leva a data daqui.'],
             ['3.8.0', '17/12/2026', 'Treino que mistura e números com fonte: na página Hoje, o Treino misturado alterna temas parecidos (pensadores, crítica do valor, Áreas A, B e C, regiões) e mostra como separar um do outro; o painel O que você sabe de verdade aponta onde você marca certeza e erra, e onde chuta e acerta. Cada número do Atlas agora mostra fonte e data, e a lista completa fica em Ajustes, Dados e versão; na conferência, quatro foram corrigidos (Gaza tem cerca de 2,1 milhões de pessoas, o Mar Morto está a -440 m, a profundidade das jazidas de gás e a estimativa de valor do Gaza Marine). O botão Instalar só aparece quando funciona, a legenda do mapa do Território não cobre mais o crédito das imagens e o código do site foi dividido em partes menores, sem mudar nada no uso.'],
             ['3.7.0', '17/12/2026', 'Mais rápido e confiável no celular: o site abre bem mais leve (os mapas e os gráficos só carregam quando a aba precisa, e o estilo caiu de 2,9 MB para 17 KB); dá para instalar o Al-Mizan na tela inicial e usá-lo sem internet, com as pronúncias guardadas no aparelho; nas Notícias, cada fonte mostra se respondeu e por onde o feed chegou, e quando nenhuma responde ficam as últimas notícias recebidas, com a data.'],
@@ -445,7 +490,7 @@
                     if (!en.isIntersecting) return;
                     const el = en.target;
                     MOTION.io.unobserve(el);
-                    el.style.setProperty('--rv-d', Math.min(MOTION.batch++, 9) * 60 + 'ms');
+                    el.style.setProperty('--rv-d', Math.min(MOTION.batch++, 5) * 35 + 'ms');
                     el.classList.add('rv-in');
                     clearTimeout(MOTION.batchTimer);
                     MOTION.batchTimer = setTimeout(() => { MOTION.batch = 0; }, 140);

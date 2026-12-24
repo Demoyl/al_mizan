@@ -46,6 +46,7 @@
                 zoom: 8,
                 zoomControl: true
             });
+            if (window.ResizeObserver) { let q = 0; new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { if (map && container.offsetWidth) map.invalidateSize({ pan: false }); }); }).observe(container); }
 
             const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 maxZoom: 18,
@@ -104,7 +105,7 @@
 
             map.on('mousemove', (e) => {
                 const disp = document.getElementById('coord-display');
-                if (disp) disp.textContent = `LAT: ${e.latlng.lat.toFixed(3)}° N | LON: ${e.latlng.lng.toFixed(3)}° E`;
+                if (disp) disp.textContent = `Lat ${e.latlng.lat.toFixed(3)}° N, lon ${e.latlng.lng.toFixed(3)}° E`;
             });
 
             map.on('click', (e) => {
@@ -1250,7 +1251,7 @@
                 ? NK.hits.map(it => `<li><button type="button" class="nk-hit" onclick="nakbaAbrir(${it.i}, true)">`
                     + `<span class="nk-hit-ar" lang="ar" dir="rtl">${esc(it.ar || '—')}</span>`
                     + `<span class="nk-hit-la">${esc(nakbaLatim(it) || 'sem nome em inglês')}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span></button></li>`).join('')
-                : '<li class="nk-res-msg">Nenhuma aldeia com esse nome nesta camada. Tente outra grafia (ex.: Deir Yassin ou دير ياسين).</li>';
+                : '<li class="nk-res-msg">Nenhuma aldeia com esse nome nesta camada. Tente outra grafia (ex.: Deir Yassin ou <span lang="ar" dir="rtl">دير ياسين</span>).</li>';
             if (live) live.textContent = NK.hits.length ? `${achados.length > 8 ? 'Mais de 8' : achados.length} ${achados.length === 1 ? 'aldeia encontrada' : 'aldeias encontradas'}. Use a seta para baixo para escolher.` : 'Nenhuma aldeia encontrada.';
         }
         function nakbaBuscaTecla(e) {

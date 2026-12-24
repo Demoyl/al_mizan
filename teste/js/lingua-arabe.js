@@ -31,7 +31,7 @@
             { c: 'م', n: 'مِيم', t: 'mīm', r: 'm', s: 'Como o "m" de "mão".', ab: 40, w: ['مَاء', 'māʾ', 'água'] },
             { c: 'ن', n: 'نُون', t: 'nūn', r: 'n', s: 'Como o "n" de "nó".', sun: 1, ab: 50, w: ['نَخْلَة', 'nakhla', 'tamareira'] },
             { c: 'ه', n: 'هَاء', t: 'hāʾ', r: 'h', s: 'Um "h" leve e aspirado, como no inglês "house".', ab: 5, w: ['هُوِيَّة', 'huwiyya', 'identidade'] },
-            { c: 'و', n: 'وَاو', t: 'wāw', r: 'w / ū', s: '"W" de "Wagner" como consoante; como vogal, alonga o "u" (ū).', nc: 1, ab: 6, w: ['وَطَن', 'waṭan', 'pátria'] },
+            { c: 'و', n: 'وَاو', t: 'wāw', r: 'w / ū', s: 'O "u" de "quase" ou o "w" de "Wilson", como consoante (nunca com som de v); como vogal, alonga o "u" (ū).', nc: 1, ab: 6, w: ['وَطَن', 'waṭan', 'pátria'] },
             { c: 'ي', n: 'يَاء', t: 'yāʾ', r: 'y / ī', s: '"I" de "iate" como consoante; como vogal, alonga o "i" (ī).', ab: 10, w: ['يَافَا', 'yāfā', 'Jaffa'] }
         ];
         // famílias pelo esqueleto (rasm): os pontos (iʿjām) distinguem letras de mesmo traço
@@ -55,8 +55,8 @@
         const AR_ROOTS = [
             { r: 'ن ك ب', k: 'desastre', g: 'desviar, golpear; o ombro', d: 'A raiz da Nakba fala de algo que tira do rumo e fere.', w: [
                 ['نَكْبَة', 'nakba', 'catástrofe (1948)', 'فَعْلَة'], ['مَنْكُوب', 'mankūb', 'atingido por desastre', 'مَفْعُول'], ['مَنْكِب', 'mankib', 'ombro', 'مَفْعِل']] },
-            { r: 'ص م د', k: 'firmeza', g: 'manter-se de pé, permanecer', d: 'Ṣumūd é ficar na terra apesar de tudo. A mesma raiz dá aṣ-Ṣamad, "o Eterno", um dos nomes de Deus.', w: [
-                ['صُمُود', 'ṣumūd', 'firmeza, permanência', 'فُعُول'], ['صَامِد', 'ṣāmid', 'quem resiste e fica', 'فَاعِل'], ['الصَّمَد', 'aṣ-ṣamad', 'o Absoluto (nome de Deus)', '']] },
+            { r: 'ص م د', k: 'firmeza', g: 'manter-se de pé, permanecer', d: 'Ṣumūd é ficar na terra apesar de tudo. A mesma raiz dá aṣ-Ṣamad, um dos nomes de Deus, que se traduz por "o Eterno" ou "o Absoluto": o sentido é discutido.', w: [
+                ['صُمُود', 'ṣumūd', 'firmeza, permanência', 'فُعُول'], ['صَامِد', 'ṣāmid', 'quem resiste e fica', 'فَاعِل'], ['الصَّمَد', 'aṣ-ṣamad', 'o Eterno, o Absoluto (nome de Deus)', '']] },
             { r: 'ن ف ض', k: 'sacudir', g: 'sacudir a poeira', d: 'Intifāḍa é literalmente "sacudir-se": como quem se livra de algo que pesa.', w: [
                 ['اِنْتِفَاضَة', 'intifāḍa', 'levante (1987, 2000)', 'اِفْتِعَالَة'], ['نَفَضَ', 'nafaḍa', 'ele sacudiu', 'فَعَلَ'], ['نَفْض', 'nafḍ', 'o sacudir', 'فَعْل']] },
             { r: 'ع و د', k: 'retorno', g: 'voltar, repetir', d: 'O direito de retorno (ḥaqq al-ʿawda) e a palavra "festa" (ʿīd, o dia que volta todo ano) são da mesma família.', w: [
@@ -67,15 +67,15 @@
                 ['اِحْتِلَال', 'iḥtilāl', 'ocupação militar', 'اِفْتِعَال'], ['حَلّ', 'ḥall', 'solução', ''], ['مَحَلّ', 'maḥall', 'lugar; loja', ''], ['حَلَال', 'ḥalāl', 'lícito', 'فَعَال']] },
             { r: 'خ ي م', k: 'tenda', g: 'armar tenda, acampar', d: 'Mukhayyam, "lugar de tendas", é a palavra para os campos de refugiados, mesmo depois que as tendas viraram concreto.', w: [
                 ['خَيْمَة', 'khayma', 'tenda', 'فَعْلَة'], ['مُخَيَّم', 'mukhayyam', 'campo de refugiados', 'مُفَعَّل']] },
-            { r: 'غ ر ب', k: 'oeste', g: 'partir, pôr-se (o sol)', d: 'O poente, o estrangeiro e o exílio: ghurba é a saudade de quem está longe de casa.', w: [
-                ['غُرْبَة', 'ghurba', 'exílio, saudade de casa', 'فُعْلَة'], ['غَرِيب', 'gharīb', 'estranho, estrangeiro', 'فَعِيل'], ['غَرْب', 'gharb', 'oeste', 'فَعْل'], ['مَغْرِب', 'maghrib', 'poente; Marrocos', 'مَفْعِل']] },
-            { r: 'ق و م', k: 'valor', g: 'levantar-se, ficar de pé', d: 'Qīma (valor) e muqāwama (resistência) vêm de "levantar-se". A crítica do valor em árabe é naqd al-qīma.', w: [
+            { r: 'غ ر ب', k: 'oeste', g: 'partir, pôr-se (o sol)', d: 'O poente, o estrangeiro e o exílio: ghurba é viver longe da própria terra. A saudade que vem junto tem outra palavra, ḥanīn.', w: [
+                ['غُرْبَة', 'ghurba', 'exílio, vida longe da terra', 'فُعْلَة'], ['غَرِيب', 'gharīb', 'estranho, estrangeiro', 'فَعِيل'], ['غَرْب', 'gharb', 'oeste', 'فَعْل'], ['مَغْرِب', 'maghrib', 'poente; Marrocos', 'مَفْعِل']] },
+            { r: 'ق و م', k: 'valor', g: 'levantar-se, ficar de pé', d: 'Qīma (valor) e muqāwama (resistência) vêm de "levantar-se". Em árabe, "crítica do valor" se diz naqd al-qīma (tradução nossa: não achamos o nome fixado em livro).', w: [
                 ['قِيمَة', 'qīma', 'valor', 'فِعْلَة'], ['مُقَاوَمَة', 'muqāwama', 'resistência', 'مُفَاعَلَة'], ['قَوْم', 'qawm', 'povo', 'فَعْل'], ['إِقَامَة', 'iqāma', 'residência', '']] },
-            { r: 'ع م ل', k: 'trabalho', g: 'fazer, trabalhar', d: 'Trabalho, trabalhador e moeda (ʿumla) têm a mesma raiz: a moeda como trabalho cristalizado.', w: [
+            { r: 'ع م ل', k: 'trabalho', g: 'fazer, trabalhar', d: 'Trabalho, trabalhador e moeda (ʿumla) têm a mesma raiz: ʿumla era a paga pelo trabalho e hoje é a moeda. Ligar isso a Marx é uma leitura nossa, não a origem da palavra.', w: [
                 ['عَمَل', 'ʿamal', 'trabalho', 'فَعَل'], ['عَامِل', 'ʿāmil', 'trabalhador', 'فَاعِل'], ['عُمْلَة', 'ʿumla', 'moeda (dinheiro)', 'فُعْلَة'], ['مَعْمَل', 'maʿmal', 'fábrica; laboratório', 'مَفْعَل']] },
             { r: 'ن ق د', k: 'crítica', g: 'examinar moedas para separar as falsas', d: 'Naqd quer dizer "crítica" e também "dinheiro vivo": criticar é testar a moeda.', w: [
                 ['نَقْد', 'naqd', 'crítica; dinheiro em espécie', 'فَعْل'], ['نَاقِد', 'nāqid', 'crítico', 'فَاعِل'], ['نُقُود', 'nuqūd', 'dinheiro', 'فُعُول']] },
-            { r: 'س ل ع', k: 'mercadoria', g: 'mercadoria', d: 'Silʿa é a palavra que as traduções árabes de O Capital usam para a mercadoria.', w: [
+            { r: 'س ل ع', k: 'mercadoria', g: 'bem que se compra e se vende', d: 'Silʿa é uma das palavras para a mercadoria de Marx. Textos marxistas em árabe também usam biḍāʿa (بضاعة): vale reconhecer as duas.', w: [
                 ['سِلْعَة', 'silʿa', 'mercadoria', 'فِعْلَة'], ['سِلَع', 'silaʿ', 'mercadorias', 'فِعَل']] },
             { r: 'ر أ س', k: 'cabeça', g: 'cabeça, topo', d: 'Raʾs al-māl, "a cabeça do dinheiro", é capital; daí raʾsumāliyya, capitalismo.', w: [
                 ['رَأْس', 'raʾs', 'cabeça', 'فَعْل'], ['رَأْسُمَالِيَّة', 'raʾsumāliyya', 'capitalismo', ''], ['رَئِيس', 'raʾīs', 'presidente, chefe', 'فَعِيل']] },
@@ -89,7 +89,7 @@
             ['خربة', 'khirba / khirbet', 'ruína de aldeia abandonada'], ['تل', 'tall / tell', 'colina feita de camadas de ruínas (sítio antigo)'], ['جبل', 'jabal / jebel', 'montanha'], ['وادي', 'wādī', 'vale, leito de rio seco'],
             ['كفر', 'kafr / kfar', 'aldeia habitada'], ['مجدل', 'majdal', 'torre de vigia'], ['رأس', 'raʾs / ras', 'cabeça; cabo ou cume'], ['مرج', 'marj', 'prado, planície verde'],
             ['خان', 'khān', 'caravançará, pousada de caravanas'], ['طور', 'ṭūr', 'monte sagrado ou antigo (palavra aramaica)'], ['نهر', 'nahr', 'rio'], ['قلعة', 'qalʿa', 'fortaleza']
-        ];   // 3.8.2: significados que não se sobrepõem (antes "monte" e "aldeia/ruína" apareciam em várias opções)
+        ];   // 3.8.2: significados que não se sobrepõem (antes "monte" e "aldeia/ruína" apareciam em várias opções). 4.0.0: a 1ª forma é a do árabe padrão; a 2ª, a da fala e dos mapas
         // q: 1 = origem bem estabelecida · 2 = provável/discutida · 3 = incerta
         const AR_TOPO = [
             { ar: 'القدس', n: 'Al-Quds', pt: 'Jerusalém', e: '"A Santa", de al-Bayt al-Muqaddas, a Casa Santa. Raiz ق د س.', q: 1, lat: 31.778, lng: 35.235 },
@@ -112,7 +112,7 @@
 
         // estilos de caligrafia com fontes do Google Fonts
         const AR_SCRIPTS = [
-            { f: 'Reem Kufi', k: 'Kufi', d: 'O estilo mais antigo, anguloso, nascido em Kufa (Iraque). Escreveu os primeiros Alcorões e ainda reina na arquitetura.', w: '400;700' },
+            { f: 'Reem Kufi', k: 'Kufi', d: 'Um dos estilos mais antigos, anguloso, nascido em Kufa (Iraque). Escreveu os primeiros Alcorões e ainda reina na arquitetura.', w: '400;700' },
             { f: 'Amiri', k: 'Naskh', d: 'A cursiva de copiar livros: clara, redonda, base da tipografia impressa. Esta fonte segue a tradição da Imprensa Bulaq, do Cairo.', w: '400;700' },
             { f: 'Aref Ruqaa', k: 'Ruqʿa', d: 'A letra de mão do dia a dia otomano: rápida, baixa, quase sem floreios. É a caligrafia dos cartazes e dos cadernos.', w: '400;700' },
             { f: 'Noto Nastaliq Urdu', k: 'Nastaʿlīq', d: 'Estilo persa do século XIV: as palavras descem em diagonal, "penduradas". Usado no persa e no urdu.', w: '400;700' },
@@ -205,21 +205,28 @@
         // uma palavra vocalizada; last = é a última palavra da expressão
         function arTranslitWord(w, last) {
             const cl = arClusters(w).filter(k => arIsLetter(k[0]) || k[0] === 'ـ');
-            let out = '', skipShadda = false;
+            let out = '', skipShadda = false, artigo = false;
             for (let i = 0; i < cl.length; i++) {
                 const c = cl[i][0], m = cl[i].slice(1), start = i === 0;
                 const v = Object.keys(AR_V).find(x => m.includes(x)), tan = Object.keys(AR_TAN).find(x => m.includes(x));
                 const nx = cl[i + 1], nxm = nx ? nx.slice(1) : '';
                 // artigo al- / assimilação nas letras solares
-                if (start && (c === 'ا' || c === 'ٱ') && nx && nx[0] === 'ل' && cl[i + 2] && !AR_V[[...nxm].find(x => AR_V[x])]) {
-                    const t = cl[i + 2][0];
+                // 4.0.0: ال com kasra no alif não é artigo (iltizām); depois do artigo, o alif inicial da palavra é vogal curta (al-iḥtilāl)
+                const nn = cl[i + 2], nxv = [...nxm].find(x => AR_V[x]);
+                if (start && (c === 'ا' || c === 'ٱ') && v !== 'ِ' && nx && nx[0] === 'ل' && nn && 'اٱ'.includes(nn[0]) && (!nxv || nxv === 'ِ') && cl[i + 3]) {
+                    const w2 = Object.keys(AR_V).find(x => nn.slice(1).includes(x));
+                    out += 'al-' + (w2 ? AR_V[w2] : 'i'); i += 2; continue;
+                }
+                if (start && (c === 'ا' || c === 'ٱ') && v !== 'ِ' && nx && nx[0] === 'ل' && nn && !AR_V[nxv]) {
+                    const t = nn[0];
+                    artigo = true;
                     if (arIsSun(t)) { out += 'a' + arCons(t) + '-'; skipShadda = true; } else out += 'al-';
                     i++; continue;
                 }
                 if (c === 'ـ') continue;
                 if (c === 'ا' || c === 'ى') {
                     if (start) { out += v ? AR_V[v] : 'a'; continue; }               // alif inicial sem hamza escrita
-                    if (c === 'ا' && cl[i - 1] && cl[i - 1].includes('\u064B')) continue;                     // alif de apoio do tanwīn -an
+                    if (cl[i - 1] && cl[i - 1].includes('\u064B')) continue;                     // alif de apoio do tanwīn -an
                     if (out.endsWith('a')) out = out.slice(0, -1) + 'ā'; else out += 'ā';
                     continue;
                 }
@@ -228,13 +235,15 @@
                     if (!out.endsWith('a') && !out.endsWith('ā')) out += 'a';
                     if (v || tan) out += 't' + (v ? AR_V[v] : AR_TAN[tan]);
                     else if (!last) out += 't';                                       // estado construto (iḍāfa)
+                    else if (out.endsWith('ā')) out += 'h';                           // ḥayāh, fatāh
                     continue;
                 }
                 // vogais longas: wāw depois de u, yāʾ depois de i, sem sinal próprio
                 if (c === 'و' && !v && !tan && !m.includes('ّ') && out.endsWith('u') && !m.includes('ْ')) { out = out.slice(0, -1) + 'ū'; continue; }
                 if ((c === 'ي' || c === 'ى') && !v && !tan && !m.includes('ّ') && out.endsWith('i') && !m.includes('ْ')) { out = out.slice(0, -1) + 'ī'; continue; }
+                if (c === 'ي' && i === cl.length - 1 && m.includes('ّ') && !v && !tan && out.endsWith('i')) { out = out.slice(0, -1) + 'ī'; continue; }   // nisba: ʿarabī
                 let k = arCons(c);
-                if (start && 'أإ'.includes(c)) k = '';                                 // hamza inicial não se escreve
+                if ((start || (artigo && i === 2)) && 'أإ'.includes(c)) k = '';                                 // hamza inicial não se escreve
                 if (m.includes('ّ') && !skipShadda) k += k;
                 skipShadda = false;
                 out += k;
@@ -273,7 +282,7 @@
             [['صفر', 'ṣifr'], ['واحد', 'wāḥid'], ['اثنان', 'ithnān'], ['ثلاثة', 'thalātha'], ['أربعة', 'arbaʿa'], ['خمسة', 'khamsa'], ['ستة', 'sitta'], ['سبعة', 'sabʿa'], ['ثمانية', 'thamāniya'], ['تسعة', 'tisʿa'],
              ['فلسطين', 'filasṭīn'], ['القدس', 'al-quds'], ['حرية', 'ḥurriyya'], ['نكبة', 'nakba'], ['غزة', 'ghazza'], ['الميزان', 'al-mīzān'], ['ميزان', 'mīzān'], ['أحسنت', 'aḥsanti'],
              ['اللغة', 'al-lugha'], ['العربية', 'al-ʿarabiyya'], ['لغة', 'lugha'], ['عربي', 'ʿarabī'], ['سلام', 'salām'], ['مرحبا', 'marḥaban'], ['شكرا', 'shukran'], ['نعم', 'naʿam'], ['لا', 'lā'],
-             ['أرض', 'arḍ'], ['بيت', 'bayt'], ['شمس', 'shams'], ['قمر', 'qamar'], ['ماء', 'māʾ'], ['خبز', 'khubz'], ['زيت', 'zayt'], ['قلب', 'qalb'], ['كلمة', 'kalima'], ['حرف', 'ḥarf']].forEach(([a, t]) => add(a, t));
+             ['أرض', 'arḍ'], ['بيت', 'bayt'], ['شمس', 'shams'], ['قمر', 'qamar'], ['ماء', 'māʾ'], ['خبز', 'khubz'], ['زيت', 'zayt'], ['قلب', 'qalb'], ['كلمة', 'kalima'], ['حرف', 'ḥarf'], ['رام', 'rām'], ['لحم', 'laḥm'], ['يونس', 'yūnis'], ['السبع', 'as-sabʿ'], ['البلح', 'al-balaḥ']].forEach(([a, t]) => add(a, t));
             AR_TOPO.forEach(P => {
                 const words = arBase(P.ar).join('').split(' ');
                 if (words.length === 1) add(P.ar, P.n.toLowerCase().replace(/^al-/, 'al-'));
@@ -287,6 +296,7 @@
             const dict = arDict();
             words.forEach((wd, k) => {
                 const base = arBase(wd).filter(c => arIsLetter(c)).join('');
+                if (base === 'الله' || base === 'ٱلله') { res.parts.push(k ? 'allāh' : 'allāh'); return; }
                 if (arFullyVocalized(wd)) { res.parts.push(arTranslitWord(wd, k === words.length - 1)); return; }
                 const hit = dict.get(base) || (base.startsWith('ال') && dict.get(base.slice(2)) ? (arIsSun(base[2]) ? 'a' + arCons(base[2]) + '-' : 'al-') + dict.get(base.slice(2)) : '');
                 if (hit) { res.parts.push(hit); if (res.how === 'vogais') res.how = 'dicionario'; return; }
@@ -391,7 +401,7 @@
             document.querySelectorAll('[data-abc-hl]').forEach(b => b.classList.toggle('is-on', b.dataset.abcHl === LANG.hl));
         }
         function langOrder(o) { LANG.order = o; langRenderAlphabet(); }
-        function langHighlight(h) { LANG.hl = LANG.hl === h ? '' : h; langRenderAlphabet(); const n = document.getElementById('lang-hl-note'); if (n) n.textContent = LANG.hl === 'nc' ? 'Estas seis letras nunca se ligam à letra seguinte: depois delas a palavra "quebra", mesmo no meio.' : LANG.hl === 'sun' ? 'Letras solares absorvem o l do artigo al-: escreve-se الشمس mas fala-se ash-shams. As outras são lunares: al-qamar.' : ''; }
+        function langHighlight(h) { LANG.hl = LANG.hl === h ? '' : h; langRenderAlphabet(); const n = document.getElementById('lang-hl-note'); if (n) n.textContent = LANG.hl === 'nc' ? 'Estas seis letras nunca se ligam à letra seguinte: depois delas a palavra "quebra", mesmo no meio.' : LANG.hl === 'sun' ? 'Letras solares absorvem o l do artigo al-: escreve-se \u2068الشمس\u2069 mas fala-se ash-shams. As outras são lunares: al-qamar.' : ''; }
         function langPick(i, silent) {
             i = (i + AR_LETTERS.length) % AR_LETTERS.length;
             LANG.cur = i; LANG.form = 0;
@@ -746,9 +756,24 @@
             if (!d.days || typeof d.days !== 'object') d.days = {};
             if (!Array.isArray(d.err)) d.err = [];
             SRSD = d; LANG.srs = d;
+            try { srsData.lido = localStorage.getItem(SRS2_KEY); } catch (e) {}
             return d;
         }
-        function srsSave() { const d = srsData(); if (SRS_READONLY) return; SafeStorage.set(SRS2_KEY, JSON.stringify(d)); askPersistentStorage(); }
+        // 4.0.0: duas abas abertas não apagam mais as revisões uma da outra. Junta cartão por cartão; vale a revisão mais nova.
+        function srsJuntar(d, raw) {
+            let o = null; try { o = JSON.parse(raw); } catch (e) {}
+            if (!o || typeof o !== 'object' || o.v !== d.v) return;
+            Object.entries(o.cards || {}).forEach(([k, c]) => { if (!d.cards[k] || ((c && c.lr) || 0) > (d.cards[k].lr || 0)) d.cards[k] = c; });
+            (Array.isArray(o.own) ? o.own : []).forEach(w => { if (!d.own.some(x => x[0] === w[0])) d.own.push(w); });
+            (Array.isArray(o.err) ? o.err : []).forEach(e => { if (!d.err.some(x => x.id === e.id)) d.err.push(e); });
+            Object.entries(o.days || {}).forEach(([k, n]) => { if (typeof n === 'number') d.days[k] = Math.max(n, d.days[k] || 0); else if (d.days[k] === undefined) d.days[k] = n; });
+        }
+        function srsSave() {
+            const d = srsData(); if (SRS_READONLY) return;
+            let raw = null; try { raw = localStorage.getItem(SRS2_KEY); } catch (e) {}
+            if (raw && srsData.lido && raw !== srsData.lido) srsJuntar(d, raw);
+            const s = JSON.stringify(d); SafeStorage.set(SRS2_KEY, s); srsData.lido = s; askPersistentStorage();
+        }
         function srsReload() { SRSD = null; srsSched = null; LANG.srsPrev = null; if (LANG.inited) srsInit(); srsRenderHoje(); }
         function srsToLib(c) { return { due: new Date(c.due), stability: c.s, difficulty: c.d, scheduled_days: c.sd, reps: c.r, lapses: c.l, learning_steps: c.ls || 0, state: c.st, last_review: c.lr ? new Date(c.lr) : undefined }; }
         function srsFromLib(k) { return { due: +k.due, s: k.stability, d: k.difficulty, sd: k.scheduled_days, r: k.reps, l: k.lapses, ls: k.learning_steps || 0, st: k.state, lr: k.last_review ? +k.last_review : null }; }

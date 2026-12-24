@@ -25,14 +25,16 @@
                 { x: 1974, y: 68.7, src: 'estatísticas oficiais israelenses (T. Shelley)' },
                 { x: 1982, y: 75, src: 'fontes israelenses (compilação Wikipedia)' },
                 { x: 1984, y: 90.3, src: 'estatísticas oficiais israelenses (T. Shelley)' },
-                { x: 1992, y: 115.6, src: 'estudo acadêmico sobre Oslo (core.ac.uk)', nota: 'pico antes dos fechamentos' },
-                { x: 1996, y: 40, src: 'CBS, via Relatório Anual do Banco de Israel 1996', nota: 'ano de fechamentos' },
+                { x: 1992, y: 115.6, src: 'L. Farsakh, MEEA, vol. 4', nota: 'pico antes dos fechamentos' },
+                { x: 1996, y: 40, src: 'CBS, via Relatório Anual do Banco de Israel 1996', nota: 'ano de fechamentos; outras fontes vão de 36 a 63 mil' },
                 { x: 1998, y: 140, src: 'PalQuest / Institute for Palestine Studies', nota: 'aproximado' },
                 { x: 2010, y: 78, src: 'PCBS (fim de 2010)' },
                 { x: 2018, y: 94.3, src: 'PalQuest (94.254 trabalhadores)' },
                 { x: 2022, y: 193, src: 'PCBS, via MAS (fim de 2022)', nota: 'inclui sem permissão' },
                 { x: 2023, y: 150, src: 'estimativa antes de 7/out/2023 (compilação Wikipedia)', nota: 'definição diferente da PCBS' },
-                { x: 2024, y: 10, src: '+972 Magazine (estimativa)', nota: 'só sem permissão: permissões suspensas' }
+                { x: 2024, y: 10, src: '+972 Magazine (estimativa)', nota: 'só sem permissão: permissões suspensas' },
+                { x: 2025, y: 44, src: 'PCBS (3º tri/2025)', nota: 'da Cisjordânia, em Israel e nos assentamentos' },
+                { x: 2026, y: 53, src: 'PCBS (2º tri/2026), via Jerusalem Post', nota: 'em Israel e nos assentamentos; 35 mil só em Israel' }
             ],
             est: [
                 { x: 1993, y: 10, src: 'Manpower Planning Authority', nota: 'permissões, não total' },
@@ -40,13 +42,14 @@
                 { x: 1996, y: 125, src: 'CBS, via Relatório Anual do Banco de Israel 1996', nota: 'total estimado, ~1/3 ilegais' },
                 { x: 1998, y: 80, src: 'Manpower Planning Authority', nota: 'permissões' },
                 { x: 2000, y: 70, src: 'Manpower Planning Authority', nota: 'permissões' },
-                { x: 2025, y: 227.0, src: 'Autoridade de População e Imigração (PIBA), via imprensa', nota: 'total: 227.044' }
+                { x: 2025, y: 227.0, src: 'Autoridade de População e Imigração (PIBA), via imprensa', nota: 'total: 227.044' },
+                { x: 2026, y: 250, src: 'PIBA, via Globes (ago/2026)', nota: 'com e sem permissão, aproximado' }
             ]
         };
 
         const ECO_CONFLICTS = [
-            { from: 1948, to: 1949, short: '1948', name: 'Guerra de 1948 / Nakba', desc: 'Fundação de Israel e expulsão ou fuga de cerca de 750 mil palestinos; centenas de aldeias despovoadas e terras transferidas ao Estado pela Lei da Propriedade dos Ausentes (1950).' },
-            { from: 1956, to: 1956, short: 'Suez', name: 'Crise de Suez', desc: 'Israel, Reino Unido e França invadem o Sinai após o Egito nacionalizar o Canal de Suez.' },
+            { from: 1948, to: 1949, short: '1948', name: 'Guerra de 1948 / Nakba', desc: 'Fundação de Israel e expulsão ou fuga de mais de 700 mil palestinos (711 a 726 mil nas contas da ONU); centenas de aldeias despovoadas e terras transferidas ao Estado pela Lei da Propriedade dos Ausentes (1950).' },
+            { from: 1956, to: 1956, short: 'Suez', name: 'Crise de Suez', desc: 'Depois que o Egito nacionaliza o Canal de Suez, Israel invade o Sinai (29 de outubro) e, dias depois, Reino Unido e França desembarcam em Port Said para tomar a zona do canal, num plano combinado em segredo.' },
             { from: 1967, to: 1967, short: '1967', name: 'Guerra de 1967 (Seis Dias)', desc: 'Ocupação da Cisjordânia, Gaza, Jerusalém Oriental, Golã e Sinai. Começa a integração dependente da economia palestina e a entrada de trabalhadores palestinos em Israel.' },
             { from: 1968, to: 1970, short: 'Atrito', name: 'Guerra de Atrito', desc: 'Conflito prolongado com o Egito no Canal de Suez; o gasto militar israelense passa de 9% (1966) para 23% do PIB (1970), segundo o Banco Mundial.' },
             { from: 1973, to: 1973, short: '1973', name: 'Guerra de 1973 (Yom Kippur / Outubro)', desc: 'Choque militar seguido do choque do petróleo. O gasto militar chega a 27,9% do PIB em 1973 e 30,5% em 1975 (Banco Mundial); a inflação dobra em 1974.' },
@@ -58,14 +61,16 @@
             { from: 2012, to: 2012, short: 'Gaza 12', name: 'Gaza: Pilar Defensivo', desc: 'Ofensiva de oito dias sobre Gaza.' },
             { from: 2014, to: 2014, short: 'Gaza 14', name: 'Gaza: Margem Protetora', desc: 'Ofensiva de 51 dias sobre Gaza.' },
             { from: 2021, to: 2021, short: 'Gaza 21', name: 'Gaza: maio de 2021', desc: 'Ofensiva sobre Gaza após as tensões em Jerusalém (Sheikh Jarrah, Al-Aqsa).' },
-            { from: 2023, to: 2025, short: 'Gaza 23–25', name: 'Guerra em Gaza (2023–2025)', desc: 'Ofensiva após 7 de outubro de 2023; cessar-fogo em out/2025. O RDNA (ONU, UE e Banco Mundial) estima US$ 71,4 bi para reconstrução; o gasto militar sobe a 8,5% do PIB em 2024 e a inflação palestina chega a 53,7% (Banco Mundial).' }
+            { from: 2023, to: 2025, short: 'Gaza 23–25', name: 'Guerra em Gaza (2023–2025)', desc: 'Ofensiva após 7 de outubro de 2023; cessar-fogo em out/2025. O RDNA (ONU, UE e Banco Mundial) estima US$ 71,4 bi para reconstrução; o gasto militar sobe a 8,5% do PIB em 2024 e a inflação palestina chega a 53,7% (Banco Mundial).' },
+            { from: 2024, to: 2024, short: 'Líbano 24', name: 'Guerra no Líbano (2024)', desc: 'Israel invade o sul do Líbano na guerra com o Hezbollah; cessar-fogo em novembro de 2024.' },
+            { from: 2025, to: 2025, short: 'Irã 25', name: 'Ataques ao Irã (junho de 2025)', desc: 'Operação israelense contra o Irã em junho de 2025.' }
         ];
 
         const ECO_PHASES = [
             { from: 1948, to: 1954, title: 'Guerra, Nakba e austeridade',
               motor: 'Absorção da imigração em massa; racionamento (regime de austeridade, 1949–1959); agricultura e cítricos. As reparações alemãs (Acordo de Luxemburgo, 1952) financiam infraestrutura.',
               trabalho: 'Imigrantes da Europa e, cada vez mais, de países árabes (Ásia-África), alojados em campos de trânsito (ma\'abarot) e "cidades de desenvolvimento" na periferia. Árabes cidadãos sob governo militar (1948–1966).',
-              palestina: 'Nakba: cerca de 750 mil refugiados. Lei da Propriedade dos Ausentes (1950) transfere terras e imóveis ao Estado.',
+              palestina: 'Nakba: mais de 700 mil refugiados (711 a 726 mil nas contas da ONU). Lei da Propriedade dos Ausentes (1950) transfere terras e imóveis ao Estado.',
               guerras: '1948–49', leitura: 'Harvey (espoliação da terra), Walid Khalidi, Darwish (Al-Birwa)' },
             { from: 1955, to: 1966, title: 'Industrialização e Estado desenvolvimentista',
               motor: 'Têxteis, diamantes lapidados e cítricos; a Histadrut é ao mesmo tempo central sindical e grande empregadora e dona de empresas. Crescimento alto até a recessão de 1966–67.',
@@ -101,7 +106,7 @@
               motor: 'Leviatã em produção (2019) e exportação de gás para Egito e Jordânia. Gasto militar volta a 8,5% do PIB em 2024 (Banco Mundial); exportações militares batem recorde de US$ 19,2 bi em 2025 (Ministério da Defesa).',
               trabalho: 'Palestinos chegam a ~193 mil (2022, PCBS) e são excluídos após 7/out/2023; estrangeiros chegam a 227 mil (2025).',
               palestina: 'Urbicídio em Gaza (RDNA: US$ 71,4 bi para reconstruir); inflação palestina de 53,7% em 2024 (Banco Mundial).',
-              guerras: 'Gaza 2014, 2021, 2023–25', leitura: 'Kurz (população supérflua), Mészáros, Loewenstein' }
+              guerras: 'Gaza 2014, 2021, 2023–25; Líbano 2024 e 2026; Irã 2025 e 2026', leitura: 'Kurz (teoria da crise, aplicação do site), Mészáros, Loewenstein' }
         ];
 
         // ---------- Tabela de mão de obra (preenchível) ----------
@@ -121,7 +126,7 @@
             1970: { pal: { v: 20.6, ano: 1970, src: 'estatísticas oficiais israelenses (T. Shelley)' } },
             1975: { pal: { v: 68.7, ano: 1974, src: 'estatísticas oficiais israelenses (T. Shelley)' } },
             1985: { pal: { v: 90.3, ano: 1984, src: 'estatísticas oficiais israelenses (T. Shelley)' } },
-            1990: { pal: { v: 115.6, ano: 1992, src: 'estudo acadêmico sobre Oslo (core.ac.uk)' } },
+            1990: { pal: { v: 115.6, ano: 1992, src: 'L. Farsakh, MEEA, vol. 4' } },
             1995: {
                 il: { v: 945.5, ano: 1995, src: UN_REP }, aa: { v: 267.3, ano: 1995, src: UN_REP }, ea: { v: 496.4, ano: 1995, src: UN_REP },
                 ar: { v: 259.5, ano: 1996, src: UN_REP }, pal: { v: 40, ano: 1996, src: 'CBS, via Banco de Israel 1996' }, est: { v: 125, ano: 1996, src: 'CBS, via Banco de Israel 1996 (total estimado)' }
@@ -129,7 +134,7 @@
             2000: { pal: { v: 140, ano: 1998, src: 'PalQuest (aproximado)' }, est: { v: 70, ano: 2000, src: 'Manpower Planning Authority (permissões)' } },
             2010: { pal: { v: 78, ano: 2010, src: 'PCBS' } },
             2020: { pal: { v: 94.3, ano: 2018, src: 'PalQuest' } },
-            2025: { pal: { v: 10, ano: 2024, src: '+972 Magazine (estimativa, sem permissão)' }, est: { v: 227.0, ano: 2025, src: 'PIBA, via imprensa' } }
+            2025: { pal: { v: 44, ano: 2025, src: 'PCBS, 3º tri/2025 (Israel e assentamentos)' }, est: { v: 227.0, ano: 2025, src: 'PIBA, via imprensa' } }
         };
         let ecoLaborEdits = readJSON('almizan_labor_edits_v10', {}, 'obj');
         function ecoSaveLaborEdits() { SafeStorage.set('almizan_labor_edits_v10', JSON.stringify(ecoLaborEdits)); }
