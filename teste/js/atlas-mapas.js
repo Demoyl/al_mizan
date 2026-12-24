@@ -123,29 +123,39 @@
             });
         }
 
+        // ----- contornos reais, usados aqui e no mapa histórico (3.12.0) -----
+        // B'Tselem (Áreas A, B e C; Muro), mapping-the-nakba (Mandato, Partilha, Cisjordânia, Gaza) e Natural Earth (Jordão)
+        const LIMITES = { d: null, ped: null };
+        function limitesCarregar() {
+            if (LIMITES.d) return Promise.resolve(LIMITES.d);
+            if (LIMITES.ped) return LIMITES.ped;
+            LIMITES.ped = fetch('data/limites.json?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, ''))).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(j => {
+                const anel = a => { let x = 0, y = 0; const o = []; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push([y / j.k, x / j.k]); } return o; };
+                const linha = new Set(['muro', 'muroPlano', 'filadelfia', 'wadi', 'jordao']), d = {};
+                Object.keys(j).forEach(k => { if (Array.isArray(j[k])) d[k] = linha.has(k) ? j[k].map(anel) : j[k].map(p => p.map(anel)); });
+                if (!d.gaza || !d.cisjordania || !d.areaA) throw new Error('formato');
+                return (LIMITES.d = d);
+            }).finally(() => { LIMITES.ped = null; });
+            return LIMITES.ped;
+        }
+
         function buildThematicOverlays() {
             for (let k in overlayGroups) {
                 overlayGroups[k] = L.layerGroup().addTo(map);
             }
 
-            const gazaPoly = L.polygon([
-                [31.59, 34.48], [31.54, 34.56], [31.22, 34.33], [31.32, 34.22]
-            ], { color: '#f472b6', weight: 2, fillOpacity: 0.28 }).addTo(overlayGroups.fronteiras);
-            gazaPoly.on('click', () => selectRegionDossier('gaza'));
+            // Contornos reais (data/limites.json). Sem o arquivo, o mapa abre sem eles: melhor faltar do que mostrar forma inventada.
+            limitesCarregar().then(d => {
+                const area = (k, o, dossie, dica) => L.polygon(d[k], o).bindTooltip(dica, { sticky: true }).on('click', () => selectRegionDossier(dossie)).addTo(overlayGroups.fronteiras).bringToBack();
+                area('gaza', { color: '#f472b6', weight: 2, fillOpacity: 0.28 }, 'gaza', 'Faixa de Gaza');
+                area('cisjordania', { color: '#a3e635', weight: 2, fillOpacity: 0.18 }, 'cisjordania', 'Cisjordânia');
+                L.polyline(d.filadelfia, { color: '#ef4444', weight: 4 }).bindPopup("<b>Corredor Filadélfia (Rafah):</b> cerca de 14 km na fronteira entre Gaza e o Sinai (Egito). A linha segue essa fronteira.").addTo(overlayGroups.fronteiras);
+                L.polyline(d.wadi, { color: '#38bdf8', weight: 3 }).bindPopup("<b>Wadi Gaza</b><br>O corredor militar de Netzarim corta a Faixa logo ao norte deste vale. O corredor não está desenhado: não achamos traçado aberto e confiável.").addTo(overlayGroups.fronteiras);
+                L.polyline(d.jordao, { color: '#38bdf8', weight: 3 }).bindPopup("<b>Rio Jordão, até o Mar Morto</b><br>Traçado: Natural Earth, escala 1:10 milhões.").addTo(overlayGroups.agua);
+            }).catch(() => {});
 
-            L.polyline([[31.46, 34.38], [31.43, 34.47]], { color: '#ef4444', weight: 4 }).bindPopup("<b>Corredor Militar Netzarim:</b> Secciona o norte de Gaza do sul ao longo do Wadi Gaza.").addTo(overlayGroups.fronteiras);
-            L.polyline([[31.32, 34.22], [31.22, 34.33]], { color: '#ef4444', weight: 4 }).bindPopup("<b>Corredor Filadélfia (Rafah):</b> 14 km na fronteira entre Gaza e o Sinai (Egito).").addTo(overlayGroups.fronteiras);
-
-            const wbPoly = L.polygon([
-                [32.55, 35.22], [32.40, 35.55], [31.75, 35.55], [31.35, 35.12], [31.38, 34.88], [31.80, 35.00], [32.30, 34.98]
-            ], { color: '#a3e635', weight: 2, fillOpacity: 0.18 }).addTo(overlayGroups.fronteiras);
-            wbPoly.on('click', () => selectRegionDossier('cisjordania'));
-
-            L.circle([32.05, 35.22], { radius: 22000, color: '#38bdf8', weight: 1.5, fillOpacity: 0.22 })
-                .bindPopup("<b>Aquífero da Montanha (Carste Calcário):</b> Principal reserva subterrânea da Cisjordânia.")
-                .addTo(overlayGroups.agua);
-            L.polyline([[33.20, 35.60], [32.70, 35.58], [31.76, 35.55], [31.50, 35.48]], { color: '#38bdf8', weight: 3, dashArray: '4,4' })
-                .bindPopup("<b>Eixo Hidropolítico do Rio Jordão ao Mar Morto (-440m)</b>")
+            L.circleMarker([32.05, 35.22], { radius: 9, color: '#38bdf8', weight: 2, fillOpacity: 0.35 })
+                .bindPopup("<b>Aquífero da Montanha (calcário e dolomito):</b> principal reserva subterrânea da Cisjordânia. O ponto só indica a serra; a extensão do aquífero não está desenhada.")
                 .addTo(overlayGroups.agua);
 
             L.circleMarker([31.5833, 34.0508], { radius: 9, color: '#38bdf8', fillColor: '#0284c7', fillOpacity: 0.9 })
@@ -171,10 +181,10 @@
                     .addTo(overlayGroups.poesia);
             });
 
-            L.circle([31.42, 34.38], { radius: 16000, color: '#ef4444', weight: 1.5, fillOpacity: 0.25 })
+            L.circleMarker([31.42, 34.38], { radius: 10, color: '#ef4444', weight: 2, fillOpacity: 0.35 })
                 .bindPopup("<b>Ilha de Calor Urbano & Falha Metabólica em Gaza</b>")
                 .addTo(overlayGroups.termico);
-            L.circle([31.86, 35.46], { radius: 18000, color: '#f97316', weight: 1.5, fillOpacity: 0.25 })
+            L.circleMarker([31.86, 35.46], { radius: 10, color: '#f97316', weight: 2, fillOpacity: 0.35 })
                 .bindPopup("<b>Depressão Térmica de Jericó & Mar Morto (-258m a -440m)</b>")
                 .addTo(overlayGroups.termico);
             L.rectangle([[-5, -170], [5, -120]], { color: '#ef4444', weight: 2, fillOpacity: 0.35 })
@@ -183,8 +193,8 @@
 
             const ptLabels = [
                 { coords: [31.30, 34.05], text: "Faixa de Gaza" },
-                { coords: [32.30, 35.30], text: "Cisjordânia (Área C)" },
-                { coords: [31.70, 35.55], text: "Jerusalém (Al-Quds)" },
+                { coords: [32.30, 35.30], text: "Cisjordânia" },
+                { coords: [31.77, 35.27], text: "Jerusalém (Al-Quds)" },
                 { coords: [31.66, 33.88], text: "Gaza Marine (gás)" },
                 { coords: [33.02, 35.18], text: "Al-Birwa e Haifa" }
             ];
@@ -908,7 +918,8 @@
 
             const nowStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
             const checkpoints = [
-                { coords: [31.225, 34.270], name: " Passagem de Kerem Shalom / Rafah", status: "Acesso Humanitário Restrito / Inspeção Militar" },
+                { coords: [31.2208, 34.2706], name: "Passagem de Kerem Shalom", status: "Entrada de carga, sob inspeção militar israelense" },
+                { coords: [31.2486, 34.2592], name: "Passagem de Rafah (Gaza–Egito)", status: "Passagem de pessoas entre Gaza e o Egito, sob restrição" },
                 { coords: [31.558, 34.545], name: "Checkpoint de Erez (Beit Hanoun)", status: "Perímetro Militar Fechado (Norte de Gaza)" },
                 { coords: [31.862, 35.228], name: "Checkpoint de Qalandiya (Ramallah–Al-Quds)", status: "Controle Biométrico e Filas de Retenção" },
                 { coords: [31.874, 35.541], name: "Ponte Allenby / Al-Karama (Vale do Jordão)", status: "Controle de Fronteira sob Restrição Militar" }

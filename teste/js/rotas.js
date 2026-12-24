@@ -1,6 +1,7 @@
 /* 3.12.0: Rotas do capital (Atlas). Cinco quadros e um mapa mudo sobre gás, Suez e IMEC.
    Mapa próprio em SVG (Natural Earth, domínio público): abre sem internet e não depende do Leaflet.
-   Regra da casa: só número com fonte e data; duto é traçado esquemático; IMEC não tem traçado oficial. */
+   Regra da casa: só número com fonte e data. Só vira linha o que tem traçado publicado (Global Energy Monitor, Natural Earth);
+   o que não tem fica como ponto com coordenada conferida e a tela diz que falta. */
 (function () {
     'use strict';
     const ACESSO = '24 dez. 2026';
@@ -12,14 +13,15 @@
     const F = {
         ng: { c: 'Autoridade do Gás Natural de Israel, 2025', t: 'ISRAEL. Natural Gas Authority. Relatório anual do setor de gás natural, 2025 (em hebraico), p. 7, 11, 22 e 23.', u: 'https://www.gov.il/BlobFolder/reports/ng-2025/he/ng-2025.pdf' },
         globes: { c: 'Globes, 18/06/2023', t: 'GLOBES. Israel consents to Palestinian gas field development. 18 jun. 2023.', u: 'https://en.globes.co.il/en/article-israel-consents-to-palestinian-gas-field-development-1001449748' },
-        arab: { c: 'Arab News, 18/06/2023', t: 'ARAB NEWS. Israel PM gives nod to Gaza Marine gas development, wants security assurances. 18 jun. 2023.', u: 'https://www.arabnews.com/node/2323936/amp' },
-        almon: { c: 'Al-Monitor, 19/06/2023', t: 'AL-MONITOR. Israel to work with Egypt, Palestine to develop Gaza gas field. 19 jun. 2023.', u: 'https://www.al-monitor.com/originals/2023/06/israel-work-egypt-palestine-develop-gaza-gas-field' },
         gem: { c: 'Global Energy Monitor', t: 'GLOBAL ENERGY MONITOR. Arish–Ashkelon Pipeline; Leviathan, Tamar, Karish e Gaza Marine (posições). GEM Wiki.', u: 'https://www.gem.wiki/Arish%E2%80%93Ashkelon_Pipeline' },
+        rotas: { c: 'Global Energy Monitor, traçados', t: 'GLOBAL ENERGY MONITOR. Global Gas Infrastructure Tracker: rotas P0462, P3657 e P3658. CC BY 4.0. Dez. 2026.', u: 'https://github.com/GlobalEnergyMonitor/goit-ggit-pipeline-routes' },
+        eia: { c: 'Noble Energy, estudo de impacto do Leviatã', t: 'NOBLE ENERGY. Leviathan Field production: environmental impact assessment, sumário executivo.', u: 'https://www3.dfc.gov/Environment/EIA/nobleenergy/ESIA/ProductionEIA/04_Executive_Summary_Final.pdf' },
+        ne: { c: 'Natural Earth', t: 'NATURAL EARTH. Países, áreas disputadas, lagos e rios, 1:10m e 1:50m. Domínio público.', u: 'https://www.naturalearthdata.com' },
         wash: { c: 'Washington Institute, 2019', t: 'HENDERSON, S. Israeli gas export route to Egypt finalized. The Washington Institute, 2019.', u: 'https://www.washingtoninstitute.org/policy-analysis/israeli-gas-export-route-egypt-finalized' },
         sp22: { c: 'S&P Global, 17/02/2022', t: 'S&P GLOBAL. Israel approves new route for gas exports to Egypt via Jordan. 17 fev. 2022.', u: 'https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/021722-israel-approves-new-route-for-gas-exports-to-egypt-via-jordan' },
         ap: { c: 'Autoridade do Canal de Suez, via AP, 17/04/2025', t: 'AP; AFRICANEWS. Egypt’s revenue from the Suez Canal plunged sharply in 2024. 17 abr. 2025.', u: 'https://www.africanews.com/2025/04/17/egypts-revenue-from-the-suez-canal-plunged-sharply-in-2024/' },
-        yahoo: { c: 'AP, abr/2025', t: 'AP; YAHOO. Egypt’s Suez Canal revenue fell sharply in 2024 on regional tensions. Abr. 2025.', u: 'https://www.yahoo.com/news/egypts-suez-canal-revenue-fell-105608471.html' },
         ahram: { c: 'Autoridade do Canal de Suez, via Ahram, set/2026', t: 'AHRAM ONLINE. Dados da Autoridade do Canal de Suez para 2025. Set. 2026.', u: 'https://english.ahram.org.eg/News/576785.aspx' },
+        ahram28: { c: 'Autoridade do Canal de Suez, via Ahram, 28/06/2026', t: 'AHRAM ONLINE. Receita do Canal de Suez no ano fiscal 2025/26. 28 jun. 2026.', u: 'https://english.ahram.org.eg/News/571808.aspx' },
         memo: { c: 'Memorando do IMEC, 09/09/2023', t: 'THE WHITE HOUSE. Memorandum of Understanding on the Principles of an India–Middle East–Europe Economic Corridor. 9 set. 2023.', u: 'https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/09/memorandum-of-understanding-on-the-principles-of-an-india-middle-east-europe-economic-corridor/' },
         mei: { c: 'Middle East Institute, jun/2026', t: 'MIDDLE EAST INSTITUTE. The India–Middle East–Europe Economic Corridor (backgrounder). Jun. 2026.', u: 'https://mei.edu/backgrounder/the-india-middle-east-europe-economic-corridor/' },
         baconi: { c: 'Baconi, 2017', t: 'BACONI, T. How Israel uses gas to enforce Palestinian dependency and promote normalization. Al-Shabaka, 12 mar. 2017.', u: 'https://al-shabaka.org/briefs/israel-uses-gas-enforce-palestinian-dependency-promote-normalization/' },
@@ -29,69 +31,58 @@
         ziadah: { c: 'Ziadah, 2025', t: 'ZIADAH, R. Hardwiring normalization: infrastructures, extraction and Gaza’s future. Middle East Report, n. 315/316, 19 out. 2025.', u: 'https://merip.org/2025/10/hardwiring-normalization-infrastructures-extraction-and-gazas-future' }
     };
 
-    // ----- lugares [lng, lat]: campos, GEM; plataforma, Helis.com; cidades, GeoNames -----
+    // ----- lugares [lng, lat]: campos, GEM (marcados como exatos); plataforma, Helis.com, coerente com os 117,7 km de duto do estudo de impacto; cidades, GeoNames -----
     const P = {
         leviata: [33.649, 33.0014], tamar: [34.003, 32.9862], karish: [34.289, 33.2283], gazaMarine: [34.0508, 31.5833], platLev: [34.7889, 32.6056],
         ashdod: [34.65, 31.792], ashkelon: [34.571, 31.669], arish: [33.798, 31.132], gaza: [34.467, 31.502], portSaid: [32.302, 31.265], ismailia: [32.272, 30.604], suez: [32.526, 29.974],
-        aqaba: [35.008, 29.527], ama: [35.945, 31.955], mafraq: [36.208, 32.343], betShean: [35.496, 32.497], haifa: [34.989, 32.818], cairo: [31.25, 30.063], jerusalem: [35.216, 31.769]
+        aqaba: [35.008, 29.527], betShean: [35.496, 32.497], haifa: [34.989, 32.818], cairo: [31.25, 30.063]
     };
-    // rotas: g = traçado esquemático (nós conhecidos; os pontos do meio só dão a curva no mar)
-    const R = {
-        leviata: { v: 11.0, g: [P.leviata, [34.2, 32.88], [34.6, 32.7], [34.92, 32.61]] },
-        tamar: { v: 10.0, g: [P.tamar, [34.02, 32.5], [34.25, 31.98], P.ashdod] },
-        emg: { v: 5.4, g: [P.ashkelon, [34.25, 31.66], [33.9, 31.42], P.arish] },
-        jordNorte: { v: 6.8, g: [P.betShean, [35.82, 32.47], P.mafraq] },
-        jordSul: { v: 3.5, g: [P.mafraq, P.ama, [35.72, 30.75], P.aqaba, [34.86, 29.5], [34.35, 30.3], P.arish] }
-    };
-    const IMEC = [[[74.5, 18], [69, 20.5], [62, 23.6], [57.6, 25.2]], [[54.5, 24.6], [49, 25], [43, 27.8], [38, 31], [35.6, 32.2]], [[34.2, 32.9], [29, 33.8], [23.5, 35.6], [19, 38.6], [14, 42.5], [9.5, 44.4]]];
-    const MAR = [[74.5, 13], [62, 13.2], [52, 12.6], [44.5, 11.9], [43.2, 12.8], [41, 16.5], [37.6, 22], [34.3, 27.2], [32.6, 29.7], [32.35, 31.3], [28, 33.2], [20, 35.6], [11.3, 37.8], [8, 40.5]];
-
     // ----- quadros -----
     const Q = [
         { id: 'parado', h: 'O gás que não sai', ar: 'غزة', cx: { d: [33.62, 31.05, 34.98, 31.98], m: [33.72, 31.02, 34.86, 32] },
           n: '0 m³', nl: 'produzidos pelo Gaza Marine desde a descoberta, em 2000',
-          p: 'O campo fica a 36 km da costa de Gaza e guarda cerca de 30 bilhões de m³. Israel barrou o projeto por anos, citando segurança. Em junho de 2023 deu uma aprovação preliminar; meses depois veio a guerra.',
-          ps: ['A aprovação de 18/06/2023 foi só preliminar e condicionada à segurança israelense. As fontes também citam disputas de preço e razões políticas.', 'Não achamos decisão de investimento nem obra até dezembro de 2026.', 'O ponto do campo é o centro aproximado.'],
-          f: ['globes', 'almon', 'arab', 'gem'], l: ['baconi', 'qaf'], q: 'Um recurso que não circula tem valor? Para quem ele já funciona, mesmo parado?', tag: '#gaza' },
+          p: 'O campo fica a cerca de 36 km da costa e guarda perto de 30 bilhões de m³. Israel travou o projeto por anos: primeiro discutindo preço, depois alegando segurança. Em junho de 2023 deu um aval preliminar, com condições; em outubro veio a guerra.',
+          ps: ['Os 36 km e os 30 bilhões de m³ são do Globes. Do centro do campo à costa mais próxima medimos cerca de 31 km no mapa: o campo é uma área, não um ponto.', 'O ano da descoberta é 2000 no Globes e no Global Energy Monitor; Baconi escreve 1999.', 'Quem descreve os entraves (preço, depois segurança) é Baconi, da Al-Shabaka. O Globes diz que o aval de 2023 dependia da segurança israelense e de conversas com o Egito.', 'Não achamos decisão de investimento nem obra até dezembro de 2026. O Global Energy Monitor já lista o projeto como cancelado.'],
+          f: ['globes', 'baconi', 'gem', 'ne'], l: ['qaf'], q: 'Um recurso que não circula tem valor? Para quem ele já funciona, mesmo parado?', tag: '#gaza' },
         { id: 'vizinho', h: 'O gás vizinho corre', cx: { d: [32.9, 31.3, 35.6, 33.42], m: [33.35, 31.2, 35.35, 33.42] },
           n: '26,8 bilhões de m³', nl: 'de gás israelense em 2025, para uso interno e exportação',
-          p: 'Ao norte do campo parado, três campos produzem. O Leviatã respondeu por 11,0 bilhões de m³, o Tamar por 10,0 e o Karish por 5,8. A grossura da linha segue o volume.',
-          ps: ['Traçado esquemático: liga pontos conhecidos e não mostra o percurso real dos dutos.', 'A linha do Karish até a costa ficou de fora porque não achamos fonte aberta para ela.', 'O total oficial é 26,8; a soma dos três campos dá o mesmo valor.'],
-          f: ['ng', 'gem'], l: ['harvey', 'ziadah'], q: 'O que faz um campo virar fluxo e o do lado virar reserva parada, se o mar é o mesmo?', tag: '#levante' },
+          p: 'Ao norte do campo parado, três campos produzem: o Leviatã deu 11,0 bilhões de m³, o Tamar 10,0 e o Karish 5,8. A área de cada círculo segue esse volume. Em terra, a linha é a rede de gás de Israel.',
+          ps: ['O círculo mostra quanto o campo produziu, não o tamanho dele. O centro é a posição do campo.', 'A rede em terra tem traçado de precisão alta na classificação do Global Energy Monitor. Cobre 619 km; a rede toda tem cerca de 1.000 km, segundo o relatório oficial.', 'Os dutos dos campos até a costa não estão desenhados: não achamos traçado aberto. O do Leviatã percorre 117,7 km até a plataforma, a cerca de 10 km da costa de Dor.', 'O trecho no mar entre Ashdod e Ashkelon entrou em operação em 2026, depois do ano destes números. A precisão dele é média.'],
+          f: ['ng', 'gem', 'rotas', 'eia'], l: ['harvey', 'ziadah'], q: 'O que faz um campo virar fluxo e o do lado virar reserva parada, se o mar é o mesmo?', tag: '#levante' },
         { id: 'venda', h: 'Para quem se vende', cx: { d: [32.7, 29.25, 37.2, 32.72], m: [33.35, 29.2, 36.65, 32.72] },
           n: '12,4 bilhões de m³', nl: 'exportados em 2025: Egito 8,9 e Jordânia 3,5',
-          p: 'O duto de Ashkelon a el-Arish contorna Gaza pelo mar. Ele nasceu para levar gás do Egito a Israel. Desde 2020 leva gás de Israel ao Egito.',
-          ps: ['Volumes por linha em 2025, no relatório oficial: 5,4 pelo duto do mar e 6,8 pela Jordânia Norte.', 'Os 3,5 que descem pela Jordânia até o Egito são conta nossa: 8,9 vendidos ao Egito menos 5,4 pelo mar.', 'Faltam no desenho a ligação do Mar Morto (0,2) e o duto de Nitzana, ainda em obra.', 'Traçado esquemático. O fluxo antigo parou em 2012.'],
-          f: ['ng', 'wash', 'sp22', 'gem'], l: ['harvey', 'baconi'], q: 'O tubo é o mesmo. O que exatamente se inverteu?', tag: '#egito #jordania',
+          p: 'O duto de Ashkelon a el-Arish vai pelo mar e contorna Gaza. Foi feito para levar gás do Egito a Israel; hoje leva gás de Israel ao Egito. Outra parte sai por Beit She’an, desce a rede da Jordânia até Aqaba e segue ao Egito.',
+          ps: ['Saída por ponto em 2025, no relatório oficial: 5,4 pelo duto do mar, 6,8 pela Jordânia Norte e 0,2 pelo Mar Morto. A soma dá 12,4.', 'O Egito recebeu 8,9. Tirando os 5,4 do mar, 3,5 chegaram pela Jordânia: é uma subtração nossa sobre os números oficiais.', 'O duto do mar tem traçado de precisão média na classificação do Global Energy Monitor: serve para ver por onde passa, não para medir.', 'O caminho pela Jordânia e pelo Sinai não está desenhado: não achamos traçado aberto. Beit She’an e Aqaba são os pontos que a fonte cita.', 'O fluxo do Egito para Israel começou em 2008 e parou em 2012. O sentido atual é de 2020. O duto de Nitzana, em obra, ficou de fora.'],
+          f: ['ng', 'wash', 'sp22', 'gem', 'rotas'], l: ['harvey', 'baconi'], q: 'O tubo é o mesmo. O que exatamente se inverteu?', tag: '#egito #jordania',
           tr: [['antes', 'Antes: 2008 a 2012'], ['hoje', 'Desde 2020']] },
         { id: 'canal', h: 'O canal que esvaziou', cx: { d: [30.1, 29.55, 34.9, 31.95], m: [31.1, 29.5, 34.75, 31.95] },
           n: 'De mais de 26 mil a 12.758', nl: 'navios por ano no Canal de Suez, de 2023 a 2025',
-          p: 'Com os ataques no Mar Vermelho, muitos navios passaram a dar a volta pela África. A receita do canal caiu de US$ 10,25 bilhões em 2023 para US$ 3,99 bilhões em 2024.',
-          ps: ['Todos os números são de ano civil. O Egito também publica por ano fiscal (julho a junho), e as duas séries não se misturam.', 'No ano fiscal 2025/26 a receita subiu 23%, para US$ 4,67 bilhões: há recuperação, ainda longe de 2023.', 'O canal conta navios, não gás: a grossura desta linha é fixa.'],
-          f: ['ap', 'yahoo', 'ahram'], l: ['marx', 'harvey'], q: 'Para Marx, o tempo de circulação não cria valor. Por que então se paga tanto para encurtá-lo?', tag: '#suez',
+          p: 'A autoridade egípcia atribui a queda às guerras na região; navios mercantes foram atacados no Mar Vermelho. A receita do canal caiu de US$ 10,25 bilhões em 2023 para US$ 3,99 bilhões em 2024.',
+          ps: ['Estes números são de ano civil. O Egito também publica por ano fiscal (julho a junho), e as duas séries não se misturam.', 'No ano fiscal 2025/26 a receita subiu 23%, para US$ 4,67 bilhões, e a passagem de navios subiu 10%. Os dois ainda estão abaixo do que se previa antes da crise.', 'A linha é o canal na base Natural Earth, na escala 1:10 milhões. A grossura não representa volume.'],
+          f: ['ap', 'ahram', 'ahram28', 'ne'], l: ['marx', 'harvey'], q: 'Para Marx, o tempo de circulação não cria valor. Por que então se paga tanto para encurtá-lo?', tag: '#suez',
           bar: [['2023', 26000, 'mais de 26 mil'], ['2024', 13213, '13.213'], ['2025', 12758, '12.758']] },
-        { id: 'imec', h: 'O corredor prometido', cx: { d: [2, 6, 86, 49], m: [7, 2, 82, 51] },
-          n: '0 km', nl: 'de traçado oficial no memorando do corredor',
-          p: 'O IMEC foi anunciado em 9 de setembro de 2023. O texto fala em ligar Índia, Golfo e Europa, mas não traz mapa nem cita porto. Aqui ele fica parado: ainda não transporta nada.',
-          ps: ['Assinam: Arábia Saudita, União Europeia, Índia, Emirados, França, Alemanha, Itália e Estados Unidos. Israel e Jordânia aparecem como lugares de passagem, sem assinar.', 'O memorando diz que não cria direitos nem obrigações pelo direito internacional.', 'Em junho de 2026 faltavam 269 km de trilhos entre Emirados e Arábia Saudita, segundo o MEI.', 'A faixa é ilustrativa: segue os países citados, não uma rota.'],
-          f: ['memo', 'mei'], l: ['ziadah', 'harvey'], q: 'Quem aparece neste desenho como lugar e quem aparece só como passagem?', tag: '#imec' }
+        { id: 'imec', h: 'O corredor prometido', cx: { d: [-11, 6, 92, 60], m: [-9, -12, 88, 60] },
+          n: '0 km', nl: 'de traçado publicado no memorando do corredor',
+          p: 'O IMEC foi anunciado em 9 de setembro de 2023. O memorando fala em ligar a Índia ao Golfo e o Golfo à Europa, mas não traz mapa nem cita porto. Por isso este mapa mostra quem assinou, e não uma rota.',
+          ps: ['Assinam: Arábia Saudita, União Europeia, Índia, Emirados, França, Alemanha, Itália e Estados Unidos (fora do mapa).', 'Israel e Jordânia aparecem no texto só como lugares por onde a carga pode passar. A Palestina não é citada.', 'O memorando diz que não cria direitos nem obrigações pelo direito internacional.', 'Em junho de 2026 faltavam 269 km de trilhos entre al-Ghuwaifat, nos Emirados, e Haradh, na Arábia Saudita, segundo o Middle East Institute. O mesmo texto lista Israel e Jordânia como signatários; o memorando, não.', 'As fronteiras são as da Natural Earth, que mostra quem controla cada área, não quem é reconhecido.'],
+          f: ['memo', 'mei', 'ne'], l: ['ziadah', 'harvey'], q: 'Quem assina, quem é só passagem e quem nem é citado?', tag: '#imec' }
     ];
     // ----- mapa mudo -----
     const M = {
-        cx: { d: [31.3, 29.4, 36.9, 33.45], m: [31.9, 29.4, 36.4, 33.45] },
-        pts: [['gazaMarine', P.gazaMarine], ['leviata', P.leviata], ['arish', P.arish], ['suez', [32.33, 30.75]], ['mafraq', P.mafraq], ['ashdod', P.ashdod]],
-        nome: { gazaMarine: 'Gaza Marine', leviata: 'Leviatã', arish: 'el-Arish', suez: 'Canal de Suez', mafraq: 'Mafraq, na Jordânia', ashdod: 'Ashdod' },
+        cx: { d: [31.3, 29.2, 36.9, 33.45], m: [31.9, 29.15, 36.4, 33.45] },
+        pts: [['gazaMarine', P.gazaMarine], ['leviata', P.leviata], ['arish', P.arish], ['suez', [32.342, 30.745]], ['aqaba', P.aqaba], ['ashdod', P.ashdod]],
+        nome: { gazaMarine: 'Gaza Marine', leviata: 'Leviatã', arish: 'el-Arish', suez: 'Canal de Suez', aqaba: 'Aqaba, na Jordânia', ashdod: 'Ashdod' },
         q: [
-            { t: 'Toque no campo que foi descoberto em 2000 e nunca produziu.', a: 'gazaMarine', why: 'É o Gaza Marine, a 36 km da costa de Gaza. Nenhuma linha sai dele.' },
-            { t: 'Toque no campo que mais produziu em 2025.', a: 'leviata', why: 'É o Leviatã, bem mais longe da costa. Os campos em produção ficam ao norte; o campo palestino, ao sul.' },
-            { t: 'Ida: o gás sai de Ashkelon pelo mar. Onde ele chega?', a: 'arish', why: 'Chega a el-Arish, no Sinai. O duto contorna Gaza sem entregar nada a ela.' },
-            { t: 'Outro caminho: parte do gás vai ao Egito por terra. Por que ponto ele passa?', a: 'mafraq', why: 'Passa por Mafraq, desce a Jordânia e só então vira para o Egito. É a volta longa, aberta em 2022.' },
-            { t: 'Toque na passagem que perdeu mais da metade da receita em 2024.', a: 'suez', why: 'É o Canal de Suez. Menos navios cruzaram, então entrou menos pedágio. O frete ficou mais caro, mas esse dinheiro vai para as empresas de navegação, não para o canal.' }
+            { t: 'Toque no campo que foi descoberto em 2000 e nunca produziu.', a: 'gazaMarine', why: 'É o Gaza Marine, a cerca de 36 km da costa de Gaza. Nenhuma linha sai dele.' },
+            { t: 'Toque no campo que mais produziu em 2025.', a: 'leviata', why: 'É o Leviatã, com 11,0 bilhões de m³. Os campos em produção ficam ao norte; o campo palestino, ao sul.' },
+            { t: 'O gás sai de Ashkelon pelo mar. Onde ele chega?', a: 'arish', why: 'Chega a el-Arish, no Sinai, depois de contornar Gaza.' },
+            { t: 'Outra parte vai ao Egito por terra, pela Jordânia. Por qual destes pontos ela passa?', a: 'aqaba', why: 'Passa por Aqaba. O gás entra na Jordânia por Beit She’an, desce a rede jordaniana até Aqaba e segue ao Egito. Israel aprovou essa rota em fevereiro de 2022.' },
+            { t: 'Toque na passagem que perdeu mais da metade da receita em 2024.', a: 'suez', why: 'É o Canal de Suez. Passaram 13.213 navios em 2024, contra mais de 26 mil em 2023, e a receita caiu de US$ 10,25 bilhões para US$ 3,99 bilhões.' }
         ]
     };
 
     const RC = { i: 0, var: '', base: null, tr: 'hoje', pausa: false, ok: false, m: null, ped: null };
-    window.RC_DADOS = { fontes: F, quadros: Q, mudo: M, rotas: R, estado: RC };
+    window.RC_DADOS = { fontes: F, quadros: Q, mudo: M, estado: RC };
 
     // ----- projeção (Mercator) e desenho -----
     const TAM = { d: [840, 600], m: [400, 430] };
@@ -118,20 +109,22 @@
         });
         return n > 1 ? s + (fecha ? 'Z' : '') : '';
     }
-    // curva suave pelos nós
-    function suave(p) {
-        let s = `M${r1(p[0][0])} ${r1(p[0][1])}`;
-        for (let i = 0; i < p.length - 1; i++) {
-            const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
-            s += `C${r1(b[0] + (c[0] - a[0]) / 6)} ${r1(b[1] + (c[1] - a[1]) / 6)} ${r1(c[0] - (d[0] - b[0]) / 6)} ${r1(c[1] - (d[1] - b[1]) / 6)} ${r1(c[0])} ${r1(c[1])}`;
-        }
-        return s;
-    }
+    const reta = p => 'M' + p.map(q => r1(q[0]) + ' ' + r1(q[1])).join('L');
+    // traçados publicados: rede em terra, trecho Ashdod–Ashkelon e duto do mar (de el-Arish a Ashkelon)
+    const duto = k => RC.base.dutos[k].map(a => dec(a, RC.base.dutos.k));
+    const emg = volta => { const g = duto('emg')[0]; return volta ? g : g.slice().reverse(); };
+    const rede = f => `<g class="rc-rede">${duto('rede').concat(duto('mar26')).map(g => `<path d="${reta(g.map(f))}"/>`).join('')}</g>`;
+    const canal = () => { const S = RC.base.perto.linhas.filter(l => l[0] === 'Suez Canal').flatMap(l => l[1]).map(a => dec(a, 1000)).map(a => (a[0][1] < a[a.length - 1][1] ? a.slice().reverse() : a)).sort((a, b) => b[0][1] - a[0][1]); return S.flat(); };
+    // círculo com área proporcional ao volume, em bilhões de m³
+    const bola = (p, v, k, cls) => `<circle class="rc-bola ${cls || ''}" data-v="${v}" cx="${r1(p[0])}" cy="${r1(p[1])}" r="${Math.round(k * Math.sqrt(v) * 100) / 100}"/>`;
+    // IMEC: quem assina, quem só é passagem
+    const ASSINA = ['India', 'Saudi Arabia', 'United Arab Emirates', 'France', 'Germany', 'Italy'], PASSA = ['Israel', 'Jordan'];
+    const UE = ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'Greece', 'Hungary', 'Ireland', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Åland'];
     const PAL = ['Gaza', 'Cisjordania'];
     function fundo(f, vk, longe) {
-        const B = RC.base[longe ? 'longe' : 'perto'], g = { t: '', p: '', o: '' };
-        B.p.forEach(([n, as]) => { const d = as.map(a => caminho(f, dec(a, B.k), true)).join(''); if (d) g[PAL.includes(n) ? 'p' : (n === 'Gola' || n === 'Latrun') ? 'o' : 't'] += `<path d="${d}"/>`; });
-        let s = `<rect class="rc-mar" width="${f.W}" height="${f.H}"/><g class="rc-terra">${g.t}</g><g class="rc-ocup">${g.o}</g><g class="rc-pal">${g.p}</g>`;
+        const B = RC.base[longe ? 'longe' : 'perto'], g = { t: '', p: '', o: '', a: '', u: '', i: '' };
+        B.p.forEach(([n, as]) => { const d = as.map(a => caminho(f, dec(a, B.k), true)).join(''); if (d) g[PAL.includes(n) ? 'p' : (n === 'Gola' || n === 'Latrun') ? 'o' : longe && ASSINA.includes(n) ? 'a' : longe && UE.includes(n) ? 'u' : longe && PASSA.includes(n) ? 'i' : 't'] += `<path d="${d}"/>`; });
+        let s = `<rect class="rc-mar" width="${f.W}" height="${f.H}"/><g class="rc-terra">${g.t}</g>${longe ? `<g class="rc-ue">${g.u}</g><g class="rc-assina">${g.a}</g><g class="rc-passa">${g.i}</g>` : ''}<g class="rc-ocup">${g.o}</g><g class="rc-pal">${g.p}</g>`;
         if (!longe) {
             s += `<g class="rc-lago">${B.lagos.map(([, as]) => `<path d="${as.map(a => caminho(f, dec(a, B.k), true)).join('')}"/>`).join('')}</g>`;
             s += `<g class="rc-rio">${B.linhas.filter(l => l[0] === 'Jordan').map(([, as]) => `<path d="${as.map(a => caminho(f, dec(a, B.k))).join('')}"/>`).join('')}</g>`;
@@ -149,69 +142,64 @@
     const campo = (p, cls) => `<g class="rc-campo ${cls || ''}"><circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="9"/>${/is-parado/.test(cls || '') ? `<path d="M${r1(p[0] - 6.4)} ${r1(p[1] + 6.4)}L${r1(p[0] + 6.4)} ${r1(p[1] - 6.4)}"/>` : `<circle class="rc-miolo" cx="${r1(p[0])}" cy="${r1(p[1])}" r="3.5"/>`}</g>`;
     // fluxo = contorno + cor + brilho que corre + setas; a seta sozinha já diz o sentido quando está pausado
     function fluxo(f, id, g, w, cls, nSetas) {
-        const pts = g.map(f), d = suave(pts), S = [];
+        const d = reta(g.map(f)), S = [];
         const q = document.createElementNS('http://www.w3.org/2000/svg', 'path'); q.setAttribute('d', d);
         const L = q.getTotalLength(), t = Math.max(8, Math.min(13, w * 1.25 + 2));
         for (let i = 1; i <= nSetas; i++) {
-            const at = L * (i === nSetas ? .93 : i / (nSetas + .1)), a = q.getPointAtLength(Math.max(0, at - 2)), b = q.getPointAtLength(Math.min(L, at + 2)), an = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+            const at = L * (id === 'emg' ? (nSetas === 1 ? .55 : i === 1 ? .36 : .7) : /is-duplo/.test(cls) ? (i === 1 ? .05 : .95) : i === nSetas ? .93 : i / (nSetas + .1)), a = q.getPointAtLength(Math.max(0, at - 2)), b = q.getPointAtLength(Math.min(L, at + 2)), an = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + (/is-duplo/.test(cls) && i === 1 ? 180 : 0);
             S.push(`<path class="rc-seta" transform="translate(${r1((a.x + b.x) / 2)} ${r1((a.y + b.y) / 2)}) rotate(${r1(an)})" d="M${r1(t)} 0L${r1(-t * .75)} ${r1(-t * .85)}L${r1(-t * .35)} 0L${r1(-t * .75)} ${r1(t * .85)}Z"/>`);
         }
         return `<g class="rc-fluxo ${cls || ''}" data-rota="${id}"><path class="rc-borda" d="${d}" stroke-width="${r1(w + 4)}"/><path class="rc-cor" d="${d}" stroke-width="${r1(w)}"/><path class="rc-brilho" d="${d}" stroke-width="${r1(Math.max(1.6, w * .32))}"/>${S.join('')}</g>`;
     }
-    const larg = v => Math.max(2.5, v * .8);
-
     function desenho(qd, vk) {
         const so = vk === 'd', f = proj(qd.cx, vk), longe = qd.id === 'imec', p = k => f(P[k]);
         let s = fundo(f, vk, longe), r = '';
         const T = (k, dx, dy, txt, cls, anc) => { r += rot(p(k), dx, dy, txt, cls, anc); };
         if (qd.id === 'parado') {
-            const a = p('gazaMarine'), b = p('gaza'), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
-            s += `<path class="rc-cota" d="M${r1(a[0] + 14 * Math.cos(ang * Math.PI / 180))} ${r1(a[1] + 14 * Math.sin(ang * Math.PI / 180))}L${r1(b[0] - 8)} ${r1(b[1] - 2)}"/>`;
-            r += `<text class="rc-t rc-t-cota" text-anchor="middle" transform="translate(${r1((a[0] + b[0]) / 2)} ${r1((a[1] + b[1]) / 2 - 8)}) rotate(${r1(ang)})">36 km</text>`;
+            const a = p('gazaMarine'), b = p('gaza');
             s += campo(a, 'is-parado is-grande') + cidade(b);
             T('gazaMarine', 0, -34, 'Gaza Marine', 'rc-t-g', 'middle'); T('gazaMarine', 0, -18, 'nunca produziu', '', 'middle');
             r += `<text class="rc-t rc-t-ar" x="${r1(b[0] + (so ? 16 : 10))}" y="${r1(b[1] + 4)}" direction="rtl" lang="ar" text-anchor="end">غزة</text>`;
             T('gaza', so ? 16 : 10, so ? 27 : 23, 'Gaza', 'rc-t-g');
             r += pais(f, so ? [34.8, 31.42] : [34.74, 31.38], 'Israel') + pais(f, so ? [34.05, 31.12] : [34.05, 31.09], 'Egito (Sinai)') + pais(f, so ? [33.88, 31.82] : [33.98, 31.86], 'Mediterrâneo', 'is-mar');
         } else if (qd.id === 'vizinho') {
-            s += fluxo(f, 'leviata', R.leviata.g, larg(11), '', 2) + fluxo(f, 'tamar', R.tamar.g, larg(10), '', 2);
-            s += campo(p('leviata')) + campo(p('tamar')) + campo(p('karish')) + campo(p('gazaMarine'), 'is-parado') + cidade(p('haifa')) + cidade(p('ashdod'));
-            T('leviata', 0, -16, 'Leviatã 11,0', 'rc-t-gas', 'middle'); T('tamar', so ? 14 : -4, so ? -12 : 26, 'Tamar 10,0', 'rc-t-gas', so ? '' : 'end'); T('karish', 14, 4, 'Karish 5,8', 'rc-t-gas');
+            const k = so ? 7.6 : 4.9, R = v => k * Math.sqrt(v);
+            s += rede(f) + bola(p('leviata'), 11, k) + bola(p('tamar'), 10, k) + bola(p('karish'), 5.8, k) + campo(p('gazaMarine'), 'is-parado') + `<path class="rc-plat" d="M${r1(p('platLev')[0])} ${r1(p('platLev')[1] - 6)}l6 6l-6 6l-6-6z"/>` + cidade(p('haifa')) + cidade(p('ashdod'));
+            T('leviata', 0, -R(11) - 8, 'Leviatã 11,0', 'rc-t-gas', 'middle'); T('tamar', so ? R(10) + 6 : 0, so ? 5 : R(10) + 17, 'Tamar 10,0', 'rc-t-gas', so ? '' : 'middle'); T('karish', R(5.8) + 6, 5, 'Karish 5,8', 'rc-t-gas');
+            T('platLev', -10, so ? 5 : 18, so ? 'plataforma do Leviatã' : 'plataforma', '', 'end');
             T('gazaMarine', -15, 0, 'Gaza Marine', 'rc-t-g', 'end'); T('gazaMarine', -15, 15, 'parado', '', 'end');
-            T('haifa', 9, 4, 'Haifa'); T('ashdod', 10, 5, 'Ashdod');
-            r += pais(f, so ? [35.27, 32.72] : [35.1, 32.62], 'Israel') + pais(f, so ? [35.22, 31.95] : [35.1, 31.95], 'Cisjordânia', 'is-pal') + (so ? pais(f, [33.3, 32.2], 'Mediterrâneo', 'is-mar') : '');
+            T('haifa', -9, 1, 'Haifa', '', 'end'); T('ashdod', -9, 4, 'Ashdod', '', 'end');
+            r += pais(f, so ? [35.36, 32.86] : [35.16, 32.95], 'Israel') + pais(f, so ? [35.22, 31.95] : [35.13, 31.95], 'Cisjordânia', 'is-pal') + (so ? pais(f, [33.3, 32.2], 'Mediterrâneo', 'is-mar') : '');
             r += `<text class="rc-t rc-t-pal" x="${r1(f([34.36, 31.4])[0] + 8)}" y="${r1(f([34.4, 31.34])[1])}">Gaza</text>`;
         } else if (qd.id === 'venda') {
-            const antes = RC.tr === 'antes';
-            if (antes) s += fluxo(f, 'emg', R.emg.g.slice().reverse(), 4, '', 2);
-            else s += fluxo(f, 'jordNorte', R.jordNorte.g, larg(6.8), '', 1) + fluxo(f, 'emg', R.emg.g, larg(5.4), '', 2) + fluxo(f, 'jordSul', R.jordSul.g, larg(3.5), 'is-conta', 4);
-            ['ashkelon', 'arish'].concat(antes ? [] : ['mafraq', 'ama', 'aqaba']).forEach(k => { s += cidade(p(k)); });
-            T('ashkelon', so ? 9 : 8, -5, 'Ashkelon'); T('arish', -9, 16, 'el-Arish', '', 'end');
-            if (antes) { const m = f([33.98, 31.5]); r += rot(m, -14, -6, 'gás do Egito', 'rc-t-gas', 'end') + rot(m, -14, 10, 'para Israel', 'rc-t-gas', 'end'); }
+            const antes = RC.tr === 'antes', k = so ? 6.4 : 5, g = emg(antes), sul = [35.525, 31.14];
+            if (!antes) s += rede(f);
+            s += fluxo(f, 'emg', g, so ? 4.5 : 4, '', 2);
+            if (!antes) s += bola(p('ashkelon'), 5.4, k) + bola(p('betShean'), 6.8, k) + bola(f(sul), .2, k);
+            else s += cidade(p('ashkelon'));
+            s += cidade(p('arish')); if (!antes) s += cidade(p('aqaba'));
+            T('arish', -9, 16, 'el-Arish', '', 'end');
+            const m = f([34.15, 31.41]);
+            if (antes) { T('ashkelon', 9, -5, 'Ashkelon'); r += rot(m, -14, -8, 'gás do Egito', 'rc-t-gas', 'end') + rot(m, -14, 8, 'para Israel', 'rc-t-gas', 'end'); }
             else {
-                const m = f([33.98, 31.5]); r += rot(m, -14, -4, so ? '5,4 pelo mar' : '5,4', 'rc-t-gas', 'end');
-                T('mafraq', so ? 10 : 7, so ? 5 : 18, 'Mafraq'); r += rot(f([35.82, 32.47]), -2, -14, '6,8', 'rc-t-gas', 'middle');
-                T('ama', 10, 5, 'Amã'); T('aqaba', 9, 12, 'Aqaba'); r += rot(f([35.72, 30.75]), 12, 0, '≈ 3,5', 'rc-t-gas');
+                T('ashkelon', -4, -k * 2.33 - (so ? 23 : 20), 'Ashkelon', '', 'end'); T('ashkelon', -4, -k * 2.33 - 6, '5,4', 'rc-t-gas', 'end');
+                T('betShean', k * 2.61 + 6, -2, 'Beit She’an'); T('betShean', k * 2.61 + 6, 14, '6,8', 'rc-t-gas');
+                r += rot(f(sul), 8, 4, so ? 'Mar Morto 0,2' : '0,2', 'rc-t-gas');
+                T('aqaba', 9, -4, 'Aqaba'); T('aqaba', 9, 12, so ? 'parte segue ao Egito' : 'segue ao Egito');
             }
-            r += pais(f, so ? [34.85, 31.0] : [34.86, 30.95], 'Israel') + pais(f, [33.72, 30.1], 'Egito (Sinai)') + pais(f, so ? [36.5, 31.1] : [36.28, 31.2], 'Jordânia') + pais(f, [35.25, 32.2], so ? 'Cisjordânia' : '', 'is-pal');
-            r += `<text class="rc-t rc-t-pal" x="${r1(f([34.4, 31.38])[0] + 7)}" y="${r1(f([34.4, 31.36])[1])}">Gaza</text>`;
+            r += pais(f, so ? [34.72, 30.75] : [34.8, 30.7], 'Israel') + pais(f, [33.72, 30.1], 'Egito (Sinai)') + pais(f, so ? [36.4, 31.7] : [36.25, 31.6], 'Jordânia') + (so ? pais(f, [35.25, 32.0], 'Cisjordânia', 'is-pal') : '');
+            r += `<text class="rc-t rc-t-pal" x="${r1(f([34.4, 31.38])[0] + 7)}" y="${r1(f([34.4, 31.32])[1])}">Gaza</text>`;
         } else if (qd.id === 'canal') {
-            const c = RC.base.perto.linhas.find(l => l[0] === 'Suez Canal'), seg = c[1].map(a => dec(a, 1000)).sort((a, b) => b[0][1] - a[0][1]).map(a => (a[0][1] < a[a.length - 1][1] ? a.reverse() : a)).flat().sort((a, b) => b[1] - a[1]);
-            const g = [[32.45, 31.75]].concat(seg.filter((_, i) => i % 3 === 0), [[32.56, 29.9], [32.6, 29.62]]);
-            s += fluxo(f, 'suez', g, 5, 'is-navio is-duplo', 1) + fluxo(f, 'suez-volta', g.slice(0, 3).reverse(), 5, 'is-navio is-duplo', 1);
+            const g = canal();
+            s += fluxo(f, 'suez', g, 5, 'is-navio is-duplo', 2);
             ['portSaid', 'ismailia', 'suez', 'cairo', 'gaza', 'arish'].forEach(k => { s += cidade(p(k)); });
-            T('portSaid', -10, 0, 'Port Said', '', 'end'); T('ismailia', -10, 4, 'Ismailia', '', 'end'); T('suez', -10, 2, 'Suez', '', 'end'); T('cairo', so ? 9 : 9, 4, 'Cairo'); T('arish', 0, 18, 'el-Arish', '', 'middle'); T('gaza', so ? 9 : -9, so ? 12 : -8, 'Gaza', 'rc-t-pal', so ? '' : 'end');
+            T('portSaid', -10, 0, 'Port Said', '', 'end'); T('ismailia', -10, 4, 'Ismailia', '', 'end'); T('suez', -10, 2, 'Suez', '', 'end'); T('cairo', 9, 4, 'Cairo'); T('arish', 0, 18, 'el-Arish', '', 'middle'); T('gaza', so ? 9 : -9, so ? 12 : -8, 'Gaza', 'rc-t-pal', so ? '' : 'end');
             const m = f([32.32, 30.85]); r += rot(m, 16, 4, 'Canal de Suez', 'rc-t-navio');
             r += pais(f, so ? [33.7, 30.35] : [33.6, 30.3], 'Sinai') + pais(f, so ? [31.2, 30.75] : [31.62, 30.55], so ? 'Delta do Nilo' : '') + pais(f, [33.4, 31.7], 'Mediterrâneo', 'is-mar');
         } else {
-            const mar = suave(MAR.map(f));
-            s += `<path class="rc-ctx" d="${mar}"/>`;
-            [[so ? 30 : 20, .13], [so ? 21 : 14, .2], [so ? 12 : 8, .3]].forEach(([w, o]) => { s += `<g class="rc-faixa" opacity="${o}">${IMEC.map(g => `<path d="${suave(g.map(f))}" stroke-width="${w}"/>`).join('')}</g>`; });
-            r += rot(f([60, 21.6]), so ? 10 : 6, so ? 26 : 20, so ? 'IMEC: anunciado, sem traçado oficial' : 'IMEC: só anunciado', 'rc-t-imec', 'middle');
-            r += rot(f([39.6, 18.2]), so ? -12 : -8, 0, so ? 'rota atual, por Suez' : 'por Suez', 'rc-t-ctx', 'end');
-            r += pais(f, [77.5, so ? 21 : 23.5], 'Índia') + pais(f, so ? [44.5, 23] : [44.5, 22.6], so ? 'Arábia Saudita' : 'Arábia S.') + pais(f, so ? [55.8, 22.3] : [54.5, 27.8], 'Emirados') + pais(f, so ? [16, 47.6] : [20, 47.2], 'Europa');
-            const pa = f([35.0, 31.7]); s += `<circle class="rc-ponto-pal" cx="${r1(pa[0])}" cy="${r1(pa[1])}" r="5"/>`; r += rot(pa, -9, so ? 14 : 15, 'Palestina', 'rc-t-pal', 'end');
-            if (so) r += rot(f([37.5, 31]), 4, 16, 'Jordânia', '') + rot(f([35, 32.6]), 8, -10, 'Israel', '');
+            r += pais(f, [78.5, 22], 'Índia', 'is-pal') + pais(f, so ? [44.8, 23.2] : [44.5, 22.4], so ? 'Arábia Saudita' : 'Arábia S.', 'is-pal') + pais(f, so ? [61.4, 23.7] : [61.6, 23.2], 'Emirados') + pais(f, so ? [2.4, 46.4] : [2.6, 45.6], 'França', 'is-pal') + pais(f, so ? [10.3, 51] : [12, 51.4], 'Alemanha', 'is-pal') + pais(f, so ? [13.5, 41.6] : [13, 40.6], 'Itália', 'is-pal');
+            const pa = f([35.0, 31.7]); s += `<circle class="rc-ponto-pal" cx="${r1(pa[0])}" cy="${r1(pa[1])}" r="5"/>`; r += rot(pa, -10, so ? 6 : 5, 'Palestina: não citada', 'rc-t-pal', 'end');
+            r += rot(f([36.6, 31]), so ? 8 : 6, so ? 4 : 4, 'Jordânia', '') + rot(f([35, 32.7]), 6, so ? -12 : -9, 'Israel', '');
         }
         return moldura(f, s, r, descricao(qd));
     }
@@ -237,7 +225,7 @@
     function mudoSvg(vk) {
         const f = proj(M.cx, vk), m = RC.m, at = M.q[m.k];
         let s = fundo(f, vk, false);
-        if (m.fim || m.r) { ['leviata', 'tamar', 'jordNorte', 'emg', 'jordSul'].forEach(k => { s += fluxo(f, k, R[k].g, larg(R[k].v) * .8, k === 'jordSul' ? 'is-conta' : '', k === 'jordSul' ? 3 : 1); }); }
+        if (m.fim || m.r) s += rede(f) + fluxo(f, 'emg', emg(false), 3.6, '', 1);
         let b = '', r = '';
         M.pts.forEach(([k, ll]) => {
             const p = f(ll), certo = m.r && k === at.a, erro = m.r && k === m.r && k !== at.a;
@@ -265,7 +253,7 @@
     function render(foco) {
         const c = document.getElementById('rc-corpo'); if (!c || !RC.base) return;
         RC.var = variante();
-        const mudo = RC.i === Q.length, q = Q[RC.i], corre = !mudo && ['vizinho', 'venda'].includes(q.id);
+        const mudo = RC.i === Q.length, q = Q[RC.i], corre = !mudo && q.id === 'venda';
         const aberto = c.querySelector('.rc-det[open]') && foco !== 'passo';
         c.innerHTML = `<div class="rc-palco rc-${RC.var}${RC.pausa || parado() ? ' is-pausa' : ''}">
             <div class="rc-mapa">${mudo ? mudoSvg(RC.var) : desenho(q, RC.var)}</div>
@@ -284,8 +272,8 @@
         const alvo = foco && foco !== 'passo' ? c.querySelector(foco) : null; if (alvo) alvo.focus({ preventScroll: true });
     }
     function legenda(id) {
-        const L = { gas: ['is-gas', 'gás: a grossura segue o volume'], conta: ['is-conta', 'conta nossa'], par: ['is-par', 'nunca produziu'], nav: ['is-nav', 'navios, nos dois sentidos: grossura fixa'], imec: ['is-imec', 'só anunciado'], ctx: ['is-ctx', 'rota marítima em uso'], pal: ['is-pal', 'Palestina'], ocup: ['is-ocup', 'Golã sírio, ocupado por Israel'] };
-        return ({ mudo: ['pal', 'ocup'], parado: ['par', 'pal'], vizinho: ['gas', 'par', 'pal'].concat(RC.var === 'd' ? ['ocup'] : []), venda: RC.tr === 'antes' ? ['gas', 'pal'] : ['gas', 'conta', 'pal'], canal: ['nav', 'pal'], imec: ['imec', 'ctx', 'pal'] }[id]).map(k => `<li class="${L[k][0]}"><i aria-hidden="true"></i>${L[k][1]}</li>`).join('');
+        const L = { vol: ['is-vol', 'área do círculo: bilhões de m³ em 2025'], rede: ['is-rede', 'rede de gás de Israel'], gas: ['is-gas', 'duto do mar, com o sentido do gás'], par: ['is-par', 'nunca produziu'], plat: ['is-plat', 'plataforma no mar'], nav: ['is-nav', 'navios nos dois sentidos'], assina: ['is-assina', 'assina o memorando'], ue: ['is-ue', 'assina pela União Europeia'], passa: ['is-passa', 'citado só como passagem'], pal: ['is-pal', 'Palestina'], ocup: ['is-ocup', 'Golã sírio, ocupado por Israel'] };
+        return ({ mudo: ['pal', 'ocup'], parado: ['par', 'pal'], vizinho: ['vol', 'rede', 'plat', 'par', 'pal'].concat(RC.var === 'd' ? ['ocup'] : []), venda: RC.tr === 'antes' ? ['gas', 'pal'] : ['gas', 'vol', 'rede', 'pal'], canal: ['nav', 'pal'], imec: ['assina', 'ue', 'passa', 'pal'] }[id]).map(k => `<li class="${L[k][0]}"><i aria-hidden="true"></i>${L[k][1]}</li>`).join('');
     }
     function ir(i, foco) { RC.i = Math.max(0, Math.min(Q.length, i)); if (RC.i === Q.length) RC.m = { k: 0, r: null, ok: 0, er: [], fim: false }; if (RC.i !== 2) RC.tr = 'hoje'; render('passo'); if (foco) { const b = document.querySelector(foco); if (b && !b.disabled) b.focus({ preventScroll: true }); else { const h = document.getElementById('rc-c-h'); if (h) h.focus({ preventScroll: true }); } } }
     function responde(k) { const m = RC.m; if (!m || m.r || m.fim) return; const q = M.q[m.k]; m.r = k; if (k === q.a) m.ok++; else m.er.push(q.a); render('[data-rc-prox]'); const s = document.getElementById('rc-status'); if (s) s.textContent = (k === q.a ? 'Certo. ' : 'Não é esse. ') + q.why; }
@@ -327,7 +315,7 @@
         c.setAttribute('aria-busy', 'true'); c.innerHTML = '<p class="rc-estado" role="status">Preparando o mapa…</p>';
         const ab = 'AbortController' in window ? new AbortController() : null, tm = setTimeout(() => ab && ab.abort(), 15000);
         RC.ped = fetch('data/rotas-base.json?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), ab ? { signal: ab.signal } : {}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(d => { if (!d || !d.perto || !d.longe || !Array.isArray(d.perto.p)) throw new Error('formato'); RC.base = d; render(); })
+            .then(d => { if (!d || !d.perto || !d.longe || !Array.isArray(d.perto.p) || !d.dutos) throw new Error('formato'); RC.base = d; render(); })
             .catch(() => { c.setAttribute('aria-busy', 'false'); c.innerHTML = `<div class="rc-estado" role="alert"><p>${navigator.onLine ? 'O mapa não chegou.' : 'Sem internet agora: o mapa ainda não foi guardado neste aparelho.'}</p><button type="button" class="rc-btn" data-rc-denovo="1">Tentar de novo</button></div>`; })
             .finally(() => { clearTimeout(tm); RC.ped = null; });
     }

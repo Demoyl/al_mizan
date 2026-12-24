@@ -23,7 +23,7 @@
              { t: 'Em 2005, Israel retira cerca de 8 mil colonos de Gaza (Gush Katif), mas mantém o controle das fronteiras, do mar e do espaço aéreo.', at: [31.37, 34.28, 11], pin: 'Gush Katif' },
              { t: 'A partir de 2007, o bloqueio restringe a entrada de bens e a saída de pessoas de Gaza.' }],
             [{ t: 'Em julho de 2024, a Corte Internacional de Justiça declara ilegal a ocupação dos territórios palestinos e pede seu fim o mais rápido possível.' },
-             { t: 'O cessar-fogo de outubro de 2025 traça a Linha Amarela; a população se espreme na faixa a oeste da linha.', at: [31.42, 34.38, 11], pin: 'Linha Amarela' }]
+             { t: 'O cessar-fogo de outubro de 2025 traça a Linha Amarela; a população se espreme na faixa a oeste da linha.', at: [31.42, 34.38, 11], pin: 'Faixa de Gaza' }]
         ];
         // 3.8.2: explicações que dão consequência e contexto (antes só repetiam a frase); Oslo com as datas certas
         const H_QUIZ = [

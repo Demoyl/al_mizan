@@ -17,7 +17,9 @@ body.light-theme .rc, body.angelic-theme .rc { --rc-mar: #cfe2f0; --rc-terra: #f
 .rc-borda { stroke: var(--rc-borda); } .rc-cor { stroke: var(--rc-gas); } .rc-is { stroke: none; }
 .rc-fluxo .rc-seta { fill: var(--rc-gas); stroke: var(--rc-borda); stroke-width: 1.8; paint-order: stroke; }
 .is-navio .rc-cor { stroke: var(--rc-nav); } .is-navio .rc-seta { fill: var(--rc-nav); }
-.is-conta .rc-cor { stroke-opacity: .72; }
+.rc-rede path { fill: none; stroke: var(--rc-gas); stroke-width: 2.2; stroke-opacity: .8; stroke-linejoin: round; stroke-linecap: round; }
+.rc-bola { fill: var(--rc-gas); fill-opacity: .5; stroke: var(--rc-gas); stroke-width: 2.4; } .rc-plat { fill: var(--rc-txt); stroke: var(--rc-borda); stroke-width: 1.5; }
+.rc-assina path, .rc-ue path, .rc-passa path { fill-rule: evenodd; stroke: var(--rc-linha); stroke-width: 1; stroke-linejoin: round; } .rc-assina path { fill: color-mix(in srgb, var(--rc-imec) 62%, var(--rc-terra)); } .rc-ue path { fill: color-mix(in srgb, var(--rc-imec) 24%, var(--rc-terra)); } .rc-passa path { fill: var(--rc-terra); stroke: var(--rc-imec); stroke-width: 1.8; stroke-dasharray: 3 2.5; }
 .rc-brilho { stroke: var(--rc-brilho); stroke-opacity: .85; stroke-dasharray: 2 26; }
 .is-pausa .rc-brilho { display: none; } .is-longe .rc-brilho { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) { body:not(.reduce-motion) .rc-brilho { animation: rcFluxo 1.7s linear infinite; } }
@@ -29,7 +31,6 @@ body.light-theme .rc, body.angelic-theme .rc { --rc-mar: #cfe2f0; --rc-terra: #f
 .rc-ponto-pal { fill: var(--rc-pal-l); stroke: var(--rc-borda); stroke-width: 2; }
 .rc-cota { stroke: var(--rc-parado); stroke-width: 1.6; stroke-dasharray: 2 6; stroke-linecap: round; fill: none; }
 .rc-ctx { fill: none; stroke: var(--rc-ctx); stroke-width: 2.4; stroke-linecap: round; }
-.rc-faixa path { fill: none; stroke: var(--rc-imec); stroke-linecap: round; }
 .rc-t { font: 700 13.5px/1 'Plus Jakarta Sans', sans-serif; fill: var(--rc-txt); paint-order: stroke; stroke: var(--rc-halo); stroke-width: 4px; stroke-linejoin: round; }
 .rc-m .rc-t { font-size: 13px; }
 .rc-t-g { font-weight: 800; font-size: 16px; } .rc-m .rc-t-g { font-size: 14.5px; }
@@ -65,7 +66,7 @@ body.light-theme .rc, body.angelic-theme .rc { --rc-mar: #cfe2f0; --rc-terra: #f
 .rc-mk { margin: 0 0 4px; font-size: 13px; color: var(--text-muted); } .rc-perg { margin: 0 0 10px; font: 700 21px/1.3 'Cormorant Garamond', serif; }
 .rc-fb { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--rc-ok); } .rc-fb p { margin: 0; } .rc-fb.is-no { border-color: var(--rc-no); }
 .rc-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; } .rc-leg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: 12.5px; } .rc-leg li { display: flex; align-items: center; gap: 7px; }
-.rc-leg i { width: 24px; height: 6px; border-radius: 3px; background: var(--rc-gas); } .rc-leg .is-conta i { opacity: .72; height: 3px; } .rc-leg .is-nav i { background: var(--rc-nav); } .rc-leg .is-imec i { background: var(--rc-imec); opacity: .5; height: 12px; } .rc-leg .is-ctx i { background: var(--rc-ctx); height: 3px; }
+.rc-leg i { width: 24px; height: 6px; border-radius: 3px; background: var(--rc-gas); } .rc-leg .is-rede i { height: 2.5px; opacity: .8; } .rc-leg .is-vol i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--rc-gas); background: color-mix(in srgb, var(--rc-gas) 50%, transparent); } .rc-leg .is-plat i { width: 10px; height: 10px; border-radius: 0; transform: rotate(45deg); background: var(--rc-txt); border: 1px solid var(--text-main); } .rc-leg .is-assina i, .rc-leg .is-ue i, .rc-leg .is-passa i { width: 16px; height: 13px; border: 1px solid var(--rc-linha); background: color-mix(in srgb, var(--rc-imec) 62%, var(--rc-terra)); } .rc-leg .is-ue i { background: color-mix(in srgb, var(--rc-imec) 24%, var(--rc-terra)); } .rc-leg .is-passa i { background: var(--rc-terra); border: 1.8px dashed var(--rc-imec); } .rc-leg .is-nav i { background: var(--rc-nav); } .rc-leg .is-imec i { background: var(--rc-imec); opacity: .5; height: 12px; } .rc-leg .is-ctx i { background: var(--rc-ctx); height: 3px; }
 .rc-leg .is-par i { width: 14px; height: 14px; border-radius: 50%; border: 2.4px solid var(--rc-parado); background: linear-gradient(135deg, transparent 44%, var(--rc-parado) 44% 56%, transparent 56%); } .rc-leg .is-pal i, .rc-leg .is-ocup i { width: 16px; height: 12px; border: 1.5px solid var(--rc-pal-l); background: color-mix(in srgb, var(--rc-pal) 30%, transparent); } .rc-leg .is-ocup i { border: 1px dashed var(--rc-linha); background: var(--rc-ocup); }
 .rc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* largo: cartão ao lado do mapa; celular: logo abaixo */
