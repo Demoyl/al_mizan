@@ -17,6 +17,35 @@
             };
             document.body.appendChild(t);
         }
+        // 3.12.0: Rotas do capital (Atlas). js/rotas.js e css/rotas.css só baixam quando a seção #rc chega perto da tela.
+        function rcCarregar() {
+            if (typeof rcInit === 'function') { rcInit(); return; }
+            if (document.getElementById('rc-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), corpo = document.getElementById('rc-corpo');
+            if (!document.getElementById('rc-css')) { const l = document.createElement('link'); l.id = 'rc-css'; l.rel = 'stylesheet'; l.href = 'css/rotas.css' + v; document.head.appendChild(l); }
+            const t = document.createElement('script');
+            t.id = 'rc-js'; t.src = 'js/rotas.js' + v;
+            t.onerror = () => {
+                t.remove(); const l = document.getElementById('rc-css'); if (l) l.remove();
+                if (!corpo) return;
+                corpo.setAttribute('aria-busy', 'false');
+                corpo.innerHTML = '<div class="sv-estado is-erro" role="alert"><p>' + (navigator.onLine ? 'O código das rotas não chegou.' : 'Sem internet agora: as rotas não foram baixadas.') + '</p><button type="button" class="sv-btn" onclick="rcCarregar()">Tentar de novo</button></div>';
+            };
+            document.body.appendChild(t);
+        }
+        function rcArmar() {
+            const box = document.getElementById('rc');
+            if (!box || rcArmar.ok) return;
+            rcArmar.ok = true;
+            if (!('IntersectionObserver' in window)) { rcCarregar(); return; }
+            const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); rcCarregar(); } }, { rootMargin: '600px 0px' });
+            io.observe(box);
+        }
+        function rcIr() {
+            const box = document.getElementById('rc'); if (!box) return;
+            rcCarregar();
+            box.scrollIntoView({ block: 'start', behavior: motionOff() ? 'auto' : 'smooth' });
+        }
         // 3.11.0: Soberania vertical (Atlas). O código (js/soberania.js) só baixa quando a seção #sv chega perto da tela.
         function svArmar() {
             const box = document.getElementById('sv');
@@ -343,8 +372,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '3.11.1-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '3.12.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['3.12.0', '24/12/2026', 'Rotas do capital, no Atlas: um mapa em cinco quadros sobre o gás que não sai de Gaza, o gás vizinho que corre, para quem ele é vendido, o Canal de Suez e o corredor prometido (IMEC), com números, fontes, ressalvas e leituras. O duto de Ashkelon a el-Arish tem um botão para ver o fluxo antes e depois da inversão. No fim, um mapa mudo para testar a memória, com o porquê de cada resposta. Correções: os textos sobre a Zona G, o Porto de Haifa, o IMEC e a exportação de gás foram conferidos e acertados, e os campos Leviatã e Gaza Marine foram para a posição certa no mapa do Atlas.'],
             ['3.11.1', '24/12/2026', 'Soberania vertical no Atlas: um corte grande da Cisjordânia, do Mediterrâneo ao Rio Jordão, com a serra, a Linha Verde, as falhas do vale e o aquífero, em três camadas: o céu e as frequências, a terra das Áreas A, B e C e a água do Aquífero da Montanha. Toque numa camada para ver o que diz o Acordo Interino de 1995 (Oslo II), o que as fontes documentam (OCHA, ONU-ESCWA e BGR, Banco Mundial), cada número com fonte e data, uma pergunta para pensar e o botão Guardar no grimório. Na terra, dá para comparar a Área A de 1995 com a de 2000. É um esquema com a altura exagerada, não um mapa de fronteiras.'],
             ['3.10.1', '19/12/2026', 'Darwish e Kanafani no lugar certo: a ficha de Al-Birwa no mapa da Nakba conta que Mahmoud Darwish nasceu ali e leva ao card dele no Pensamento e ao dossiê Al-Birwa & Haifa; no Pensamento, Ver Al-Birwa no Atlas abre direto a ficha da aldeia. O painel Sobre esta camada ganhou uma parte curta sobre a Nakba na literatura. As citações longas de poemas e romances foram encurtadas para um trecho breve, com o resto explicado em palavras nossas e a obra citada.'],
             ['3.10.0', '18/12/2026', 'Contra-cartografia da Nakba no Atlas: a nova camada Aldeias despovoadas mostra 427 aldeias palestinas despovoadas, a partir da Wikidata (domínio público). Cada ponto abre uma ficha com o nome em árabe e a pronúncia, o nome em inglês, o subdistrito do Mandato Britânico, a população de 1945 quando há registro, links para a Wikipédia e a Wikidata e o botão Guardar no grimório. Dá para buscar a aldeia pelo nome em árabe, inglês ou português (sem se preocupar com vogais, hamza ou acentos), filtrar por subdistrito e ligar os nomes em árabe no mapa. O painel Sobre esta camada explica de onde vêm os dados, por que as contagens variam entre as fontes e o que ficou de fora. A lista só é baixada quando a camada é ligada.'],

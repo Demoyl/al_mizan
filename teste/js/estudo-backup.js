@@ -310,7 +310,7 @@
             else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
             if (tabKey === 'territorio') setTimeout(histInit, 80);
             else { if (typeof HIST !== 'undefined' && HIST.play) histTogglePlay(); if (typeof HSTORY !== 'undefined' && HSTORY.on) histStoryStop(); }
-            if (tabKey === 'mapa') setTimeout(() => { if (typeof svArmar === 'function') svArmar(); }, 200);   // 3.11.0: soberania vertical
+            if (tabKey === 'mapa') setTimeout(() => { if (typeof svArmar === 'function') svArmar(); if (typeof rcArmar === 'function') rcArmar(); }, 200);   // 3.11.0: soberania vertical
             if (tabKey === 'mapa' && map) {
                 setTimeout(() => map.invalidateSize(), 120);
             } else if (tabKey === 'mapa') {

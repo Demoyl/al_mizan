@@ -148,12 +148,12 @@
                 .bindPopup("<b>Eixo Hidropolítico do Rio Jordão ao Mar Morto (-440m)</b>")
                 .addTo(overlayGroups.agua);
 
-            L.circleMarker([31.62, 34.02], { radius: 9, color: '#38bdf8', fillColor: '#0284c7', fillOpacity: 0.9 })
+            L.circleMarker([31.5833, 34.0508], { radius: 9, color: '#38bdf8', fillColor: '#0284c7', fillOpacity: 0.9 })
                 .bindPopup("<b>Campo Palestino Gaza Marine (descoberto em 2000):</b> ~36 km da costa de Gaza, ~1 trilhão de pés cúbicos (~28–30 bi m³) de gás. Nunca entrou em produção.")
                 .on('click', () => selectRegionDossier('gas_mar'))
                 .addTo(overlayGroups.gas);
 
-            L.circleMarker([32.95, 34.05], { radius: 10, color: '#fbbf24', fillColor: '#d97706', fillOpacity: 0.9 })
+            L.circleMarker([33.0014, 33.649], { radius: 10, color: '#fbbf24', fillColor: '#d97706', fillOpacity: 0.9 })
                 .bindPopup("<b>Campo Offshore Leviatã (Operado pela Chevron):</b> ~620 bilhões de m³ de gás natural na Bacia do Levante.")
                 .on('click', () => selectRegionDossier('gas_mar'))
                 .addTo(overlayGroups.gas);
@@ -185,7 +185,7 @@
                 { coords: [31.30, 34.05], text: "Faixa de Gaza" },
                 { coords: [32.30, 35.30], text: "Cisjordânia (Área C)" },
                 { coords: [31.70, 35.55], text: "Jerusalém (Al-Quds)" },
-                { coords: [31.50, 33.75], text: "Gaza Marine (gás)" },
+                { coords: [31.66, 33.88], text: "Gaza Marine (gás)" },
                 { coords: [33.02, 35.18], text: "Al-Birwa e Haifa" }
             ];
             ptLabels.forEach(lbl => {

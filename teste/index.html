@@ -13,14 +13,14 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=3.11.1">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=3.12.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=3.11.1">
+    <link rel="stylesheet" href="css/app.css?v=3.12.0">
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -327,6 +327,7 @@
                         </div>
                         <p id="dossier-src" class="num-src-line"></p>
                         <button type="button" id="sv-atalho" class="sv-atalho" onclick="svIr()">Ver o corte vertical: céu, terra e água</button>
+                        <button type="button" id="rc-atalho" class="sv-atalho" onclick="rcIr()" hidden>Ver as rotas: gás, canal e corredor</button>
 
                         <!-- 3 Cards Interativos que abrem Pop-up com a História Completa -->
                         <div class="space-y-2.5">
@@ -378,6 +379,14 @@
                     <p class="sv-estado" role="status">Preparando o corte…</p>
                 </div>
                 <p id="sv-status" class="sv-sr" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- 3.12.0: Rotas do capital (js/rotas.js e css/rotas.css baixam quando a seção chega perto da tela) -->
+            <section id="rc" class="rc" aria-labelledby="rc-h">
+                <h3 id="rc-h" class="rc-h">Rotas do capital <span lang="ar" dir="rtl">طرق رأس المال</span></h3>
+                <p class="rc-intro">Cinco quadros sobre o que circula no Mediterrâneo Oriental, o que ficou parado e o que ainda é promessa. No fim, um mapa sem nomes para você testar o que ficou.</p>
+                <div id="rc-corpo" class="rc-corpo" aria-busy="true"><p class="rc-estado" role="status">Preparando o mapa…</p></div>
+                <p id="rc-status" class="rc-sr" role="status" aria-live="polite"></p>
             </section>
 
             <!-- PAINEL RÁPIDO: MONITORAMENTO DE GAZA EM TEMPO REAL (POR SETOR GEOGRÁFICO) -->
@@ -1493,23 +1502,23 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/base.js?v=3.11.1"></script>
-    <script src="data/dados-base.js?v=3.11.1"></script>
-    <script src="js/atlas-mapas.js?v=3.11.1"></script>
-    <script src="js/atlas-dossie-capital.js?v=3.11.1"></script>
-    <script src="js/clima-elnino.js?v=3.11.1"></script>
-    <script src="js/noticias-arquivo.js?v=3.11.1"></script>
-    <script src="js/tarot-grimorio.js?v=3.11.1"></script>
-    <script src="js/navegacao.js?v=3.11.1"></script>
-    <script src="js/cinema-musica.js?v=3.11.1"></script>
-    <script src="js/lingua-arabe.js?v=3.11.1"></script>
-    <script src="js/atelie-rede.js?v=3.11.1"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=3.11.1"></script>
-    <script src="js/perguntas.js?v=3.11.1"></script>
-    <script src="js/pensamento-agua.js?v=3.11.1"></script>
-    <script src="js/estudo-backup.js?v=3.11.1"></script>
-    <script src="js/economia.js?v=3.11.1"></script>
-    <script src="js/hoje.js?v=3.11.1"></script>
-    <script src="js/territorio-tempo-inicio.js?v=3.11.1"></script>
+    <script src="js/base.js?v=3.12.0"></script>
+    <script src="data/dados-base.js?v=3.12.0"></script>
+    <script src="js/atlas-mapas.js?v=3.12.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=3.12.0"></script>
+    <script src="js/clima-elnino.js?v=3.12.0"></script>
+    <script src="js/noticias-arquivo.js?v=3.12.0"></script>
+    <script src="js/tarot-grimorio.js?v=3.12.0"></script>
+    <script src="js/navegacao.js?v=3.12.0"></script>
+    <script src="js/cinema-musica.js?v=3.12.0"></script>
+    <script src="js/lingua-arabe.js?v=3.12.0"></script>
+    <script src="js/atelie-rede.js?v=3.12.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=3.12.0"></script>
+    <script src="js/perguntas.js?v=3.12.0"></script>
+    <script src="js/pensamento-agua.js?v=3.12.0"></script>
+    <script src="js/estudo-backup.js?v=3.12.0"></script>
+    <script src="js/economia.js?v=3.12.0"></script>
+    <script src="js/hoje.js?v=3.12.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=3.12.0"></script>
 </body>
 </html>

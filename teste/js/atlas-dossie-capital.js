@@ -72,6 +72,7 @@
             document.getElementById('dossier-cult').textContent = d.cultShort;
             loadDossierWiki(key);
             const svA = document.getElementById('sv-atalho'); if (svA) svA.hidden = key !== 'cisjordania';   // 3.11.0
+            const rcA = document.getElementById('rc-atalho'); if (rcA) rcA.hidden = key !== 'gas_mar';   // 3.12.0
         }
 
         function openRegionStoryModal(partNumber) {

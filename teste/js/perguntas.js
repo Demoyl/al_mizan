@@ -18,7 +18,7 @@
                 { q: 'O que é o "Laboratório Palestina"?', a: 'É a tese de Loewenstein e Robinson de que o controle sobre milhões de palestinos sem direitos civis virou mercadoria: tecnologia vendida como "testada em combate" para governos, fronteiras (EUA e México, União Europeia) e polícias do mundo todo.' }
             ],
             'cap:gas_offshore': [
-                { q: 'O que o bloqueio ao campo de gás Gaza Marine tirou dos palestinos?', a: 'A soberania energética e fiscal. O texto liga a guerra à disputa pelo gás da Bacia do Levante e pelos corredores de comércio, e cita a saída da italiana Eni do consórcio da Zona G em março de 2026.' }
+                { q: 'O que o bloqueio ao campo de gás Gaza Marine tirou dos palestinos?', a: 'A soberania energética e fiscal. O campo foi achado em 2000 e nunca produziu. O texto também mostra a disputa pela Zona G, no mar ao lado: a italiana Eni e a Dana Petroleum saíram do consórcio, e em novembro de 2026 as licenças foram para a Murphy Oil e a Ratio.' }
             ],
             'cap:klein_urbicidio': [
                 // 3.8.2: "urbicídio" não é conceito de Naomi Klein; a resposta agora diz de onde vem cada termo
