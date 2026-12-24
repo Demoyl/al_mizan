@@ -71,6 +71,7 @@
             document.getElementById('dossier-econ').textContent = d.econShort;
             document.getElementById('dossier-cult').textContent = d.cultShort;
             loadDossierWiki(key);
+            const svA = document.getElementById('sv-atalho'); if (svA) svA.hidden = key !== 'cisjordania';   // 3.11.0
         }
 
         function openRegionStoryModal(partNumber) {
