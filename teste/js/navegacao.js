@@ -445,8 +445,10 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.2.3-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.3.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.3.0', '25/12/2026', 'Grimório refeito: capa, nove papéis, letra, marca-texto, tarefas, tabelas, caixas de ideia e de dúvida, oito modelos de ficha, lado a lado, quadro de cartões e teia que liga uma ficha à outra. O que já estava escrito continua igual.'],
+            ['4.3.0', '25/12/2026', 'Ajustes completos: oito perfis prontos, busca, tamanho de cada parte, letra, cores, ouvir, mão e teclado, barra rápida, ordem das abas e perfis seus para guardar ou mandar. Seis temas com cenário e a Terra do zoom em alta definição.'],
             ['4.2.3', '25/12/2026', 'Aba nova: Estante. Oito textos sobre terra, trabalho e capital na Palestina, em Israel e no Brasil, um de cada vez: pergunta antes de abrir, cena para mexer, ideias com a página, números, palavras, discussão e perguntas para responder de cabeça. Também tem autores lado a lado, roteiros, próximas leituras e arquivos abertos para pesquisar.'],
             ['4.2.2', '25/12/2026', 'O zoom Da órbita à folha agora conta por que passa por Battir e por que termina numa oliveira: cada parada tem o nome em árabe, os lugares aparecem escritos no satélite e o botão "Por que importa" traz a água, o Muro, a colheita e as fontes. O visual foi refeito, o ramo ficou mais cheio e as fotos perderam as linhas de emenda. O botão de voltar ao topo só aparece quando você rola para cima.'],
             ['4.2.1', '25/12/2026', 'O relatório de erro agora chega: quem toca em "Contar um erro" e envia manda o print, os últimos 22 cliques e os detalhes para quem cuida do site.'],

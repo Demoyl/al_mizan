@@ -420,6 +420,8 @@
             preQ: 'almizan_preq_v1',                     // palpites e respostas das perguntas antes do texto
             qzThink: 'almizan_qz_think',                 // pensar antes das opções ligado/desligado
             qzLog: 'almizan_qz_log_v1',                  // acertos e certeza de cada resposta (painel O que você sabe)
+            grimVisual: 'almizan_grimorio_visual_v1',    // 4.3.0: capa, papel e letra do caderno
+            perfis: 'almizan_perfis_v1',                 // 4.3.0: perfis de ajustes guardados
             estante: 'almizan_estante_v1',               // 4.2.3: o que já foi lido na Estante
             pecas: 'almizan_pecas_v1',                   // 4.2.3: onde parou em cada Ideia em cena
             leituras: 'almizan_leituras_v1',             // 4.2.3: onde parou nas trilhas
@@ -645,7 +647,7 @@
                     SafeStorage.set(K.estante, JSON.stringify({ l, d: { ...(ob(inc.d) ? inc.d : {}), ...(ob(a.d) ? a.d : {}) } }));
                 }
             }
-            ['pecas', 'leituras'].forEach(k => { if (str(extras[k]) && !SafeStorage.get(K[k]) && parse(extras[k], null)) SafeStorage.set(K[k], extras[k]); });
+            ['pecas', 'leituras', 'grimVisual', 'perfis'].forEach(k => { if (str(extras[k]) && !SafeStorage.get(K[k]) && parse(extras[k], null)) SafeStorage.set(K[k], extras[k]); });
             // 4.2.3: a parede das oficinas ia para o arquivo, mas não voltava. Só entra se aqui ainda não houver uma.
             if (str(extras.oficinas) && !SafeStorage.get(K.oficinas) && parse(extras.oficinas, null)) SafeStorage.set(K.oficinas, extras.oficinas);
             // 3.9.0: caderno da Cozinha, JUNTADO com o daqui (backup antigo sem a chave não mexe em nada)
