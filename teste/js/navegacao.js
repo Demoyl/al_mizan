@@ -75,6 +75,15 @@
             if (document.getElementById('cap-css')) { vai(); return; }
             const l = document.createElement('link'); l.id = 'cap-css'; l.rel = 'stylesheet'; l.href = 'css/capital.css' + v; l.onload = l.onerror = vai; document.head.appendChild(l);
         }
+        function livrosArmar() {
+            if (typeof livrosInit === 'function') { livrosInit(); return; }
+            if (document.getElementById('lv-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), t = document.createElement('script'), sec = document.getElementById('sec-livros'), falha = () => { document.querySelectorAll('#lv-js, #lv-css').forEach(e => e.remove()); if (sec) sec.innerHTML = '<p>A biblioteca não chegou. <button type="button" class="nv-btn" onclick="livrosArmar()">Tentar de novo</button></p>'; };
+            t.id = 'lv-js'; t.src = 'js/livros.js' + v; t.onload = () => livrosInit(); t.onerror = falha;
+            const l = document.createElement('link'); l.id = 'lv-css'; l.rel = 'stylesheet'; l.href = 'css/livros.css' + v; l.onload = () => document.body.appendChild(t); l.onerror = falha; document.head.appendChild(l);
+        }
+        // 4.5.0: que abas ela abriu por último; só fica neste aparelho e serve para as sugestões da aba Livros
+        function rastroAba(k) { try { let r = JSON.parse(SafeStorage.get('almizan_rastro_v1') || '[]'); if (!Array.isArray(r)) r = []; r = r.filter(x => Array.isArray(x) && x[0] !== k).slice(-13); r.push([k, Date.now()]); SafeStorage.set('almizan_rastro_v1', JSON.stringify(r)); } catch (e) { /* sem armazenamento: sem sugestão */ } }
         function estanteArmar() {
             if (typeof estanteInit === 'function' && window.ES_CENAS) { estanteInit(); return; }
             if (document.getElementById('es-js')) return;
@@ -453,8 +462,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.4.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.5.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.5.0', '25/12/2026', 'Aba Livros: uma biblioteca de livros livres, com prateleiras, A a Z, busca com sugestões e leitura dentro do site quando dá.'],
             ['4.4.0', '25/12/2026', 'Aba Capital nova: seis cenas em 3D para mexer, com o fundo do mar e o relevo da Cisjordânia de verdade. Os ensaios e as empresas continuam lá.'],
             ['4.3.2', '25/12/2026', 'Um "!" no canto de cada função conta para que ela serve e como usar. Na teia do Grimório, dá para ligar duas fichas com um botão.'],
             ['4.3.1', '25/12/2026', 'Estante: cada livro agora mostra onde está o texto inteiro. Quatro são grátis. Também dá para guardar o seu PDF no aparelho e abrir direto da estante.'],
