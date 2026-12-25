@@ -3,7 +3,7 @@
    Nada sai do aparelho sem a pessoa tocar em Enviar. O destino é o recebedor em .claude/recebedor (Google Apps Script do dono do site). */
 (function () {
     'use strict';
-    const ENDERECO = '';   // o endereço /exec do recebedor. Vazio: o relatório espera na fila deste aparelho
+    const ENDERECO = 'https://script.google.com/macros/s/AKfycbxM_wfCQsWN48yeDXygiLWSYR8S9CLEM6cganwNjp_aKawLIIs4B5MnBhKLDGOSNHHA/exec';   // recebedor na conta do dono do site. Vazio: o relatório espera na fila deste aparelho
     const K = 'almizan_relato_sessao_v1', FILA = 'almizan_relatos_fila_v1', N = 22, T0 = Date.now(), PRIV = 'textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]), [contenteditable=true], #grim-book, #grim-outline, #grim-tags, #hoje-grimoire, .pq-mine, #timemachine-vault-list, #lang-calli, #lang-work-out, [data-privado]';
     let M = { cliques: [], eventos: [], erros: [] }; try { const v = JSON.parse(sessionStorage.getItem(K)); if (v && Array.isArray(v.cliques) && Array.isArray(v.eventos) && Array.isArray(v.erros)) M = v; } catch (e) {}
     let gq = 0; const guarda = () => { clearTimeout(gq); gq = setTimeout(() => { try { sessionStorage.setItem(K, JSON.stringify(M)); } catch (e) {} }, 250); };
