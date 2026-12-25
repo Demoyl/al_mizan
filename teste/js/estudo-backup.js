@@ -308,7 +308,7 @@
             if (tabKey === 'clima') depoisDaTroca(() => { agInit(); setTimeout(agFill, 300); }, 20);
             if (tabKey === 'cozinha') depoisDaTroca(cozinhaAbrir, 20);   // 3.9.0: script e receitas só agora
             if (tabKey === 'artes') depoisDaTroca(artsInit, 20);
-            else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
+            else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) { artsStopAll(); if (typeof oficinasPausa === 'function') oficinasPausa(); }
             if (tabKey === 'territorio') depoisDaTroca(histInit, 20);
             else { if (typeof HIST !== 'undefined' && HIST.play) histTogglePlay(); if (typeof HSTORY !== 'undefined' && HSTORY.on) histStoryStop(); }
             if (tabKey === 'mapa') depoisDaTroca(() => { if (typeof svArmar === 'function') svArmar(); if (typeof rcArmar === 'function') rcArmar(); }, 120);   // 3.11.0: soberania vertical
@@ -419,6 +419,7 @@
             preQ: 'almizan_preq_v1',                     // palpites e respostas das perguntas antes do texto
             qzThink: 'almizan_qz_think',                 // pensar antes das opções ligado/desligado
             qzLog: 'almizan_qz_log_v1',                  // acertos e certeza de cada resposta (painel O que você sabe)
+            oficinas: 'almizan_oficinas_v1',             // 4.1.0: parede das oficinas do Ateliê
             cozinha: 'almizan_cozinha_v1'                // 3.9.0: caderno da aba Cozinha (já cozinhei, quero fazer, jogos)
         };
 

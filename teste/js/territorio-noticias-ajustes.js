@@ -408,6 +408,7 @@
             set('pref-focus', s.focusStrong);
             set('pref-bigtouch', s.bigTouch);
             prefLabels();
+            if (window.AJUSTES_MAIS) AJUSTES_MAIS.painel();
         }
         function prefLabels() {
             const s = appSettings;
@@ -568,6 +569,7 @@
             return '';
         }
         function nvOgPump() {
+            if (appSettings.poupaDados) { NVOG.q.length = 0; return; }   // 4.1.0: economizar internet
             while (NVOG.busy < 3 && NVOG.q.length) {
                 const img = NVOG.q.shift(), url = img.dataset.og;
                 if (!url || !img.isConnected) continue;

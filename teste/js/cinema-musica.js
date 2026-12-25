@@ -176,7 +176,7 @@
             if (c) c.hidden = side !== 'cinema';
             if (m) m.hidden = side !== 'musica';
             if (a) a.hidden = side !== 'atelie';
-            if (side === 'atelie') setTimeout(atelInit, 30); else if (typeof tatStopAuto === 'function') tatStopAuto();
+            if (side === 'atelie') { setTimeout(atelInit, 30); oficinasArmar(); } else { if (typeof tatStopAuto === 'function') tatStopAuto(); if (typeof oficinasPausa === 'function') oficinasPausa(); }
             if (side !== 'musica') artsStopAll();
             if (typeof motionReveal === 'function') motionReveal(document.getElementById('arts-' + side));
         }
@@ -652,6 +652,7 @@
             return ARTS_IMG_PENDING[id];
         }
         function artsLoadPosters(root) {
+            if (appSettings.poupaDados) return;   // 4.1.0: economizar internet
             (root || document).querySelectorAll('.arts-poster[data-film]:not(.has-img):not(.img-tried)').forEach(async el => {
                 el.classList.add('img-tried');
                 const u = await artsPosterUrl(el.dataset.film);

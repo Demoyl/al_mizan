@@ -13,14 +13,15 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.0.0">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.1.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=4.0.0">
+    <link rel="stylesheet" href="css/app.css?v=4.1.0">
+    <link rel="stylesheet" href="css/mais.css?v=4.1.0">
 </head>
 <body class="min-h-screen flex flex-col anil-theme">
 
@@ -1020,7 +1021,12 @@
             </div>
 
             <div id="arts-atelie" class="arts-side" hidden>
-                <section>
+                <div id="of-sec">
+                    <div class="arts-sec-h"><div><h2>Oficinas</h2><p>Catorze artes para fazer com a mão. Escolha uma.</p></div></div>
+                    <div id="of-lista"></div>
+                    <div id="of-palco" hidden></div>
+                </div>
+                <section id="of-tatreez">
                     <div class="arts-sec-h"><div><h2>Tatreez, o bordado palestino</h2><p>Ponto cruz sobre linho, em motivos que dizem de que aldeia é o vestido. Escolha a linha e borde ponto a ponto, ligue o espelho para a simetria dos painéis de peito, ou use um motivo. Os motivos daqui são desenhos inspirados nos tradicionais, não cópias de peças.</p></div>
                         <span class="data-badge db-ref">Patrimônio da UNESCO desde 2021</span></div>
                     <div class="tat-wrap">
@@ -1041,7 +1047,7 @@
                         <div><h4>Para ler e bordar</h4><p>Widad Kawar, Threads of Identity (2011); Shelagh Weir, Palestinian Costume (1989); Wafa Ghnaim, Tatreez &amp; Tea (2018), com padrões para iniciantes.</p></div>
                     </div>
                 </section>
-                <section>
+                <section id="of-estrelas">
                     <div class="arts-sec-h"><div><h2>Estrelas geométricas</h2><p>Os padrões de estrelas dos azulejos e das madeiras podem nascer de uma grade simples. Em 1925 Ernest Hankin descreveu o método: de cada lado de um polígono saem duas linhas que se cruzam no ângulo de contato. Mude o ângulo e veja a estrela se abrir; Craig Kaplan formalizou a técnica em 2005.</p></div></div>
                     <div class="geo-wrap">
                         <div><svg id="geo-svg" viewBox="0 0 600 600" role="img" aria-label="Padrão geométrico gerado"></svg><p id="geo-cap"></p></div>
@@ -1056,6 +1062,7 @@
                         </div>
                     </div>
                 </section>
+                <div id="of-parede" hidden></div>
             </div>
             <div id="arts-musica" class="arts-side" hidden>
                 <section>
@@ -1405,7 +1412,7 @@
                 <span class="data-badge db-ref">referência fixa, com data</span>
                 <span class="data-badge db-verify">conferir no original antes de citar</span>
             </div>
-            <button onclick="openJulhaSecretModal()">Feito por Vitor, para Julha</button><span class="ver-foot" id="ver-foot"></span>
+            <button onclick="openJulhaSecretModal()">Feito por Vitor, para Julha</button><button class="pe-erro" onclick="RELATO.abrir()">Contar um erro</button><span class="ver-foot" id="ver-foot"></span>
         </div>
     </footer>
 
@@ -1501,6 +1508,8 @@
                     <div class="pref-row"><div><b>Backup completo</b><small>Grimório e suas versões, arquivo de notícias, cartões de árabe, bordado, lista de filmes e ajustes. Tudo fica só neste navegador: guarde o arquivo no Drive de vez em quando.</small><small id="backup-status"></small><small id="storage-usage"></small><small id="storage-persist"></small></div>
                         <div class="pref-actions"><button class="nv-btn is-main" onclick="exportFullBackup()">Baixar</button><label class="nv-btn" style="cursor:pointer">Restaurar<input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden"></label></div></div>
                     <div class="pref-row"><div><b>Voltar ao padrão</b><small>Só os ajustes; seus estudos ficam.</small></div><button class="nv-btn is-del" onclick="prefReset()">Restaurar ajustes</button></div>
+                    <h4>Algo deu errado?</h4>
+                    <div class="pref-row"><div><b>Contar um erro</b><small>Manda o print, os últimos 22 cliques e o que falhou para quem cuida do site.</small></div><button class="nv-btn is-main" onclick="toggleSettingsModal();setTimeout(RELATO.abrir, 350)">Contar</button></div>
                     <h4>Padrão ALCOA</h4>
                     <div class="pref-row"><div><b>Como o site trata as informações</b><small>Atribuível (toda informação tem autor e link), Legível (sem jargão solto), Contemporâneo (data de publicação e de consulta), Original (fonte primária) e Exato (conferido; cálculos próprios marcados). Os selos "fonte" e "ao vivo" em cada aba seguem esse padrão. Se achar algo sem fonte ou errado, anote no grimório com #corrigir.</small></div></div>
                     <div class="pref-row"><div><b>Números e fontes</b><small id="num-reg-sum">De onde vem cada número do Atlas, da Capital e do treino, com a data da fonte e o dia em que foi conferido.</small></div></div>
@@ -1519,23 +1528,25 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/base.js?v=4.0.0"></script>
-    <script src="data/dados-base.js?v=4.0.0"></script>
-    <script src="js/atlas-mapas.js?v=4.0.0"></script>
-    <script src="js/atlas-dossie-capital.js?v=4.0.0"></script>
-    <script src="js/clima-elnino.js?v=4.0.0"></script>
-    <script src="js/noticias-arquivo.js?v=4.0.0"></script>
-    <script src="js/tarot-grimorio.js?v=4.0.0"></script>
-    <script src="js/navegacao.js?v=4.0.0"></script>
-    <script src="js/cinema-musica.js?v=4.0.0"></script>
-    <script src="js/lingua-arabe.js?v=4.0.0"></script>
-    <script src="js/atelie-rede.js?v=4.0.0"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=4.0.0"></script>
-    <script src="js/perguntas.js?v=4.0.0"></script>
-    <script src="js/pensamento-agua.js?v=4.0.0"></script>
-    <script src="js/estudo-backup.js?v=4.0.0"></script>
-    <script src="js/economia.js?v=4.0.0"></script>
-    <script src="js/hoje.js?v=4.0.0"></script>
-    <script src="js/territorio-tempo-inicio.js?v=4.0.0"></script>
+    <script src="js/relato.js?v=4.1.0"></script>
+    <script src="js/base.js?v=4.1.0"></script>
+    <script src="data/dados-base.js?v=4.1.0"></script>
+    <script src="js/atlas-mapas.js?v=4.1.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=4.1.0"></script>
+    <script src="js/clima-elnino.js?v=4.1.0"></script>
+    <script src="js/noticias-arquivo.js?v=4.1.0"></script>
+    <script src="js/tarot-grimorio.js?v=4.1.0"></script>
+    <script src="js/navegacao.js?v=4.1.0"></script>
+    <script src="js/cinema-musica.js?v=4.1.0"></script>
+    <script src="js/lingua-arabe.js?v=4.1.0"></script>
+    <script src="js/atelie-rede.js?v=4.1.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=4.1.0"></script>
+    <script src="js/perguntas.js?v=4.1.0"></script>
+    <script src="js/pensamento-agua.js?v=4.1.0"></script>
+    <script src="js/estudo-backup.js?v=4.1.0"></script>
+    <script src="js/economia.js?v=4.1.0"></script>
+    <script src="js/hoje.js?v=4.1.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=4.1.0"></script>
+    <script src="js/ajustes-mais.js?v=4.1.0"></script>
 </body>
 </html>

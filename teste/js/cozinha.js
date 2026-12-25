@@ -1164,7 +1164,7 @@
             <p class="coz-muted">Fica só neste navegador e entra no backup completo (Ajustes, Dados).${resumo.length ? ' Você já cozinhou ' + e(resumo.join(', ')) + '.' : ''}</p>
             <div class="coz-cad-cols">
                 <div><h3>Já cozinhei</h3>${s.cozinhei.length ? `<ul class="coz-cad">${s.cozinhei.map((c, k) => `<li>
-                    <div><b>${e(nome(c.id))}</b> <span class="coz-muted">${e(c.data.split('-').reverse().join('/'))}</span>${c.nota ? `<p>${e(c.nota)}</p>` : ''}</div>
+                    <div><b>${e(nome(c.id))}</b> <span class="coz-muted">${e(c.data.split('-').reverse().join('/'))}</span>${c.nota ? `<p data-privado>${e(c.nota)}</p>` : ''}</div>
                     <div class="coz-acts">${meta(c.id) ? `<button type="button" class="coz-btn is-sm" data-coz="abrir" data-id="${e(c.id)}">Abrir</button>` : ''}<button type="button" class="coz-btn is-sm is-ghost" data-coz="cad-del" data-k="${k}" aria-label="Apagar a anotação de ${e(nome(c.id))} em ${e(c.data)}">Apagar</button></div></li>`).join('')}</ul>`
                     : '<p class="coz-vazio-t">Nada anotado ainda. Na ficha de um prato, toque em "Já cozinhei" para guardar a data e uma nota.</p>'}</div>
                 <div><h3>Quero fazer</h3>${s.quero.length ? `<ul class="coz-cad">${s.quero.map(id => `<li><div><b>${e(nome(id))}</b>${meta(id) ? ` <span class="coz-muted">${e(regiaoPt(meta(id).regiao))}</span>` : ''}</div>
