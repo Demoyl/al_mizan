@@ -435,8 +435,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.2.1-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.2.2-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.2.2', '25/12/2026', 'O zoom Da órbita à folha agora conta por que passa por Battir e por que termina numa oliveira: cada parada tem o nome em árabe, os lugares aparecem escritos no satélite e o botão "Por que importa" traz a água, o Muro, a colheita e as fontes. O visual foi refeito, o ramo ficou mais cheio e as fotos perderam as linhas de emenda. O botão de voltar ao topo só aparece quando você rola para cima.'],
             ['4.2.1', '25/12/2026', 'O relatório de erro agora chega: quem toca em "Contar um erro" e envia manda o print, os últimos 22 cliques e os detalhes para quem cuida do site.'],
             ['4.2.0', '25/12/2026', 'Da órbita à folha: um zoom contínuo que começa na Terra inteira, passa pelas fotos de satélite de Battir e entra numa folha de oliveira, até o átomo de magnésio da clorofila. A escala no canto mostra o tamanho em cada ponto. Fica na aba Território.'],
             ['4.1.0', '24/12/2026', 'O Ateliê virou catorze oficinas: letreiro cúfico, pena de junco, tear de Majdal, sadu, bandeja de palha, vidro e barro, azulejo de Jerusalém, mosaico de Jericó, girih, dabke, sabão de Nablus e pintura com terra, além do tatreez e das estrelas. Cada uma mostra a história, as palavras e as fontes, e o que você faz vai para a parede ou vira imagem. Dezesseis ajustes novos, como tema pela hora, luz quente, régua de leitura, árabe maior e abas escondidas. E um botão para contar um erro, com print e os últimos 22 cliques.'],
@@ -594,7 +595,8 @@
             const h = document.documentElement.scrollHeight - innerHeight;
             const k = h > 0 ? Math.min(1, scrollY / h) : 0;
             if (bar) bar.style.transform = `scaleX(${k})`;
-            if (top) top.classList.toggle('is-on', scrollY > 900);
+            // 4.2.2: aparece só ao rolar para cima, para não cobrir os botões das oficinas no celular
+            const d = scrollY - (motionScrollUi.y || 0); if (top && (Math.abs(d) > 8 || scrollY <= 900)) top.classList.toggle('is-on', scrollY > 900 && d < 0); if (Math.abs(d) > 8) motionScrollUi.y = scrollY;
         }
 
         function motionAfterTab(tabKey) {
