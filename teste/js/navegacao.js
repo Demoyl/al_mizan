@@ -445,8 +445,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.3.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.3.1-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.3.1', '25/12/2026', 'Estante: cada livro agora mostra onde está o texto inteiro. Quatro são grátis. Também dá para guardar o seu PDF no aparelho e abrir direto da estante.'],
             ['4.3.0', '25/12/2026', 'Grimório refeito: capa, nove papéis, letra, marca-texto, tarefas, tabelas, caixas de ideia e de dúvida, oito modelos de ficha, lado a lado, quadro de cartões e teia que liga uma ficha à outra. O que já estava escrito continua igual.'],
             ['4.3.0', '25/12/2026', 'Ajustes completos: oito perfis prontos, busca, tamanho de cada parte, letra, cores, ouvir, mão e teclado, barra rápida, ordem das abas e perfis seus para guardar ou mandar. Seis temas com cenário e a Terra do zoom em alta definição.'],
             ['4.2.3', '25/12/2026', 'Aba nova: Estante. Oito textos sobre terra, trabalho e capital na Palestina, em Israel e no Brasil, um de cada vez: pergunta antes de abrir, cena para mexer, ideias com a página, números, palavras, discussão e perguntas para responder de cabeça. Também tem autores lado a lado, roteiros, próximas leituras e arquivos abertos para pesquisar.'],

@@ -70,3 +70,8 @@ body.reduce-motion .ec * { animation: none !important; } @media (prefers-reduced
 
 .es-nums { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5em), 1fr)) !important; } .es-nums b { overflow-wrap: anywhere; font-size: clamp(1.6rem, 5vw, 2.4rem) !important; line-height: 1.12 !important; }
 .es-gr b a { display: inline-block; padding: 5px 0; } .es-lomb small { max-width: 100%; }
+
+/* 4.3.1: o texto inteiro */
+.es-int { margin-top: 12px; min-height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(255,255,255,.94); color: #1d1a14; font-weight: 700; } .es-int:active { transform: scale(.97); }
+.es-todo { display: grid; gap: 12px; padding: 22px 24px; margin-bottom: 30px; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border-strong); } .es-corpo .es-todo h2 { margin: 0; } .es-todo h2 span { font: 700 .95rem/1 var(--f); padding: 5px 12px; border-radius: 14px; vertical-align: middle; background: var(--gold-alchemy); color: var(--on-gold, #101a3f); } .es-todo p { line-height: 1.55; max-width: 44em; } .es-todo .es-ac { display: flex; flex-wrap: wrap; gap: 10px; } a.es-bt { display: inline-flex; align-items: center; text-decoration: none; }
+.es-arq { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; border: 1px solid var(--border-strong); cursor: pointer; } .es-arq input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .es-arq:focus-within { outline: 3px solid var(--gold-alchemy); outline-offset: 2px; } #es-pdf-av:empty { display: none; }
