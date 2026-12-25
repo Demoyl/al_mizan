@@ -66,6 +66,15 @@
             if (document.getElementById('of-css')) { vai(); return; }
             const l = document.createElement('link'); l.id = 'of-css'; l.rel = 'stylesheet'; l.href = 'css/oficinas.css' + v; l.onload = vai; l.onerror = () => { l.remove(); vai(); }; document.head.appendChild(l);
         }
+        // 4.2.0: zoom contínuo "Da órbita à folha". Baixa ao abrir.
+        function mergulhoAbrir(k) {
+            if (typeof mergulhoInit === 'function') { mergulhoInit(k); return; }
+            if (document.getElementById('mg-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, ''));
+            const vai = () => { const t = document.createElement('script'); t.id = 'mg-js'; t.src = 'js/mergulho.js' + v; t.onload = () => mergulhoInit(k); t.onerror = () => { t.remove(); showToast('O zoom não chegou. Confira a internet e toque de novo.'); }; document.body.appendChild(t); };
+            if (document.getElementById('mg-css')) { vai(); return; }
+            const l = document.createElement('link'); l.id = 'mg-css'; l.rel = 'stylesheet'; l.href = 'css/mergulho.css' + v; l.onload = vai; l.onerror = () => { l.remove(); showToast('O zoom não chegou. Confira a internet e toque de novo.'); }; document.head.appendChild(l);
+        }
         function rcCarregar() {
             if (typeof rcInit === 'function') { rcInit(); return; }
             if (document.getElementById('rc-js')) return;
@@ -426,8 +435,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.1.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.2.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.2.0', '25/12/2026', 'Da órbita à folha: um zoom contínuo que começa na Terra inteira, passa pelas fotos de satélite de Battir e entra numa folha de oliveira, até o átomo de magnésio da clorofila. A escala no canto mostra o tamanho em cada ponto. Fica na aba Território.'],
             ['4.1.0', '24/12/2026', 'O Ateliê virou catorze oficinas: letreiro cúfico, pena de junco, tear de Majdal, sadu, bandeja de palha, vidro e barro, azulejo de Jerusalém, mosaico de Jericó, girih, dabke, sabão de Nablus e pintura com terra, além do tatreez e das estrelas. Cada uma mostra a história, as palavras e as fontes, e o que você faz vai para a parede ou vira imagem. Dezesseis ajustes novos, como tema pela hora, luz quente, régua de leitura, árabe maior e abas escondidas. E um botão para contar um erro, com print e os últimos 22 cliques.'],
             ['4.0.0', '24/12/2026', 'A maior atualização até aqui. Ideias em cena: cartões que abrem em tela própria, com um desenho animado por vez e pouco texto, sobre a Resolução 242, as porcentagens de terra, o valor e a máquina, a terra comum das aldeias (mushāʿ), a mesa de Marx, um poço sob cinco governos, um texto árabe de verdade e outras. Leituras com um fio, no Grimório: cinco trilhas com 55 textos abertos, cada um com o motivo de vir naquela hora e três perguntas. A Palestina no tempo foi refeita: 17 fases, de 1878 a hoje, a Nakba mês a mês, os assentamentos ano a ano e uma cortina com fotos aéreas dos anos 1940. Cara nova: a paleta Anil de Majdal, a paleta clara Calcário e oliveira, bordados em ponto de cruz e trocas de aba mais leves. Textos longos viraram caixas que abrem, e listas compridas mostram o começo. Correções: cerca de 70 trechos revistos com fonte, entre eles o que é de Robert Kurz e o que é leitura do site, frases que estavam entre aspas sem ser do autor, os números do Muro, de Gaza e do El Niño, e a transliteração do árabe. Duas abas abertas não apagam mais as anotações e os cartões uma da outra, e o clima só mostra número quando há leitura.'],
             ['3.12.0', '24/12/2026', 'Rotas do capital, no Atlas: um mapa em cinco quadros sobre o gás que não sai de Gaza, o gás vizinho que corre, para quem ele é vendido, o Canal de Suez e o corredor prometido (IMEC), com números, fontes, ressalvas e leituras. O duto de Ashkelon a el-Arish tem um botão para ver o fluxo antes e depois da inversão. No fim, um mapa mudo para testar a memória, com o porquê de cada resposta. Correções: os textos sobre a Zona G, o Porto de Haifa, o IMEC e a exportação de gás foram conferidos e acertados, e os campos Leviatã e Gaza Marine foram para a posição certa no mapa do Atlas. Os mapas também mudaram de base: Gaza, a Cisjordânia, as Áreas A, B e C, Jerusalém Oriental, o Muro, a Partilha de 1947, o Rio Jordão e os gasodutos agora seguem traçados publicados, e o que não tem traçado aberto (Linha Amarela, terras de 1945, dutos da Jordânia) deixou de ser desenhado, com aviso na tela.'],
