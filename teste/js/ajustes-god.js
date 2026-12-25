@@ -61,6 +61,7 @@
             ['atalhos', 'Atalhos do teclado', 'Alt + 1 a 9 abre as abas, Alt + ↑ e ↓ muda a letra, Alt + L lê, Alt + S mostra o sumário, Alt + A abre os ajustes.', 'sw'],
             ['halo', 'Luz em volta do mouse', 'Ajuda a achar a seta na tela.', 'sw'], ['semGrude', 'Menu solto', 'O menu do alto sobe junto com a página.', 'sw'], ['barraRol', 'Barra de rolagem grossa', '', 'sw']]],
         ['livre', 'Do seu jeito', [
+            ['ajudaOff', 'Esconder os "!" de explicação', 'As bolinhas no canto de cada função, que contam como ela funciona.', 'sw'],
             ['ordem', 'Ordem das abas', 'Toque nas setas para mudar.', 'ordem'], ['css', 'CSS próprio', 'Para quem sabe: escreva regras e veja na hora. Endereços externos são ignorados.', 'css'],
             ['perfis', 'Meus perfis', 'Guarde estes ajustes com um nome, mande para outra pessoa ou para outro aparelho.', 'perfis']]]
     ];
