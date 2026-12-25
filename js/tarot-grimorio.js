@@ -85,7 +85,7 @@
                     <div class="bc-actions">
                         <button class="bc-keep" onclick="addCitationObjToGrimoire(${f.originalIdx})">Guardar no caderno</button>
                         <button onclick="openBookDeepDossier(${f.originalIdx})">Ficha completa</button>
-                        <a href="${citeUrl(c)}" target="_blank" rel="noopener noreferrer">Ler a obra</a>
+                        <a href="${citeUrl(c)}" target="_blank" rel="noopener noreferrer">Ver a obra</a>
                     </div>
                 </article>`; }).join('');
         }
@@ -204,7 +204,7 @@
         const GRIM_DEFAULT_TEXT = `# Grimório de pesquisa: geografia, crise do capital e pensamento árabe
 
 === Crítica do valor e economia política ===
-• Robert Kurz (O Colapso da Modernização): crise estrutural do valor-trabalho e gestão armada de "populações monetariamente supérfluas".
+• Robert Kurz (O Colapso da Modernização): crise do valor e pessoas que o capital já não consegue explorar.
 • István Mészáros (Para Além do Capital): produção destrutiva e complexo industrial-militar.
 • David Harvey (acumulação por espoliação) e Sara Roy (des-desenvolvimento de Gaza).
 #kurz #meszaros #gaza
@@ -488,7 +488,15 @@
                 showToast('O caderno ainda não abriu direito e nada foi salvo. Recarregue a página antes de escrever.', 3500);
                 return;
             }
-            SafeStorage.set(GRIM_KEY, grimText());
+            // 4.0.0: outra aba do navegador pode ter gravado neste meio-tempo; o texto dela vai para Versões antes
+            let disco = null; try { disco = localStorage.getItem(GRIM_KEY); } catch (e) {}
+            const agora = grimText();
+            if (disco !== null && GRIM.visto !== undefined && disco !== GRIM.visto && disco !== agora) {
+                const vers = grimGetVersions();
+                if (!vers.some(v => v.text === disco)) { vers.unshift({ t: Date.now(), text: disco, words: (disco.match(/[\p{L}\d]+/gu) || []).length }); SafeStorage.set(GRIM_VERS_KEY, JSON.stringify(grimPruneVersions(vers))); }
+                showToast('Você escreveu no grimório em outra aba. Aquele texto foi guardado em Versões.', 4500);
+            }
+            SafeStorage.set(GRIM_KEY, agora); GRIM.visto = agora;
             askPersistentStorage();
             GRIM.lastSaved = new Date();
             clearTimeout(GRIM.outlineTimer);
@@ -646,7 +654,14 @@
             // 3.8.1: caderno apagado de propósito ("") continua vazio; só quem nunca escreveu ganha o texto de exemplo
             ta.value = saved !== null ? saved : GRIM_DEFAULT_TEXT;
             if (saved === null) SafeStorage.set(GRIM_KEY, ta.value);
-            GRIM.loaded = true;
+            GRIM.loaded = true; GRIM.visto = ta.value;
+            window.addEventListener('storage', ev => {
+                if (ev.key !== GRIM_KEY || ev.newValue === null || ta.value !== GRIM.visto) return;   // com texto ainda não gravado aqui, grimAfterEdit cuida
+                const a = ta.selectionStart, b = ta.selectionEnd;
+                ta.value = ev.newValue; GRIM.visto = ev.newValue;
+                try { ta.setSelectionRange(Math.min(a, ta.value.length), Math.min(b, ta.value.length)); } catch (e) {}
+                grimRefresh();
+            });
             ta.addEventListener('keydown', grimKeydown);
             document.getElementById('grim-book')?.style.setProperty('--grim-size', (GRIM.prefs.size || 18) + 'px');
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('grim-book')?.classList.contains('is-focus')) grimToggleFocus(false); });

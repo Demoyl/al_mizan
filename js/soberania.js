@@ -24,7 +24,7 @@
     // ----- as três faixas -----
     const FAIXAS = [
         {
-            id: 'ceu', nome: 'Espaço aéreo e espectro', ar: 'السماء', arTr: 'as-samā’, o céu',
+            id: 'ceu', nome: 'Espaço aéreo e espectro', ar: 'السماء', arTr: 'as-samāʾ, o céu',
             gancho: 'O céu e as ondas de rádio acima das cidades.',
             acordo: [
                 { t: 'Pelo Acordo Interino de 1995 (Oslo II), o espaço aéreo da Cisjordânia ficou sob controle israelense.', f: 'oslo' },
@@ -65,7 +65,7 @@
             pergunta: 'A Área A reúne as cidades e a menor parte da terra. O que muda quando quem decide onde se pode construir não é quem mora no lugar?'
         },
         {
-            id: 'sub', nome: 'Subsolo: a água', ar: 'الماء', arTr: 'al-mā’, a água',
+            id: 'sub', nome: 'Subsolo: a água', ar: 'الماء', arTr: 'al-māʾ, a água',
             gancho: 'O Aquífero da Montanha e suas três bacias.',
             acordo: [
                 { t: 'A água está no Artigo 40 do Anexo III de Oslo II. Ali, os dois lados estimam as necessidades futuras dos palestinos da Cisjordânia em 70 a 80 milhões de metros cúbicos por ano.', f: 'oslo40' },

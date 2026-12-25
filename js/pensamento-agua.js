@@ -11,7 +11,7 @@
             { id: 'tuqan', db: 'tuqan', f: 1, n: 'Fadwa Tuqan', ar: 'فدوى طوقان', b: 1917, d: 2003, c: 'l', born: 'Nablus', ll: [32.22, 35.26], k: 'A poeta da Palestina',
               p: ['Aprendeu poesia com o irmão, o poeta Ibrahim Tuqan, numa casa que mantinha as mulheres fechadas.', 'Contou essa história na autobiografia "Uma jornada na montanha, uma jornada difícil" (1985).', 'Depois de 1967 escreveu sobre a vida sob ocupação em Nablus.'] },
             { id: 'habibi', db: 'habibi_shibli', n: 'Emile Habibi', ar: 'إميل حبيبي', b: 1922, d: 1996, c: 'l', born: 'Haifa', ll: [32.80, 34.99], k: 'O riso amargo',
-              p: ['Escreveu "O Pessotimista" (1974), sátira sobre um palestino que ficou em Israel depois de 1948.', 'Editou o jornal al-Ittihad, em Haifa, e foi deputado pelo Partido Comunista.', 'Recebeu o Prêmio Jerusalém da OLP (1990) e o Prêmio Israel (1992).'] },
+              p: ['Escreveu "O Pessotimista" (1974), sátira sobre um palestino que ficou em Israel depois de 1948.', 'Editou o jornal al-Ittihad, em Haifa, e foi deputado pelo Partido Comunista.', 'Recebeu da OLP o Prêmio Al-Quds (1990) e, de Israel, o Prêmio Israel (1992); aceitar os dois causou polêmica.'] },
             { id: 'said', db: 'said', n: 'Edward Said', ar: 'إدوارد سعيد', b: 1935, d: 2003, c: 'l', born: 'Jerusalém', ll: [31.78, 35.23], k: 'Orientalismo',
               p: ['Em "Orientalismo" (1978) mostrou como o Ocidente construiu uma imagem do Oriente que servia à dominação.', 'Escreveu "A Questão da Palestina" (1979).', 'Foi professor de literatura na Universidade Columbia, em Nova York.'] },
             { id: 'kanafani', db: 'kanafani', n: 'Ghassan Kanafani', ar: 'غسان كنفاني', b: 1936, d: 1972, c: 'l', born: 'Akka', ll: [32.92, 35.07], k: 'Literatura de resistência',
@@ -21,7 +21,7 @@
             { id: 'barghouti', db: 'tuqan', n: 'Mourid Barghouti', ar: 'مريد البرغوثي', b: 1944, d: 2021, c: 'l', born: 'Dayr Ghassana, perto de Ramallah', k: 'A volta depois de trinta anos',
               p: ['Em "Eu vi Ramallah" (1997) conta a volta à Palestina depois de 30 anos de exílio.', 'O livro recebeu a Medalha Naguib Mahfouz e saiu em inglês com prefácio de Edward Said.', 'Foi casado com a escritora egípcia Radwa Ashour.'] },
             { id: 'shibli', db: 'habibi_shibli', f: 1, n: 'Adania Shibli', ar: 'عدنية شبلي', b: 1974, d: null, c: 'l', born: 'Palestina', bornIn: 'na Palestina', k: 'O detalhe menor',
-              p: ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'O livro entrou na lista do International Booker de 2021.', 'Sua escrita trabalha o silêncio e os detalhes que o arquivo apagou.'] }
+              p: ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'O livro entrou na lista longa (semifinalistas) do International Booker de 2021.', 'Sua escrita trabalha o silêncio e os detalhes que o arquivo apagou.'] }
         ];
         const TH_LINKS = [
             ['alfarabi', 'ibnsina', 'Ibn Sina contou que só entendeu a Metafísica de Aristóteles depois de ler um tratado de Al-Farabi.'],
@@ -31,7 +31,7 @@
             ['habibi', 'darwish', 'Darwish trabalhou no jornal al-Ittihad, de Haifa, editado por Habibi.'],
             ['said', 'darwish', 'Amigos de uma vida; Darwish escreveu o poema "Contraponto" em homenagem a Said.'],
             ['said', 'barghouti', 'Said escreveu o prefácio da edição em inglês de "Eu vi Ramallah".'],
-            ['habibi', 'shibli', 'Os dois escrevem sobre os palestinos que ficaram dentro de Israel depois de 1948.']
+            ['habibi', 'shibli', 'Os dois nasceram em lugares que hoje ficam em Israel e escrevem sobre o que 1948 deixou: ele, a vida de quem ficou; ela, um crime de 1949 que o arquivo apagou.']
         ];
         const TH_CONCEPTS = [
             ['فلسفة', 'falsafa', 'filosofia', 'A filosofia de tradição grega escrita em árabe, de Al-Kindi a Ibn Rushd.', 'alfarabi'],
@@ -62,9 +62,9 @@
              'É Fadwa Tuqan. Em "Uma jornada na montanha, uma jornada difícil" (1985), ela conta como o irmão Ibrahim a ensinou a fazer versos apesar do confinamento das mulheres da família.'],
             ['Inventou um herói que é ao mesmo tempo pessimista e otimista para rir, com amargura, da vida dos palestinos que ficaram dentro de Israel depois de 1948.', 'habibi',
              'É Emile Habibi. "O Pessotimista" (1974) junta as duas palavras no nome do herói e usa a sátira para mostrar o absurdo de ser cidadão de segunda classe no próprio país.'],
-            ['Em "Orientalismo" (1978), o Oriente aparece como invenção do saber ocidental.', 'said',
+            ['O "Oriente" dos livros e mapas europeus é uma invenção que ajudou a dominar.', 'said',
              'Edward Said mostra que o "Oriente" dos livros, mapas e romances europeus é uma construção que servia à dominação colonial, e não uma descrição neutra.'],
-            ['Em "Homens ao sol" (1963), três refugiados morrem num tanque de água na fronteira.', 'kanafani',
+            ['Três refugiados morrem calados dentro de um tanque de água na fronteira, e alguém pergunta por que não bateram nas paredes.', 'kanafani',
              'É o romance de Ghassan Kanafani. Os refugiados morrem calados, e a pergunta final ("por que vocês não bateram nas paredes do tanque?") critica o silêncio e a passividade depois de 1948.'],
             ['Em 1966 deu o nome de "literatura de resistência" à poesia palestina sob domínio israelense.', 'kanafani',
              'Kanafani, crítico e militante, criou a expressão "adab al-muqāwama" num livro que apresentou ao mundo árabe os poetas palestinos que viviam dentro de Israel, entre eles Darwish.'],
@@ -72,9 +72,9 @@
              'É "Carteira de identidade" (1964), de Mahmoud Darwish: a ficha da repartição vira afirmação de identidade diante do Estado que tentava apagá-la.'],
             ['O poeta foi chamado para escrever o texto da Declaração de Independência palestina, lida em Argel em 1988.', 'darwish',
              'Darwish, então no Comitê Executivo da OLP, redigiu a Declaração: a voz da memória e do exílio deu forma ao documento que funda o Estado da Palestina.'],
-            ['Em "Eu vi Ramallah" (1997), conta a volta depois de 30 anos de exílio.', 'barghouti',
+            ['Atravessa a ponte sobre o Jordão depois de 30 anos e descobre que voltar não desfaz a ausência.', 'barghouti',
              'É Mourid Barghouti. Ele atravessa a ponte sobre o Jordão depois de 30 anos e descobre que voltar não desfaz a ausência. A ponte vira o lugar onde um carimbo decide quem se é.'],
-            ['Em "Um detalhe menor" (2017), um crime de 1949 no Naqab é investigado décadas depois.', 'shibli',
+            ['Um crime de 1949 no Naqab é investigado, décadas depois, por uma mulher de Ramallah.', 'shibli',
              'É Adania Shibli. O romance põe lado a lado o crime de 1949, contado com frieza, e a busca de uma pesquisadora de Ramallah pelo que o arquivo apagou.']
         ];
         const TH_IDF = {
@@ -207,7 +207,7 @@
             wef: { a: 'Fórum Econômico Mundial', t: 'A quarter of all data centres are now in water-stressed areas', d: '2026', u: 'https://www.weforum.org/stories/climate-action-and-waste-reduction/research-data-centres-water-scarcity-understanding-risk' },
             mek: { a: 'Mekonnen e Hoekstra, Ecosystems 15', t: 'A Global Assessment of the Water Footprint of Farm Animal Products', d: '2012', u: 'https://doi.org/10.1007/s10021-011-9517-8' },
             pnas: { a: 'Hoekstra e Mekonnen, PNAS 109(9)', t: 'The water footprint of humanity', d: '13/02/2012', u: 'https://doi.org/10.1073/pnas.1109936109' },
-            reuters: { a: 'Reuters (Ramadan Abed e Nidal al-Mughrabi), republicado pela RNZ', t: 'Terrible thirst hits Gaza with polluted aquifers and broken pipelines', d: '06/08/2025', u: 'https://www.rnz.co.nz/news/world/569209/terrible-thirst-hits-gaza-with-polluted-aquifers-and-broken-pipelines' },
+            reuters: { a: 'Reuters (Ramadan Abed e Nidal al-Mughrabi), republicado pelo Yahoo', t: 'Terrible thirst hits Gaza with polluted aquifers and broken pipelines', d: '06/08/2025', u: 'https://www.yahoo.com/news/articles/terrible-thirst-hits-gaza-polluted-080458295.html' },
             hrw: { a: 'Human Rights Watch', t: 'Extermination and Acts of Genocide: Israel Deliberately Depriving Palestinians in Gaza of Water', d: '19/12/2024', u: 'https://www.hrw.org/report/2024/12/19/extermination-and-acts-genocide/israel-deliberately-depriving-palestinians-gaza' },
             techradar: { a: 'TechRadar', t: "Today I learned a single Google Gemini query uses about five drops of water, but that's not the whole truth", d: '2026', u: 'https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth' },
             wb: { a: 'Banco Mundial (dados da FAO AQUASTAT)', t: 'Indicador ER.H2O.FWST.ZS: nível de estresse hídrico', d: 'consulta ao vivo', u: 'https://data.worldbank.org/indicator/ER.H2O.FWST.ZS' }
@@ -217,7 +217,7 @@
             { v: 0.00026, n: '1 pergunta ao Gemini', lv: 'dn', s: 'gem', note: 'Mediana de um texto no app Gemini: 0,26 mL, só a água de resfriamento no data center.' },
             { v: 4, n: '1 pessoa em Gaza, 1 dia', lv: 'un', s: 'reuters', note: 'Consumo médio de 3 a 5 litros por pessoa por dia em agosto de 2025, segundo a Oxfam.' },
             { v: 15, n: 'Mínimo de emergência por dia', lv: 'dn', s: 'reuters', note: 'Padrão humanitário da ONU: 15 litros por pessoa por dia para beber, cozinhar e se lavar.' },
-            { v: 165, n: 'Uso doméstico em Israel, 1 dia', lv: 'uf', s: 'reuters', note: 'Média diária por pessoa segundo o Escritório Central de Estatísticas de Israel.' },
+            { v: 165, n: 'Uso doméstico em Israel, 1 dia', lv: 'uf', s: 'reuters', note: 'Média do uso doméstico, segundo o Escritório Central de Estatísticas de Israel. Contando mais usos, a B\'Tselem dá 247 litros (2020).' },
             { v: 550, n: '1 kg de carne bovina (água azul)', lv: 'df', s: 'mek', note: 'Só a água de rios e aquíferos usada na produção (média global).' },
             { v: 15415, n: '1 kg de carne bovina (pegada total)', lv: 'un', s: 'mek', note: 'Inclui a chuva que regou pasto e ração (água verde) e a água para diluir poluição (cinza).' },
             { v: 41.26e9, n: 'Google, consumo total de 2025', lv: 'uf', s: 'axios', note: '10,9 bilhões de galões, alta de 34% sobre 2024, segundo o relatório ambiental de 2026 da empresa; a maior parte do aumento veio dos data centers.' },
@@ -282,7 +282,7 @@
             document.querySelectorAll('.ags-dot').forEach((d, j) => d.classList.toggle('is-on', j === k));
             const ref = AG_SCALE[0].v;
             out.innerHTML = `<div class="agsi-v">${agFmtL(it.v)}</div><div><b>${esc(it.n)}</b><p>${esc(it.note)}</p>
-                ${k ? `<p class="agsi-x">É o mesmo que cerca de <b>${Math.round(it.v / ref).toLocaleString('pt-BR')}</b> perguntas medianas ao Gemini <small>(cálculo nosso: ${agFmtL(it.v)} ÷ 0,26 mL)</small>.</p>` : '<p class="agsi-x">Cada degrau da régua multiplica por 100. A ponta direita é 15 quatrilhões de vezes a esquerda.</p>'}
+                ${k ? `<p class="agsi-x">É o mesmo que cerca de <b>${Math.round(it.v / ref).toLocaleString('pt-BR')}</b> perguntas medianas ao Gemini <small>(cálculo nosso: ${agFmtL(it.v)} ÷ 0,26 mL)</small>.</p>` : '<p class="agsi-x">Cada degrau da régua multiplica por 100. O último ponto é cerca de 15 quintilhões de vezes o primeiro.</p>'}
                 ${agSrc(it.s)}</div>`;
             out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
         }
@@ -298,7 +298,7 @@
             box.innerHTML = `<div class="agc-big">${agFmtL(perYear)} <small>por ano</small></div>
                 <div class="agc-cmp">
                     <div><b>${(perYear / burger * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b><span>da água de um único hambúrguer de 150 g (≈2 312 L: 0,15 kg × 15 415 L/kg, Mekonnen e Hoekstra)</span></div>
-                    <div><b>${(perYear / gazaDay).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</b><span>dias de água de uma pessoa em Gaza hoje (≈4 L/dia)</span></div>
+                    <div><b>${(perYear / gazaDay).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</b><span>dias de água de uma pessoa em Gaza em agosto de 2025 (≈4 L/dia, Oxfam)</span></div>
                 </div>
                 <p class="agc-how">Conta: ${AG.calcN} perguntas × 0,26 mL × 365 dias${AG.ind ? ' × 13,1 (somando a água da eletricidade na proporção dos EUA em 2023: 800 ÷ 66 bilhões de litros = 12,1, mais o resfriamento)' : ''}. Vale para perguntas de texto medianas; imagens, vídeos e modelos de raciocínio gastam mais.</p>`;
         }

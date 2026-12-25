@@ -152,7 +152,7 @@
             ["Muwashshah", "موشح", "Forma poética e musical estrófica nascida na al-Andalus e conservada sobretudo em Aleppo."],
             ["Iqa'", "إيقاع", "Ciclo rítmico feito de batidas graves (dum) e agudas (tak), como o maqsum."],
             ["Takht", "تخت", "O pequeno conjunto clássico: oud, qanun, nay, violino e riq."],
-            ["Zaghrouta", "زغروطة", "O grito agudo e trinado das mulheres em festas e funerais."],
+            ["Zaghrouta", "زغروطة", "O grito agudo e trinado das mulheres em festas e funerais. É a forma falada; no árabe padrão, zaghrūda (زغرودة)."],
             ["Dal'ona", "دلعونا", "Canção-refrão popular da dabke, com versos improvisados sobre amor, terra e saudade."]
         ];
         // =====================================================================

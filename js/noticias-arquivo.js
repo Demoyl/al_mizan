@@ -85,7 +85,7 @@
                 webPagePrintUrl: "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.972mag.com/lavender-ai-israeli-army-gaza/",
                 imageUrl: "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.972mag.com/lavender-ai-israeli-army-gaza/",
                 summary: "Oficiais de inteligência revelam como algoritmos de aprendizado de máquina e vigilância em massa foram usados para gerar dezenas de milhares de alvos automatizados em ritmo industrial.",
-                fullContent: "DOSSIÊ INTELIGÊNCIA ARTIFICIAL LETAL E CAPITALISMO DE VIGILÂNCIA:\nConfirmando a tese de Antony Loewenstein ('Laboratório Palestina') e a crítica de Robert Kurz sobre a gestão automatizada de 'populações supérfluas', sistemas como 'Lavender', 'The Gospel' (Habsora) e 'Where's Daddy?' substituíram a análise humana pela geração massiva de alvos em Gaza, impulsionando a valorização de empresas de defesa e Big Techs na bolsa.",
+                fullContent: "DOSSIÊ INTELIGÊNCIA ARTIFICIAL LETAL E CAPITALISMO DE VIGILÂNCIA:\nConfirmando a tese de Antony Loewenstein ('Laboratório Palestina') e uma leitura do site inspirada na teoria da crise de Robert Kurz, sistemas como 'Lavender', 'The Gospel' (Habsora) e 'Where's Daddy?' substituíram a análise humana pela geração massiva de alvos em Gaza, impulsionando a valorização de empresas de defesa e Big Techs na bolsa.",
                 url: "https://www.972mag.com/lavender-ai-israeli-army-gaza/"
             },
             {
@@ -247,13 +247,13 @@
             const grimoireText = document.getElementById('grimoire-notes')?.value || '';
             return {
                 capturedAt: new Date().toLocaleString('pt-BR'),
-                gazaTemp: `${gazaStation.temp}°C (Solo: ${fmtT(gazaStation.surface)}, Umidade: ${gazaStation.hum}%)${gazaStation.live ? '' : gazaStation.cached ? ` [última leitura real, ${gazaStation.fetchedAt}]` : ' [exemplo, sem conexão]'}`,
+                gazaTemp: !(gazaStation.live || gazaStation.cached) ? 'sem leitura' : `${gazaStation.temp}°C (Solo: ${fmtT(gazaStation.surface)}, Umidade: ${gazaStation.hum}%)${gazaStation.live ? '' : gazaStation.cached ? ` [última leitura real, ${gazaStation.fetchedAt}]` : ' [exemplo, sem conexão]'}`,
                 ninoTemp: ninoText,
                 activeRegion: regionObj.title,
                 regionGeo: regionObj.geoShort,
                 regionEcon: regionObj.econShort,
                 regionCult: regionObj.cultShort,
-                allStationsSummary: liveStationsData.map(s => `${s.name}: Ar ${s.temp}°C / Solo ${fmtT(s.surface)}`).join(' | '),
+                allStationsSummary: liveStationsData.filter(s => s.live || s.cached).map(s => `${s.name}: Ar ${s.temp}°C / Solo ${fmtT(s.surface)}`).join(' | '),
                 ...(includeGrimoire ? { grimoireExcerpt: grimoireText.substring(0, 1500) } : {})
             };
         }

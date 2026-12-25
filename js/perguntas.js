@@ -5,20 +5,20 @@
         const PQ_KEY = 'almizan_preq_v1';
         const PRE_Q = {
             'cap:kurz': [
-                { q: 'Para Robert Kurz, o que acontece com as pessoas que o capital já não consegue explorar como força de trabalho?', a: 'Viram "humanidade monetariamente supérflua". Em vez de serem absorvidas pela economia, passam a ser contidas em zonas de cerco, com controle securitário, biométrico e letal. O texto dá Gaza como o caso extremo.' },
-                { q: 'Por que trocar trabalho humano por máquinas e IA é um problema para o próprio capital, segundo Kurz?', a: 'Porque só o trabalho humano cria mais-valia. Ao substituí-lo em escala planetária, o capital seca a própria fonte do valor e se refugia no capital fictício: dívida pública, bolhas financeiras e complexo militar.' }
+                { q: 'Para Robert Kurz, o que acontece com as pessoas que o capital já não consegue explorar como força de trabalho?', a: 'Ficam de fora: tornam-se "não rentáveis" e continuam presas ao dinheiro sem ter como ganhá-lo. O site usa essa ideia para ler o cerco de Gaza. Essa aplicação é do site: quando escreveu sobre Gaza, em 2009, Kurz criticou a esquerda anti-Israel.' },
+                { q: 'Por que trocar trabalho humano por máquinas é um problema para o próprio capital, segundo Kurz?', a: 'Porque só o trabalho humano cria mais-valia. Ao substituí-lo no mundo todo com a microeletrônica, o capital seca a fonte do valor e se refugia no capital fictício: dívida pública e bolhas financeiras. Kurz morreu em 2012; estender o argumento à IA é leitura de hoje.' }
             ],
             'cap:meszaros': [
-                { q: 'Por que, para Mészáros, a indústria de armas é um negócio tão bom para o capital em crise?', a: 'Porque a arma se "consome" na hora em que explode, o que exige repor o estoque logo depois. É a "taxa decrescente de utilização": o Estado paga com fundo público e as fábricas lucram sem depender de mercados civis já saturados.' }
+                { q: 'Por que, para Mészáros, a indústria de armas é um negócio tão bom para o capital em crise?', a: 'Porque o Estado compra a arma com dinheiro público e o lucro se realiza na venda, mesmo que ela nunca seja usada. É o ponto extremo da "taxa de utilização decrescente": produzir cada vez mais e usar cada vez menos do que se produz. Quando a arma explode, consumir e destruir viram a mesma coisa, e é preciso comprar outra.' }
             ],
             'cap:harvey_roy': [
                 { q: 'O que é "acumulação por espoliação" e onde ela aparece na Cisjordânia?', a: 'É acumular pela força militar e jurídica, e não pela produção (Harvey, 2003). Na Cisjordânia: confisco de terras na Área C, pedreiras exploradas por multinacionais, monopólio da água pela Mekorot e retenção dos impostos palestinos pelo Protocolo de Paris de 1994.' }
             ],
             'cap:loewenstein_robinson': [
-                { q: 'O que é o "Laboratório Palestina"?', a: 'É a tese de Loewenstein e Robinson de que o controle sobre milhões de palestinos sem direitos civis virou mercadoria: tecnologia vendida como "testada em combate" para governos, fronteiras (EUA e México, União Europeia) e polícias do mundo todo.' }
+                { q: 'O que é o "Laboratório Palestina"?', a: 'É a tese do jornalista Antony Loewenstein (2023): o controle sobre milhões de palestinos sem direitos civis virou mercadoria, com armas e vigilância vendidas como "testadas em combate". O sociólogo William I. Robinson, com outro conceito, o de "Estado policial global", ajuda a ver isso como parte de um mercado mundial da repressão.' }
             ],
             'cap:gas_offshore': [
-                { q: 'O que o bloqueio ao campo de gás Gaza Marine tirou dos palestinos?', a: 'A soberania energética e fiscal. O texto liga a guerra à disputa pelo gás da Bacia do Levante e pelos corredores de comércio, e cita a saída da italiana Eni do consórcio da Zona G em março de 2026.' }
+                { q: 'O que o bloqueio ao campo de gás Gaza Marine tirou dos palestinos?', a: 'A soberania energética e fiscal. O campo foi achado em 2000 e nunca produziu. O texto também mostra a disputa pela Zona G, no mar ao lado: a italiana Eni e a Dana Petroleum saíram do consórcio, e em novembro de 2026 as licenças foram para a Murphy Oil e a Ratio.' }
             ],
             'cap:klein_urbicidio': [
                 // 3.8.2: "urbicídio" não é conceito de Naomi Klein; a resposta agora diz de onde vem cada termo
@@ -30,7 +30,7 @@
             ],
             'th:ibnkhaldun': [
                 { q: 'Como o lugar onde se vive muda a ʿaṣabiyya, a coesão do grupo, para Ibn Khaldun?', a: 'No campo e no deserto (badawa) a coesão é forte. Na cidade (hadara) crescem o luxo, as ciências e os ofícios, mas a coesão política se desgasta: uma dinastia dura em geral três gerações, cerca de 120 anos.' },
-                { q: 'Por que é um erro ler "valor-trabalho" na Muqaddimah?', a: 'Porque Ibn Khaldun descreve riqueza concreta e tributo numa economia mercantil-tributária do século XIV. Valor-trabalho, capital e trabalho abstrato são conceitos da modernidade capitalista dos séculos XVIII e XIX.' }
+                { q: 'Por que é arriscado ler "valor-trabalho" na Muqaddimah?', a: 'Ibn Khaldun diz mesmo que os ganhos vêm, no todo ou em grande parte, do trabalho humano, e há quem veja nisso uma das primeiras teorias do valor-trabalho. O site segue outra leitura: ele descreve riqueza concreta, ofícios e tributo no século XIV, enquanto valor e trabalho abstrato, no sentido de Marx, supõem o capitalismo. Numa prova, apresente os dois lados.' }
             ],
             'th:alfarabi': [
                 { q: 'Que outras cidades Al-Farabi opõe à Cidade Virtuosa?', a: 'Várias "cidades ignorantes", entre elas a cidade da dominação (Madina al-Taghallub) e a da acumulação de riqueza (Madina al-Nadhala), além das que buscam só o prazer ou a honra. Na Cidade Virtuosa, os habitantes cooperam para o florescimento intelectual e humano.' }
@@ -50,17 +50,26 @@
             'th:habibi_shibli': [
                 { q: 'Quais são as duas partes de "Um detalhe menor", de Adania Shibli?', a: 'A primeira segue uma unidade militar no deserto do Naqab em agosto de 1949, demarcando a fronteira e apagando a presença beduína. A segunda segue uma pesquisadora em Ramallah que pega emprestada uma identidade para cruzar zonas proibidas atrás dos arquivos daquele crime.' }
             ],
+            'era:1922': [
+                { q: 'O que muda quando a terra passa a ser medida e registrada?', a: 'Ela ganha limite, dono e preço no papel, e pode ser vendida por quem nunca a cultivou. Usos comuns e direitos antigos dos camponeses, que não cabem no registro, ficam sem prova.' }
+            ],
             'era:1945': [
                 { q: 'Em 1945, que parte da população da Palestina era árabe palestina?', a: 'Cerca de dois terços. A terra de propriedade judaica era por volta de 6% do total, concentrada na planície costeira, no vale de Jezreel e na Galileia oriental.' }
             ],
             'era:1947': [
-                { q: 'Por que o Plano de Partilha da ONU pareceu injusto aos palestinos?', a: 'Porque dava 56,5% do território ao Estado judeu e 42,9% ao árabe, quando os judeus eram cerca de um terço da população e tinham uns 6% da terra. Jerusalém e Belém ficariam sob regime internacional. O plano nunca foi aplicado.' }
+                { q: 'Por que o Plano de Partilha da ONU pareceu injusto aos palestinos?', a: 'Porque dava 56% do território ao Estado judeu e 43% ao árabe, quando os judeus eram cerca de um terço da população e tinham uns 6% da terra. Jerusalém e Belém ficariam sob regime internacional. O plano nunca foi aplicado.' }
             ],
             'era:1949': [
-                { q: 'Quantos palestinos foram expulsos ou fugiram na guerra de 1948?', a: 'Cerca de 750 mil, e centenas de aldeias foram despovoadas. A Cisjordânia ficou com a Jordânia e Gaza com o Egito.' }
+                { q: 'Quantos palestinos foram expulsos ou fugiram na guerra de 1948?', a: 'Mais de 700 mil: as contas da ONU em 1949 iam de 711 mil a 726 mil, e o número redondo mais usado é 750 mil. Centenas de aldeias foram despovoadas. A Cisjordânia ficou com a Jordânia e Gaza com o Egito.' }
+            ],
+            'era:1950': [
+                { q: 'O que quer dizer "ausente presente"?', a: 'É o palestino que ficou no país depois de 1948, mas foi tratado pela lei como ausente do próprio lugar. Com a Lei da Propriedade dos Ausentes (1950), o Estado pôde tomar casas e terras de quem continuava ali, às vezes a poucos quilômetros.' }
             ],
             'era:1967': [
                 { q: 'O que Israel ocupa na guerra de junho de 1967?', a: 'A Cisjordânia, Jerusalém Oriental e Gaza, além do Golã e do Sinai, que foi devolvido ao Egito em 1982. Aldeias como Imwas e Yalu são destruídas e começam os assentamentos.' }
+            ],
+            'era:1976': [
+                { q: 'O que o Dia da Terra mostra sobre a questão da terra?', a: 'Que ela não começa nem termina na ocupação de 1967. Em 1976, dentro das linhas de 1949, o governo decidiu tomar terras na Galileia, e cidadãos palestinos de Israel fizeram greve geral. Seis pessoas foram mortas.' }
             ],
             'era:1995': [
                 // 3.8.2: 18/22/60 só vale desde 2000; em 1995 a Área A era cerca de 3%
@@ -70,7 +79,7 @@
                 { q: 'O que muda em Gaza entre 2005 e 2007?', a: 'Israel retira os colonos de Gaza em 2005 e, a partir de 2007, impõe um bloqueio por terra, mar e ar.' }
             ],
             'era:2025': [
-                { q: 'O que é a Linha Amarela em Gaza?', a: 'A linha do cessar-fogo de outubro de 2025 que dividiu Gaza, com 53% do território sob controle militar israelense. Depois disso, ela foi empurrada para oeste.' }
+                { q: 'O que é a Linha Amarela em Gaza?', a: 'A linha do cessar-fogo de outubro de 2025, que dividiu Gaza: no começo, 53% do território ficava sob controle militar israelense. Três dias depois veio a Linha Laranja, e as duas juntas somavam cerca de 63%. Em junho de 2026, a ONU contava quase 65% com o acesso restrito por Israel.' }
             ]
         };
         const PQ_TITLE = {};
@@ -340,10 +349,10 @@
               items: () => [
                 { t: 'A automação expulsa o trabalho humano e deixa populações inteiras "sobrando" para o capital.', a: 'Robert Kurz',
                   why: 'Para Kurz, só o trabalho humano cria valor. Quando a máquina o substitui no mundo todo, o capital perde a própria base e passa a tratar milhões de pessoas como sobra, que é preciso conter.' },
-                { t: 'Quanto mais a sociedade produz com menos trabalho, menos valor ela cria, até a modernização entrar em colapso.', a: 'Robert Kurz',
+                { t: 'Quanto menos trabalho cada mercadoria exige, menos valor ela carrega; quando a produção não cresce o bastante para compensar, a modernização entra em colapso.', a: 'Robert Kurz',
                   why: 'É a tese de "O colapso da modernização" (1991). A crise não é erro de governo: é o limite da própria forma-valor. O capital tenta adiar esse limite com dívida e especulação.' },
                 { t: 'O capital em crise prefere produtos que se gastam rápido. A arma, que se "consome" ao explodir, é o caso perfeito.', a: 'István Mészáros',
-                  why: 'É a "taxa decrescente de utilização" de Mészáros: quanto mais curta a vida do produto, mais cedo ele precisa ser comprado de novo. A arma leva isso ao extremo.' },
+                  why: 'É a "taxa de utilização decrescente" de Mészáros: o capital cresce usando cada vez menos do que produz. A arma leva isso ao extremo: dá lucro ao ser vendida, usada ou não, e quando explode precisa ser reposta.' },
                 { t: 'O Estado compra, com dinheiro público, coisas feitas para serem destruídas, e isso garante lucros que o mercado comum já não dá.', a: 'István Mészáros',
                   why: 'Em "Para Além do Capital" (1995), Mészáros vê o gasto militar como saída para a crise: o desperdício deixa de ser exceção e passa a mover o sistema.' },
                 { t: 'Acumular não só produzindo, mas tomando: terras, água e bens comuns passam ao capital pela força militar e pela lei.', a: 'David Harvey',
@@ -356,7 +365,7 @@
                   why: 'É o diagnóstico de Roy: a dependência foi produzida. Gaza virou reserva de trabalho e de consumo para Israel, e a chance de crescer sozinha foi bloqueada.' },
                 { t: 'Os territórios ocupados como "laboratório": armas e vigilância vendidas como "testadas em combate".', a: 'Antony Loewenstein',
                   why: 'Em "O Laboratório Palestina" (2023), Loewenstein mostra como drones, programas espiões e câmeras usados contra palestinos são vendidos a governos, fronteiras e polícias do mundo.' },
-                { t: 'Guerras e catástrofes viram oportunidade para impor negócios e reformas que ninguém aceitaria em tempos normais.', a: 'Naomi Klein',
+                { t: 'A "doutrina do choque": guerras e catástrofes viram oportunidade para impor reformas que ninguém aceitaria em tempos normais.', a: 'Naomi Klein',
                   why: 'É a "doutrina do choque" de Naomi Klein (2007), que ela chama de capitalismo de desastre. No meio do caos, fundos e empreiteiras reconstroem do seu jeito, como nos projetos imobiliários para a orla de Gaza.' }
               ] },
             { th: 'Áreas A, B e C (Oslo)', tag: 'Áreas de Oslo', ask: 'Em qual área da Cisjordânia, na divisão criada por Oslo II (1995)?',
@@ -457,8 +466,8 @@
 
         // exemplos reais para cada palavra dos nomes de lugar
         const AR_TOPO_EX = { 'بيت': 'Bayt Laḥm (Belém)', 'بئر': 'Biʾr as-Sabʿ (Beersheba)', 'عين': 'ʿAyn Kārim, perto de Jerusalém', 'دير': 'Dayr al-Balaḥ, em Gaza', 'خربة': 'Khirbat al-Mafjar, o palácio de Hisham em Jericó',
-            'تل': 'Tall as-Sulṭān, o sítio da Jericó antiga', 'جبل': 'Jabal al-Mukabbir, em Jerusalém', 'وادي': 'Wādī ʿĀra, entre a planície costeira e o vale de Jezreel', 'كفر': 'Kafr Qāsim', 'مجدل': 'al-Majdal (Asqalan)', 'رأس': 'Raʾs al-ʿAmūd, em Jerusalém',
-            'مرج': 'Marj Ibn ʿĀmir, o vale de Jezreel', 'خان': 'Khān Yūnis', 'طور': 'aṭ-Ṭūr, no Monte das Oliveiras', 'نهر': 'Nahr al-ʿAwjā (Yarkon)', 'قلعة': 'Qalʿat al-Burāk, o forte otomano junto às Piscinas de Salomão, perto de Belém' };   // 3.8.2: Wadi ʿAra fora da Galileia; qalʿa com um lugar real
+            'تل': 'Tall as-Sulṭān, o sítio da Jericó antiga', 'جبل': 'Jabal al-Mukabbir, em Jerusalém', 'وادي': 'Wādī ʿĀra, entre a planície costeira e o vale de Jezreel', 'كفر': 'Kafr Qāsim', 'مجدل': 'al-Majdal (Asqalan)', 'رأس': 'Raʾs al-ʿĀmūd, em Jerusalém',
+            'مرج': 'Marj Ibn ʿĀmir, o vale de Jezreel', 'خان': 'Khān Yūnis', 'طور': 'aṭ-Ṭūr, no Monte das Oliveiras', 'نهر': 'Nahr al-ʿAwjā (Yarkon)', 'قلعة': 'Qalʿat al-Burak, o forte otomano junto às Piscinas de Salomão, perto de Belém' };   // 3.8.2: Wadi ʿAra fora da Galileia; qalʿa com um lugar real
         // 3.8.2: contraste para o retorno de erro do desafio "leia o mapa" (o que quer dizer a palavra que ela marcou)
         const AR_TOPO_DIFF = {
             'بيت': 'bayt é a casa ou o lugar onde se mora: Bayt Laḥm, Beit Sahour.',

@@ -2,53 +2,74 @@
 // Parte 12 de 18. As partes carregam em ordem pelo index.html e dividem as mesmas variáveis globais.
         // ================= Território no tempo: história contada, comparação e teste (3.1.0) =================
         // Passos da narração por fase. at: [lat, lng, zoom]; sem at, a câmera fica na vista da fase.
-        const H_STORY = [
-            [{ t: 'Em 1945 viviam na Palestina cerca de 1,8 milhão de pessoas; dois terços eram árabes palestinos, muçulmanos e cristãos.' },
+        const H_STORY = {
+            1878: [{ t: 'No fim do século XIX, a Palestina é parte do Império Otomano. Nablus vive do sabão de azeite; Yafa, das laranjas; Jerusalém, dos peregrinos.' },
+             { t: 'O registro otomano conta gente para cobrar imposto e recrutar soldados. Quem escapa da conta, como muitos beduínos, também some dos mapas feitos depois.', at: [31.25, 34.79, 9.5], pin: 'Naqab' }],
+            1917: [{ t: 'Em novembro de 1917, uma carta britânica promete apoio a um lar nacional judaico na Palestina. A maioria árabe aparece nela só como as "comunidades não judaicas existentes".' }],
+            1922: [{ t: 'Em 1922, o Mandato conta 757 mil habitantes: quase oito em cada dez são muçulmanos.' }],
+            1936: [{ t: 'Em 1936, uma greve geral de seis meses para portos, transportes e comércio. Ela vira revolta, com base nas aldeias.', at: [32.22, 35.26, 9.5], pin: 'Nablus' }],
+            1945: [{ t: 'Em 1945 viviam na Palestina cerca de 1,8 milhão de pessoas; dois terços eram árabes palestinos, muçulmanos e cristãos.' },
              { t: 'Yafa era a maior cidade árabe da Palestina e o porto da laranja de Jaffa, exportada para a Europa.', at: [32.05, 34.76, 10.5] },
              { t: 'No vale de Marj Ibn Amer (Jezreel), terras vendidas nos anos 1920 por proprietários ausentes, como a família Sursock, de Beirute, levaram à expulsão dos camponeses arrendatários.', at: [32.60, 35.25, 10], pin: 'Marj Ibn Amer' }],
-            [{ t: 'Em 29 de novembro de 1947, a Assembleia Geral da ONU aprova a Resolução 181, por 33 votos a 13, com 10 abstenções.' },
+            1947: [{ t: 'Em 29 de novembro de 1947, a Assembleia Geral da ONU aprova a Resolução 181, por 33 votos a 13, com 10 abstenções.' },
              { t: 'Yafa ficaria como um enclave do Estado árabe, cercado pelo território proposto para o Estado judeu.', at: [32.03, 34.80, 10] },
              { t: 'Jerusalém e Belém formariam um corpus separatum, sob regime internacional.', at: [31.74, 35.21, 10.5] }],
-            [{ t: 'Em 9 de abril de 1948, o massacre de Deir Yassin, nos arredores de Jerusalém, espalha o medo pelas aldeias.', at: [31.786, 35.18, 12], pin: 'Deir Yassin' },
+            1949: [{ t: 'Em 9 de abril de 1948, o massacre de Deir Yassin, nos arredores de Jerusalém, espalha o medo pelas aldeias.', at: [31.786, 35.18, 12], pin: 'Deir Yassin' },
              { t: 'Em julho de 1948, dezenas de milhares de moradores de al-Lidd e al-Ramla são expulsos e obrigados a partir a pé, em pleno verão.', at: [31.94, 34.88, 11], pin: 'Al-Lidd' },
              { t: 'A pequena Faixa de Gaza recebe cerca de 200 mil refugiados, e sua população mais que triplica.', at: [31.42, 34.38, 10] }],
-            [{ t: 'Junho de 1967: em seis dias, Israel ocupa a Cisjordânia, Jerusalém Oriental e Gaza, além do Golã e do Sinai.' },
+            1950: [{ t: 'De 1948 a 1966, palestinos com cidadania israelense precisam de licença militar para sair da própria aldeia.', at: [32.70, 35.30, 10], pin: 'Nazaré' }],
+            1967: [{ t: 'Junho de 1967: em seis dias, Israel ocupa a Cisjordânia, Jerusalém Oriental e Gaza, além do Golã e do Sinai.' },
              { t: 'Em Jerusalém, dias depois da conquista, o Bairro Magrebino, junto ao Muro das Lamentações, é demolido e seus moradores expulsos.', at: [31.776, 35.234, 15], pin: 'Bairro Magrebino' },
              { t: 'Imwas, Yalu e Bayt Nuba, no saliente de Latrun, são destruídas; sobre elas é criado o Parque Canadá.', at: [31.84, 35.01, 12], pin: 'Imwas' },
              { t: 'Em novembro, a Resolução 242 do Conselho de Segurança pede a retirada de territórios ocupados no conflito.' }],
-            [{ t: 'Em setembro de 1995, Oslo II divide a Cisjordânia em Áreas A, B e C. A divisão deveria durar só cinco anos.' },
+            1976: [{ t: 'Em 30 de março de 1976, uma greve contra a tomada de terras na Galileia termina com seis mortos. A data virou o Dia da Terra.', at: [32.86, 35.33, 11.5], pin: 'Sakhnin, Arraba e Deir Hanna' }],
+            1987: [{ t: 'Em dezembro de 1987, o levante começa no campo de Jabalia, em Gaza, e em poucos dias chega à Cisjordânia.', at: [31.53, 34.48, 11.5], pin: 'Jabalia' }],
+            1995: [{ t: 'Em setembro de 1995, Oslo II divide a Cisjordânia em Áreas A, B e C. A divisão deveria durar só cinco anos.' },
              { t: 'Em Hebron, o protocolo de 1997 divide a cidade em H1, sob a Autoridade Palestina, e H2, sob controle israelense, com colonos no centro histórico.', at: [31.525, 35.11, 13], pin: 'Centro histórico de Hebron' },
              { t: 'A Área C, 60% da Cisjordânia, concentra a maior parte das terras agrícolas, das pastagens e da água.', at: [31.90, 35.35, 9] }],
-            [{ t: 'Em 2002 começa a construção do Muro. Em 2004, a Corte Internacional de Justiça conclui que o trecho dentro da Cisjordânia é contrário ao direito internacional.', at: [31.86, 35.17, 11], pin: 'Muro' },
-             { t: 'Em 2005, Israel retira cerca de 8 mil colonos de Gaza (Gush Katif), mas mantém o controle das fronteiras, do mar e do espaço aéreo.', at: [31.37, 34.28, 11], pin: 'Gush Katif' },
+            2002: [{ t: 'Em 2002 começa a construção do Muro. Em 2004, a Corte Internacional de Justiça conclui que o trecho dentro da Cisjordânia é contrário ao direito internacional.', at: [31.86, 35.17, 11] }],
+            2007: [{ t: 'Em 2005, Israel retira cerca de 8 mil colonos de Gaza (Gush Katif), mas mantém o controle das fronteiras, do mar e do espaço aéreo.', at: [31.37, 34.28, 11], pin: 'Gush Katif' },
              { t: 'A partir de 2007, o bloqueio restringe a entrada de bens e a saída de pessoas de Gaza.' }],
-            [{ t: 'Em julho de 2024, a Corte Internacional de Justiça declara ilegal a ocupação dos territórios palestinos e pede seu fim o mais rápido possível.' },
-             { t: 'O cessar-fogo de outubro de 2025 traça a Linha Amarela; a população se espreme na faixa a oeste da linha.', at: [31.42, 34.38, 11], pin: 'Linha Amarela' }]
-        ];
+            2024: [{ t: 'Desde outubro de 2023, cerca de 2 milhões de pessoas foram deslocadas dentro de Gaza, muitas delas várias vezes.', at: [31.42, 34.38, 10.5] },
+             { t: 'Em julho de 2024, a Corte Internacional de Justiça conclui que a presença de Israel nos territórios ocupados é ilegal e deve acabar o mais rápido possível.' }],
+            2025: [{ t: 'O cessar-fogo de outubro de 2025 traça a Linha Amarela; a população se espreme na faixa a oeste da linha.', at: [31.42, 34.38, 11], pin: 'Faixa de Gaza' }],
+            2026: [{ t: 'Em dezembro de 2026, a ONU conta cerca de 65% de Gaza com acesso restrito. Mais de 2 milhões de pessoas vivem no terço que sobra.', at: [31.42, 34.38, 11] }]
+        };
         // 3.8.2: explicações que dão consequência e contexto (antes só repetiam a frase); Oslo com as datas certas
-        const H_QUIZ = [
-            ['Em 1945, a maior parte da terra da Palestina era de propriedade judaica.', false, 'Falso: eram cerca de 6% da área total. O resto era de donos árabes ou terra pública do Mandato. Por isso a Partilha de 1947, que deu 56% ao Estado judeu, pareceu injusta aos palestinos.'],
-            ['O Plano de Partilha da ONU chegou a ser aplicado.', false, 'Falso: a liderança árabe rejeitou o plano e ele nunca foi aplicado. As fronteiras de fato saíram da guerra de 1948 e das linhas de armistício de 1949.'],
-            ['Cerca de 750 mil palestinos foram expulsos ou fugiram na guerra de 1948.', true, 'Verdadeiro: é a Nakba, a "catástrofe". Os refugiados e seus descendentes nunca puderam voltar, e por isso o direito de retorno segue no centro da questão.'],
-            ['A ONU e a Corte Internacional de Justiça tratam a Cisjordânia e Gaza como territórios ocupados.', true, 'Verdadeiro: desde 1967. A Corte reafirmou isso em 2004 (no parecer sobre o Muro) e em 2024, quando declarou a ocupação ilegal, inclusive em Gaza, onde Israel manteve o controle das fronteiras, do mar e do ar.'],
-            ['Pelos Acordos de Oslo, a Área A, de controle palestino, cobria a maior parte da Cisjordânia.', false, 'Falso: a Área A é a menor e reúne só as cidades. Em 1995 era cerca de 3%; desde 2000, cerca de 18%. A Área C, sob controle israelense, ficou com cerca de 60% e é a única contínua.'],
-            ['Israel retirou os colonos de Gaza em 2005.', true, 'Verdadeiro, mas não foi o fim do controle: Israel manteve as fronteiras, o mar e o espaço aéreo, e a partir de 2007 veio o bloqueio.'],
-            ['A Linha Amarela foi traçada no cessar-fogo de outubro de 2025.', true, 'Verdadeiro: no início, cerca de 53% de Gaza ficou do lado israelense da linha, e a população foi empurrada para a faixa a oeste dela.']
-        ];
+        const H_QUIZ = {
+            1878: ['No fim do período otomano existia uma província chamada Palestina, com fronteira própria.', false, 'Falso: a região se dividia nos distritos de Jerusalém, Nablus e Acre. O nome Palestina era usado, mas a fronteira que conhecemos nasce com o Mandato britânico.'],
+            1917: ['Quando Balfour escreveu a carta, os britânicos já governavam toda a Palestina.', false, 'Falso: em 2 de novembro de 1917 a terra ainda era otomana. As tropas britânicas só tomaram Jerusalém em dezembro.'],
+            1922: ['No censo de 1922, os judeus eram cerca de 11% da população.', true, 'Verdadeiro: 83.794 em 757.182. Os muçulmanos eram 78% e os cristãos, quase 10%.'],
+            1936: ['A Comissão Peel, em 1937, foi a primeira proposta oficial britânica de dividir a Palestina.', true, 'Verdadeiro: dez anos antes da Partilha da ONU. A proposta não saiu do papel.'],
+            1945: ['Em 1945, a maior parte da terra da Palestina era de propriedade judaica.', false, 'Falso: eram cerca de 6% da área total. O resto era de donos árabes ou terra pública do Mandato. Por isso a Partilha de 1947, que deu 56% ao Estado judeu, pareceu injusta aos palestinos.'],
+            1947: ['O Plano de Partilha da ONU chegou a ser aplicado.', false, 'Falso: a liderança árabe rejeitou o plano e ele nunca foi aplicado. As fronteiras de fato saíram da guerra de 1948 e das linhas de armistício de 1949.'],
+            1949: ['Mais de 700 mil palestinos foram expulsos ou fugiram na guerra de 1948.', true, 'Verdadeiro: é a Nakba, a "catástrofe". Quase nenhum refugiado pôde voltar, e por isso o direito de retorno segue no centro da questão.'],
+            1950: ['Depois de 1948, os palestinos que ficaram em Israel podiam circular livremente, porque eram cidadãos.', false, 'Falso: até dezembro de 1966 viveram sob governo militar e precisavam de licença para sair da aldeia, mesmo com cidadania.'],
+            1967: ['A ONU e a Corte Internacional de Justiça tratam a Cisjordânia e Gaza como territórios ocupados.', true, 'Verdadeiro: desde 1967. A Corte reafirmou isso em 2004 (no parecer sobre o Muro) e em 2024, quando concluiu que a presença de Israel é ilegal. Sobre Gaza, disse que a retirada de 2005 não acabou com todas as obrigações, porque o controle das fronteiras, do mar e do ar continuou.'],
+            1976: ['O Dia da Terra lembra uma expropriação de terras na Cisjordânia.', false, 'Falso: foi na Galileia, dentro das linhas de 1949, contra cidadãos palestinos de Israel.'],
+            1987: ['A Primeira Intifada mudou as linhas do mapa.', false, 'Falso: nenhuma fronteira mudou. O que mudou foi a vida no território, com greves e boicotes, e a política que levou a Oslo.'],
+            1995: ['Pelos Acordos de Oslo, a Área A, de controle palestino, cobria a maior parte da Cisjordânia.', false, 'Falso: a Área A é a menor e reúne só as cidades. Em 1995 era cerca de 3%; desde 2000, cerca de 18%. A Área C, sob controle israelense, ficou com cerca de 60% e é a única contínua.'],
+            2002: ['A maior parte do Muro segue a Linha Verde.', false, 'Falso: pela medida da OCHA de 2022, cerca de 85% do traçado passa por dentro da Cisjordânia.'],
+            2007: ['Israel retirou os colonos de Gaza em 2005.', true, 'Verdadeiro, mas não foi o fim do controle: Israel manteve as fronteiras, o mar e o espaço aéreo, e a partir de 2007 veio o bloqueio.'],
+            2024: ['O parecer da Corte de julho de 2024 julgou a guerra que começou em 7 de outubro de 2023.', false, 'Falso: o parecer trata da ocupação desde 1967. A conduta depois de 7 de outubro ficou fora dele.'],
+            2025: ['A Linha Amarela foi traçada no cessar-fogo de outubro de 2025.', true, 'Verdadeiro: no início, cerca de 53% de Gaza ficou do lado israelense da linha, e a população foi empurrada para a faixa a oeste dela.'],
+            2026: ['Entre o cessar-fogo e dezembro de 2026, a área de Gaza com acesso restrito diminuiu.', false, 'Falso: cresceu. A Linha Amarela deixava cerca de 53% com as tropas. Três dias depois veio a Linha Laranja, e a área restrita foi a cerca de 63%. Em junho de 2026 eram quase 65%, segundo a ONU.']
+        };
         const HSTORY = { on: false, i: 0, flat: [], timer: null, pin: null, paused: false };
-        const HCMP = { on: false, map: null, groups: {}, labels: null, b: 6, x: 50 };
+        const HCMP = { on: false, map: null, groups: {}, labels: null, b: 0, x: 50 };
 
         // ano que gira de uma fase para a outra
         function histYear(prev, i) {
             const el = document.getElementById('hist-year'); if (!el) return;
             const to = +H_ERAS[i].year, from = prev >= 0 ? +H_ERAS[prev].year : to;
-            if (from === to || histReduce()) { el.textContent = to; return; }
+            const fim = hRot(H_ERAS[i]); cancelAnimationFrame(el._raf);
+            if (from === to || histReduce()) { el.textContent = fim; return; }
             const t0 = performance.now(), dur = 900;
             cancelAnimationFrame(el._raf);
             const step = now => {
                 const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
                 el.textContent = Math.round(from + (to - from) * e);
-                if (k < 1) el._raf = requestAnimationFrame(step);
+                if (k < 1) el._raf = requestAnimationFrame(step); else el.textContent = fim;
             };
             el._raf = requestAnimationFrame(step);
         }
@@ -56,12 +77,12 @@
         // ---------- teste rápido ----------
         function histQuizRender(i) {
             const box = document.getElementById('hist-quiz'); if (!box) return;
-            const q = H_QUIZ[i]; if (!q) { box.innerHTML = ''; return; }
+            const q = H_QUIZ[H_ERAS[i].year]; if (!q) { box.innerHTML = ''; return; }
             box.innerHTML = `<div class="hq-h">Teste rápido</div><p>${esc(q[0])}</p>
                 <div class="hq-b"><button onclick="histQuizAns(true)">Verdadeiro</button><button onclick="histQuizAns(false)">Falso</button></div><p class="hq-r" id="hist-quiz-r"></p>`;
         }
         function histQuizAns(v) {
-            const q = H_QUIZ[HIST.era], r = document.getElementById('hist-quiz-r'); if (!q || !r) return;
+            const q = H_QUIZ[H_ERAS[HIST.era].year], r = document.getElementById('hist-quiz-r'); if (!q || !r) return;
             const ok = v === q[1];
             r.className = 'hq-r ' + (ok ? 'is-ok' : 'is-bad');
             r.textContent = (ok ? 'Isso! ' : 'Não. ') + q[2];   // 3.8.2: num verdadeiro ou falso não existe "quase"
@@ -76,7 +97,7 @@
             if (HCMP.on) histCompareToggle();
             if (HIST.play) histTogglePlay();
             HSTORY.flat = [];
-            H_STORY.forEach((steps, era) => steps.forEach((s, k) => HSTORY.flat.push(Object.assign({ era, k, n: steps.length }, s))));
+            H_ERAS.forEach((e, era) => { const steps = H_STORY[e.year] || []; steps.forEach((s, k) => HSTORY.flat.push(Object.assign({ era, k, n: steps.length }, s))); });
             HSTORY.on = true; HSTORY.i = 0; HSTORY.paused = false;
             histPqFree();
             const b = document.getElementById('hist-story-btn'); if (b) { b.textContent = 'Parar a história'; b.classList.add('is-on'); }
@@ -112,7 +133,7 @@
                 cap = document.createElement('div'); cap.id = 'hist-cap'; cap.setAttribute('aria-live', 'polite');
                 document.querySelector('.hist-mapwrap').appendChild(cap);
             }
-            cap.innerHTML = `<div class="hc-top"><b>${H_ERAS[s.era].year}</b><span>${esc(H_ERAS[s.era].short)} · ${s.k + 1} de ${s.n}</span><button onclick="histStoryStop()" aria-label="Fechar a história">×</button></div>
+            cap.innerHTML = `<div class="hc-top"><b>${hRot(H_ERAS[s.era])}</b><span>${esc(H_ERAS[s.era].short)} · ${s.k + 1} de ${s.n}</span><button onclick="histStoryStop()" aria-label="Fechar a história">×</button></div>
                 <p>${esc(s.t)}</p>
                 <div class="hc-bot"><button onclick="histStoryGo(${i - 1})" ${i ? '' : 'disabled'} aria-label="Passo anterior">‹</button>
                 <div class="hc-bar"><i style="width:${((i + 1) / HSTORY.flat.length * 100).toFixed(1)}%"></i><em id="hist-cap-vbar"></em></div>
@@ -151,7 +172,7 @@
             if (HSTORY.on) histStoryStop();
             if (HIST.play) histTogglePlay();
             HCMP.on = true;
-            if (HIST.era === H_ERAS.length - 1) histShowEra(2);
+            if (HIST.era === H_ERAS.length - 1) histShowEra(H_ERAS.findIndex(e => e.year === '1949'));
             HCMP.b = H_ERAS.length - 1;
             const el = document.createElement('div'); el.id = 'hist-map-b'; wrap.appendChild(el);
             HCMP.map = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, zoomSnap: 0, inertia: false });
@@ -164,7 +185,7 @@
             const h = document.createElement('div'); h.id = 'hist-cmp-handle'; h.setAttribute('role', 'slider'); h.setAttribute('aria-label', 'Mover a cortina'); h.tabIndex = 0;
             h.innerHTML = '<span>‹ ›</span>';
             wrap.appendChild(h);
-            const opts = H_ERAS.map((e, k) => `<option value="${k}">${e.year} · ${esc(e.short)}</option>`).join('');
+            const opts = H_ERAS.map((e, k) => `<option value="${k}">${hRot(e)} · ${esc(e.short)}</option>`).join('');
             const bar = document.createElement('div'); bar.id = 'hist-cmp-bar';
             bar.innerHTML = `<label>À esquerda <select onchange="histShowEra(+this.value)" id="hist-cmp-a">${opts}</select></label><label>À direita <select onchange="histCmpSetB(+this.value)" id="hist-cmp-b">${opts}</select></label>`;
             wrap.appendChild(bar);
@@ -332,7 +353,9 @@
 
         // ================= Ajustes ampliados e temas (3.1.0) =================
         const PREF_THEMES = [
-            ['default', 'Atlas iluminado', ['#101a3f', '#1b2a5c', '#e0a526', '#f3ecdc']],
+            ['default', 'Anil de Majdal', ['#0a1828', '#1c3048', '#e87868', '#f8f0e0']],
+            ['noite', 'Atlas iluminado (antigo)', ['#101a3f', '#1b2a5c', '#e0a526', '#f3ecdc']],
+            ['calcario', 'Calcário e oliveira (claro)', ['#f0e8d8', '#e8e0c8', '#a02830', '#281810']],
             ['oliveira', 'Oliveira', ['#141a10', '#24301c', '#c8b45a', '#eef0e2']],
             ['tatreez', 'Tatreez', ['#1d0b10', '#35151e', '#e05a6c', '#f6eadf']],
             ['mediterraneo', 'Mar de Gaza', ['#062026', '#0f3a44', '#5fd4c4', '#e9f6f4']],
@@ -350,7 +373,7 @@
         ];
         const PREF_ACCENTS = [['', 'Do tema'], ['#e0a526', 'Ouro'], ['#4dbdb0', 'Turquesa'], ['#e3707f', 'Coral'], ['#b99cf0', 'Lilás'], ['#9cc46a', 'Oliva'], ['#f08a4b', 'Laranja'], ['#6fa8ff', 'Azul']];
         const PREF_TABS = [['hoje', 'Hoje'], ['mapa', 'Atlas'], ['territorio', 'Território no tempo'], ['timemachine', 'Notícias e arquivo'], ['economia', 'Economia'], ['capital', 'Capital'], ['filosofia', 'Pensamento'], ['arabe', 'Árabe'], ['artes', 'Artes'], ['cozinha', 'Cozinha'], ['clemesha', 'Clemesha'], ['clima', 'Clima'], ['biblioteca', 'Grimório']];
-        const PREF_EXTRA_THEMES = ['oliveira-theme', 'tatreez-theme', 'mediterraneo-theme', 'roma-theme', 'areia-theme'];
+        const PREF_EXTRA_THEMES = ['oliveira-theme', 'tatreez-theme', 'mediterraneo-theme', 'roma-theme', 'areia-theme', 'anil-theme', 'calcario-theme'];
 
         function prefRenderPanel() {
             pwaRender();
@@ -402,11 +425,11 @@
             if (k === 'dados' && typeof updateStorageUsage === 'function') updateStorageUsage();
         }
         function prefTheme(k) {
+            if (document.startViewTransition && !motionOff() && !prefTheme.vt) { prefTheme.vt = true; const t = document.startViewTransition(() => prefTheme(k)); [t.ready, t.finished].forEach(p => p.catch(() => {})); t.finished.catch(() => {}).then(() => { prefTheme.vt = false; }); return; }
             setVisualTheme(k, true);
             const sel = document.getElementById('theme-select-control'); if (sel) sel.value = k;
             prefApply();
             document.querySelectorAll('.pref-theme').forEach(b => b.classList.toggle('is-on', b.dataset.theme === k));
-            if (!motionOff()) { document.body.classList.add('theme-fade'); setTimeout(() => document.body.classList.remove('theme-fade'), 700); }
         }
         function prefSet(k, v, silent) {
             if (k === 'fontScale') { setFontScale(v + 'px', true); }
@@ -429,9 +452,10 @@
         function prefApply() {
             const s = appSettings, b = document.body, r = document.documentElement;
             b.classList.remove(...PREF_EXTRA_THEMES);
+            if (!s.theme || s.theme === 'default' || s.theme === 'anil') b.classList.add('anil-theme');   // 4.0.0: cara padrão
             if (PREF_EXTRA_THEMES.includes((s.theme || '') + '-theme')) {
                 b.classList.add(s.theme + '-theme');
-                if (s.theme === 'areia') b.classList.add('light-theme');
+                if (s.theme === 'areia' || s.theme === 'calcario') b.classList.add('light-theme');
             }
             if (s.accent) { b.style.setProperty('--gold-alchemy', s.accent); b.style.setProperty('--border-strong', s.accent + '88'); }
             else { b.style.removeProperty('--gold-alchemy'); b.style.removeProperty('--border-strong'); }

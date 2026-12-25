@@ -13,40 +13,40 @@
                 elev: "+1.022 m a -440 m",
                 coords: [31.95, 35.25],
                 zoom: 9,
-                geoShort: "Dominada por um anticlinal cárstico (Montanhas de Nablus, Ramallah, Jerusalém e Hebron) que funciona como a torre d'água natural da Palestina (recarga do Aquífero da Montanha). Pelo Acordo de Oslo II (1995), foi fragmentada em 165 'ilhas' (Áreas A e B) cercadas pela Área C (60%).",
+                geoShort: "Dominada por um anticlinal cárstico (Montanhas de Nablus, Ramallah, Jerusalém e Hebron) que funciona como a torre d'água natural da Palestina (recarga do Aquífero da Montanha). O Acordo de Oslo II (1995) criou as Áreas A, B e C. Desde 2000, as Áreas A e B formam manchas separadas (165 a 227, conforme a contagem) dentro da Área C, que tem cerca de 60% da Cisjordânia.",
                 econShort: "Exemplo clássico de 'Acumulação por Espoliação' (David Harvey): na Área C concentram-se as terras agrícolas do Vale do Jordão, pedreiras e minerais do Mar Morto. Pelo Protocolo de Paris (1994), a economia palestina não possui moeda própria e depende de taxas alfandegárias retidas.",
                 cultShort: "Coração da cultura agrária da oliveira ('Zaytun') e do conceito filosófico de 'Sumud' (firmeza inabalável na terra). Berço da poeta Fadwa Tuqan (Nablus) e cenário de 'Eu Vi Ramallah' (1997), de Mourid Barghouti, sobre o espaço suspenso nos checkpoints.",
                 story1: `<h4>1. Geografia Física, Hidropolítica e Soberania Vertical (Eyal Weizman)</h4>
                 <p>A Cisjordânia é estruturada por uma espinha dorsal montanhosa de rocha calcária e dolomítica (o anticlinal da Judeia e Samaria), que atinge 1.020 metros em Jabal al-Nabi Yunis (Hebron) e mergulha abruptamente até cerca de -440 metros (nível do Mar Morto em 2025) na fossa tectônica do Vale do Jordão, o ponto mais baixo em terra firme.</p>
-                <p><strong>Hidropolítica do Aquífero da Montanha:</strong> As chuvas de inverno nas montanhas de Nablus, Ramallah e Hebron infiltram-se no carste calcário e formam o Aquífero da Montanha (dividido nas bacias Ocidental, Nordeste e Oriental). Pela Ordem Militar 158 (1967) e pelo Artigo 40 de Oslo II (1995), palestinos não podem perfurar poços sem autorização militar, ficando com menos de 17% da vazão do próprio aquífero onde habitam.</p>
-                <p><strong>Arquitetura da Fragmentação:</strong> O arquiteto Eyal Weizman (<em>Hollow Land</em>) demonstra como a ocupação opera em três dimensões ('Soberania Vertical'): assentamentos no topo das colinas (controle óptico e estratégico), estradas de desvio exclusivas, o Muro de Separação (~712 km planejados, cerca de 85% dentro da Cisjordânia, segundo a OCHA) e o controle do subsolo hídrico e do espaço aéreo.</p>`,
+                <p><strong>Hidropolítica do Aquífero da Montanha:</strong> As chuvas de inverno nas montanhas de Nablus, Ramallah e Hebron infiltram-se no carste calcário e formam o Aquífero da Montanha (dividido nas bacias Ocidental, Nordeste e Oriental). Pela Ordem Militar 158 (1967) e pelo Artigo 40 de Oslo II (1995), palestinos não podem perfurar poços sem autorização e ficam com cerca de 20% do potencial estimado dos aquíferos sob a Cisjordânia; Israel retira o restante (Banco Mundial, 2009).</p>
+                <p><strong>Arquitetura da Fragmentação:</strong> O arquiteto Eyal Weizman (<em>Hollow Land</em>) demonstra como a ocupação opera em três dimensões ('Soberania Vertical'): assentamentos no topo das colinas (controle óptico e estratégico), estradas de desvio exclusivas, o Muro de Separação (cerca de 713 km planejados, cerca de 85% dentro da Cisjordânia, segundo a OCHA) e o controle do subsolo hídrico e do espaço aéreo.</p>`,
                 story2: `<h4>2. Acumulação por Espoliação (David Harvey) e o Protocolo de Paris (1994)</h4>
                 <p>Segundo o geógrafo marxista David Harvey (<em>O Novo Imperialismo</em>), o capital supera suas crises de sobreacumulação abrindo novos territórios por meio da força extra-econômica: cercamento de terras comuns, privatização da água e expulsão camponesa. Na Área C (60% da Cisjordânia), o Banco Mundial estimou em 2013 que o bloqueio ao acesso palestino a terras férteis no Vale do Jordão e aos minerais do Mar Morto custa mais de US$ 3,4 bilhões anuais à economia palestina.</p>
                 <p><strong>A União Aduaneira Assimétrica:</strong> Assinado em 1994, o Protocolo Econômico de Paris instituiu um 'envelope alfandegário único' sob controle israelense, impediu a criação de um Banco Central Palestino com moeda soberana e submeteu o comércio exterior e a arrecadação fiscal palestina (<em>Maqasa</em>) ao Ministério das Finanças de Israel, criando um mercado cativo para mercadorias israelenses.</p>`,
                 story3: `<h4>3. A Poética do Sumud, Fadwa Tuqan e Mourid Barghouti</h4>
-                <p>Na filosofia cotidiana palestina, <strong>Sumud (صمود)</strong> significa 'perseverança firme' — o ato ontológico e político de permanecer enraizado na terra como uma oliveira milenar (<em>Zaytun</em>), apesar da fragmentação espacial.</p>
+                <p>Na filosofia cotidiana palestina, <strong>Sumud (<span lang="ar">صمود</span>)</strong> significa 'perseverança firme' — o ato ontológico e político de permanecer enraizado na terra como uma oliveira milenar (<em>Zaytun</em>), apesar da fragmentação espacial.</p>
                 <p>Em Nablus, a poeta <strong>Fadwa Tuqan (1917–2003)</strong> escreveu versos que dialogam diretamente com a topografia sitiada das montanhas. Já em <em>Eu Vi Ramallah</em> (1997), o poeta <strong>Mourid Barghouti</strong> narra seu retorno após 30 anos de exílio desde a guerra de 1967, demonstrando como a ocupação militar converte a geografia física em 'tempo suspenso' na ponte de Allenby e nos checkpoints.</p>`
             },
             gaza: {
                 title: "Faixa de Gaza & Corredores Militares",
                 arabic: "قطاع غزة | غزة هاشم",
-                subtitle: "Planície Costeira, Des-desenvolvimento (Sara Roy), Urbicídio e População Supérflua (Kurz)",
+                subtitle: "Planície Costeira, Des-desenvolvimento (Sara Roy), Urbicídio e População Excedente",
                 area: "365 km² (~2,1 milhões hab., fim de 2025)",
                 capitalMetric: "US$ 71,4 bi (RDNA, abr/2026)",
                 elev: "0m a +105m (Planície)",
                 coords: [31.42, 34.38],
                 zoom: 11,
-                geoShort: "Estreita faixa sedimentar costeira de 41 km por 6–12 km entre o Mediterrâneo, o deserto do Sinai (Egito) e o Naqab. Cortada pelos corredores militares Filadélfia (fronteira sul com Rafah) e Netzarim (que divide o norte do sul ao longo do Wadi Gaza).",
-                econShort: "Laboratório do conceito de 'Des-desenvolvimento' (Sara Roy, Harvard) e da gestão armada de populações tornadas 'supérfluas' pela crise estrutural do capital (Robert Kurz) e pela indústria de IA militar e vigilância ('Laboratório Palestina', Antony Loewenstein).",
-                cultShort: "Historicamente chamada de 'Gaza Hashim' (elo das caravanas entre Egito, Levante e Arábia). Cenário central de 'Homens ao Sol' (1962), de Ghassan Kanafani, e de uma vibrante tradição de resistência literária e memória dos refugiados de 1948.",
+                geoShort: "Estreita faixa sedimentar costeira de 41 km por 6–12 km entre o Mediterrâneo, o deserto do Sinai (Egito) e o Naqab. Na guerra foi cortada pelos corredores militares Netzarim (ao sul da Cidade de Gaza) e Filadélfia (fronteira com o Egito). Desde o cessar-fogo de outubro de 2025 é dividida pela Linha Amarela: em dezembro de 2026, cerca de 65% do território tinha o acesso restrito por Israel (ONU).",
+                econShort: "Laboratório do conceito de 'Des-desenvolvimento' (Sara Roy, Harvard) e de uma leitura que o site faz com a teoria da crise de Robert Kurz: pessoas que o capital já não consegue explorar. É também vitrine da indústria de IA militar e vigilância ('Laboratório Palestina', Antony Loewenstein).",
+                cultShort: "Historicamente chamada de 'Gaza Hashim' (elo das caravanas entre Egito, Levante e Arábia). Cenário central de 'Homens ao Sol' (1963), de Ghassan Kanafani, e de uma vibrante tradição de resistência literária e memória dos refugiados de 1948.",
                 story1: `<h4>1. Geografia do Confinamento, Corredores Táticos e o Aquífero Costeiro</h4>
                 <p>Com apenas 365 km², a Faixa de Gaza situa-se sobre dunas quaternárias e arenitos calcários costeiros (<em>Kurkar</em>). Mais de 70% de sua população é composta por famílias refugiadas expulsas em 1948 de aldeias do sul da Palestina histórica (distritos de Yafa, Asqalan e Beersheba).</p>
-                <p><strong>Geometria Militar (Netzarim, Filadélfia e Morag):</strong> O espaço de Gaza foi seccionado por eixos militares pavimentados: o <strong>Corredor Netzarim</strong> (6,5 km de leste a oeste, isolando a Cidade de Gaza e Jabalia do resto do território ao sul do Wadi Gaza) e o <strong>Corredor Filadélfia</strong> (14 km ao longo da fronteira com o Egito em Rafah), além da expansão de uma zona tampão perimetral que arrasou as principais terras agrícolas do leste.</p>`,
+                <p><strong>Geometria militar (Netzarim e Filadélfia):</strong> Durante a guerra, o espaço de Gaza foi cortado por eixos militares pavimentados: o <strong>Corredor Netzarim</strong> (6,5 km de leste a oeste, isolando a Cidade de Gaza e Jabalia do resto do território ao sul do Wadi Gaza) e o <strong>Corredor Filadélfia</strong> (14 km ao longo da fronteira com o Egito em Rafah), além da expansão de uma zona tampão perimetral que arrasou as principais terras agrícolas do leste.</p>`,
                 story2: `<h4>2. Sara Roy (Des-desenvolvimento), Robert Kurz e 'Laboratório Palestina'</h4>
                 <p>A economista política <strong>Sara Roy (Harvard)</strong> cunhou o conceito de <strong>Des-desenvolvimento (De-development)</strong> para diferenciar Gaza do subdesenvolvimento comum: trata-se da desarticulação deliberada e sistemática da capacidade produtiva endógena (indústria, agricultura cítrica, pesca limitada a poucas milhas náuticas e bloqueio aéreo/marítimo desde 2007).</p>
-                <p>Sob a ótica de <strong>Robert Kurz</strong> (<em>O Colapso da Modernização</em>) e <strong>William I. Robinson</strong>, Gaza explicita como o capitalismo tardio em crise estrutural abandona a integração pelo trabalho e passa a administrar 'populações excedentes' por meio de cercos militarizados, drones e sistemas de Inteligência Artificial de seleção de alvos (como <em>Lavender</em> e <em>The Gospel</em>), que depois são exportados globalmente como tecnologia 'testada em combate' (Antony Loewenstein).</p>`,
+                <p>Com a teoria da crise de <strong>Robert Kurz</strong> (<em>O Colapso da Modernização</em>) e o conceito de humanidade excedente de <strong>William I. Robinson</strong>, o site lê Gaza como lugar em que o capitalismo em crise abandona a integração pelo trabalho e passa a administrar 'populações excedentes' por meio de cercos militarizados, drones e sistemas de Inteligência Artificial de seleção de alvos (como <em>Lavender</em> e <em>The Gospel</em>), que depois são exportados globalmente como tecnologia 'testada em combate' (Antony Loewenstein).</p>`,
                 story3: `<h4>3. Gaza na Literatura Árabe: De Ghassan Kanafani aos Poetas Contemporâneos</h4>
-                <p>Por milênios, Gaza foi um porto cosmopolita do Mediterrâneo Oriental, ponto final da rota do incenso nabateu e berço do jurista clássico Al-Shafi'i (767 d.C.). Na literatura moderna, <strong>Ghassan Kanafani</strong> retratou em <em>Carta de Gaza</em> (1956) como a amputação física de uma jovem sob bombardeio simbolizava a recusa ética em abandonar a cidade pelo exílio individual no Golfo.</p>`
+                <p>Por milênios, Gaza foi um porto cosmopolita do Mediterrâneo Oriental, ponto final da rota do incenso nabateu e berço do jurista clássico Al-Shafi'i (767 d.C.). Na literatura moderna, <strong>Ghassan Kanafani</strong> retratou em <em>Carta de Gaza</em> (1956) um narrador que desiste de emigrar para a Califórnia ao ver a sobrinha Nádia, que perdeu a perna ao proteger os irmãos de um bombardeio. Ele fica e pede ao amigo que volte.</p>`
             },
             jerusalem: {
                 title: "Jerusalém (Al-Quds) & Fronteira Urbana",
@@ -66,7 +66,7 @@
                 story2: `<h4>2. Capital Imobiliário, Revogação de Residência e Gentrificação</h4>
                 <p>Os palestinos de Jerusalém Oriental possuem apenas o estatuto precário de 'residentes permanentes' (e não cidadania plena), podendo perder o direito de viver na cidade onde nasceram caso não comprovem continuamente que seu 'centro de vida' está dentro do perímetro municipal. Em bairros como Silwan e Sheikh Jarrah, organizações apoiadas por capital transnacional isento de impostos promovem ações judiciais de despejo e parques arqueológicos temáticos sobre áreas residenciais palestinas.</p>`,
                 story3: `<h4>3. Edward Said e Mahmoud Darwish: A Cidade no Espelho da Memória</h4>
-                <p>Nascido no bairro de Talbiya (Jerusalém Ocidental) em 1935, o filósofo <strong>Edward Said</strong> registrou em suas memórias <em>Fora do Lugar</em> (1999) a transformação dos bairros burgueses árabes de Jerusalém antes e depois da Nakba de 1948. Já <strong>Mahmoud Darwish</strong>, no poema <em>Em Jerusalém</em>, escreveu: <em>'Em Jerusalém, e quero dizer dentro dos muros antigos, caminho de uma época a outra sem uma memória que me guie...'</em></p>`
+                <p>Nascido no bairro de Talbiya (Jerusalém Ocidental) em 1935, o crítico literário <strong>Edward Said</strong> registrou em suas memórias <em>Fora do Lugar</em> (1999) a transformação dos bairros burgueses árabes de Jerusalém antes e depois da Nakba de 1948. Já <strong>Mahmoud Darwish</strong>, no poema <em>Em Jerusalém</em>, escreveu: <em>'Em Jerusalém, e quero dizer dentro dos muros antigos, caminho de uma época a outra sem uma memória que me guie...'</em></p>`
             },
             gas_mar: {
                 title: "Mediterrâneo Oriental: Gaza Marine & Leviatã",
@@ -78,14 +78,14 @@
                 coords: [31.85, 34.05],
                 zoom: 8,
                 geoShort: "Segundo o USGS (2010), a Bacia do Levante pode conter ~122 trilhões de pés cúbicos (~3,4 trilhões de m³) de gás ainda não descoberto. O campo palestino Gaza Marine fica a ~36 km da costa de Gaza (licenciado à British Gas em 1999, descoberto em 2000); Tamar e Leviatã ficam ao norte.",
-                econShort: "Enquanto os megacampos Tamar e Leviatã (operados pela gigante americana Chevron) exportam bilhões de dólares em gás para Egito, Jordânia e Europa, o campo palestino Gaza Marine (~1 trilhão de pés cúbicos, ~28–30 bilhões de m³) segue sem produção mais de 25 anos após a descoberta.",
-                cultShort: "O mar de Gaza e de Yafa (Jaffa) representa na literatura árabe o horizonte aberto que virou fronteira fechada. Israel concedeu a 'Zona G' em out/2023; segundo organizações palestinas, 62% dela fica nas fronteiras marítimas declaradas pela Palestina em 2019. A Eni saiu do consórcio em mar/2026 e a americana Murphy Oil entrou no lugar.",
+                econShort: "Enquanto os megacampos Tamar e Leviatã (operados pela gigante americana Chevron) exportam gás por duto para o Egito e a Jordânia, o campo palestino Gaza Marine (~1 trilhão de pés cúbicos, ~28–30 bilhões de m³) segue sem produção mais de 25 anos após a descoberta.",
+                cultShort: "O mar de Gaza e de Yafa (Jaffa) representa na literatura árabe o horizonte aberto que virou fronteira fechada. Israel anunciou os vencedores da 'Zona G' em out/2023; segundo organizações palestinas, 62% dela fica nas fronteiras marítimas declaradas pela Palestina em 2019. A italiana Eni e a Dana Petroleum saíram do consórcio, e as licenças foram dadas em 9/11/2026 à americana Murphy Oil e à israelense Ratio, metade para cada uma.",
                 story1: `<h4>1. Geologia da Bacia do Levante e Soberania Marítima</h4>
-                <p>Licenciado à British Gas em 1999 — sob a jurisdição marítima de 20 milhas prevista em Oslo II — e descoberto em 2000, o campo <strong>Gaza Marine</strong> situa-se a cerca de 36 km da costa da Cidade de Gaza, a ~600 metros de profundidade, com reservas estimadas em ~1 trilhão de pés cúbicos (~28–30 bilhões de m³) de gás natural. Em 2018 a Shell (que comprou a BG) abriu mão de sua participação.</p>`,
+                <p>Licenciado à British Gas em 1999 — dentro da zona de atividade marítima de 20 milhas prevista em Oslo II — e descoberto em 2000, o campo <strong>Gaza Marine</strong> situa-se a cerca de 36 km da costa da Cidade de Gaza, a ~600 metros de profundidade, com reservas estimadas em ~1 trilhão de pés cúbicos (~28–30 bilhões de m³) de gás natural. Em 2018 a Shell (que comprou a BG) abriu mão de sua participação.</p>`,
                 story2: `<h4>2. Capital Fóssil Transnacional (Chevron) e o Bloqueio Energético</h4>
-                <p>Caso tivesse sido autorizado a operar, o Gaza Marine teria garantido independência energética total para as usinas e dessalinizadoras de Gaza e da Cisjordânia, além de gerar bilhões de dólares em receitas públicas. Em vez disso, o bloqueio naval manteve Gaza dependente da compra de eletricidade e diesel importados, enquanto Israel licitou blocos marítimos adjacentes (Zona G) para consórcios internacionais — a italiana <strong>Eni</strong> saiu do consórcio da Zona G em março de 2026 (alegando realocação de investimentos, em meio a contestações jurídicas e pressão política), e a americana Murphy Oil assumiu o lugar ao lado da israelense Ratio.</p>`,
+                <p>Caso tivesse sido autorizado a operar, o Gaza Marine poderia ter abastecido as usinas de Gaza e da Cisjordânia e gerado receita pública, reduzindo a dependência de energia comprada de Israel. Em vez disso, o bloqueio naval manteve Gaza dependente da compra de eletricidade e diesel importados, enquanto Israel licitou blocos marítimos adjacentes (Zona G) para consórcios internacionais — a italiana <strong>Eni</strong> (saída noticiada em março de 2026) e a <strong>Dana Petroleum</strong> deixaram o consórcio da Zona G, em meio a contestações jurídicas e campanhas de boicote. Em 9 de novembro de 2026 as seis licenças foram dadas à americana Murphy Oil, que opera, e à israelense Ratio, com 50% cada.</p>`,
                 story3: `<h4>3. O Porto de Haifa e a Disputa dos Corredores Globais (IMEC vs. Mar Vermelho)</h4>
-                <p>Na geografia da circulação do capital, o Mediterrâneo Oriental tornou-se o nó final do projeto <strong>IMEC (Corredor Econômico Índia-Oriente Médio-Europa)</strong>, exemplificado pela privatização do Porto de Haifa em 2023 para o conglomerado indiano Adani (por US$ 1,18 bilhão), buscando criar uma rota terrestre-marítima alternativa ao Canal de Suez e à Nova Rota da Seda chinesa.</p>`
+                <p>Na geografia da circulação do capital, o Mediterrâneo Oriental seria a chegada do <strong>IMEC (Corredor Econômico Índia-Oriente Médio-Europa)</strong>, anunciado em 9 de setembro de 2023 num memorando que não traz traçado oficial. A ideia é uma rota por mar e trilho, alternativa ao Canal de Suez e à Nova Rota da Seda chinesa. Oito meses antes, em janeiro de 2023, a Haifa Port Company, dona de um dos portos da baía, tinha sido vendida a um consórcio da indiana Adani Ports (70%) com a israelense Gadot (30%), que ofereceu US$ 1,18 bilhão no leilão de 2022. O corredor ainda não opera.</p>`
             },
             birwa: {
                 title: "Al-Birwa, Acre & Haifa (Geografia Literária)",
@@ -97,24 +97,24 @@
                 coords: [32.905, 35.180],
                 zoom: 10,
                 geoShort: "Região costeira e colinosa da Galileia onde se localizava a aldeia agrícola de Al-Birwa (terra natal de Mahmoud Darwish, destruída em 1948) e as cidades portuárias históricas de Acre ('Akka, berço de Kanafani) e Haifa.",
-                econShort: "Através da 'Lei de Propriedade dos Ausentes' (1950), as terras agrícolas, pomares de laranjas de Yafa e imóveis urbanos de mais de 418 aldeias e cidades palestinas despovoadas em 1948 foram expropriados sem indenização e transferidos para o Estado.",
+                econShort: "Através da 'Lei de Propriedade dos Ausentes' (1950), as terras agrícolas, pomares de laranjas de Yafa e imóveis urbanos de centenas de aldeias (418 na contagem de Walid Khalidi) e de bairros de cidades palestinas despovoados em 1948 foram expropriados sem indenização e transferidos para o Estado.",
                 cultShort: "Espaço fundador da Literatura de Resistência ('Adab al-Muqawama'). Em 'Retorno a Haifa' (1969), Ghassan Kanafani narra o reencontro dramático de um casal palestino com sua antiga casa e seu filho deixado para trás em 1948.",
                 story1: `<h4>1. O Palimpsesto Geográfico da Galileia e as 418 Aldeias da Nakba</h4>
-                <p>Como documenta o historiador <strong>Walid Khalidi</strong> na obra enciclopédica <em>All That Remains</em> (1992), mais de 418 aldeias palestinas foram despovoadas e demolidas em 1948. Sobre as terras de <strong>Al-Birwa</strong> (a leste de Acre, onde Mahmoud Darwish nasceu em 1941), foram fundados os assentamentos agrícolas de Ahihud e Yas'ur; restaram apenas cactos de figo-da-índia (<em>Sabr</em>, símbolo da paciência palestina) e ruínas de pedra que marcam os antigos limites das casas.</p>`,
+                <p>O historiador <strong>Walid Khalidi</strong> documenta, em <em>All That Remains</em> (1992), 418 aldeias palestinas despovoadas em 1948, a maior parte delas demolida. Outras listas chegam a números diferentes, porque contam de outro modo. Sobre as terras de <strong>Al-Birwa</strong> (a leste de Acre, onde Mahmoud Darwish nasceu em 1941), foram fundados os assentamentos agrícolas de Ahihud e Yas'ur; restaram apenas cactos de figo-da-índia (<em>Sabr</em>, símbolo da paciência palestina) e ruínas de pedra que marcam os antigos limites das casas.</p>`,
                 story2: `<h4>2. A 'Lei dos Presentes-Ausentes' e a Mercantilização da Terra</h4>
-                <p>Quando a família de Darwish conseguiu retornar clandestinamente do Líbano para a Galileia em 1949, foi classificada juridicamente sob a categoria kafkiana de <strong>'Presentes-Ausentes'</strong>: fisicamente presentes dentro do território do novo Estado, mas legalmente 'ausentes' para fins de propriedade, o que permitiu a expropriação definitiva de suas terras em Al-Birwa — tema que inspirou o romance satírico <em>O Pessotimista</em>, de Emile Habibi.</p>`,
+                <p>Quando a família de Darwish conseguiu retornar clandestinamente do Líbano para a Galileia em 1949, foi classificada juridicamente sob a categoria kafkiana de <strong>'Presentes-Ausentes'</strong>: fisicamente presentes dentro do território do novo Estado, mas legalmente 'ausentes' para fins de propriedade, o que permitiu a expropriação definitiva de suas terras em Al-Birwa. A mesma condição, a de quem ficou e foi tratado como ausente, aparece com sátira em <em>O Pessotimista</em> (1974), de Emile Habibi.</p>`,
                 story3: `<h4>3. Kanafani ('Retorno a Haifa') e Darwish: A Palavra como Contra-Mapa</h4>
                 <p>Em <em>Retorno a Haifa</em> (1969), <strong>Ghassan Kanafani</strong> utiliza a abertura das fronteiras após a guerra de junho de 1967 para levar Said S. e Safiyya de volta ao bairro de Halisa, em Haifa, onde reencontram sua casa ocupada por sobreviventes do Holocausto polonês (Miriam e Iphrat) que criaram seu filho Khaldun (rebatizado Dov). A novela recusa o nacionalismo biológico e afirma que <em>'o ser humano é uma causa'</em>.</p>`
             }
         };
 
         const GAZA_SECTORS_LIVE = [
-            { name: "Norte de Gaza & Jabalia", lat: 31.53, lon: 34.49, status: "Cerco Severo / Urbicídio >80%", water: "Poços Salinizados", corridor: "Isolado ao Norte" },
-            { name: "Cidade de Gaza (Al-Rimal)", lat: 31.50, lon: 34.46, status: "Infraestrutura Crítica", water: "Déficit Hídrico 97%", corridor: "Acima de Netzarim" },
-            { name: "Eixo Wadi Gaza / Netzarim", lat: 31.45, lon: 34.42, status: "Corredor Militar Ativo", water: "Bacia Interrompida", corridor: "Divisão Norte-Sul" },
-            { name: "Deir al-Balah (Zona Central)", lat: 31.41, lon: 34.35, status: "Superlotação de Tendas", water: "Dessalinização <10%", corridor: "Acesso Restrito" },
+            { name: "Norte de Gaza & Jabalia", lat: 31.53, lon: 34.49, status: "Cerco e destruição em massa", water: "Poços Salinizados", corridor: "Isolado ao Norte" },
+            { name: "Cidade de Gaza (Al-Rimal)", lat: 31.50, lon: 34.46, status: "Infraestrutura Crítica", water: "Aquífero impróprio para beber", corridor: "Acima de Netzarim" },
+            { name: "Eixo Wadi Gaza / Netzarim", lat: 31.45, lon: 34.42, status: "Corredor militar durante a guerra", water: "Bacia Interrompida", corridor: "Divisão Norte-Sul" },
+            { name: "Deir al-Balah (Zona Central)", lat: 31.41, lon: 34.35, status: "Superlotação de Tendas", water: "Depende de água dessalinizada", corridor: "Acesso Restrito" },
             { name: "Khan Younis & Al-Mawasi", lat: 31.34, lon: 34.29, status: "Acampamentos Costeiros", water: "Risco de Inundação", corridor: "Zona de Dunas" },
-            { name: "Rafah & Corredor Filadélfia", lat: 31.28, lon: 34.25, status: "Passagem Fechada", water: "Colapso Sanitário", corridor: "Eixo Filadélfia (14 km)" }
+            { name: "Rafah & Corredor Filadélfia", lat: 31.28, lon: 34.25, status: "Rafah reaberta de forma limitada desde 02/02/2026", water: "Colapso Sanitário", corridor: "Eixo Filadélfia (14 km)" }
         ];
 
         // =====================================================================
@@ -124,23 +124,24 @@
             {
                 id: "kurz",
                 badge: "01. WERTKRITIK / CRÍTICA DO VALOR",
-                title: "Robert Kurz: O Colapso da Modernização & População Supérflua",
-                subtitle: "A crise estrutural do valor-trabalho e a gestão militarizada de massas descartáveis",
-                summary: "Com a 3ª Revolução Industrial (microeletrônica e automação), o capital expulsa trabalho vivo da produção e atinge seu limite histórico absoluto. Populações e regiões inteiras deixam de ser exploráveis como força de trabalho e passam a ser tratadas como 'humanidade monetariamente supérflua', geridas por cercos armados e guerras de desintegração.",
+                title: "Robert Kurz: O colapso da modernização",
+                subtitle: "A crise do valor e as pessoas que o capital já não consegue explorar",
+                summary: "Com a 3ª Revolução Industrial (microeletrônica e automação), o capital expulsa trabalho vivo da produção e atinge seu limite histórico absoluto. Populações e regiões inteiras deixam de ser exploráveis como força de trabalho e passam a ser tratadas como 'não rentáveis'.",
                 deepDive: `<h4>Robert Kurz (1943–2012): Crítica Radical do Valor e a Barbárie da Crise</h4>
                 <p>Na obra seminal <em>O Colapso da Modernização</em> (1991) e nos ensaios da revista <em>Krisis / Exit!</em>, <strong>Robert Kurz</strong> demonstra que a crise contemporânea não é uma crise cíclica passageira nem mero defeito 'neoliberal', mas a <strong>crise estrutural terminal do próprio modo de produção baseado no valor e no trabalho abstrato</strong>.</p>
-                <p><strong>1. A Contradição Interna da Substância do Valor:</strong> A concorrência obriga o capital a substituir continuamente força de trabalho humana (única fonte de mais-valia real) por tecnologia microeletrônica e IA. Ao fazer isso em escala planetária, o capital serra o próprio galho onde está sentado, secando a substância do valor e refugiando-se no <strong>capital fictício</strong> (endividamento estatal, bolhas financeiras e complexo militar).</p>
-                <p><strong>2. Populações 'Monetariamente Supérfluas' e Economias de Cerco:</strong> Diferente do imperialismo clássico do século XIX (que buscava incorporar colônias como exército industrial de reserva e mercados consumidores), o capitalismo tardio em colapso produz 'zonas de queda' e massas humanas que o capital já não consegue nem sequer explorar produtivamente. Como se vê de forma extrema na Faixa de Gaza (onde o desemprego girava em torno de 45% em 2022, segundo o PCBS), a lógica deixa de ser a assimilação econômica e converte-se na <strong>contenção securitária, biométrica e letal de populações excedentes</strong>.</p>`
+                <p><strong>1. A Contradição Interna da Substância do Valor:</strong> A concorrência obriga o capital a substituir continuamente força de trabalho humana (única fonte de mais-valia real) por tecnologia microeletrônica (estender o argumento à IA é leitura de hoje: Kurz morreu em 2012). Ao fazer isso em escala planetária, o capital serra o próprio galho onde está sentado, secando a substância do valor e refugiando-se no <strong>capital fictício</strong> (endividamento estatal, bolhas financeiras e complexo militar).</p>
+                <p><strong>2. Pessoas 'não rentáveis' e economias de cerco:</strong> Para Kurz, o imperialismo clássico queria incorporar territórios, mão de obra e mercados; o capitalismo em colapso produz regiões e pessoas que já não consegue explorar. <strong>O site aplica essa ideia a Gaza</strong>, onde o desemprego girava em torno de 45% em 2022 (PCBS): no lugar da integração pelo trabalho, contenção militar.</p>
+                <p><strong>Atenção, para citar:</strong> essa aplicação não é de Kurz. Em <a href="https://www.marxists.org/portugues/kurz/2009/06/90.htm" target="_blank" rel="noopener noreferrer">'Os assassinos de crianças de Gaza'</a> (2009), ele critica o anti-israelismo da esquerda, trata Israel como Estado de caráter duplo (capitalista e refúgio de judeus perseguidos) e considera legítima a ação militar contra o Hamas. Dá para usar a teoria da crise dele e discordar dessa posição, mas é preciso dizer que ela existe.</p>`
             },
             {
                 id: "meszaros",
                 badge: "02. PRODUÇÃO DESTRUTIVA",
                 title: "István Mészáros: Crise Estrutural & Complexo Industrial-Militar",
-                subtitle: "A 'Taxa Decrescente de Utilização' e a guerra como escoadouro de capital",
-                summary: "Em 'Para Além do Capital' (1995), Mészáros demonstra que o capital resolve sua crise crônica de superacumulação substituindo o consumo produtivo pelo desperdício institucionalizado: o Complexo Industrial-Militar, onde mercadorias bilionárias (mísseis, bombas, interceptadores) são destruídas no ato do consumo.",
+                subtitle: "A 'taxa de utilização decrescente' e a guerra como escoadouro de capital",
+                summary: "Em 'Para Além do Capital' (1995), Mészáros demonstra que o capital adia sua crise estrutural substituindo o consumo produtivo pelo desperdício institucionalizado: o Complexo Industrial-Militar, onde mercadorias bilionárias (mísseis, bombas, interceptadores) dão lucro ao ser vendidas ao Estado, mesmo que nunca sejam usadas.",
                 deepDive: `<h4>István Mészáros (1930–2017): A Produção Destrutiva como Imperativo</h4>
                 <p>Mészáros identifica que, a partir da década de 1970, o sistema do capital entrou em uma <strong>crise estrutural permanente</strong> que afeta todas as suas dimensões. Para contornar a queda da taxa de lucro e a saturação dos mercados civis, o capital ativa a <strong>'Taxa Decrescente de Utilização'</strong>.</p>
-                <p>O <strong>Complexo Industrial-Militar</strong> realiza o sonho absoluto da realização rápida do capital: o Estado transfere trilhões de dólares do fundo público (via dívida pública e pacotes de ajuda militar dos EUA para fábricas como Lockheed Martin, RTX e Elbit Systems) para produzir armamentos cujo valor de uso se realiza instantaneamente ao explodirem no solo de Gaza, exigindo imediata reposição de estoques e garantindo lucros recordes em Wall Street.</p>`
+                <p>O <strong>Complexo Industrial-Militar</strong> realiza o sonho absoluto da realização rápida do capital: o Estado transfere trilhões de dólares do fundo público (via dívida pública e pacotes de ajuda militar dos EUA para fábricas como Lockheed Martin e RTX) para produzir armamentos cujo valor de uso se realiza instantaneamente ao explodirem no solo de Gaza, exigindo imediata reposição de estoques e garantindo lucros recordes em Wall Street.</p>`
             },
             {
                 id: "harvey_roy",
@@ -165,9 +166,9 @@
                 badge: "05. CAPITAL FÓSSIL & ROTAS",
                 title: "Geopolítica do Gás (Gaza Marine / Leviatã) & Corredor IMEC",
                 subtitle: "3,4 trilhões de m³ na Bacia do Levante, saída da Eni (2026) e o Porto de Haifa",
-                summary: "O controle armado da costa de Gaza mantém sem produção, há mais de 25 anos, o campo palestino Gaza Marine (~1 trilhão de pés cúbicos), enquanto a Chevron opera os campos Leviatã e Tamar e o grupo Adani controla o Porto de Haifa como eixo do corredor comercial Índia-Oriente Médio-Europa (IMEC).",
+                summary: "O controle armado da costa de Gaza mantém sem produção, há mais de 25 anos, o campo palestino Gaza Marine (~1 trilhão de pés cúbicos), enquanto a Chevron opera os campos Leviatã e Tamar e a indiana Adani Ports, com a israelense Gadot, é dona da Haifa Port Company, na baía apontada como porta do corredor Índia-Oriente Médio-Europa (IMEC), anunciado em 2023 e ainda sem operar.",
                 deepDive: `<h4>Imperialismo Energético no Mediterrâneo Oriental</h4>
-                <p>A guerra em Gaza está diretamente inserida na disputa pelas reservas de hidrocarbonetos da Bacia do Levante e pelos corredores logísticos globais. O bloqueio ao campo palestino <strong>Gaza Marine</strong> impediu a soberania energética e fiscal palestina, enquanto licitações sobre zonas marítimas disputadas ('Zona G') levaram a questionamentos jurídicos internacionais e à saída da italiana <strong>Eni</strong> do consórcio da Zona G em março de 2026.</p>`
+                <p>A pesquisadora Rafeef Ziadah (<em>Middle East Report</em>, 2025) lê o gás, os portos e os corredores logísticos como partes de um mesmo projeto de normalização regional, que pesa sobre o futuro de Gaza. O bloqueio ao campo palestino <strong>Gaza Marine</strong> impediu a soberania energética e fiscal palestina, enquanto licitações sobre zonas marítimas disputadas ('Zona G') levaram a questionamentos jurídicos internacionais e à saída da italiana <strong>Eni</strong> e da <strong>Dana Petroleum</strong> do consórcio; em novembro de 2026 as licenças foram para a americana Murphy Oil e a israelense Ratio.</p>`
             },
             {
                 id: "klein_urbicidio",
@@ -248,9 +249,9 @@
                 arabic: "ابن سينا | الشيخ الرئيس",
                 era: "Apogeu da Falsafa Árabe-Persa (Séculos X–XI)",
                 works: "Kitab al-Shifa (O Livro da Cura), Al-Qanun fi al-Tibb (O Cânone da Medicina), Kitab al-Isharat wa-l-Tanbihat",
-                summary: "O maior sistematizador do racionalismo filosófico e científico clássico (Falsafa) antes da reação ortodoxa. Criou a distinção metafísica entre Essência (Mahiyya) e Existência (Wujud) e o experimento mental da autoconsciência ('O Homem Voador'), seis séculos antes do Cogito de Descartes.",
+                summary: "O maior sistematizador do racionalismo filosófico e científico clássico (Falsafa) no século XI. Criou a distinção metafísica entre Essência (Mahiyya) e Existência (Wujud) e o experimento mental da autoconsciência ('O Homem Voador'), seis séculos antes do Cogito de Descartes.",
                 deepDive: `<h4>Ibn Sina (Avicena, 980–1037): O Príncipe dos Filósofos (Al-Shaykh al-Ra'is)</h4>
-                <p>Nos séculos IX a XI floresceu no mundo islâmico uma extraordinária tradição racionalista — a <strong>Falsafa (فلسفة)</strong> — com pensadores como Al-Kindi, Al-Farabi, Ibn Sina e Al-Razi, muito antes do retranqueamento teológico posterior que limitou o espaço da filosofia pura.</p>
+                <p>Nos séculos IX a XI floresceu no mundo islâmico uma extraordinária tradição racionalista — a <strong>Falsafa (<span lang="ar">فلسفة</span>)</strong> — com pensadores como Al-Kindi, Al-Farabi, Ibn Sina e Al-Razi, muito antes de Al-Ghazali criticar vinte teses dos filósofos (c. 1095). Durante muito tempo se contou que essa crítica matou a filosofia no Islã; hoje muitos historiadores mostram o contrário: a lógica e a metafísica de Ibn Sina entraram na teologia e continuaram sendo estudadas.</p>
                 <p><strong>1. Essência (Mahiyya) vs. Existência (Wujud):</strong> Ibn Sina revolucionou a história da ontologia ao demonstrar que, em todos os seres contingentes (<em>Mumkin al-Wujud</em>), a <strong>essência</strong> (o que uma coisa é) é distinta de sua <strong>existência</strong> (o fato de que ela existe no mundo real). Apenas no Necessariamente Existente (<em>Wajib al-Wujud</em>) essência e existência coincidem.</p>
                 <p><strong>2. O Argumento do 'Homem Voador' (Al-Insan al-Mu'allaq):</strong> No <em>Kitab al-Shifa</em> (Livro da Alma), Ibn Sina propõe um experimento mental radical: imagine um ser humano criado de súbito, suspenso no ar no vazio absoluto, com os olhos vendados e sem que seus membros toquem uns nos outros ou percebam qualquer estímulo sensorial externo. Mesmo sem qualquer dado empírico ou percepção do próprio corpo físico, esse indivíduo afirmaria sem dúvida a existência de seu próprio 'Eu' consciente — antecipando em mais de 600 anos o <em>Cogito</em> moderno.</p>
                 <p><strong>3. Ciência Experimental e O Cânone da Medicina:</strong> Sua enciclopédia médica em 5 volumes (<em>Al-Qanun fi al-Tibb</em>) estabeleceu as regras dos testes clínicos farmacológicos, a transmissão de doenças pela água e pelo solo e a relação psicossomática, permanecendo como livro-texto padrão nas universidades do Oriente Médio e da Europa até o século XVII.</p>`,
@@ -265,20 +266,20 @@
                 works: "Al-Muqaddimah (Prolegômenos à História Universal, 1377)",
                 summary: "Fundador da ciência da sociedade humana ('Ilm al-'Umran). Analisou a dialética geográfica entre vida nômade/rural (Badawa) e civilização urbana sedentária (Hadara), a coesão social ('Asabiyyah) e os ofícios artesanais pré-capitalistas (Sina'a), que devem ser lidos no contexto do século XIV sem ontologizar categorias capitalistas modernas.",
                 deepDive: `<h4>Ibn Khaldun (1332–1406): Geografia Social, 'Asabiyyah e Rigor Histórico</h4>
-                <p><strong>1. O Contexto Pós-Falsafa (Século XIV):</strong> Quando Ibn Khaldun escreve a <em>Muqaddimah</em> em 1377, a filosofia racionalista clássica de Ibn Sina já havia sofrido severa contenção após a crítica de Al-Ghazali (<em>A Incoerência dos Filósofos</em>). Ibn Khaldun atua como jurista malikita e historiador de Estado no Magreb, na Andaluzia e no Cairo Mameluco, fundando uma nova ciência empírica da organização social humana: o <strong>'Ilm al-'Umran (Ciência da Civilização/Habitação do Espaço)</strong>.</p>
+                <p><strong>1. O contexto do século XIV:</strong> Quando Ibn Khaldun escreve a <em>Muqaddimah</em> em 1377, a filosofia de Ibn Sina já tinha sido criticada por Al-Ghazali (<em>A Incoerência dos Filósofos</em>) e, ao mesmo tempo, absorvida pela teologia. O próprio Ibn Khaldun dedica um capítulo a refutar os filósofos. Ibn Khaldun atua como jurista malikita e historiador de Estado no Magreb, na Andaluzia e no Cairo Mameluco, fundando uma nova ciência empírica da organização social humana: o <strong>'Ilm al-'Umran (Ciência da Civilização/Habitação do Espaço)</strong>.</p>
                 <p><strong>2. Dialética Espacial: Badawa (Campo/Deserto) vs. Hadara (Cidade):</strong> Para Ibn Khaldun, o espaço geográfico molda os modos de vida: os povos do deserto e do campo (<em>Badawa</em>) possuem forte <strong>'Asabiyyah</strong> (solidariedade grupal e coesão coletiva), enquanto a vida nas grandes cidades (<em>Hadara</em>) desenvolve o luxo, as ciências e a divisão de ofícios, mas erode a coesão política ao longo de três a quatro gerações.</p>
-                <p><strong>3. Crítica ao Anacronismo Econômico (Contra a Ontologização do Trabalho):</strong> Como apontado com rigor pela tradição da Crítica do Valor (Robert Kurz), é um erro metodológico grave projetar conceitos exclusivos da modernidade capitalista dos séculos XVIII–XIX ('valor-trabalho', 'capital', 'lucro capitalista') sobre o século XIV. Quando Ibn Khaldun escreve no Capítulo V da <em>Muqaddimah</em> que os ganhos (<em>Kasb</em>) e meios de subsistência (<em>Ma'ash</em>) provêm do esforço humano nos ofícios artesanais (<em>Sina'a</em>), ele está descrevendo a riqueza concreta e o tributo estatal em uma formação mercantil-tributária islâmica medieval — e <strong>não</strong> o trabalho abstrato produtor de mais-valia e capital.</p>`,
+                <p><strong>3. Um debate: há teoria do valor-trabalho em Ibn Khaldun?</strong> No capítulo V ele afirma que os ganhos (<em>kasb</em>) vêm, no todo ou em grande parte, do trabalho humano. Autores como Oweiss e Karataşli e Clark (2024) leem aí uma teoria do valor-trabalho. A leitura do site, inspirada na crítica da ontologização do trabalho, é mais cautelosa: ele fala de riqueza concreta e de tributo numa sociedade mercantil do século XIV, e <strong>não</strong> do trabalho abstrato que produz mais-valia.</p>`,
                 fullTextUrl: "https://archive.org/details/TheMuqaddimahAnIntroductionToHistoryIbnKhaldun"
             },
             {
                 id: "alfarabi",
                 category: "falsafa",
-                name: "Al-Farabi (872–950) — 'O Segundo Mestre'",
+                name: "Al-Farabi (c. 870–950) — 'O Segundo Mestre'",
                 arabic: "الفارابي | المدينة الفاضلة",
                 era: "Filosofia Política e Lógica Clássica (Século X)",
                 works: "Mabadi' Ara' Ahl al-Madina al-Fadila (A Cidade Virtuosa), Kitab al-Musiqa al-Kabir",
                 summary: "Conhecido na tradição árabe como 'O Segundo Mestre' (depois de Aristóteles) e precursor direto de Ibn Sina. Articulou a filosofia política espacial na obra 'A Cidade Virtuosa', distinguindo as sociedades baseadas na cooperação racional daquelas fundadas na dominação militar (Madina al-Taghallub).",
-                deepDive: `<h4>Al-Farabi (872–950): A Geografia Política da 'Cidade Virtuosa' vs. 'Cidade da Dominação'</h4>
+                deepDive: `<h4>Al-Farabi (c. 870–950): A Geografia Política da 'Cidade Virtuosa' vs. 'Cidade da Dominação'</h4>
                 <p>Vivendo entre Bagdá, Alepo e Damasco no auge do renascimento filosófico árabe do século X, <strong>Abu Nasr al-Farabi</strong> preservou e expandiu a lógica aristotélica e a filosofia política platônica. Em sua obra-prima <em>A Cidade Virtuosa</em>, ele classifica os espaços urbanos e políticos: em oposição à <em>Madina al-Fadila</em> (onde os habitantes cooperam para o florescimento intelectual e humano), ele analisa criticamente a <strong>Madina al-Taghallub (Cidade da Subjugação/Conquista Militar)</strong> e a <strong>Madina al-Nadhala (Cidade da Plutocracia/Acumulação de Riqueza)</strong>.</p>`,
                 fullTextUrl: "https://plato.stanford.edu/entries/al-farabi/"
             },
@@ -291,7 +292,7 @@
                 works: "Orientalismo (1978), A Questão da Palestina (1979), Cultura e Imperialismo (1993), Fora do Lugar (1999)",
                 summary: "Nascido em Jerusalém, Said formulou o conceito de 'Geografia Imaginativa': a produção discursiva, cartográfica e literária do 'Oriente' pelas potências coloniais para legitimar a apropriação material do território. Defendeu a leitura 'contrapontística' da história e a luta pela 'Permissão para Narrar'.",
                 deepDive: `<h4>Edward Said (1935–2003): Geografia Imaginativa, Orientalismo e Espaço</h4>
-                <p>Para estudantes de Geografia e Literatura Árabe, <strong>Edward Said</strong> é o elo teórico fundamental. Tanto em <em>Orientalismo</em> (1978) quanto em <em>Cultura e Imperialismo</em> (1993), Said demonstra que <strong>o imperialismo é, antes de tudo, um ato de violência geográfica</strong>: <em>'Assim como nenhum de nós está fora ou além da geografia, nenhum de nós está completamente livre da luta pela geografia. Essa luta é complexa e interessante porque não se faz apenas com soldados e canhões, mas também com ideias, formas, imagens e imaginários'</em>.</p>`,
+                <p>Para estudantes de Geografia e Literatura Árabe, <strong>Edward Said</strong> é o elo teórico fundamental. Em <em>Cultura e Imperialismo</em> (1993), Said mostra que <strong>o imperialismo é, antes de tudo, um ato de violência geográfica</strong>: <em>'Assim como nenhum de nós está fora ou além da geografia, nenhum de nós está completamente livre da luta pela geografia. Essa luta é complexa e interessante porque não se faz apenas com soldados e canhões, mas também com ideias, formas, imagens e imaginários'</em>.</p>`,
                 fullTextUrl: "https://search.worldcat.org/search?q=Orientalismo+Edward+Said"
             },
             {
@@ -303,7 +304,7 @@
                 works: "Folhas de Oliveira (1964), Menos Rosas (1986), Por que deixaste o cavalo só? (1995), Estado de Sítio (2002)",
                 summary: "O poeta nacional palestino, nascido na aldeia destruída de Al-Birwa. Sua obra transforma a linguagem poética árabe em uma 'pátria portátil' e em um contra-mapa lírico onde a terra, o trigo, as oliveiras, a chuva de outono e a história antiga da Palestina resistem ao apagamento.",
                 deepDive: `<h4>Mahmoud Darwish: 'Sobre esta terra há o que merece a vida'</h4>
-                <p>Darwish articulou como ninguém a relação entre espaço geográfico perdido e linguagem poética: no poema que começa com <em>'Sobre esta terra há o que merece a vida'</em>, ele enumera coisas pequenas e concretas do cotidiano (o pão de manhã, a primavera, o começo do amor) e termina lembrando que até a memória assusta quem ocupa a terra. (Poema completo nas antologias traduzidas; ver a ficha de leitura.)</p>`,
+                <p>Darwish articulou como ninguém a relação entre espaço geográfico perdido e linguagem poética: no poema que começa com <em>'Sobre esta terra há o que merece a vida'</em>, ele enumera coisas pequenas e concretas (o pão ao amanhecer, a primavera, o começo do amor) e, entre elas, o medo que os invasores têm da memória. No fim, o poema dá nome a essa terra: chamava-se Palestina e voltou a se chamar Palestina. (Poema completo nas antologias traduzidas; ver a ficha de leitura.)</p>`,
                 fullTextUrl: "https://www.poetryfoundation.org/poets/mahmoud-darwish"
             },
             {
@@ -312,10 +313,10 @@
                 name: "Ghassan Kanafani (1936–1972)",
                 arabic: "غسان كنفاني",
                 era: "Literatura de Resistência (Adab al-Muqawama) & Marxismo Árabe",
-                works: "Homens ao Sol (1962), Literatura de Resistência na Palestina Ocupada (1966), Retorno a Haifa (1969)",
+                works: "Homens ao Sol (1963), Literatura de Resistência na Palestina Ocupada (1966), Retorno a Haifa (1969)",
                 summary: "Nascido em Acre ('Akka), romancista, crítico literário e intelectual marxista assassinado em Beirute em 1972. Cunhou o conceito de 'Literatura de Resistência' (Adab al-Muqawama) e transformou o deserto sufocante da fronteira (Homens ao Sol) e a casa expropriada (Retorno a Haifa) em alegorias políticas universais.",
                 deepDive: `<h4>Ghassan Kanafani: Espaço, Fronteira e Consciência de Classe na Literatura</h4>
-                <p>Em <em>Homens ao Sol</em> (<em>Rijal fi al-Shams</em>, 1962), três refugiados palestinos de diferentes gerações (Abu Qais, Assad e Marwan) tentam cruzar clandestinamente a fronteira do Iraque para o Kuwait escondidos dentro de um caminhão-pipa vazio sob o sol escaldante de agosto. O caminhão retido na burocracia da fronteira torna-se a metáfora espacial definitiva da condição palestina sem Estado, culminando no grito final de Abul Khaizuran: <em>'Por que vocês não bateram nas paredes do tanque?!'</em></p>`,
+                <p>Em <em>Homens ao Sol</em> (<em>Rijal fi al-Shams</em>, 1963; algumas fontes dão 1962), três refugiados palestinos de diferentes gerações (Abu Qais, Assad e Marwan) tentam cruzar clandestinamente a fronteira do Iraque para o Kuwait escondidos dentro de um caminhão-pipa vazio sob o sol escaldante de agosto. O caminhão retido na burocracia da fronteira torna-se a metáfora espacial definitiva da condição palestina sem Estado, culminando no grito final de Abul Khaizuran: <em>'Por que vocês não bateram nas paredes do tanque?!'</em></p>`,
                 fullTextUrl: "https://www.palquest.org/en/biography/9801/ghassan-kanafani"
             },
             {
@@ -355,8 +356,8 @@
                 icon: "",
                 qPool: [
                     {
-                        q: "O que significa a tese do 'Colapso da Modernização' e das 'Populações Supérfluas' de Robert Kurz aplicada à Palestina?",
-                        a: "Com a revolução microeletrônica, o capital expulsa trabalho vivo e atinge seu limite interno. Regiões inteiras (como Gaza) não são mais integradas como força de trabalho explorável, mas geridas militarmente como 'humanidade monetariamente supérflua'."
+                        q: "Como a tese do 'colapso da modernização', de Robert Kurz, pode ser usada para pensar a Palestina, e qual o cuidado?",
+                        a: "Com a microeletrônica, o capital expulsa trabalho vivo e deixa regiões inteiras sem lugar na produção. O site lê o cerco de Gaza por aí. O cuidado: a aplicação é do site; em 2009 o próprio Kurz escreveu sobre Gaza criticando a esquerda anti-Israel."
                     },
                     {
                         q: "Por que a Crítica do Valor (Wertkritik) de Kurz rejeita a 'ontologização do trabalho'?",
@@ -367,8 +368,8 @@
                         a: "Sem substância real de mais-valia devido à automação, o sistema sobrevive via endividamento estatal, especulação financeira e pacotes bilionários destinados ao complexo industrial-militar."
                     },
                     {
-                        q: "Qual a diferença entre o imperialismo clássico do séc. XIX e a 'gestão de crise' em Gaza segundo Kurz?",
-                        a: "O imperialismo clássico buscava anexar mercados e explorar mão de obra colonial; já o capitalismo tardio em crise promove cercos biométricos e guerras de contenção contra populações descartadas pelo mercado global."
+                        q: "Qual a diferença entre o imperialismo clássico do séc. XIX e a gestão de crise, na teoria de Kurz?",
+                        a: "O imperialismo clássico queria anexar mercados e explorar mão de obra. No capitalismo em colapso, o centro já não consegue integrar regiões inteiras e passa a contê-las com força militar."
                     }
                 ]
             },
@@ -379,7 +380,7 @@
                 qPool: [
                     {
                         q: "Como o Complexo Industrial-Militar atua na 'Crise Estrutural do Capital' segundo Mészáros?",
-                        a: "Através da 'Taxa Decrescente de Utilização' e da Produção Destrutiva: armamentos bilionários são comprados pelo Estado e destruídos imediatamente na guerra, garantindo realização rápida de capital para gigantes como Lockheed Martin e Elbit."
+                        a: "Através da 'taxa de utilização decrescente' e da Produção Destrutiva: o capital cresce usando cada vez menos do que produz. A arma leva isso ao extremo: o Estado compra com dinheiro público e o lucro se realiza na venda, mesmo que ela fique no depósito."
                     },
                     {
                         q: "Em 'Para Além do Capital' (1995), o que diferencia uma crise cíclica de uma 'Crise Estrutural'?",
@@ -387,7 +388,7 @@
                     },
                     {
                         q: "O que significa dizer que no Complexo Militar o 'consumo coincide com a destruição'?",
-                        a: "Ao contrário de bens civis (que demoram anos para se desgastar), um míssil ou bomba guiada realiza seu valor econômico no exato segundo em que explode, gerando encomendas imediatas de reposição."
+                        a: "Um bem civil pode durar anos. A arma já deu lucro quando o Estado a comprou, mesmo que fique no depósito; se explode, abre espaço para nova encomenda."
                     },
                     {
                         q: "Como os fundos públicos dos EUA (FMF) sustentam a acumulação analisada por Mészáros no Oriente Médio?",
@@ -402,7 +403,7 @@
                 qPool: [
                     {
                         q: "Qual a importância histórica de Ibn Sina (Séc. X–XI) na Falsafa árabe e qual seu grande argumento ontológico?",
-                        a: "Representa o auge do racionalismo árabe clássico (antes do retranqueamento pós-séc. XII). Distinguiu Essência (Mahiyya) de Existência (Wujud) e criou o experimento mental do 'Homem Voador' sobre a autoconsciência."
+                        a: "Representa o auge do racionalismo árabe clássico, no século XI. Distinguiu Essência (Mahiyya) de Existência (Wujud) e criou o experimento mental do 'Homem Voador' sobre a autoconsciência."
                     },
                     {
                         q: "Como funciona o experimento mental do 'Homem Voador' (Al-Insan al-Mu'allaq) de Ibn Sina?",
@@ -424,8 +425,8 @@
                 icon: "",
                 qPool: [
                     {
-                        q: "Por que NÃO se deve ontologizar o trabalho nem projetar 'valor-trabalho/capital' em Ibn Khaldun (Séc. XIV)?",
-                        a: "Porque 'capital', 'lucro capitalista' e 'valor-trabalho' são categorias históricas exclusivas da modernidade capitalista (séc. XVIII/XIX). No séc. XIV, Ibn Khaldun analisava ofícios artesanais (Sina'a) e subsistência (Kasb) numa sociedade pré-capitalista."
+                        q: "Há teoria do valor-trabalho em Ibn Khaldun (séc. XIV)? Quais são os dois lados?",
+                        a: "De um lado, ele diz que os ganhos (kasb) vêm em grande parte do trabalho humano, e há quem veja aí uma teoria do valor-trabalho. Do outro, a leitura do site: ele descreve ofícios (ṣināʿa) e subsistência numa sociedade pré-capitalista, sem o trabalho abstrato de que Marx fala."
                     },
                     {
                         q: "O que é a dialética espacial entre 'Badawa' e 'Hadara' na Muqaddimah (1377)?",
@@ -437,7 +438,7 @@
                     },
                     {
                         q: "Em que contexto intelectual Ibn Khaldun escreve no século XIV em relação à Falsafa clássica?",
-                        a: "Escreve séculos após o apogeu racionalista de Ibn Sina e Al-Farabi, num período em que a filosofia pura dera lugar à hegemonia jurídico-teológica, criando então a 'Ciência da Civilização' ('Ilm al-'Umran)."
+                        a: "Escreve três séculos depois de Ibn Sina. A lógica e a metafísica dele já faziam parte da teologia, e Ibn Khaldun critica os filósofos. É nesse ambiente que propõe uma ciência nova, a da civilização ('Ilm al-'Umran)."
                     }
                 ]
             },
@@ -448,7 +449,7 @@
                 qPool: [
                     {
                         q: "Como opera a 'Acumulação por Espoliação' na Área C da Cisjordânia?",
-                        a: "Pelo cercamento militar de 60% do território (Acordo de Oslo II): confisco de terras agrícolas no Vale do Jordão, controle do Aquífero da Montanha, pedreiras e retenção fiscal pelo Protocolo de Paris."
+                        a: "Pelo controle israelense da Área C (cerca de 60% do território desde 2000): confisco de terras agrícolas no Vale do Jordão, controle do Aquífero da Montanha, pedreiras e retenção fiscal pelo Protocolo de Paris."
                     },
                     {
                         q: "Qual a relação entre 'Sobreacumulação de Capital' e 'Ajuste Espacial' (Spatial Fix) em Harvey?",
@@ -520,7 +521,7 @@
                         a: "Em Darwish (Al-Birwa) e Kanafani (Acre/Haifa), a memória poética preserva a toponímia, a ecologia da oliveira e a história social das 418 aldeias despovoadas na Nakba de 1948."
                     },
                     {
-                        q: "Qual a alegoria geográfica central de 'Homens ao Sol' (1962), de Ghassan Kanafani?",
+                        q: "Qual a alegoria geográfica central de 'Homens ao Sol' (1963), de Ghassan Kanafani?",
                         a: "Três refugiados palestinos morrem sufocados dentro de um caminhão-pipa fechado sob o sol escaldante do deserto na fronteira do Kuwait — símbolo do exílio sem Estado e do silêncio internacional."
                     },
                     {
@@ -552,7 +553,7 @@
                     },
                     {
                         q: "Qual a função geográfica real do Muro de Separação na Cisjordânia?",
-                        a: "Cerca de 85% do traçado (~712 km planejados) não segue a Linha Verde de 1967 e entra na Cisjordânia, incorporando terras agrícolas e poços do Aquífero Ocidental (dados da OCHA)."
+                        a: "Cerca de 85% do traçado (713 km no total, medida da OCHA de 2022) não segue a Linha Verde e entra na Cisjordânia, incorporando terras agrícolas e poços do Aquífero Ocidental (OCHA, dez. 2022)."
                     }
                 ]
             },
@@ -567,7 +568,7 @@
                     },
                     {
                         q: "Por que a temperatura em Jericó e no Mar Morto (-440m) é até 10°C mais quente que em Ramallah (+880m)?",
-                        a: "Devido ao gradiente adiabático vertical e à Sombra de Chuva: o ar úmido sobe a cordilheira da Cisjordânia (esfriando e chovendo) e depois desce mais de 1.300 metros na fossa tectônica, comprimindo-se e aquecendo."
+                        a: "Pelo aquecimento do ar que desce e pela sombra de chuva: o ar úmido sobe a cordilheira da Cisjordânia (esfriando e chovendo) e depois desce mais de 1.300 metros na fossa tectônica, comprimindo-se e aquecendo."
                     },
                     {
                         q: "O que forma a 'Ilha de Calor Urbana de Escombros' na Faixa de Gaza?",
@@ -591,14 +592,14 @@
                 year: "1992 [1991]",
                 abnt: "KURZ, Robert. O colapso da modernização: da derrocada do socialismo de caserna à crise da economia mundial. Tradução de Karen Elsabe Barbosa. Rio de Janeiro: Paz e Terra, 1992. 244 p.",
                 apa: "Kurz, R. (1992). O colapso da modernização: Da derrocada do socialismo de caserna à crise da economia mundial. Paz e Terra.",
-                excerpt: "«Os perdedores na concorrência mundial da produtividade já não são explorados pelo capital, mas simplesmente expulsos do sistema produtor de mercadorias; tornam-se 'população monetariamente supérflua', entregue à administração militarizada da crise.»",
+                excerpt: "Síntese do site (não é citação): para Kurz, quem perde a concorrência mundial de produtividade nem chega a ser explorado: fica fora da produção de mercadorias, dependente da administração da pobreza pelo Estado.",
                 extraExcerpts: [
-                    "«O trabalho abstrato e o valor não são categorias naturais eternas da vida humana, mas fetiches históricos modernos que atingiram seu limite absoluto com a revolução microeletrônica.»",
-                    "«Onde a modernização entra em colapso, o Estado perde sua fachada integradora e converte-se em aparelho de contenção armada e economia de pilhagem.»"
+                    "«Cada vez mais seres humanos se tornam 'não rentáveis' e são excluídos» (Kurz, 'Seres humanos não rentáveis', 2005, trad. em marxists.org).",
+                    "Síntese do site: trabalho abstrato e valor não são naturais nem eternos; são formas da modernidade capitalista, que a microeletrônica leva ao limite."
                 ],
                 context: "Obra fundadora da Crítica do Valor (Wertkritik / Grupo Krisis). Demonstra que o fim da URSS e a devastação do Sul Global não foram a 'vitória' do capitalismo, mas as primeiras etapas do colapso global da substância do valor-trabalho.",
                 chapters: "Sumário: conferir na edição (Paz e Terra, 1992, 244 p.). Há resenhas da época em Novos Estudos CEBRAP (1993) e Crítica Marxista n. 1 (1994).",
-                application: "Essencial para compreender por que Gaza (com ~45% de desemprego em 2022, segundo o PCBS, e bloqueio total) deixou de ser tratada como reserva de mão de obra e passou a sofrer gestão letal automatizada.",
+                application: "Ajuda a pensar por que Gaza (cerca de 45% de desemprego em 2022, PCBS) deixou de ser tratada como reserva de mão de obra. É aplicação do site, não de Kurz.",
                 url: "https://www.marxists.org/portugues/kurz/1993/06/colapso.htm"
             },
             {
@@ -607,9 +608,9 @@
                 year: "2002 [1995]",
                 abnt: "MÉSZÁROS, István. Para além do capital: rumo a uma teoria da transição. Tradução de Paulo Cezar Castanheira e Sérgio Lessa. São Paulo: Boitempo, 2002. 1102 p.",
                 apa: "Mészáros, I. (2002). Para além do capital: Rumo a uma teoria da transição. Boitempo Editorial.",
-                excerpt: "«O complexo industrial-militar elimina a distinção entre consumo e destruição: o valor de uso das mercadorias bélicas realiza-se no próprio ato de sua obliteração física, superando artificialmente a crise da taxa decrescente de utilização.»",
+                excerpt: "Síntese do site (não é citação): o complexo militar-industrial resolve um problema do capital, o de expandir a produção ao máximo usando o mínimo do que se produz. Para ele, consumir e destruir passam a ser a mesma coisa.",
                 extraExcerpts: [
-                    "«A crise estrutural do capital não se restringe mais à esfera financeira ou comercial, mas afeta a totalidade do sistema sociometabólico e ameaça a própria sobrevivência humana.»"
+                    "Síntese do site: a crise estrutural não é só financeira ou comercial; atinge o sistema inteiro e não tem saída dentro dele."
                 ],
                 context: "Magnum opus do filósofo húngaro (discípulo de Lukács). Analisa a ativação dos 'limites absolutos' do capital a partir da década de 1970 e a transição da produção produtiva para a produção destrutiva.",
                 chapters: "Inclui os capítulos sobre a 'taxa de utilização decrescente' e a produção destrutiva (caps. 15–16) — conferir parte e páginas na edição Boitempo.",
@@ -622,11 +623,11 @@
                 year: "c. 1027 [Ed. 2005]",
                 abnt: "IBN SINA (AVICENA). The Metaphysics of The Healing (Al-Shifa: Al-Ilahiyyat). Parallel English-Arabic text translated by Michael E. Marmura. Provo: Brigham Young University Press, 2005.",
                 apa: "Ibn Sina. (2005). The Metaphysics of The Healing (M. E. Marmura, Trans.). Brigham Young University Press.",
-                excerpt: "«A essência (Mahiyya) da equinidade é apenas a equinidade em si mesma; por si só, ela não é nem una nem múltipla, nem existente na realidade sensível nem na alma... A existência (Wujud) advém a ela extrinsecamente nos entes contingentes.» (Al-Ilahiyyat, Livro V, Cap. 1)",
+                excerpt: "Síntese do site (não é citação): o que faz de um cavalo um cavalo não diz, por si só, se ele existe, se é um ou muitos, se está no mundo ou na mente. A existência (wujūd) vem de fora para as coisas que poderiam não existir. (Al-Ilahiyyat, Livro V, Cap. 1)",
                 extraExcerpts: [
-                    "«Imagine que um de nós foi criado de súbito e perfeito, mas com a visão velada para as coisas externas, flutuando no ar vazio sem sentir o toque de seus membros: ele afirmaria sem hesitar a existência de seu próprio Eu (Dhat).» (Livro da Alma / Al-Nafs, I.1 — Argumento do Homem Voador)"
+                    "Síntese do site: imagine alguém criado de uma vez, já adulto, flutuando no ar sem ver nem sentir o próprio corpo. Mesmo assim, ele teria certeza de que existe. (Livro da Alma / Al-Nafs, I.1: o argumento do homem voador)"
                 ],
-                context: "Ápice da Falsafa racionalista árabe-persa nos séculos X–XI, antes do retranqueamento ortodoxo pós-século XII. Fundou a ontologia da contingência e a medicina clínica experimental.",
+                context: "Ápice da Falsafa racionalista árabe-persa nos séculos X–XI. Fundou a ontologia da contingência e a medicina clínica experimental.",
                 chapters: "Lógica (Al-Mantiq) | Física e Ciências Naturais (Al-Tabi'iyyat, incluindo O Livro da Alma) | Matemática | Metafísica (Al-Ilahiyyat, Livros I a X).",
                 application: "Desconstrói o eurocentrismo filosófico orientalista (denunciado por Said), provando que o racionalismo científico e a filosofia da consciência floresceram no Oriente Médio séculos antes do Renascimento europeu.",
                 url: "https://plato.stanford.edu/entries/ibn-sina/"
@@ -637,11 +638,11 @@
                 year: "1377 [Ed. 1958]",
                 abnt: "IBN KHALDUN. Os Prolegômenos ou Filosofia Social (Al-Muqaddimah). Tradução integral do árabe de José Khoury e Angelina Bierrenbach Khoury. São Paulo: Instituto Brasileiro de Filosofia e Ciência Raimundo Lúlio, 1958. 3 v.",
                 apa: "Ibn Khaldun. (1967). The Muqaddimah: An Introduction to History (F. Rosenthal, Trans.). Princeton University Press.",
-                excerpt: "«Sabe que as diferenças que se observam nos costumes e nas instituições dos diversos povos dependem da maneira pela qual cada um deles provê a sua subsistência (Ma'ash) no espaço geográfico em que habita: uns vivem na campanha e no deserto (Badawa), outros nas cidades sedentárias (Hadara) onde florescem os ofícios (Sina'a).» (Cap. II e Cap. V)",
+                excerpt: "Síntese do site (não é citação): as diferenças entre os povos vêm do modo como cada um ganha a vida (maʿāsh). Uns vivem no campo e no deserto (badāwa), outros nas cidades (ḥaḍāra), onde florescem os ofícios (ṣināʿa). (Caps. II e V)",
                 extraExcerpts: [
-                    "«A coesão social ('Asabiyyah) é o vínculo de solidariedade mútua que permite a defesa do território e a fundação da vida coletiva.» (Cap. II)"
+                    "Síntese do site: a ʿaṣabiyya é a solidariedade que permite a um grupo se defender e fundar um poder. (Cap. II)"
                 ],
-                context: "Escrita em 1377, quando a Falsafa clássica já dera lugar à hegemonia jurídica malikita. Funda a Ciência da Civilização ('Ilm al-'Umran). Exige rigor metodológico para não projetar conceitos capitalistas modernos (séc. XVIII/XIX) sobre o século XIV.",
+                context: "Escrita em 1377, por um juiz e historiador da escola malikita. Funda a Ciência da Civilização ('Ilm al-'Umran). Exige rigor metodológico para não projetar conceitos capitalistas modernos (séc. XVIII/XIX) sobre o século XIV.",
                 chapters: "Cap. I: A Geografia Física da Terra e os 7 Climas | Cap. II: Civilização Beduína/Rural (Badawa) e 'Asabiyyah | Cap. III: Dinastias e Estado | Cap. IV: Cidades (Hadara) | Cap. V: Meios de Subsistência (Ma'ash) e Ofícios Artesanais (Sina'a) | Cap. VI: As Ciências.",
                 application: "Fundamental para a geografia histórica do mundo árabe e para exercitar a crítica contra o anacronismo e contra a ontologização do trabalho nas ciências humanas.",
                 url: "https://archive.org/details/TheMuqaddimahAnIntroductionToHistoryIbnKhaldun"
@@ -652,9 +653,9 @@
                 year: "2007 [1978]",
                 abnt: "SAID, Edward W. Orientalismo: o Oriente como invenção do Ocidente. Tradução de Rosaura Eichenberg. São Paulo: Companhia das Letras, 2007. 528 p.",
                 apa: "Said, E. W. (2007). Orientalismo: O Oriente como invenção do Ocidente. Companhia das Letras.",
-                excerpt: "«A geografia imaginativa legitima um vocabulário e um universo representacional através dos quais o Oriente é esvaziado de sua historicidade própria para ser administrado, mapeado e remodelado pelo poder imperial.» (Cap. 1, Seção II: 'Geografia Imaginativa e suas Representações')",
+                excerpt: "Síntese do site (não é citação): a geografia imaginativa cria um 'Oriente' de livros e mapas, sem história própria, que o poder imperial pode administrar. (Cap. 1, seção II)",
                 extraExcerpts: [
-                    "«A luta pela geografia não se faz apenas com soldados e canhões, mas também com ideias, formas, imagens e imaginários cartográficos.» (Cultura e Imperialismo, Cap. 1)"
+                    "Síntese do site: a luta pela geografia se faz com soldados e canhões, mas também com ideias, formas, imagens e imaginações. (Cultura e imperialismo, cap. 1, seção I)"
                 ],
                 context: "Nascido em Jerusalém (1935), Said demonstra como a filologia, a literatura e a cartografia europeias e norte-americanas fabricaram o 'Oriente' como objeto passivo de intervenção colonial.",
                 chapters: "Cap. 1: O Escopo do Orientalismo (Geografia Imaginativa) | Cap. 2: Estruturas e Reestruturações Orientalistas | Cap. 3: O Orientalismo Agora (Hegemonia Anglo-Americana no Oriente Médio).",
@@ -667,9 +668,9 @@
                 year: "2004 [2003]",
                 abnt: "HARVEY, David. O novo imperialismo. Tradução de Adail Sobral e Maria Stela Gonçalves. São Paulo: Edições Loyola, 2004. 208 p.",
                 apa: "Harvey, D. (2004). O novo imperialismo. Edições Loyola.",
-                excerpt: "«A acumulação por espoliação compreende a mercantilização e privatização da terra, a expulsão forçada de populações camponesas, a conversão de direitos comuns sobre a água e o território em direitos exclusivos de propriedade e a supressão de formas autóctones de produção.» (cap. 4)",
+                excerpt: "«Estão aí a mercadificação e a privatização da terra e a expulsão violenta de populações camponesas» (O novo imperialismo, Loyola, p. 121). Aqui Harvey resume o que Marx disse da acumulação primitiva, para mostrar que isso continua hoje.",
                 extraExcerpts: [
-                    "«A lógica territorial do poder estatal e militar entrelaça-se com a lógica capitalista da acumulação para abrir novos espaços de valorização através da força extra-econômica.» (Cap. 2)"
+                    "Síntese do site: a lógica territorial (do Estado) e a lógica capitalista (da acumulação) são diferentes, mas se entrelaçam no imperialismo. (Cap. 2)"
                 ],
                 context: "Principal obra de geografia econômica marxista contemporânea. Atualiza o conceito de 'acumulação primitiva' de Marx e de imperialismo de Rosa Luxemburgo para o século XXI.",
                 chapters: "Cap. 1: Tudo gira em torno do petróleo | Cap. 2: Como cresceu o poder americano | Cap. 3: A servidão do capital (ajuste espacial) | Cap. 4: Acumulação via espoliação | Cap. 5: Do consentimento à coerção — títulos traduzidos livremente do original; conferir na edição.",
@@ -682,9 +683,9 @@
                 year: "2016 [1995]",
                 abnt: "ROY, Sara. The Gaza Strip: the political economy of de-development. 3. ed. ampl. Washington, D.C.: Institute for Palestine Studies, 2016.",
                 apa: "Roy, S. (2016). The Gaza Strip: The Political Economy of De-development (3rd ed.). Institute for Palestine Studies.",
-                excerpt: "«O des-desenvolvimento (de-development) é a privação sistemática da economia nativa de sua capacidade e potencial de transformação estrutural racional, impedindo que instituições econômicas e infraestruturas autônomas possam emergir.»",
+                excerpt: "Síntese do site (não é citação): uma economia des-desenvolvida é privada da capacidade de produzir e de se transformar, e não consegue nem um desenvolvimento distorcido.",
                 extraExcerpts: [
-                    "«Diferente do subdesenvolvimento, o des-desenvolvimento em Gaza tem como objetivo político transformar uma sociedade produtiva em uma população dependente de ajuda humanitária internacional.»"
+                    "Síntese do site: essa é a diferença para o subdesenvolvimento, em que ainda há crescimento, mesmo que torto."
                 ],
                 context: "Pesquisa de campo monumental realizada na Universidade de Harvard. É a maior referência acadêmica mundial sobre a economia política da Faixa de Gaza desde 1967 até o bloqueio contemporâneo.",
                 chapters: "Sumário: conferir na 3ª edição (IPS, 2016), que acrescenta uma introdução sobre o período do bloqueio.",
@@ -728,9 +729,9 @@
                 year: "2024 [2023] / 2007",
                 abnt: "LOEWENSTEIN, Antony. Laboratório Palestina. São Paulo: Elefante, 2024. [conferir subtítulo e tradutor na ficha catalográfica] | WEIZMAN, Eyal. Hollow land: Israel's architecture of occupation. London: Verso, 2007.",
                 apa: "Loewenstein, A. (2024). Laboratório Palestina. Elefante. / Weizman, E. (2007). Hollow land: Israel's architecture of occupation. Verso.",
-                excerpt: "«Drones armados, softwares de espionagem como o Pegasus, reconhecimento facial biométrico nos checkpoints e sistemas de IA letal são testados sobre os territórios ocupados e comercializados globalmente sob o selo 'testado em combate'.»",
+                excerpt: "Síntese do site (não é citação): drones, programas espiões como o Pegasus e reconhecimento facial são usados contra palestinos e depois vendidos ao mundo como 'testados em combate'.",
                 extraExcerpts: [
-                    "«Na Cisjordânia e em Gaza, o espaço geográfico foi partido em soberania vertical: o subsolo hídrico, a superfície fragmentada por muros e o espaço aéreo saturado de sensores.» (Eyal Weizman, Hollow Land)"
+                    "Síntese do site: Weizman chama de 'política da verticalidade' a divisão do território em camadas, com o subsolo, a superfície e o ar sob controles diferentes."
                 ],
                 context: "Articula a arquitetura forense espacial (Eyal Weizman, fundador da Forensic Architecture) com a investigação econômica global sobre o mercado de vigilância e Inteligência Artificial militar (Loewenstein).",
                 chapters: "Sumário: conferir na edição brasileira (original: The Palestine Laboratory, Verso, 2023).",
