@@ -291,7 +291,7 @@
             const targetSec = document.getElementById('sec-' + tabKey);
             if (targetSec) targetSec.classList.add('active');
 
-            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
+            ['hoje', 'mapa', 'territorio', 'capital', 'estante', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
                 const btn = document.getElementById('tabbtn-' + k);
                 if (!btn) return;
                 btn.classList.toggle('is-active', k === tabKey);
@@ -304,6 +304,7 @@
             if (tabKey === 'economia') depoisDaTroca(ecoInit, 20);
             if (tabKey === 'clemesha') depoisDaTroca(clemInit, 20);
             if (tabKey === 'arabe') depoisDaTroca(langInit, 20);
+            if (tabKey === 'estante') depoisDaTroca(estanteArmar, 20);
             if (tabKey === 'filosofia') depoisDaTroca(thInit, 20);
             if (tabKey === 'clima') depoisDaTroca(() => { agInit(); setTimeout(agFill, 300); }, 20);
             if (tabKey === 'cozinha') depoisDaTroca(cozinhaAbrir, 20);   // 3.9.0: script e receitas só agora
@@ -419,6 +420,9 @@
             preQ: 'almizan_preq_v1',                     // palpites e respostas das perguntas antes do texto
             qzThink: 'almizan_qz_think',                 // pensar antes das opções ligado/desligado
             qzLog: 'almizan_qz_log_v1',                  // acertos e certeza de cada resposta (painel O que você sabe)
+            estante: 'almizan_estante_v1',               // 4.2.3: o que já foi lido na Estante
+            pecas: 'almizan_pecas_v1',                   // 4.2.3: onde parou em cada Ideia em cena
+            leituras: 'almizan_leituras_v1',             // 4.2.3: onde parou nas trilhas
             oficinas: 'almizan_oficinas_v1',             // 4.1.0: parede das oficinas do Ateliê
             cozinha: 'almizan_cozinha_v1'                // 3.9.0: caderno da aba Cozinha (já cozinhei, quero fazer, jogos)
         };
@@ -629,6 +633,21 @@
                     qzLogSave();
                 }
             }
+            // 4.2.3: a Estante, juntada livro por livro; o que já está neste aparelho vale mais
+            if (str(extras.estante)) {
+                const inc = parse(extras.estante, null), cur = parse(SafeStorage.get(K.estante) || '{}', {}), ob = v => v && typeof v === 'object' && !Array.isArray(v);
+                if (ob(inc) && ob(inc.l)) {
+                    const a = ob(cur) ? cur : {}, l = ob(a.l) ? a.l : {};
+                    Object.keys(inc.l).forEach(id => {
+                        const n = inc.l[id], o = ob(l[id]) ? l[id] : {}; if (!ob(n) || !/^[a-z0-9]{2,30}$/.test(id)) return;
+                        l[id] = { p: o.p || n.p, v: [...new Set([...(Array.isArray(n.v) ? n.v : []), ...(Array.isArray(o.v) ? o.v : [])])], palpite: o.palpite || (typeof n.palpite === 'string' ? n.palpite : ''), r: { ...(ob(n.r) ? n.r : {}), ...(ob(o.r) ? o.r : {}) }, t: { ...(ob(n.t) ? n.t : {}), ...(ob(o.t) ? o.t : {}) } };
+                    });
+                    SafeStorage.set(K.estante, JSON.stringify({ l, d: { ...(ob(inc.d) ? inc.d : {}), ...(ob(a.d) ? a.d : {}) } }));
+                }
+            }
+            ['pecas', 'leituras'].forEach(k => { if (str(extras[k]) && !SafeStorage.get(K[k]) && parse(extras[k], null)) SafeStorage.set(K[k], extras[k]); });
+            // 4.2.3: a parede das oficinas ia para o arquivo, mas não voltava. Só entra se aqui ainda não houver uma.
+            if (str(extras.oficinas) && !SafeStorage.get(K.oficinas) && parse(extras.oficinas, null)) SafeStorage.set(K.oficinas, extras.oficinas);
             // 3.9.0: caderno da Cozinha, JUNTADO com o daqui (backup antigo sem a chave não mexe em nada)
             if (str(extras.cozinha)) {
                 const inc = parse(extras.cozinha, null);

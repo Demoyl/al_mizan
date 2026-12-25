@@ -66,6 +66,16 @@
             if (document.getElementById('of-css')) { vai(); return; }
             const l = document.createElement('link'); l.id = 'of-css'; l.rel = 'stylesheet'; l.href = 'css/oficinas.css' + v; l.onload = vai; l.onerror = () => { l.remove(); vai(); }; document.head.appendChild(l);
         }
+        // 4.2.3: Estante. Estilo, textos e cenas baixam na primeira vez que a aba abre.
+        function estanteArmar() {
+            if (typeof estanteInit === 'function' && window.ES_CENAS) { estanteInit(); return; }
+            if (document.getElementById('es-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), sec = document.getElementById('sec-estante');
+            const falha = () => { document.querySelectorAll('.es-script').forEach(s => s.remove()); if (sec) sec.innerHTML = '<p>A estante não chegou. <button type="button" class="nv-btn" onclick="estanteArmar()">Tentar de novo</button></p>'; };
+            const vai = () => ['js/estante-cenas.js', 'js/estante.js'].forEach((f, i) => { const t = document.createElement('script'); t.className = 'es-script'; t.async = false; if (i) { t.id = 'es-js'; t.onload = () => { if (window.ES_CENAS) estanteInit(); }; } t.onerror = falha; t.src = f + v; document.body.appendChild(t); });
+            if (document.getElementById('es-css')) { vai(); return; }
+            const l = document.createElement('link'); l.id = 'es-css'; l.rel = 'stylesheet'; l.href = 'css/estante.css' + v; l.onload = vai; l.onerror = () => { l.remove(); falha(); }; document.head.appendChild(l);
+        }
         // 4.2.0: zoom contínuo "Da órbita à folha". Baixa ao abrir.
         function mergulhoAbrir(k) {
             if (typeof mergulhoInit === 'function') { mergulhoInit(k); return; }
@@ -435,8 +445,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.2.2-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.2.3-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.2.3', '25/12/2026', 'Aba nova: Estante. Oito textos sobre terra, trabalho e capital na Palestina, em Israel e no Brasil, um de cada vez: pergunta antes de abrir, cena para mexer, ideias com a página, números, palavras, discussão e perguntas para responder de cabeça. Também tem autores lado a lado, roteiros, próximas leituras e arquivos abertos para pesquisar.'],
             ['4.2.2', '25/12/2026', 'O zoom Da órbita à folha agora conta por que passa por Battir e por que termina numa oliveira: cada parada tem o nome em árabe, os lugares aparecem escritos no satélite e o botão "Por que importa" traz a água, o Muro, a colheita e as fontes. O visual foi refeito, o ramo ficou mais cheio e as fotos perderam as linhas de emenda. O botão de voltar ao topo só aparece quando você rola para cima.'],
             ['4.2.1', '25/12/2026', 'O relatório de erro agora chega: quem toca em "Contar um erro" e envia manda o print, os últimos 22 cliques e os detalhes para quem cuida do site.'],
             ['4.2.0', '25/12/2026', 'Da órbita à folha: um zoom contínuo que começa na Terra inteira, passa pelas fotos de satélite de Battir e entra numa folha de oliveira, até o átomo de magnésio da clorofila. A escala no canto mostra o tamanho em cada ponto. Fica na aba Território.'],
