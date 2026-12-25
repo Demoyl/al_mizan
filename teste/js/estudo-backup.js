@@ -305,6 +305,7 @@
             if (tabKey === 'clemesha') depoisDaTroca(clemInit, 20);
             if (tabKey === 'arabe') depoisDaTroca(langInit, 20);
             if (tabKey === 'estante') depoisDaTroca(estanteArmar, 20);
+            if (tabKey === 'capital') depoisDaTroca(capitalArmar, 20);
             if (tabKey === 'filosofia') depoisDaTroca(thInit, 20);
             if (tabKey === 'clima') depoisDaTroca(() => { agInit(); setTimeout(agFill, 300); }, 20);
             if (tabKey === 'cozinha') depoisDaTroca(cozinhaAbrir, 20);   // 3.9.0: script e receitas só agora

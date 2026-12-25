@@ -13,18 +13,18 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.3.2">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.4.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=4.3.2">
-    <link rel="stylesheet" href="css/mais.css?v=4.3.2">
-    <link rel="stylesheet" href="css/god.css?v=4.3.2">
-    <link rel="stylesheet" href="css/grimorio-mais.css?v=4.3.2">
-<link rel="stylesheet" href="css/ajuda.css?v=4.3.2">
+    <link rel="stylesheet" href="css/app.css?v=4.4.0">
+    <link rel="stylesheet" href="css/mais.css?v=4.4.0">
+    <link rel="stylesheet" href="css/god.css?v=4.4.0">
+    <link rel="stylesheet" href="css/grimorio-mais.css?v=4.4.0">
+<link rel="stylesheet" href="css/ajuda.css?v=4.4.0">
 </head>
 <body class="min-h-screen flex flex-col anil-theme">
 
@@ -425,30 +425,19 @@
         <!-- ================================================================= -->
         <!-- ABA 2: ALQUIMIA DO VALOR, ROBERT KURZ & FRAÇÕES DO CAPITAL        -->
         <!-- ================================================================= -->
-        <section id="sec-capital" class="tab-section space-y-6">
-            <div class="witch-card p-5 space-y-4">
-                <div class="border-b border-purple-800 pb-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-mono-custom text-pixie">CRÍTICA DO VALOR (WERTKRITIK) & GEOGRAFIA ECONÔMICA</span>
-                        <h2 class="text-2xl font-witch font-bold text-white">Crise estrutural do capital, Robert Kurz e economia de guerra</h2>
-                    </div>
-                    <span class="text-xs font-mono-custom px-3 py-1 rounded-full witch-panel text-acid">Clique num cartão para abrir o ensaio</span>
-                </div>
+        <section id="sec-capital" class="tab-section space-y-10">
+            <div id="cap3"></div>
 
-                <!-- 6 Pilares Teóricos -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="capital-pillars-grid"></div>
-            </div>
+            <details class="cp-mais"><summary>Os seis ensaios em cartões</summary><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="capital-pillars-grid"></div></details>
 
             <section class="pc-faixa" data-aba="capital" aria-label="Ideias em cena"></section>
 
-            <!-- Dossiê das Corporações e Bolsa de Valores -->
-            <div class="witch-card p-5 space-y-4">
-                <div class="border-b border-purple-800 pb-2">
-                    <span class="text-xs font-mono-custom text-acid">CAPITAL FINANCEIRO, BIG TECH & COMPLEXO INDUSTRIAL-MILITAR</span>
-                    <h3 class="text-xl font-witch font-bold text-white">Empresas, contratos e fundos gestores</h3>
-                    <p class="text-xs text-gray-300 mt-1">Percentuais fixos de valorização foram removidos: cotações mudam a cada minuto. Use o botão <strong>cotação ao vivo</strong> em cada card.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="corporate-stocks-grid"></div>
+            <!-- Empresas: uma por vez; todas lado a lado na caixa -->
+            <div class="space-y-4">
+                <h3 class="text-2xl font-witch font-bold text-white">Empresas, contratos e quem investe</h3>
+                <p>Quem fornece o quê, com o que é público. O preço da ação muda toda hora: use o botão de cotação.</p>
+                <div id="cp-emp"></div>
+                <details class="cp-mais"><summary>Ver todas juntas</summary><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="corporate-stocks-grid"></div></details>
             </div>
         </section>
 
@@ -1535,28 +1524,28 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/relato.js?v=4.3.2"></script>
-    <script src="js/base.js?v=4.3.2"></script>
-    <script src="data/dados-base.js?v=4.3.2"></script>
-    <script src="js/atlas-mapas.js?v=4.3.2"></script>
-    <script src="js/atlas-dossie-capital.js?v=4.3.2"></script>
-    <script src="js/clima-elnino.js?v=4.3.2"></script>
-    <script src="js/noticias-arquivo.js?v=4.3.2"></script>
-    <script src="js/tarot-grimorio.js?v=4.3.2"></script>
-    <script src="js/navegacao.js?v=4.3.2"></script>
-    <script src="js/cinema-musica.js?v=4.3.2"></script>
-    <script src="js/lingua-arabe.js?v=4.3.2"></script>
-    <script src="js/atelie-rede.js?v=4.3.2"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=4.3.2"></script>
-    <script src="js/perguntas.js?v=4.3.2"></script>
-    <script src="js/pensamento-agua.js?v=4.3.2"></script>
-    <script src="js/estudo-backup.js?v=4.3.2"></script>
-    <script src="js/economia.js?v=4.3.2"></script>
-    <script src="js/hoje.js?v=4.3.2"></script>
-    <script src="js/territorio-tempo-inicio.js?v=4.3.2"></script>
-    <script src="js/ajustes-mais.js?v=4.3.2"></script>
-    <script src="js/ajustes-god.js?v=4.3.2"></script>
-    <script src="js/grimorio-mais.js?v=4.3.2"></script>
-<script src="js/ajuda.js?v=4.3.2"></script>
+    <script src="js/relato.js?v=4.4.0"></script>
+    <script src="js/base.js?v=4.4.0"></script>
+    <script src="data/dados-base.js?v=4.4.0"></script>
+    <script src="js/atlas-mapas.js?v=4.4.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=4.4.0"></script>
+    <script src="js/clima-elnino.js?v=4.4.0"></script>
+    <script src="js/noticias-arquivo.js?v=4.4.0"></script>
+    <script src="js/tarot-grimorio.js?v=4.4.0"></script>
+    <script src="js/navegacao.js?v=4.4.0"></script>
+    <script src="js/cinema-musica.js?v=4.4.0"></script>
+    <script src="js/lingua-arabe.js?v=4.4.0"></script>
+    <script src="js/atelie-rede.js?v=4.4.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=4.4.0"></script>
+    <script src="js/perguntas.js?v=4.4.0"></script>
+    <script src="js/pensamento-agua.js?v=4.4.0"></script>
+    <script src="js/estudo-backup.js?v=4.4.0"></script>
+    <script src="js/economia.js?v=4.4.0"></script>
+    <script src="js/hoje.js?v=4.4.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=4.4.0"></script>
+    <script src="js/ajustes-mais.js?v=4.4.0"></script>
+    <script src="js/ajustes-god.js?v=4.4.0"></script>
+    <script src="js/grimorio-mais.js?v=4.4.0"></script>
+<script src="js/ajuda.js?v=4.4.0"></script>
 </body>
 </html>

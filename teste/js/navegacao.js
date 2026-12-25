@@ -67,6 +67,14 @@
             const l = document.createElement('link'); l.id = 'of-css'; l.rel = 'stylesheet'; l.href = 'css/oficinas.css' + v; l.onload = vai; l.onerror = () => { l.remove(); vai(); }; document.head.appendChild(l);
         }
         // 4.2.3: Estante. Estilo, textos e cenas baixam na primeira vez que a aba abre.
+        function capitalArmar() {
+            if (typeof capitalInit === 'function') { capitalInit(); return; }
+            if (document.getElementById('cap-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), t = document.createElement('script'), vai = () => document.body.appendChild(t);
+            t.id = 'cap-js'; t.src = 'js/capital.js' + v; t.onload = () => capitalInit(); t.onerror = () => { t.remove(); const d = document.querySelector('.cp-mais'); if (d) d.open = true; };
+            if (document.getElementById('cap-css')) { vai(); return; }
+            const l = document.createElement('link'); l.id = 'cap-css'; l.rel = 'stylesheet'; l.href = 'css/capital.css' + v; l.onload = l.onerror = vai; document.head.appendChild(l);
+        }
         function estanteArmar() {
             if (typeof estanteInit === 'function' && window.ES_CENAS) { estanteInit(); return; }
             if (document.getElementById('es-js')) return;
@@ -445,8 +453,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.3.2-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.4.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.4.0', '25/12/2026', 'Aba Capital nova: seis cenas em 3D para mexer, com o fundo do mar e o relevo da Cisjordânia de verdade. Os ensaios e as empresas continuam lá.'],
             ['4.3.2', '25/12/2026', 'Um "!" no canto de cada função conta para que ela serve e como usar. Na teia do Grimório, dá para ligar duas fichas com um botão.'],
             ['4.3.1', '25/12/2026', 'Estante: cada livro agora mostra onde está o texto inteiro. Quatro são grátis. Também dá para guardar o seu PDF no aparelho e abrir direto da estante.'],
             ['4.3.0', '25/12/2026', 'Grimório refeito: capa, nove papéis, letra, marca-texto, tarefas, tabelas, caixas de ideia e de dúvida, oito modelos de ficha, lado a lado, quadro de cartões e teia que liga uma ficha à outra. O que já estava escrito continua igual.'],
