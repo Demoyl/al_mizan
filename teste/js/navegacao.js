@@ -462,8 +462,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.5.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.5.1-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.5.1', '25/12/2026', 'Livros: mais nove livros, a maioria de crítica do valor e em português.'],
             ['4.5.0', '25/12/2026', 'Aba Livros: uma biblioteca de livros livres, com prateleiras, A a Z, busca com sugestões e leitura dentro do site quando dá.'],
             ['4.4.0', '25/12/2026', 'Aba Capital nova: seis cenas em 3D para mexer, com o fundo do mar e o relevo da Cisjordânia de verdade. Os ensaios e as empresas continuam lá.'],
             ['4.3.2', '25/12/2026', 'Um "!" no canto de cada função conta para que ela serve e como usar. Na teia do Grimório, dá para ligar duas fichas com um botão.'],
