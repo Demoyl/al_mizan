@@ -483,8 +483,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.9.2-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.9.3-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.9.3', '26/12/2026', 'Na foto da Antártida em setembro, o escuro do meio agora diz, bem discreto, que é a noite polar.'],
             ['4.9.2', '25/12/2026', 'Limpeza final do código. A aba Livros abre mais leve e sugere leituras também para quem visita a Antártida.'],
             ['4.9.1', '25/12/2026', 'Revisão final: restaurar um backup agora junta livros, perfis e oficinas em vez de perder; o bloco abre no lugar certo; cada empresa mostra de onde vem a informação; desemprego em Gaza com o número de 2025.'],
             ['4.9.0', '25/12/2026', 'Aba nova: Antártida. O gelo em 3D, os sete países que dizem ser donos, o degelo e o que isso faz com a água de Gaza. No Atlas, Visto do céu: fotos de satélite da NASA para comparar duas datas, da noite de Gaza ao Mar Morto que encolhe.'],
