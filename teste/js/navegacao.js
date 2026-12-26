@@ -470,8 +470,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.7.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.8.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.8.0', '25/12/2026', 'A terra em bloco, refeita: relevo bem mais fino, água com fundo que o corte atravessa e o subsolo de cada lugar tirado de estudos, com um perfil embaixo para tocar em cada camada. Pinça de dois dedos aproxima, aqui e na aba Capital.'],
             ['4.7.0', '25/12/2026', 'Atlas: A terra em bloco. Oito pedaços de chão recortados em 3D, de Jerusalém ao Nilo, com relevo e foto de satélite de verdade. Gire, corte ao meio, mude a hora do sol e veja a altura de cada linha.'],
             ['4.6.0', '25/12/2026', 'Capital: as seis maquetes em 3D refeitas, com textura, luz, relevo real e gente de corpo inteiro. Toque num nome da maquete para saber o que é, e use + e − para chegar perto. Livros: o acervo passou de 135 para 200 livros, com capas originais, arquivos para baixar e o caminho para o Kindle.'],
             ['4.5.1', '25/12/2026', 'Livros: mais nove livros, a maioria de crítica do valor e em português.'],
