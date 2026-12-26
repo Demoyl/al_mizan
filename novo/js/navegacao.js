@@ -483,8 +483,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.9.3-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.0.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['5.0.0', '26/12/2026', 'Menu em seis grupos. El Niño com os dois índices, o oficial (RONI) e o antigo (ONI), num gráfico de tocar. Esperas com o contorno do que vai chegar. A busca de artigos guarda o último resultado.'],
             ['4.9.3', '26/12/2026', 'Na foto da Antártida em setembro, o escuro do meio agora diz, bem discreto, que é a noite polar.'],
             ['4.9.2', '25/12/2026', 'Limpeza final do código. A aba Livros abre mais leve e sugere leituras também para quem visita a Antártida.'],
             ['4.9.1', '25/12/2026', 'Revisão final: restaurar um backup agora junta livros, perfis e oficinas em vez de perder; o bloco abre no lugar certo; cada empresa mostra de onde vem a informação; desemprego em Gaza com o número de 2025.'],

@@ -265,6 +265,16 @@
             ['OND 2025', -0.61], ['NDJ 2025', -0.60], ['DJF 2026', -0.39], ['JFM 2026', -0.21], ['FMA 2026', 0.11], ['MAM 2026', 0.46],
             ['AMJ 2026', 0.95], ['MJJ 2026', 1.39], ['JJA 2026', 1.80], ['JAS 2026', 2.16], ['ASO 2026', 2.51], ['SON 2026', 2.73]
         ];
+        // RONI (NOAA/CPC), índice oficial desde 01/02/2026. Arquivo RONI.ascii.txt lido em 26/12/2026 (cópia de 26/10/2026). ASO e SON 2026: Não encontrado nessa cópia; entram quando a leitura ao vivo funcionar.
+        let RONI_SERIES = [
+            ['ASO 2024', -0.67], ['SON 2024', -0.76], ['OND 2024', -0.88], ['NDJ 2024', -1.05], ['DJF 2025', -1.10], ['JFM 2025', -0.85],
+            ['FMA 2025', -0.66], ['MAM 2025', -0.50], ['AMJ 2025', -0.48], ['MJJ 2025', -0.36], ['JJA 2025', -0.41], ['JAS 2025', -0.59],
+            ['ASO 2025', -0.78], ['SON 2025', -0.93], ['OND 2025', -0.98], ['NDJ 2025', -1.04], ['DJF 2026', -0.91], ['JFM 2026', -0.76],
+            ['FMA 2026', -0.44], ['MAM 2026', -0.04], ['AMJ 2026', 0.49], ['MJJ 2026', 0.97], ['JJA 2026', 1.36], ['JAS 2026', 1.69]
+        ];
+        let roniLive = false, roniRelayed = false, roniCachedAt = null;
+        const ensoIdx = () => (appSettings && appSettings.ensoIdx === 'oni' ? 'oni' : 'roni');
+        const ensoSerie = () => (ensoIdx() === 'oni' ? ONI_SERIES : RONI_SERIES);
         let oniIsLive = false;
 
         function classifyEnso(series) {
@@ -317,6 +327,17 @@
             const rows = txt.trim().split('\n').slice(1).map(l => l.trim().split(/\s+/))
                 .filter(p => p.length >= 4 && ONI_SEASONS.has(p[0]) && /^\d{4}$/.test(p[1]) && isFinite(parseFloat(p[3])) && Math.abs(parseFloat(p[3])) < 5);
             return rows.length > 24 ? rows.slice(-24).map(p => [`${p[0]} ${p[1]}`, parseFloat(p[3])]) : null;
+        }
+        function parseRoniText(txt) {
+            const rows = txt.trim().split('\n').map(l => l.trim().split(/\s+/)).filter(p => p.length === 3 && ONI_SEASONS.has(p[0]) && /^\d{4}$/.test(p[1]) && /^-?\d*\.?\d+$/.test(p[2]) && Math.abs(parseFloat(p[2])) < 5);
+            return rows.length > 24 ? rows.slice(-24).map(p => [`${p[0]} ${p[1]}`, parseFloat(p[2])]) : null;
+        }
+        const ensoOrdem = x => { const [se, yr] = String(x[0]).split(' '); return parseInt(yr, 10) * 12 + [...ONI_SEASONS].indexOf(se); };
+        try { const c = JSON.parse(SafeStorage.get('almizan_roni_cache_v1') || 'null'); if (c && Array.isArray(c.series) && c.series.length === 24 && c.series.every(x => Array.isArray(x) && typeof x[1] === 'number') && ensoOrdem(c.series[23]) > ensoOrdem(RONI_SERIES[23])) { RONI_SERIES = c.series; roniCachedAt = c.at; } } catch (e) {}
+        async function tryFetchLiveRONI() {
+            const res = await fetchOfficialText('https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt', t => !!parseRoniText(t)); if (!res) return;
+            const n = parseRoniText(res.text); if (ensoOrdem(n[23]) < ensoOrdem(RONI_SERIES[23])) return;   // retransmissor com cópia velha não vale
+            RONI_SERIES = n; roniLive = true; roniRelayed = res.relayed; SafeStorage.set('almizan_roni_cache_v1', JSON.stringify({ at: Date.now(), series: n }));
         }
         let oniRelayed = false, oniCachedAt = null;
         // Usa a última série oficial baixada neste navegador, se for mais nova que a série conferida no código
@@ -376,22 +397,9 @@
         }
 
         async function fetchIsolatedElNinoData(silent = false) {
-            await tryFetchLiveONI();
-            const c = classifyEnso(ONI_SERIES);
-            const lastSeason = ONI_SERIES[ONI_SERIES.length - 1][0];
-            const sign = c.last >= 0 ? '+' : '';
-            const oniEl = document.getElementById('enso-oni');
-            if (oniEl) oniEl.textContent = `${sign}${c.last.toFixed(2).replace('.', ',')} °C (${lastSeason})`;
-            const oniBadge = document.getElementById('enso-oni-badge');
-            if (oniBadge) {
-                oniBadge.className = 'data-badge ' + (oniIsLive ? 'db-real' : 'db-ref');
-                oniBadge.textContent = oniIsLive ? `NOAA/CPC ao vivo (${hhmm()}${oniRelayed ? ', por retransmissão' : ''})`
-                    : oniCachedAt ? `NOAA/CPC, baixado em ${fmtStamp(oniCachedAt)} (publicação mensal)`
-                    : `NOAA/CPC, série conferida em ${DATA_ASOF} (publicação mensal)`;
-            }
-            const phaseEl = document.getElementById('enso-phase');
-            if (phaseEl) phaseEl.textContent = c.start ? `${c.label} (desde ${c.start})` : c.label;
-
+            ensoResumo(); drawElNinoChart();   // o que já se tem aparece antes da rede
+            await Promise.all([tryFetchLiveONI(), tryFetchLiveRONI()]);
+            ensoResumo();
             // 3.4.3: ordem das fontes do mar: Open-Meteo ao vivo; se faltar, NOAA OISST (último dia publicado);
             // se faltar, a última leitura real guardada neste navegador, com a data; só então "indisponível agora".
             const [pacOM, gazaOM, pacOI, gazaOI] = await Promise.all([
@@ -418,37 +426,44 @@
             lastSea.pac = pac; lastSea.gaza = gaza;
             renderHoje();
             drawElNinoChart();
-            if (!silent) showToast('Índice ONI e temperaturas do mar atualizados.');
+            if (!silent) showToast('Índices do El Niño e temperaturas do mar atualizados.');
         }
 
+        const vgE = (v, n = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(n).replace('.', ',');
+        const MES3 = { DJF: 'dez a fev', JFM: 'jan a mar', FMA: 'fev a abr', MAM: 'mar a mai', AMJ: 'abr a jun', MJJ: 'mai a jul', JJA: 'jun a ago', JAS: 'jul a set', ASO: 'ago a out', SON: 'set a nov', OND: 'out a dez', NDJ: 'nov a jan' };
+        const trimE = l => { const [a, b] = l.split(' '); return `${MES3[a]} de ${b}`; };
+        function ensoFonte() {
+            const o = ensoIdx() === 'oni', ao = o ? oniIsLive : roniLive, re = o ? oniRelayed : roniRelayed, em = o ? oniCachedAt : roniCachedAt;
+            return [ao, ao ? `NOAA/CPC ao vivo (${hhmm()}${re ? ', por retransmissão' : ''})` : em ? `NOAA/CPC, baixado em ${fmtStamp(em)}` : `NOAA/CPC, série conferida em ${o ? DATA_ASOF : '26/12/2026'}`];
+        }
+        // cartões 1 e 2, com o índice escolhido
+        function ensoResumo() {
+            const S = ensoSerie(), c = classifyEnso(S), $ = i => document.getElementById(i), [ao, f] = ensoFonte();
+            if ($('enso-oni')) $('enso-oni').textContent = `${vgE(c.last)} °C (${S[S.length - 1][0]})`;
+            if ($('enso-oni-badge')) { $('enso-oni-badge').className = 'data-badge ' + (ao ? 'db-real' : 'db-ref'); $('enso-oni-badge').textContent = f; }
+            if ($('enso-phase')) $('enso-phase').textContent = c.start ? `${c.label} (desde ${c.start})` : c.label;
+            document.querySelectorAll('.en-nome').forEach(e => { e.textContent = ensoIdx().toUpperCase(); });
+            if ($('en-fonte')) $('en-fonte').textContent = f + '. Sai uma vez por mês.';
+        }
+        const EN = { i: -1 };
         function drawElNinoChart() {
-            const canvas = document.getElementById('elnino-chart-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width, h = canvas.height;
-            ctx.clearRect(0, 0, w, h);
-            const padL = 38, padR = 10, padT = 14, padB = 28;
-            const maxAbs = Math.max(3, ...ONI_SERIES.map(d => Math.abs(d[1])));
-            const y0 = padT + (h - padT - padB) / 2;
-            const scale = (h - padT - padB) / 2 / maxAbs;
-            const bw = (w - padL - padR) / ONI_SERIES.length;
-            ctx.font = '10px "Space Mono", monospace';
-            [[1.5, '+1,5'], [0.5, '+0,5'], [0, '0'], [-0.5, '−0,5'], [-1.5, '−1,5']].forEach(([v, lbl]) => {
-                const y = y0 - v * scale;
-                ctx.strokeStyle = v === 0 ? 'rgba(196,181,253,0.6)' : 'rgba(196,181,253,0.22)';
-                ctx.setLineDash(v === 0 ? [] : [3, 4]);
-                ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-                ctx.setLineDash([]);
-                ctx.fillStyle = '#c4b5fd'; ctx.fillText(lbl, 2, y + 3);
-            });
-            ONI_SERIES.forEach(([lbl, v], i) => {
-                const x = padL + i * bw + 2;
-                ctx.fillStyle = v >= 0.5 ? '#ef4444' : (v <= -0.5 ? '#38bdf8' : '#a1a1aa');
-                ctx.fillRect(x, y0 - Math.max(v, 0) * scale, Math.max(bw - 4, 2), Math.abs(v) * scale);
-                if (i % 3 === 0 || i === ONI_SERIES.length - 1) {
-                    ctx.fillStyle = '#c4b5fd';
-                    ctx.fillText(lbl.replace(' 20', '/'), x - 2, h - 8);
-                }
-            });
+            const g = document.getElementById('en-svg'); if (!g) return;
+            const S = ensoSerie(), id = ensoIdx(), O = new Map(id === 'oni' ? RONI_SERIES : ONI_SERIES), W = Math.max(300, g.clientWidth || 340), H = 260, e = 44, d = 6, t = 12, b = 30, n = S.length;
+            if (EN.i < 0 || EN.i >= n) EN.i = n - 1;
+            const todos = [...S.map(x => x[1]), ...S.map(x => O.get(x[0])).filter(x => x !== undefined)], hi = Math.max(1.5, Math.ceil(Math.max(...todos) * 2) / 2), lo = Math.min(-1.5, Math.floor(Math.min(...todos) * 2) / 2), y = v => t + (hi - v) / (hi - lo) * (H - t - b), bw = (W - e - d) / n, x = i => e + i * bw;
+            const eixos = [0, .5, -.5, 1.5, -1.5, 2.5].filter(v => v <= hi && v >= lo).map(v => `<line class="${v ? 'eixo' : 'zero'}" x1="${e}" x2="${W - d}" y1="${y(v)}" y2="${y(v)}"/><text x="${e - 6}" y="${y(v) + 4}" text-anchor="end">${v ? vgE(v, 1) : '0'}</text>`).join('');
+            const barras = S.map(([, v], i) => `<rect class="barra ${v >= .5 ? 'q' : v <= -.5 ? 'f' : 'n'}${i === EN.i ? ' on' : ''}" x="${x(i) + bw * .12}" width="${bw * .76}" y="${Math.min(y(v), y(0))}" height="${Math.max(1.5, Math.abs(y(v) - y(0)))}" rx="1.5"/>`).join('');
+            let cam = '', m = 'M'; S.forEach(([l], i) => { const v = O.get(l); if (v === undefined) { m = 'M'; return; } cam += `${m}${(x(i) + bw / 2).toFixed(1)} ${y(v).toFixed(1)}`; m = 'L'; });
+            const anos = S.map(([l], i) => l.startsWith('DJF') ? `<line class="eixo" x1="${x(i)}" x2="${x(i)}" y1="${t}" y2="${H - b}"/><text x="${x(i) + 4}" y="${H - 9}">${l.slice(4)}</text>` : '').join('');
+            g.setAttribute('viewBox', `0 0 ${W} ${H}`); g.innerHTML = eixos + anos + barras + `<path class="outro" d="${cam}"/>`;
+            const [l, v] = S[EN.i], ov = O.get(l), fase = v >= .5 ? 'sinal de El Niño' : v <= -.5 ? 'sinal de La Niña' : 'neutro', txt = `<b>${vgE(v)}\u00a0°C</b> no ${id.toUpperCase()}, ${trimE(l)}: ${fase}. No ${id === 'oni' ? 'RONI' : 'ONI'}: ${ov === undefined ? 'Não encontrado' : vgE(ov) + '\u00a0°C'}.`;
+            document.getElementById('en-le').innerHTML = txt; g.setAttribute('aria-label', `Gráfico do índice ${id.toUpperCase()}. Use as setas para andar pelos trimestres.`);
+            document.querySelectorAll('[data-en]').forEach(z => z.setAttribute('aria-pressed', z.dataset.en === id));
+            if (g._ok) return; g._ok = true;
+            const toca = ev => { const r = g.getBoundingClientRect(), Wv = g.viewBox.baseVal.width; EN.i = Math.max(0, Math.min(ensoSerie().length - 1, Math.floor(((ev.clientX - r.left) / r.width * Wv - 44) / ((Wv - 50) / ensoSerie().length)))); drawElNinoChart(); };
+            g.addEventListener('pointerdown', toca); g.addEventListener('pointermove', ev => { if (ev.buttons || ev.pointerType === 'mouse') toca(ev); });
+            g.addEventListener('keydown', ev => { const q = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (!q) return; ev.preventDefault(); EN.i = Math.max(0, Math.min(ensoSerie().length - 1, EN.i + q)); drawElNinoChart(); });
+            document.querySelectorAll('[data-en]').forEach(z => z.addEventListener('click', () => { saveSetting('ensoIdx', z.dataset.en); EN.i = -1; ensoResumo(); drawElNinoChart(); renderHoje(); }));
+            if ('ResizeObserver' in window) { let w = g.clientWidth; new ResizeObserver(() => { if (Math.abs(g.clientWidth - w) > 2) { w = g.clientWidth; drawElNinoChart(); } }).observe(g); }
         }
 

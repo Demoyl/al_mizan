@@ -133,11 +133,11 @@
             const sEl = document.getElementById('hoje-stat-sea');
             if (sEl && lastSea.gaza !== null) animateCount(sEl, Number(lastSea.gaza), 1, '°');
             const eEl = document.getElementById('hoje-stat-enso');
-            if (eEl && typeof ONI_SERIES !== 'undefined') {
-                const c = classifyEnso(ONI_SERIES);
+            if (eEl && typeof ensoSerie === 'function') {
+                const c = classifyEnso(ensoSerie());
                 animateCount(eEl, c.last, 1, '', c.last > 0 ? '+' : '');
                 const l = document.getElementById('hoje-stat-enso-l');
-                if (l) l.textContent = c.label.charAt(0).toUpperCase() + c.label.slice(1) + ` (ONI, ${ONI_SERIES[ONI_SERIES.length - 1][0]})`;
+                if (l) l.textContent = c.label.charAt(0).toUpperCase() + c.label.slice(1) + ` (${ensoIdx().toUpperCase()}, ${ensoSerie()[23][0]})`;
             }
 
             const list = document.getElementById('hoje-news');

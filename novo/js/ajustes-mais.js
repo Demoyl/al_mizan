@@ -8,6 +8,7 @@
         ['aparencia', 'autoTheme', 'Tema que muda sozinho', 'Claro durante o dia e escuro à noite. Escolher um tema à mão desliga.', 'sel', [['', 'Não'], ['hora', 'Pela hora'], ['aparelho', 'Pelo aparelho']]],
         ['aparencia', 'luzQuente', 'Luz quente', 'Puxa a tela para o amarelo, mais macia no escuro.', 'sel', [['', 'Desligada'], ['noite', 'Das 18h às 6h'], ['sempre', 'Sempre']]],
         ['aparencia', 'brilho', 'Escurecer a tela', 'Abaixa mais do que o mínimo do aparelho.', 'reg', [0, 60, 5, 0, v => (v ? v + '%' : 'não')]],
+        ['aparencia', 'menuFila', 'Menu em uma fila só', 'As 16 abas lado a lado, como era antes dos grupos.', 'sw'],
         ['aparencia', 'textoForte', 'Texto cinza mais forte', 'Legendas e notas ficam quase da cor do texto principal.', 'sw'],
         ['leitura', 'arZoom', 'Tamanho do árabe', 'Só as palavras árabes crescem.', 'reg', [100, 140, 5, 100, v => v + '%']],
         ['leitura', 'colunaEstreita', 'Coluna estreita', 'Linhas curtas, mais fáceis de seguir no computador.', 'sw'],
@@ -75,7 +76,7 @@
     let trava = null; async function acesa() { try { if (S().telaAcesa && 'wakeLock' in navigator && !document.hidden) { if (!trava || trava.released) trava = await navigator.wakeLock.request('screen'); } else if (trava) { await trava.release(); trava = null; } } catch (e) {} }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { acesa(); tema(); luz(); } });
 
-    function aplica(k) {
+    function aplica(k) { if (window.menuPinta) menuPinta();
         const s = S(); on('texto-forte', s.textoForte); on('coluna-estreita', s.colunaEstreita); on('titulo-limpo', s.tituloLimpo); on('ar-maior', +s.arZoom > 100); R.style.setProperty('--ar-z', (Math.min(140, +s.arZoom || 100)) / 100);
         if (!s.cabecaSome) on('cabeca-fora', false); tema(); luz(); regua(); caixas(k === 'caixasAbertas'); acesa(); abas();
         if (k === 'telaAcesa' && s.telaAcesa && !('wakeLock' in navigator)) showToast('Este navegador não deixa o site segurar a tela acesa.'); if (k === 'vibra' && s.vibra) { if (navigator.vibrate) navigator.vibrate(30); else showToast('Este aparelho não deixa o site vibrar.'); } if (k === 'sons' && s.sons) toque(true);

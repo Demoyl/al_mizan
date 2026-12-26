@@ -1,0 +1,56 @@
+# Al-Mizan NOVO: contexto do projeto
+Atualizado em 26/12/2026. Base: versão 4.9.3 do site oficial.
+
+## Regras que não mudam
+- Só se mexe em `novo/`. O oficial (raiz) e `teste/` estão congelados na 4.9.3 até o dono liberar.
+- Regressão zero: nada da lista abaixo some. Nada é reescrito do zero.
+- ALCOA: todo número tem fonte e data na tela. O que não se achou é escrito "Não encontrado". Nada inventado.
+- Texto curto, palavras simples. O resto fica em caixas que abrem. Peça nova diz o que tem a ver com a Palestina.
+- Sem chave privada no site (GitHub Pages é público).
+- Dados salvos: só chaves novas `almizan_*`; não apagar nem mudar formato das antigas; chave nova entra no backup e na restauração (`js/estudo-backup.js`).
+
+## O que é
+Site estático, sem build: `index.html`, `css/`, `js/` (scripts clássicos, funções globais), `data/`, `vendor/`. Bibliotecas comuns em `../vendor/`.
+- `js/separa.js` é o PRIMEIRO script: dá memória própria ao novo (marca `novo:` em localStorage, sessionStorage e IndexedDB; teto de 2 milhões de letras). Tirar só se o novo virar oficial.
+- Versão: `APP_VERSION` e lista de novidades em `js/navegacao.js`; `?v=` no `index.html`. Função nova ganha entrada em `js/ajuda.js`.
+- Carregamento sob demanda: `capitalArmar`, `antartidaArmar`, `blocosCarregar`, `ceuCarregar` em `js/navegacao.js`; `libLoad` em `js/base.js`.
+- Conteúdo de fora passa por `esc()` e `safeUrl()`.
+
+## Recursos protegidos (conferidos no código em 26/12/2026)
+| Aba | Chave | O que não pode sumir |
+|---|---|---|
+| Hoje | `hoje` | contadores, últimas notícias, revisar agora, treino misturado, o que você sabe, verbete, neste dia, continuar no grimório |
+| Atlas | `mapa` | mapa, câmeras, fundos, camadas, Nakba (Wikidata), medir distância, dossiês, soberania vertical, rotas do capital, terra em bloco, visto do céu, setores de Gaza |
+| Território | `territorio` | A Palestina no tempo, comparar fases, fotos de 1940, da órbita à folha, teste rápido |
+| Notícias | `timemachine` | ao vivo e arquivo |
+| Economia | `economia` | seis fases, trabalho, atividades |
+| Capital | `capital` | seis cenas 3D, ensaios, empresas com fontes |
+| Estante | `estante` | textos guiados |
+| Livros | `livros` | 200 livros, leitura, download, Kindle |
+| Pensamento | `filosofia` | mil anos, quem conversa com quem, conceitos, desafio, estudos, nota contra anacronismo, busca Crossref |
+| Árabe | `arabe` | alfabeto, oficina, raízes, lugares, desafio, caligrafia, números, cartões |
+| Artes | `artes` | cinema, oficinas, tatreez, estrelas, maqam, ritmos, instrumentos, vozes |
+| Cozinha | `cozinha` | receitas, fotos, áudio |
+| Clemesha | `clemesha` | acompanhamento da historiadora Arlene Clemesha (não é tema espacial) |
+| Clima | `clima` | temperaturas, mapa térmico, corte, El Niño, falha metabólica, água e IA |
+| Antártida | `antartida` | gelo, donos, degelo, comparação de fotos |
+| Grimório | `biblioteca` | notas, versões, teia, aparência, backup |
+Também: Ajustes, busca, ajuda "!", relato de erro, avisos de método de cada quadro.
+
+## Unidades e referenciais
+- SI. Distância em km, altura em m (km na órbita). Ângulo em graus na tela e em radianos na conta. Data dd/mm/aaaa.
+- Mapas: WGS84. Órbita: ver `MISSION.md`.
+
+## Serviços de fora e limites
+| Serviço | Uso | Limite | Fonte |
+|---|---|---|---|
+| Open-Meteo (e Marine) | clima e mar | 600/min, 5.000/h, 10.000/dia, 300.000/mês; uso não comercial | open-meteo.com/en/terms |
+| Crossref | artigos | público: 5 pedidos por janela, 1 por vez; com e-mail: 10 e 3. Janela no cabeçalho `x-rate-limit-interval` | crossref.org, Access and authentication |
+| CelesTrak | órbitas | 1 download a cada 2 h por conjunto; parar em erro 403 | celestrak.org, gp-data-formats |
+| GDELT DOC 2.0 | notícias | taxa: Não encontrado na página oficial; o site espaça os pedidos (`gdeltFetch`) | blog.gdeltproject.org |
+| NOAA CPC | ONI e RONI | taxa: Não encontrado; arquivo mensal | cpc.ncep.noaa.gov/data/indices |
+| NASA GIBS, Esri, Terrain Tiles, Wikipédia, Wikidata, Wikimedia, Banco Mundial, rss2json, Internet Archive | imagens, textos, dados | limite: Não encontrado (falta conferir) | |
+Leitura barrada pelo navegador usa `fetchOfficialText` (`js/clima-elnino.js`), que confere o formato antes de aceitar.
+
+## Testes
+Rodar antes de publicar: fumaça nas 16 abas, separação da memória e o teste da peça mudada, em 390 e 1280 px. Sem aparelho real, sem Safari e sem os serviços de fora: dizer isso no relato.
