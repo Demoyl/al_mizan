@@ -75,6 +75,17 @@
             l.onload = l.onerror = () => document.body.appendChild(t); document.head.appendChild(l);
         }
         document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('tb'); if (!s) return; if (!('IntersectionObserver' in window)) { blocosCarregar(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); blocosCarregar(); } }, { rootMargin: '500px 0px' }); io.observe(s); });
+        // 4.9.0: Visto do céu (Atlas e Antártida) e aba Antártida
+        function ceuCarregar(fim) {
+            if (window.CEU) { fim(); return; } const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/ceu.css' + v; document.head.appendChild(l);
+            t.src = 'js/ceu.js' + v; t.onload = fim; t.onerror = () => { t.remove(); const c = document.getElementById('vc-corpo'); if (c) c.innerHTML = '<p>As fotos não chegaram. <button type="button" class="nv-btn" onclick="ceuCarregar(ceuInit)">Tentar de novo</button></p>'; }; document.body.appendChild(t);
+        }
+        document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('vc'); if (!s) return; const vai = () => ceuCarregar(() => ceuInit()); if (!('IntersectionObserver' in window)) { vai(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); vai(); } }, { rootMargin: '500px 0px' }); io.observe(s); });
+        function antartidaArmar() {
+            if (typeof antartidaInit === 'function') { antartidaInit(); return; } if (document.getElementById('an-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/antartida.css' + v; t.id = 'an-js'; t.src = 'js/antartida.js' + v; t.onload = () => antartidaInit();
+            t.onerror = () => { t.remove(); const c = document.getElementById('sec-antartida'); if (c) c.innerHTML = '<p>A Antártida não chegou. <button type="button" class="nv-btn" onclick="antartidaArmar()">Tentar de novo</button></p>'; }; l.onload = l.onerror = () => document.body.appendChild(t); document.head.appendChild(l);
+        }
         function capitalArmar() {
             if (typeof capitalInit === 'function') { capitalInit(); return; }
             if (document.getElementById('cap-js')) return;
@@ -470,8 +481,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.8.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.9.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.9.0', '25/12/2026', 'Aba nova: Antártida. O gelo em 3D, os sete países que dizem ser donos, o degelo e o que isso faz com a água de Gaza. No Atlas, Visto do céu: fotos de satélite da NASA para comparar duas datas, da noite de Gaza ao Mar Morto que encolhe.'],
             ['4.8.0', '25/12/2026', 'A terra em bloco, refeita: relevo bem mais fino, água com fundo que o corte atravessa e o subsolo de cada lugar tirado de estudos, com um perfil embaixo para tocar em cada camada. Pinça de dois dedos aproxima, aqui e na aba Capital.'],
             ['4.7.0', '25/12/2026', 'Atlas: A terra em bloco. Oito pedaços de chão recortados em 3D, de Jerusalém ao Nilo, com relevo e foto de satélite de verdade. Gire, corte ao meio, mude a hora do sol e veja a altura de cada linha.'],
             ['4.6.0', '25/12/2026', 'Capital: as seis maquetes em 3D refeitas, com textura, luz, relevo real e gente de corpo inteiro. Toque num nome da maquete para saber o que é, e use + e − para chegar perto. Livros: o acervo passou de 135 para 200 livros, com capas originais, arquivos para baixar e o caminho para o Kindle.'],

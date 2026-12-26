@@ -13,18 +13,18 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.8.0">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.9.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=4.8.0">
-    <link rel="stylesheet" href="css/mais.css?v=4.8.0">
-    <link rel="stylesheet" href="css/god.css?v=4.8.0">
-    <link rel="stylesheet" href="css/grimorio-mais.css?v=4.8.0">
-<link rel="stylesheet" href="css/ajuda.css?v=4.8.0">
+    <link rel="stylesheet" href="css/app.css?v=4.9.0">
+    <link rel="stylesheet" href="css/mais.css?v=4.9.0">
+    <link rel="stylesheet" href="css/god.css?v=4.9.0">
+    <link rel="stylesheet" href="css/grimorio-mais.css?v=4.9.0">
+<link rel="stylesheet" href="css/ajuda.css?v=4.9.0">
 </head>
 <body class="min-h-screen flex flex-col anil-theme">
 
@@ -53,6 +53,7 @@
                 <button onclick="switchTab('cozinha')" id="tabbtn-cozinha" class="atlas-tab tab-nav-btn" title="Receitas árabes passo a passo">Cozinha</button>
                 <button onclick="switchTab('clemesha')" id="tabbtn-clemesha" class="atlas-tab tab-nav-btn" title="Arlene Clemesha agora">Clemesha</button>
                 <button onclick="switchTab('clima')" id="tabbtn-clima" class="atlas-tab tab-nav-btn">Clima</button>
+                <button onclick="switchTab('antartida')" id="tabbtn-antartida" class="atlas-tab tab-nav-btn" title="O gelo, os donos e o mar que sobe">Antártida</button>
                 <button onclick="switchTab('biblioteca')" id="tabbtn-biblioteca" class="atlas-tab tab-nav-btn">Grimório</button>
             </nav>
             <span id="global-sync-badge" class="sync-note hidden xl:inline" title="Clima, mar, El Niño e notícias se atualizam sozinhos a cada 5 minutos">sincronizando…</span>
@@ -409,6 +410,12 @@
             <section id="tb" class="tb" aria-labelledby="tb-h">
                 <header><h3 id="tb-h" class="tb-h">A terra em bloco <span lang="ar" dir="rtl">الأرض</span></h3><p class="tb-intro">Um pedaço de chão recortado em quadrado, para girar, cortar e ver o sol passar. Oito lugares da Palestina e em volta.</p></header>
                 <div id="tb-corpo" aria-busy="true"><p role="status">O bloco abre quando você chega aqui.</p></div>
+            </section>
+
+            <!-- 4.9.0: Visto do céu (js/ceu.js e css/ceu.css baixam quando a seção chega perto da tela) -->
+            <section id="vc" class="vc" aria-labelledby="vc-h">
+                <header><h3 id="vc-h" class="vc-h">Visto do céu <span lang="ar" dir="rtl">من السماء</span></h3><p class="vc-intro">Fotos de satélite de verdade, reveladas na hora. Arraste a régua e compare duas datas do mesmo lugar.</p></header>
+                <div id="vc-corpo" aria-busy="true"><p role="status">As fotos abrem quando você chega aqui.</p></div>
             </section>
 
             <!-- PAINEL RÁPIDO: MONITORAMENTO DE GAZA EM TEMPO REAL (POR SETOR GEOGRÁFICO) -->
@@ -803,6 +810,8 @@
         <!-- ================================================================= -->
         <!-- ABA 5: TIME MACHINE DE NOTÍCIAS (ANTI-APAGAMENTO) & FEED AO VIVO  -->
         <!-- ================================================================= -->
+        <section id="sec-antartida" class="tab-section"><p>Abrindo o gelo…</p></section>
+
         <section id="sec-timemachine" class="tab-section">
             <header class="nv-head">
                 <div><h2>Notícias e arquivo</h2>
@@ -1533,28 +1542,28 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/relato.js?v=4.8.0"></script>
-    <script src="js/base.js?v=4.8.0"></script>
-    <script src="data/dados-base.js?v=4.8.0"></script>
-    <script src="js/atlas-mapas.js?v=4.8.0"></script>
-    <script src="js/atlas-dossie-capital.js?v=4.8.0"></script>
-    <script src="js/clima-elnino.js?v=4.8.0"></script>
-    <script src="js/noticias-arquivo.js?v=4.8.0"></script>
-    <script src="js/tarot-grimorio.js?v=4.8.0"></script>
-    <script src="js/navegacao.js?v=4.8.0"></script>
-    <script src="js/cinema-musica.js?v=4.8.0"></script>
-    <script src="js/lingua-arabe.js?v=4.8.0"></script>
-    <script src="js/atelie-rede.js?v=4.8.0"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=4.8.0"></script>
-    <script src="js/perguntas.js?v=4.8.0"></script>
-    <script src="js/pensamento-agua.js?v=4.8.0"></script>
-    <script src="js/estudo-backup.js?v=4.8.0"></script>
-    <script src="js/economia.js?v=4.8.0"></script>
-    <script src="js/hoje.js?v=4.8.0"></script>
-    <script src="js/territorio-tempo-inicio.js?v=4.8.0"></script>
-    <script src="js/ajustes-mais.js?v=4.8.0"></script>
-    <script src="js/ajustes-god.js?v=4.8.0"></script>
-    <script src="js/grimorio-mais.js?v=4.8.0"></script>
-<script src="js/ajuda.js?v=4.8.0"></script>
+    <script src="js/relato.js?v=4.9.0"></script>
+    <script src="js/base.js?v=4.9.0"></script>
+    <script src="data/dados-base.js?v=4.9.0"></script>
+    <script src="js/atlas-mapas.js?v=4.9.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=4.9.0"></script>
+    <script src="js/clima-elnino.js?v=4.9.0"></script>
+    <script src="js/noticias-arquivo.js?v=4.9.0"></script>
+    <script src="js/tarot-grimorio.js?v=4.9.0"></script>
+    <script src="js/navegacao.js?v=4.9.0"></script>
+    <script src="js/cinema-musica.js?v=4.9.0"></script>
+    <script src="js/lingua-arabe.js?v=4.9.0"></script>
+    <script src="js/atelie-rede.js?v=4.9.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=4.9.0"></script>
+    <script src="js/perguntas.js?v=4.9.0"></script>
+    <script src="js/pensamento-agua.js?v=4.9.0"></script>
+    <script src="js/estudo-backup.js?v=4.9.0"></script>
+    <script src="js/economia.js?v=4.9.0"></script>
+    <script src="js/hoje.js?v=4.9.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=4.9.0"></script>
+    <script src="js/ajustes-mais.js?v=4.9.0"></script>
+    <script src="js/ajustes-god.js?v=4.9.0"></script>
+    <script src="js/grimorio-mais.js?v=4.9.0"></script>
+<script src="js/ajuda.js?v=4.9.0"></script>
 </body>
 </html>

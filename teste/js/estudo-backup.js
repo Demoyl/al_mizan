@@ -291,7 +291,7 @@
             const targetSec = document.getElementById('sec-' + tabKey);
             if (targetSec) targetSec.classList.add('active');
 
-            ['hoje', 'mapa', 'territorio', 'capital', 'estante', 'livros', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
+            ['hoje', 'mapa', 'territorio', 'capital', 'estante', 'livros', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'antartida', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
                 const btn = document.getElementById('tabbtn-' + k);
                 if (!btn) return;
                 btn.classList.toggle('is-active', k === tabKey);
@@ -306,6 +306,7 @@
             if (tabKey === 'arabe') depoisDaTroca(langInit, 20);
             if (tabKey === 'estante') depoisDaTroca(estanteArmar, 20);
             if (tabKey === 'capital') depoisDaTroca(capitalArmar, 20);
+            if (tabKey === 'antartida') depoisDaTroca(antartidaArmar, 20);
             if (tabKey === 'livros') depoisDaTroca(livrosArmar, 20); else rastroAba(tabKey);
             if (tabKey === 'filosofia') depoisDaTroca(thInit, 20);
             if (tabKey === 'clima') depoisDaTroca(() => { agInit(); setTimeout(agFill, 300); }, 20);
