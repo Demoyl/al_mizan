@@ -161,7 +161,6 @@
         const linha = (f, a, b, dy) => amostras(a, b).map(x => X(x) + ',' + r1(cl(Y(f(x)) + (dy || 0))));
         const faixa = (fT, fB, a, b, dyT, dyB) => 'M' + linha(fT, a, b, dyT).join(' L') + ' L' + linha(fB, a, b, dyB).reverse().join(' L') + ' Z';
         const fundo = () => -1e6;
-        const ceuTopo = () => 1e6;
         const t = (x, y, s, cls, anc) => `<text x="${r1(x)}" y="${r1(y)}" class="sv-t${cls ? ' ' + cls : ''}"${anc ? ` text-anchor="${anc}"` : ''}>${e(s)}</text>`;
 
         // ---------- céu ----------
@@ -287,7 +286,6 @@
         [39.6, 42, 44.4].forEach(km => { const x = X(km), ya = r1(yc(km) + 6 * k), yb = r1(Y(nivel(km)) - 4 * k); inf += `<path d="M${x},${ya} V${yb}" marker-end="url(#${P}-seta-i)"/>`; });
         sub += `<g class="sv-infil">${inf}</g>`;
         // setas de fluxo: oeste (Bacia Ocidental) e leste (Bacia Oriental), saindo da recarga na dorsal
-        const fundoM = (H - y0) / -sy;
         const suave = (x, a, b) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
         // altura da seta dentro da água: o fundo é limitado de forma contínua, para a linha não quebrar
         const meio = x => { const a = topoAgua(x), b = baseJ(x), fr = 0.16 + 0.3 * suave(x, 10, 46) - 0.3 * suave(x, 62, 71); return a - (a - b) * fr; };
@@ -574,7 +572,6 @@
         }
         render();
     };
-    window.svAbrirFaixa = function (id) { if (!SV.ok) window.svInit(); if (FAIXAS.some(f => f.id === id) && SV.aberta !== id) abrir(id); };
     // para o QA: dados só de leitura
     window.SV_DADOS = { fontes: F, faixas: FAIXAS };
 

@@ -183,7 +183,7 @@
             const reduce = document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
             box.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
             svCarregar();
-            const foca = () => { const b = document.getElementById('sv-b-sup') || document.getElementById('sv-h'); if (b) b.focus({ preventScroll: true }); };
+            const foca = () => { const b = document.getElementById('sv-h'); if (b) b.focus({ preventScroll: true }); };
             if (typeof svInit === 'function') setTimeout(foca, reduce ? 0 : 400);
             else { const t = document.getElementById('sv-js'); if (t) t.addEventListener('load', () => setTimeout(foca, 60), { once: true }); }
         }
@@ -483,9 +483,10 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.9.1-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.9.2-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
-            ['4.9.1', '25/12/2026', 'Revisão final: restaurar um backup agora junta livros, perfis e oficinas em vez de perder; o bloco abre no lugar certo; cada empresa mostra de onde vem a informação; números de Gaza atualizados.'],
+            ['4.9.2', '25/12/2026', 'Limpeza final do código. A aba Livros abre mais leve e sugere leituras também para quem visita a Antártida.'],
+            ['4.9.1', '25/12/2026', 'Revisão final: restaurar um backup agora junta livros, perfis e oficinas em vez de perder; o bloco abre no lugar certo; cada empresa mostra de onde vem a informação; desemprego em Gaza com o número de 2025.'],
             ['4.9.0', '25/12/2026', 'Aba nova: Antártida. O gelo em 3D, os sete países que dizem ser donos, o degelo e o que isso faz com a água de Gaza. No Atlas, Visto do céu: fotos de satélite da NASA para comparar duas datas, da noite de Gaza ao Mar Morto que encolhe.'],
             ['4.8.0', '25/12/2026', 'A terra em bloco, refeita: relevo bem mais fino, água com fundo que o corte atravessa e o subsolo de cada lugar tirado de estudos, com um perfil embaixo para tocar em cada camada. Pinça de dois dedos aproxima, aqui e na aba Capital.'],
             ['4.7.0', '25/12/2026', 'Atlas: A terra em bloco. Oito pedaços de chão recortados em 3D, de Jerusalém ao Nilo, com relevo e foto de satélite de verdade. Gire, corte ao meio, mude a hora do sol e veja a altura de cada linha.'],

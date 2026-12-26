@@ -83,16 +83,9 @@
                 opacity: 0.78,
                 attribution: `NASA JPL GHRSST (${nasaDate})`
             });
-            const nasaLandLST = L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Land_Surface_Temp_Day/default/${nasaDate}/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png`, {
-                maxZoom: 18,
-                maxNativeZoom: 7,
-                opacity: 0.78,
-                attribution: `NASA MODIS Thermal (${nasaDate})`
-            });
             // Satélite noturno: imagem real escurecida + fronteiras, nomes e estradas (todos sem chave, funcionam em qualquer zoom)
             const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
             const nightSat = () => L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, maxNativeZoom: 18, className: 'tile-night', attribution: 'Imagens: Esri, Maxar, Earthstar Geographics' });
-            const nightRoads = () => L.tileLayer(ESRI + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, className: 'tile-night-ref', opacity: 0.55 });
             const nightNames = () => L.tileLayer(ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, pane: 'shadowPane' });
             baseLayers.escuro = L.layerGroup([]); // as luzes entram por nightAttach()
             baseLayers.termico = L.layerGroup([nightSat(), nightNames()]);
