@@ -13,19 +13,19 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=5.6.0">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=5.7.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=5.6.0">
-    <link rel="stylesheet" href="css/mais.css?v=5.6.0">
-    <link rel="stylesheet" href="css/god.css?v=5.6.0">
-    <link rel="stylesheet" href="css/grimorio-mais.css?v=5.6.0">
-<link rel="stylesheet" href="css/ajuda.css?v=5.6.0">
-    <link rel="stylesheet" href="css/novo.css?v=5.6.0">
+    <link rel="stylesheet" href="css/app.css?v=5.7.0">
+    <link rel="stylesheet" href="css/mais.css?v=5.7.0">
+    <link rel="stylesheet" href="css/god.css?v=5.7.0">
+    <link rel="stylesheet" href="css/grimorio-mais.css?v=5.7.0">
+<link rel="stylesheet" href="css/ajuda.css?v=5.7.0">
+    <link rel="stylesheet" href="css/novo.css?v=5.7.0">
 </head>
 <body class="min-h-screen flex flex-col anil-theme">
 
@@ -220,7 +220,7 @@
 
         <section id="sec-mapa" class="tab-section space-y-4">
             <!-- 5.5: atalhos para as partes do Atlas (atlasIr, em navegacao.js) -->
-            <nav class="at-ir" aria-label="Partes do Atlas"><button type="button" data-ir="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v3M16 9v3M11 15v3"/></svg><span><b>Céu, terra e água</b><small>maquete 3D</small></span></button><button type="button" data-ir="rc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg><span><b>Rotas do capital</b><small>cinco quadros</small></span></button><button type="button" data-ir="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span><b>A terra em bloco</b><small>relevo 3D</small></span></button><button type="button" data-ir="vc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M9 12H6m2-2-2 2 2 2M15 12h3m-2-2 2 2-2 2"/></svg><span><b>Visto do céu</b><small>antes e depois</small></span></button><button type="button" data-ir="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M4.5 17.5C2 14 7 8 12.500 5.500S21 4 20.500 6.500"/><circle cx="20" cy="6" r="1.600"/></svg><span><b>Quem fotografa Gaza</b><small>satélites agora</small></span></button></nav>
+            <nav class="at-ir" aria-label="Partes do Atlas"><button type="button" data-ir="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v3M16 9v3M11 15v3"/></svg><span><b>Céu, terra e água</b><small>maquete 3D</small></span></button><button type="button" data-ir="rc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg><span><b>Rotas do capital</b><small>cinco quadros</small></span></button><button type="button" data-ir="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span><b>A terra em bloco</b><small>relevo 3D</small></span></button><button type="button" data-ir="vc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M9 12H6m2-2-2 2 2 2M15 12h3m-2-2 2 2-2 2"/></svg><span><b>Visto do céu</b><small>antes e depois</small></span></button><button type="button" data-ir="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M4.5 17.5C2 14 7 8 12.500 5.500S21 4 20.500 6.500"/><circle cx="20" cy="6" r="1.600"/></svg><span><b>Quem fotografa Gaza</b><small>satélites agora</small></span></button><button type="button" data-ir="cf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19q9-5 18 0M12 15V9M12 12q-4 0-4-4q4 0 4 4M12 10q4 0 4-4q-4 0-4 4"/><path d="M5 4v2M4 5h2M19 3v2M18 4h2"/></svg><span><b>O céu do fellah</b><small>o ano do camponês</small></span></button></nav>
             
             <!-- Barra de Controles de Câmera e Satélite -->
             <div class="witch-card p-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
@@ -429,6 +429,12 @@
             <section id="orb" class="ob" aria-labelledby="ob-h">
                 <header><h3 id="ob-h" class="ob-h">Quem fotografa Gaza <span lang="ar" dir="rtl">مَن يُصوّر غزّة</span></h3><p class="ob-intro">Sete satélites fazem as fotos que todo mundo pode baixar. Veja onde cada um está agora e quando passa sobre Gaza.</p></header>
                 <div id="ob-corpo" aria-busy="true"><div class="osso" role="status"><span class="so-leitor">O globo abre quando você chega aqui</span><i></i><i></i><i class="alto"></i></div></div>
+            </section>
+
+            <!-- 5.7: O céu do fellah (js/fellah.js) -->
+            <section id="cf" class="cf" aria-labelledby="cf-h">
+                <header><h3 id="cf-h">O céu do fellah <span lang="ar" dir="rtl">سماء الفلاح</span></h3><p>O camponês palestino lia o ano nas festas, na terra e nas estrelas. Gire a roda e veja o trabalho da época e o céu de Gaza naquela noite.</p></header>
+                <div id="cf-corpo" aria-busy="true"><div class="osso" role="status"><span class="so-leitor">O céu abre quando você chega aqui</span><i></i><i></i><i class="alto"></i></div></div>
             </section>
 
             <!-- PAINEL RÁPIDO: MONITORAMENTO DE GAZA EM TEMPO REAL (POR SETOR GEOGRÁFICO) -->
@@ -1556,29 +1562,29 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/relato.js?v=5.6.0"></script>
-    <script src="js/base.js?v=5.6.0"></script>
-    <script src="data/dados-base.js?v=5.6.0"></script>
-    <script src="js/atlas-mapas.js?v=5.6.0"></script>
-    <script src="js/atlas-dossie-capital.js?v=5.6.0"></script>
-    <script src="js/clima-elnino.js?v=5.6.0"></script>
-    <script src="js/noticias-arquivo.js?v=5.6.0"></script>
-    <script src="js/tarot-grimorio.js?v=5.6.0"></script>
-    <script src="js/navegacao.js?v=5.6.0"></script>
-    <script src="js/menu.js?v=5.6.0"></script>
-    <script src="js/cinema-musica.js?v=5.6.0"></script>
-    <script src="js/lingua-arabe.js?v=5.6.0"></script>
-    <script src="js/atelie-rede.js?v=5.6.0"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=5.6.0"></script>
-    <script src="js/perguntas.js?v=5.6.0"></script>
-    <script src="js/pensamento-agua.js?v=5.6.0"></script>
-    <script src="js/estudo-backup.js?v=5.6.0"></script>
-    <script src="js/economia.js?v=5.6.0"></script>
-    <script src="js/hoje.js?v=5.6.0"></script>
-    <script src="js/territorio-tempo-inicio.js?v=5.6.0"></script>
-    <script src="js/ajustes-mais.js?v=5.6.0"></script>
-    <script src="js/ajustes-god.js?v=5.6.0"></script>
-    <script src="js/grimorio-mais.js?v=5.6.0"></script>
-<script src="js/ajuda.js?v=5.6.0"></script>
+    <script src="js/relato.js?v=5.7.0"></script>
+    <script src="js/base.js?v=5.7.0"></script>
+    <script src="data/dados-base.js?v=5.7.0"></script>
+    <script src="js/atlas-mapas.js?v=5.7.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=5.7.0"></script>
+    <script src="js/clima-elnino.js?v=5.7.0"></script>
+    <script src="js/noticias-arquivo.js?v=5.7.0"></script>
+    <script src="js/tarot-grimorio.js?v=5.7.0"></script>
+    <script src="js/navegacao.js?v=5.7.0"></script>
+    <script src="js/menu.js?v=5.7.0"></script>
+    <script src="js/cinema-musica.js?v=5.7.0"></script>
+    <script src="js/lingua-arabe.js?v=5.7.0"></script>
+    <script src="js/atelie-rede.js?v=5.7.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=5.7.0"></script>
+    <script src="js/perguntas.js?v=5.7.0"></script>
+    <script src="js/pensamento-agua.js?v=5.7.0"></script>
+    <script src="js/estudo-backup.js?v=5.7.0"></script>
+    <script src="js/economia.js?v=5.7.0"></script>
+    <script src="js/hoje.js?v=5.7.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=5.7.0"></script>
+    <script src="js/ajustes-mais.js?v=5.7.0"></script>
+    <script src="js/ajustes-god.js?v=5.7.0"></script>
+    <script src="js/grimorio-mais.js?v=5.7.0"></script>
+<script src="js/ajuda.js?v=5.7.0"></script>
 </body>
 </html>

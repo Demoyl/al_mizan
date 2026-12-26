@@ -88,6 +88,13 @@
             l.rel = 'stylesheet'; l.href = 'css/orbita.css' + v; document.head.appendChild(l);
             pega('vendor/satellite/satellite-7.2.0.min.js').then(() => pega('js/orbita-conta.js' + v)).then(() => pega('js/orbita.js' + v)).then(() => orbitaInit()).catch(() => { const c = document.getElementById('ob-corpo'); if (c) c.innerHTML = '<p>O globo não chegou. <button type="button" class="nv-btn" onclick="orbitaCarregar()">Tentar de novo</button></p>'; });
         }
+        // 5.7: O céu do fellah (Atlas)
+        function fellahCarregar() {
+            if (window.fellahInit) { fellahInit(); return; } const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), s = document.createElement('script');
+            l.rel = 'stylesheet'; l.href = 'css/fellah.css' + v; document.head.appendChild(l); s.src = 'js/fellah.js' + v; s.onload = () => fellahInit();
+            s.onerror = () => { const c = document.getElementById('cf-corpo'); if (c) c.innerHTML = '<p>O céu não chegou. <button type="button" class="nv-btn" onclick="fellahCarregar()">Tentar de novo</button></p>'; }; document.body.appendChild(s);
+        }
+        document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('cf'); if (!s) return; if (!('IntersectionObserver' in window)) { fellahCarregar(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); fellahCarregar(); } }, { rootMargin: '400px 0px' }); io.observe(s); });
         document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('orb'); if (!s) return; if (!('IntersectionObserver' in window)) { orbitaCarregar(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); orbitaCarregar(); } }, { rootMargin: '400px 0px' }); io.observe(s); });
         function antartidaArmar() {
             if (typeof antartidaInit === 'function') { antartidaInit(); return; } if (document.getElementById('an-js')) return;
@@ -509,8 +516,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '5.6.0';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.7.0';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['5.7.0', '26/12/2026', 'Nova peça no Atlas: "O céu do fellah", o ano do camponês palestino registrado em 1913, sobre o céu de Gaza de cada noite.'],
             // 4º item: por que a versão ganhou destaque (aparece no "?")
             ['5.6.0', '26/12/2026', 'O site novo virou o oficial. O anterior, 4.9.4, continua guardado num endereço próprio.', 'É a maior mudança desde a 4.0. O menu das 16 abas virou seis grupos. A Soberania vertical é uma maquete em 3D. Um globo mostra quais satélites fotografam Gaza. O sol dos blocos é o do lugar, na hora escolhida. E a primeira tela abre mais rápido.'],
             ['5.5.0', '26/12/2026', 'No topo do Atlas, atalhos que levam direto para cada parte. A primeira tela abre mais cedo e não pula mais.'],
