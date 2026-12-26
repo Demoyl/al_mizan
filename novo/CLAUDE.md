@@ -20,7 +20,7 @@ Site estático, sem build: `index.html`, `css/`, `js/` (scripts clássicos, fun�
 | Aba | Chave | O que não pode sumir |
 |---|---|---|
 | Hoje | `hoje` | contadores, últimas notícias, revisar agora, treino misturado, o que você sabe, verbete, neste dia, continuar no grimório |
-| Atlas | `mapa` | mapa, câmeras, fundos, camadas, Nakba (Wikidata), medir distância, dossiês, soberania vertical, rotas do capital, terra em bloco, visto do céu, quem fotografa Gaza (órbita), setores de Gaza |
+| Atlas | `mapa` | mapa, câmeras, fundos, camadas, Nakba (Wikidata), medir distância, dossiês, soberania vertical, rotas do capital, terra em bloco, visto do céu, quem fotografa Gaza (órbita), soberania vertical em 3D (js/soberania-3d.js, usa o perfil de soberania.js), setores de Gaza |
 | Território | `territorio` | A Palestina no tempo, comparar fases, fotos de 1940, da órbita à folha, teste rápido |
 | Notícias | `timemachine` | ao vivo e arquivo |
 | Economia | `economia` | seis fases, trabalho, atividades |

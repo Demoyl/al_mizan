@@ -86,7 +86,7 @@
         }
     ];
 
-    const SV = window.SV = { ok: false, aberta: null, cmp: false, var: null };
+    const SV = window.SV = { ok: false, aberta: null, cmp: false, var: null, modo: '3d', falha: false };
 
     function e(v) { return typeof esc === 'function' ? esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function svUrl(u) { const s = String(u || ''); return /^https:\/\//i.test(s) ? (typeof safeUrl === 'function' ? safeUrl(s) : e(s)) : '#'; }
@@ -139,6 +139,8 @@
     const topoAgua = x => x < FALHA1 ? Math.min(topoJ(x), nivel(x)) : topoJ(x);
     const QUEBRAS = PERFIL.map(p => p[0]).concat([FALHA1, FALHA2]);
     const CACHE = {};
+    // o mesmo perfil serve à maquete em 3D (js/soberania-3d.js)
+    window.SV_GEO = { chao, topoJ, baseJ, topoAgua, nivel, KM0, KM1, FALHA1, FALHA2 };
 
     function desenho(vk) {
         if (CACHE[vk]) return CACHE[vk];
@@ -500,21 +502,32 @@
         marca();
     }
 
+    // ----- maquete em 3D: baixa só quando a seção chega; se falhar, volta ao desenho -----
+    let vem = null;
+    const cai = () => { SV.falha = true; SV.modo = 'corte'; render(); };
+    function maquete(vaga) {
+        const v = '?v=' + encodeURIComponent((typeof APP_VERSION === 'string' ? APP_VERSION : '').replace(/-.*/, ''));
+        if (!vem) vem = window.SV3D ? Promise.resolve() : new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/soberania-3d.css' + v; document.head.appendChild(l); const s = document.createElement('script'); s.src = 'js/soberania-3d.js' + v; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
+        vem.then(() => { if (SV.modo !== '3d') return; const w = document.querySelector('#sv-corpo .sv-vaga') || vaga; window.SV3D.aoTocar = id => abrir(id, false); window.SV3D.aoCair = cai; return window.SV3D.poe(w, SV.aberta); }).catch(er => { console.warn('maquete:', er); vem = null; cai(); });
+    }
+
     // ----- montagem e eventos -----
     function variante() { const c = document.getElementById('sv-corpo'); return c && c.clientWidth && c.clientWidth < 600 ? 'm' : 'd'; }
     function render(foco) {
         const corpo = document.getElementById('sv-corpo'); if (!corpo) return;
         SV.var = variante();
-        const C = svgCorte(SV.var), sup = FAIXAS.find(f => f.id === 'sup');
-        corpo.innerHTML = `<div class="sv-palco sv-palco-${SV.var}${SV.aberta ? ' tem-aberta on-' + e(SV.aberta) : ''}">
-                ${C.svg}
+        const C = svgCorte(SV.var), sup = FAIXAS.find(f => f.id === 'sup'), d3 = SV.modo === '3d';
+        const modo = `<div class="sv-modo" role="group" aria-label="Jeito de ver"><button type="button" data-sv-modo="3d" aria-pressed="${d3}">Maquete</button><button type="button" data-sv-modo="corte" aria-pressed="${!d3}">Desenho</button></div>${SV.falha ? '<p class="sv-falha3" role="status">A maquete não abriu neste aparelho. O desenho mostra a mesma coisa.</p>' : ''}`;
+        corpo.innerHTML = `${d3 ? '' : modo}<div class="sv-palco sv-palco-${d3 ? 'm sv-palco-3' : SV.var}${SV.aberta ? ' tem-aberta on-' + e(SV.aberta) : ''}">
+                ${d3 ? modo + '<div class="sv-vaga"></div>' : C.svg}
                 <div class="sv-leg">
                     <figure class="sv-prop sv-leg-abc">${barraAbc(sup.nums, 'Proporção do território: Área A cerca de 18%, Área B cerca de 22%, Área C mais de 60%')}<figcaption><b>Áreas A·B·C:</b> proporção do território, não posição; as áreas reais são um mosaico de manchas.</figcaption></figure>
-                    <p class="sv-leg-dica">${SV.aberta ? 'Cartão aberto logo abaixo. Toque em outra camada para trocar.' : 'Toque numa camada do desenho ou numa etiqueta para abrir o cartão.'}</p>
+                    <p class="sv-leg-dica">${SV.aberta ? 'Cartão aberto logo abaixo. Toque em outra camada para trocar.' : 'Toque numa camada ou numa etiqueta para abrir o cartão.'}</p>
                 </div>
                 ${FAIXAS.map(x => faixaHtml(x, C.pinos, C.W)).join('')}
             </div>`;
         corpo.setAttribute('aria-busy', 'false');
+        if (d3) maquete(corpo.querySelector('.sv-vaga'));
         if (foco) { const el = document.getElementById(foco); if (el) el.focus({ preventScroll: true }); }
     }
 
@@ -537,8 +550,9 @@
     }
 
     function clique(ev) {
-        const t = ev.target.closest('[data-sv], [data-sv-cmp], [data-sv-grim]');
+        const t = ev.target.closest('[data-sv], [data-sv-cmp], [data-sv-grim], [data-sv-modo]');
         if (!t || !t.closest('#sv-corpo')) return;
+        if (t.hasAttribute('data-sv-modo')) { SV.modo = t.getAttribute('data-sv-modo'); SV.falha = false; render(); const b = document.querySelector(`[data-sv-modo="${SV.modo}"]`); if (b) b.focus({ preventScroll: true }); return; }
         if (t.hasAttribute('data-sv')) { abrir(t.getAttribute('data-sv'), ev.detail === 0); return; }
         if (t.hasAttribute('data-sv-cmp')) {
             SV.cmp = !SV.cmp;
