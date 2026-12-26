@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="robots" content="noindex">
-    <script src="js/separa.js?v=5.4.1"></script>
+    <script src="js/separa.js?v=5.5.0"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 3.7.0: instalar na tela inicial e usar sem internet (manifest + sw.js) -->
     <meta name="theme-color" content="#101a3f">
@@ -14,25 +14,27 @@
     <title>Novo | Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=5.4.1">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=5.5.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=5.4.1">
-    <link rel="stylesheet" href="css/mais.css?v=5.4.1">
-    <link rel="stylesheet" href="css/god.css?v=5.4.1">
-    <link rel="stylesheet" href="css/grimorio-mais.css?v=5.4.1">
-<link rel="stylesheet" href="css/ajuda.css?v=5.4.1">
-    <link rel="stylesheet" href="css/novo.css?v=5.4.1">
+    <link rel="stylesheet" href="css/app.css?v=5.5.0">
+    <link rel="stylesheet" href="css/mais.css?v=5.5.0">
+    <link rel="stylesheet" href="css/god.css?v=5.5.0">
+    <link rel="stylesheet" href="css/grimorio-mais.css?v=5.5.0">
+<link rel="stylesheet" href="css/ajuda.css?v=5.5.0">
+    <link rel="stylesheet" href="css/novo.css?v=5.5.0">
 </head>
 <body class="min-h-screen flex flex-col anil-theme">
 
     <!-- Notificação Silenciosa -->
     <div id="toast-box">Grimório sincronizado!</div>
 
+    <!-- 5.5: guarda o lugar do menu em grupos até ele chegar (js/menu.js) -->
+    <script>try { if (!JSON.parse(localStorage.getItem('almizan_settings_v9') || '{}').menuFila) document.body.classList.add('menu-vem'); } catch (e) {}</script>
     <!-- CABEÇALHO -->
     <header class="atlas-header">
         <div class="max-w-7xl mx-auto px-4 flex items-center gap-5">
@@ -104,6 +106,8 @@
                 </svg>
                 <div>
                     <p class="hoje-date" id="hoje-date"></p>
+                    <!-- 5.5: a data entra já no primeiro desenho; js/hoje.js escreve a mesma frase depois -->
+                    <script>(function () { function moonPhase(d) { const syn = 29.530588853; const ref = Date.UTC(2000, 0, 6, 18, 14); let age = ((d.getTime() - ref) / 86400000) % syn; if (age < 0) age += syn; const names = [[1.85, 'lua nova'], [5.54, 'lua crescente'], [9.23, 'quarto crescente'], [12.92, 'crescente gibosa'], [16.61, 'lua cheia'], [20.3, 'minguante gibosa'], [23.99, 'quarto minguante'], [27.68, 'lua minguante'], [31, 'lua nova']]; return names.find(n => age < n[0])[1]; } var d = new Date(); document.getElementById('hoje-date').textContent = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + moonPhase(d); })();</script>
                     <h1 class="hoje-title">Al-Mizan</h1>
                     <p class="hoje-ar" lang="ar" dir="rtl" style="text-align:left;">الميزان والكيمياء</p>
                     <p class="hoje-sub">Atlas de estudos de Julha: a geografia da Palestina, a crítica do valor e o pensamento árabe, com notícias, clima e dados que se atualizam sozinhos.</p>
@@ -216,6 +220,8 @@
         </section>
 
         <section id="sec-mapa" class="tab-section space-y-4">
+            <!-- 5.5: atalhos para as partes do Atlas (atlasIr, em navegacao.js) -->
+            <nav class="at-ir" aria-label="Partes do Atlas"><button type="button" data-ir="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v3M16 9v3M11 15v3"/></svg><span><b>Céu, terra e água</b><small>maquete 3D</small></span></button><button type="button" data-ir="rc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg><span><b>Rotas do capital</b><small>cinco quadros</small></span></button><button type="button" data-ir="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span><b>A terra em bloco</b><small>relevo 3D</small></span></button><button type="button" data-ir="vc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M9 12H6m2-2-2 2 2 2M15 12h3m-2-2 2 2-2 2"/></svg><span><b>Visto do céu</b><small>antes e depois</small></span></button><button type="button" data-ir="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M4.5 17.5C2 14 7 8 12.500 5.500S21 4 20.500 6.500"/><circle cx="20" cy="6" r="1.600"/></svg><span><b>Quem fotografa Gaza</b><small>satélites agora</small></span></button></nav>
             
             <!-- Barra de Controles de Câmera e Satélite -->
             <div class="witch-card p-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
@@ -1551,29 +1557,29 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/relato.js?v=5.4.1"></script>
-    <script src="js/base.js?v=5.4.1"></script>
-    <script src="data/dados-base.js?v=5.4.1"></script>
-    <script src="js/atlas-mapas.js?v=5.4.1"></script>
-    <script src="js/atlas-dossie-capital.js?v=5.4.1"></script>
-    <script src="js/clima-elnino.js?v=5.4.1"></script>
-    <script src="js/noticias-arquivo.js?v=5.4.1"></script>
-    <script src="js/tarot-grimorio.js?v=5.4.1"></script>
-    <script src="js/navegacao.js?v=5.4.1"></script>
-    <script src="js/menu.js?v=5.4.1"></script>
-    <script src="js/cinema-musica.js?v=5.4.1"></script>
-    <script src="js/lingua-arabe.js?v=5.4.1"></script>
-    <script src="js/atelie-rede.js?v=5.4.1"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=5.4.1"></script>
-    <script src="js/perguntas.js?v=5.4.1"></script>
-    <script src="js/pensamento-agua.js?v=5.4.1"></script>
-    <script src="js/estudo-backup.js?v=5.4.1"></script>
-    <script src="js/economia.js?v=5.4.1"></script>
-    <script src="js/hoje.js?v=5.4.1"></script>
-    <script src="js/territorio-tempo-inicio.js?v=5.4.1"></script>
-    <script src="js/ajustes-mais.js?v=5.4.1"></script>
-    <script src="js/ajustes-god.js?v=5.4.1"></script>
-    <script src="js/grimorio-mais.js?v=5.4.1"></script>
-<script src="js/ajuda.js?v=5.4.1"></script>
+    <script src="js/relato.js?v=5.5.0"></script>
+    <script src="js/base.js?v=5.5.0"></script>
+    <script src="data/dados-base.js?v=5.5.0"></script>
+    <script src="js/atlas-mapas.js?v=5.5.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=5.5.0"></script>
+    <script src="js/clima-elnino.js?v=5.5.0"></script>
+    <script src="js/noticias-arquivo.js?v=5.5.0"></script>
+    <script src="js/tarot-grimorio.js?v=5.5.0"></script>
+    <script src="js/navegacao.js?v=5.5.0"></script>
+    <script src="js/menu.js?v=5.5.0"></script>
+    <script src="js/cinema-musica.js?v=5.5.0"></script>
+    <script src="js/lingua-arabe.js?v=5.5.0"></script>
+    <script src="js/atelie-rede.js?v=5.5.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=5.5.0"></script>
+    <script src="js/perguntas.js?v=5.5.0"></script>
+    <script src="js/pensamento-agua.js?v=5.5.0"></script>
+    <script src="js/estudo-backup.js?v=5.5.0"></script>
+    <script src="js/economia.js?v=5.5.0"></script>
+    <script src="js/hoje.js?v=5.5.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=5.5.0"></script>
+    <script src="js/ajustes-mais.js?v=5.5.0"></script>
+    <script src="js/ajustes-god.js?v=5.5.0"></script>
+    <script src="js/grimorio-mais.js?v=5.5.0"></script>
+<script src="js/ajuda.js?v=5.5.0"></script>
 </body>
 </html>

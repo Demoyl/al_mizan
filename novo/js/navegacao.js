@@ -157,6 +157,26 @@
             rcCarregar();
             box.scrollIntoView({ block: 'start', behavior: motionOff() ? 'auto' : 'smooth' });
         }
+        // 5.5: atalhos do Atlas. As partes baixam no caminho e empurram a página; por isso a mira é refeita até a parte parar no lugar.
+        function atlasIr(id) {
+            const el = document.getElementById(id); if (!el) return;
+            const topo = () => { const h = document.querySelector('.atlas-header'); return (h ? h.getBoundingClientRect().bottom : 0) + 10; };
+            const falta = () => el.getBoundingClientRect().top - topo();
+            const meu = atlasIr.vez = (atlasIr.vez || 0) + 1; let certo = 0, n = 0, solto = false;
+            const solta = () => { solto = true; }; ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, solta, { once: true, passive: true }));
+            if (!motionOff() && Math.abs(falta()) < innerHeight * 2) scrollBy({ top: falta(), behavior: 'smooth' }); else scrollBy(0, falta());
+            const mira = () => {
+                if (solto || meu !== atlasIr.vez || n++ > 40) return;
+                const y = scrollY; setTimeout(() => {
+                    if (solto || meu !== atlasIr.vez) return;
+                    if (Math.abs(scrollY - y) > 1) { certo = 0; mira(); return; }   // ainda rolando
+                    if (Math.abs(falta()) > 3) { scrollBy(0, falta()); certo = 0; } else certo++;
+                    if (certo < 8) mira(); else { const h = el.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+                }, 150);
+            };
+            setTimeout(mira, 60);
+        }
+        document.addEventListener('click', e => { const b = e.target.closest('.at-ir [data-ir]'); if (b) atlasIr(b.dataset.ir); });
         // 3.11.0: Soberania vertical (Atlas). O código (js/soberania.js) só baixa quando a seção #sv chega perto da tela.
         function svArmar() {
             const box = document.getElementById('sv');
@@ -489,8 +509,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '5.4.1-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.5.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['5.5.0', '26/12/2026', 'No topo do Atlas, atalhos que levam direto para cada parte. A primeira tela abre mais cedo e não pula mais.'],
             ['5.4.1', '26/12/2026', 'Revisão das 16 abas no celular e no computador: acertos no destaque da Clemesha, nas caixinhas de marcar, nos Livros e num nome em árabe da Cozinha.'],
             ['5.3.0', '26/12/2026', 'Em "A terra em bloco", o sol agora é o do lugar, na hora e no dia escolhidos: hoje, 21 de junho ou 21 de dezembro. Em "Da órbita à folha", quadros mostram o tamanho de um ponto da foto de cada satélite.'],
             ['5.2.0', '26/12/2026', 'A "Soberania vertical" virou maquete em 3D: gire, separe o céu, a terra e a água, pinte as Áreas A, B e C e siga as gotas do aquífero. O desenho antigo continua num botão.'],

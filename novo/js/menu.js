@@ -25,7 +25,7 @@
         gr.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const g = G.find(x => x[0] === b.dataset.g), k = [ult[g[0]], ...g[2]].find(x => x && viva(x)); if (k) switchTab(k); });
         gr.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const B = [...gr.children].filter(x => !x.hidden), i = B.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); B[(i + d + B.length) % B.length].focus(); });
         let raf = 0; new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pinta(); }); }).observe(nav, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
-        pinta();
+        pinta(); document.body.classList.remove('menu-vem');
     }
     window.menuPinta = () => { if (gr) pinta(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(monta, 30)); else setTimeout(monta, 30);
