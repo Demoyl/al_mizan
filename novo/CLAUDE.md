@@ -54,3 +54,9 @@ Leitura barrada pelo navegador usa `fetchOfficialText` (`js/clima-elnino.js`), q
 
 ## Testes
 Rodar antes de publicar: fumaça nas 16 abas, separação da memória e o teste da peça mudada, em 390 e 1280 px. Sem aparelho real, sem Safari e sem os serviços de fora: dizer isso no relato.
+
+## Testes
+`npm i --no-save @playwright/test && npx playwright test -c novo/testes` (na raiz): 16 abas em celular e computador, Crossref, cartões, órbitas guardadas, maquete e valores que faltam.
+
+## Satélites aposentados
+Terra parou em 01/12/2026 e Suomi NPP em 02/11/2026. `js/ceu.js` troca para o NOAA-20 nessas datas; à noite usa `VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance`, a mesma medida da antiga.

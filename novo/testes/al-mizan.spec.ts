@@ -1,0 +1,87 @@
+import { test, expect, Page } from '@playwright/test';
+
+const ABAS = ['hoje', 'mapa', 'territorio', 'timemachine', 'economia', 'capital', 'estante', 'livros', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'antartida', 'biblioteca'];
+type Rede = { crossref: 'ok' | 'vazio' | '429' | 'cai' };
+let rede: Rede, erros: string[];
+
+// Nada sai para a internet: o que é de fora recebe uma resposta combinada ou cai.
+async function abre(page: Page) {
+  rede = { crossref: 'cai' }; erros = [];
+  page.on('pageerror', e => erros.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load resource|CORS|blocked by/i.test(m.text())) erros.push(m.text()); });
+  await page.route('**/*', async r => {
+    const u = r.request().url(), cors = { 'access-control-allow-origin': '*' };
+    if (u.startsWith('http://127.0.0.1')) return r.continue();
+    if (u.includes('api.crossref.org')) {
+      if (rede.crossref === '429') return r.fulfill({ status: 429, body: '', headers: cors });
+      if (rede.crossref !== 'cai') return r.fulfill({ json: { message: { items: rede.crossref === 'vazio' ? [] : [{ title: ['Título <b>de teste</b>'], author: [{ family: 'Teste', given: 'T' }], URL: 'https://doi.org/10.1/x', DOI: '10.1/x' }] } }, headers: cors });
+    }
+    return r.abort();
+  });
+  await page.goto('index.html');
+  await page.waitForFunction(() => typeof (window as any).switchTab === 'function');
+  await page.waitForTimeout(800);
+  await page.evaluate(() => document.querySelectorAll('#intro-overlay').forEach(e => e.remove()));
+}
+const vai = async (page: Page, aba: string) => {
+  await page.evaluate(a => (window as any).switchTab(a), aba);
+  await expect(page.locator('#sec-' + aba)).toHaveClass(/active/, { timeout: 25_000 });
+};
+test.beforeEach(async ({ page }) => { await abre(page); });
+test.afterEach(() => { expect(erros, 'erros na página').toEqual([]); });
+
+for (const aba of ABAS) {
+  test(`aba ${aba}: abre, tem conteúdo e cabe na tela`, async ({ page }) => {
+    await vai(page, aba); await page.waitForTimeout(1500);
+    expect((await page.locator('#sec-' + aba).innerText()).trim().length).toBeGreaterThan(200);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    // todo texto em árabe diz a língua e a direção
+    const semLingua = await page.evaluate(a => { const w = document.createTreeWalker(document.getElementById('sec-' + a)!, NodeFilter.SHOW_TEXT), o: string[] = []; while (w.nextNode()) { const n = w.currentNode, t = n.textContent!.trim(); if (/[\u0600-\u06FF]{3,}/.test(t) && t.replace(/[^\u0600-\u06FF]/g, '').length > t.length * .6 && !n.parentElement!.closest('[lang^=ar], script, style, textarea, option')) o.push(t.slice(0, 40)); } return o; }, aba);
+    expect(semLingua, 'árabe sem lang="ar"').toEqual([]);
+    // imagem sem alt, botão sem nome
+    const semNome = await page.evaluate(a => [...document.querySelectorAll(`#sec-${a} img:not([alt]), #sec-${a} button`)].filter(e => (e as HTMLElement).offsetParent && (e.tagName === 'IMG' || !(e.textContent!.trim() || e.getAttribute('aria-label') || e.getAttribute('title') || e.querySelector('img[alt]')))).map(e => e.outerHTML.slice(0, 90)), aba);
+    expect(semNome, 'sem nome para leitor de tela').toEqual([]);
+  });
+}
+
+test('Crossref: acha, vem vazio, recusa (429) e cai', async ({ page }) => {
+  await vai(page, 'filosofia'); const c = page.locator('#live-papers-container'), busca = async (m: Rede['crossref']) => { rede.crossref = m; await page.evaluate(() => (window as any).fetchLiveAcademicPapers()); };
+  await busca('cai'); await expect(c).toContainText('Tentar de novo');
+  await busca('ok'); await expect(c).toContainText(/teste/i); await expect(c.locator('b', { hasText: 'de teste' })).toHaveCount(0);
+  await busca('429'); await expect(c).toContainText('429');
+  await busca('vazio'); await expect(c).toContainText('Nenhum artigo');
+});
+
+test('cartões: virar, responder, e a resposta continua depois de recarregar', async ({ page }) => {
+  await vai(page, 'arabe'); const carta = page.locator('#srs-card'); await carta.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => typeof (window as any).FSRS?.fsrs === 'function', null, { timeout: 20_000 });
+  await carta.click(); await expect(carta).toHaveClass(/is-flip/);
+  await expect(page.locator('#srs-r3')).toContainText('volta');
+  const id = await page.evaluate('LANG.srsCard && LANG.srsCard.id') as string; expect(id).toBeTruthy();
+  await page.locator('.srs-btn.r2').click(); await page.waitForTimeout(500);
+  const guardado = () => page.evaluate(() => JSON.parse(localStorage.getItem('almizan_srs_v2') || '{}').cards || {});
+  const antes = await guardado(); expect(Object.keys(antes)).toContain(id);
+  await page.reload(); await page.waitForFunction(() => typeof (window as any).switchTab === 'function'); await page.waitForTimeout(800);
+  expect(await guardado()).toEqual(antes);
+});
+
+test('Quem fotografa Gaza: sem CelesTrak usa as órbitas guardadas e diz a data', async ({ page }) => {
+  await vai(page, 'mapa'); await page.locator('#orb').scrollIntoViewIfNeeded();
+  await expect(page.locator('#ob-lista button')).toHaveCount(5, { timeout: 60_000 });
+  await expect(page.locator('#ob-de')).toContainText('25/12/2026');
+});
+
+test('Soberania vertical: maquete, três cartões e o desenho de reserva', async ({ page }) => {
+  await vai(page, 'mapa'); await page.locator('#sv').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => (window as any).SV3D?.E, null, { timeout: 90_000 });
+  await expect(page.locator('#sv-aviso')).toContainText('altura exagerada');
+  for (const f of ['ceu', 'sup', 'sub']) { await page.evaluate(i => document.getElementById('sv-b-' + i)!.click(), f); await expect(page.locator(`#sv-p-${f} .sv-c-h`)).toBeVisible(); }
+  await page.evaluate(() => (document.querySelector('[data-sv-modo=corte]') as HTMLElement).click());
+  await expect(page.locator('#sv-corpo svg.sv-corte')).toBeVisible();
+});
+
+test('Clima: valor que falta aparece como "Não encontrado"', async ({ page }) => {
+  await vai(page, 'clima'); await page.locator('#en-graf').scrollIntoViewIfNeeded();
+  await page.evaluate(() => (document.querySelector('[data-en=oni]') as HTMLElement).click());
+  await expect(page.locator('#en-le')).toContainText('Não encontrado');
+});

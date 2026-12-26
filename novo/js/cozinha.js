@@ -137,7 +137,7 @@
         return `<img src="${safeUrl(grande ? f.grande : f.src)}" alt="${e(alt != null ? alt : f.alt)}" width="${w}" height="${h}" decoding="async" ${cedo ? 'fetchpriority="high"' : 'loading="lazy"'} referrerpolicy="no-referrer" data-coz-img>`;
     }
     function creditoHTML(f, pre) {
-        const autor = f.pagina ? `<a href="${safeUrl(f.pagina)}" target="_blank" rel="noopener noreferrer">${e(f.autor)}</a>` : e(f.autor);
+        const nome = /[\u0600-\u06FF]/.test(f.autor || '') ? `<bdi lang="ar" dir="rtl">${e(f.autor)}</bdi>` : e(f.autor), autor = f.pagina ? `<a href="${safeUrl(f.pagina)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
         const lic = f.licenca ? (f.licUrl ? `<a href="${safeUrl(f.licUrl)}" target="_blank" rel="noopener noreferrer">${e(f.licenca)}</a>` : e(f.licenca)) : '';
         return `${pre || 'Foto'}: ${autor}${lic ? ', ' + lic : ''}`;
     }

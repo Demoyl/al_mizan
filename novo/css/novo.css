@@ -45,3 +45,7 @@ body.reduce-motion .osso i { animation: none; }
 .en-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; color: var(--text-muted); }
 .en-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
 .en-leg i.tr { height: 0; border-top: 2px dashed var(--text-main); border-radius: 0; width: 20px; vertical-align: 4px; }
+
+/* 5.4: o play do destaque sai de cima do título; caixinhas no tom do tema escuro */
+#clem-lead .clem-play { left: auto; right: 16px; top: 16px; margin: 0; }
+body:not(.light-theme):not(.angelic-theme) input[type=checkbox] { color-scheme: dark; }
