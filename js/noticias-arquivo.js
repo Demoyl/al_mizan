@@ -268,7 +268,7 @@
             const fullTextHtml = esc(v.fullContent || v.body || '').replace(/\n/g, '<br>');
 
             const modalHtml = `
-                <div class="space-y-4">
+                <div class="space-y-4" data-privado>
                     <!-- Bloco Duplo: 1. Foto Principal da Reportagem + 2. Print Real da Página Inteira do Site -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div class="witch-panel p-3 border-2 border-green-400 space-y-2">

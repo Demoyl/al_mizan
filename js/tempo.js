@@ -161,7 +161,6 @@
         lg.querySelectorAll('button').forEach(x => x.addEventListener('click', () => lugar(+x.dataset.i)));
         m.on('move zoom viewreset resize', cortar); b.textContent = 'Fechar as fotos'; b.classList.add('is-on'); cortar(); lugar(0);
     };
-    window.tempoParar = () => { parar(); };
     window.TEMPO = { estado: TP, filmes: FILMES, ir, lugares: LUG };
 
     window.tempoInit = function () {

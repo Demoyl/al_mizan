@@ -26,7 +26,6 @@
             { id: 'oslo-b', onde: 'Território: Oslo II', o: 'Área B', v: 'cerca de 22% (desde 2000)', f: 'Wikipédia, verbete West Bank areas in the Oslo II Accord (com B\'Tselem e OCHA)', fd: 'consulta de dez/2026', u: 'https://en.wikipedia.org/wiki/West_Bank_areas_in_the_Oslo_II_Accord', st: 'fix', n: 'Antes: 21% (Al Jazeera, 2019). O site passa a usar 22% em todas as telas.' },   // 3.8.2
             { id: 'oslo-c', onde: 'Território: Oslo II', o: 'Área C', v: 'cerca de 60% (desde 2000)', f: 'OCHA, "Area C"', fd: 'página atual', u: 'https://www.ochaopt.org/content/area-c', st: 'ok' }
         ];
-        const NUM_REGION_FIELDS = { area: 'area', cap: 'cap', elev: 'elev' };
         function numStatus(st) {
             return st === 'ok' ? '<span class="num-st is-ok">conferido</span>' : st === 'fix' ? '<span class="num-st is-fix">corrigido</span>' : '<span class="num-st is-no">não conferido</span>';
         }
@@ -216,7 +215,8 @@
                           <p><strong>Carteira / contratos:</strong> ${c.backlog}</p>
                           <p><a href="${c.quoteUrl}" target="_blank" rel="noopener noreferrer" class="underline text-acid">Ver cotação ao vivo ↗</a></p>
                           <p><strong>Fundos Gestores & Acionistas:</strong> ${c.funds}</p>
-                          <p>${c.details}</p>`;
+                          <p>${c.details}</p>
+                          <p><strong>Fontes:</strong> ${(c.fontes || []).map(s => `<a href="${s[1]}" target="_blank" rel="noopener noreferrer" class="underline text-acid">${s[0]} ↗</a>`).join('; ')}</p>`;
             openDeepDiveModal("FRAÇÕES DO CAPITAL NA GUERRA", c.name, c.sector, body, "");
         }
 

@@ -24,7 +24,6 @@
     };
     const ponto = (m, cls) => { const P = MOT[m]; let d = ''; P.forEach((l, y) => [...l].forEach((c, x) => { if (c === '#') d += `M${x + .16} ${y + .16}l.68.68M${x + .84} ${y + .16}l-.68.68`; })); return `<svg class="${cls || 'pc-tat'}" viewBox="0 0 ${P[0].length} ${P.length}" aria-hidden="true"><path d="${d}"/></svg>`; };
     const DA = { territorio: ['najma', 'Da terra'], mapa: ['nakhla', 'Do lugar'], capital: ['basha', 'Do valor'], pensamento: ['qamar', 'Das ideias'], lingua: ['burtuqal', 'Da língua'], economia: ['sarw', 'Do dinheiro'] };
-    window.pcPonto = ponto;
 
     // ---------- cartões fechados na aba ----------
     function faixas() {

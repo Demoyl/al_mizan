@@ -372,7 +372,7 @@
             ['witch', 'Witchcore (antigo)', ['#090411', '#1b0e30', '#a3e635', '#f3e8ff']]
         ];
         const PREF_ACCENTS = [['', 'Do tema'], ['#e0a526', 'Ouro'], ['#4dbdb0', 'Turquesa'], ['#e3707f', 'Coral'], ['#b99cf0', 'Lilás'], ['#9cc46a', 'Oliva'], ['#f08a4b', 'Laranja'], ['#6fa8ff', 'Azul']];
-        const PREF_TABS = [['hoje', 'Hoje'], ['mapa', 'Atlas'], ['territorio', 'Território no tempo'], ['timemachine', 'Notícias e arquivo'], ['economia', 'Economia'], ['capital', 'Capital'], ['filosofia', 'Pensamento'], ['arabe', 'Árabe'], ['artes', 'Artes'], ['cozinha', 'Cozinha'], ['clemesha', 'Clemesha'], ['clima', 'Clima'], ['biblioteca', 'Grimório']];
+        const PREF_TABS = [['hoje', 'Hoje'], ['mapa', 'Atlas'], ['territorio', 'Território no tempo'], ['timemachine', 'Notícias e arquivo'], ['economia', 'Economia'], ['capital', 'Capital'], ['estante', 'Estante'], ['livros', 'Livros'], ['filosofia', 'Pensamento'], ['arabe', 'Árabe'], ['artes', 'Artes'], ['cozinha', 'Cozinha'], ['clemesha', 'Clemesha'], ['clima', 'Clima'], ['antartida', 'Antártida'], ['biblioteca', 'Grimório']];
         const PREF_EXTRA_THEMES = ['oliveira-theme', 'tatreez-theme', 'mediterraneo-theme', 'roma-theme', 'areia-theme', 'anil-theme', 'calcario-theme'];
 
         function prefRenderPanel() {
@@ -408,6 +408,7 @@
             set('pref-focus', s.focusStrong);
             set('pref-bigtouch', s.bigTouch);
             prefLabels();
+            if (window.AJUSTES_MAIS) AJUSTES_MAIS.painel();
         }
         function prefLabels() {
             const s = appSettings;
@@ -568,6 +569,7 @@
             return '';
         }
         function nvOgPump() {
+            if (appSettings.poupaDados) { NVOG.q.length = 0; return; }   // 4.1.0: economizar internet
             while (NVOG.busy < 3 && NVOG.q.length) {
                 const img = NVOG.q.shift(), url = img.dataset.og;
                 if (!url || !img.isConnected) continue;

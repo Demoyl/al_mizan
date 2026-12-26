@@ -56,6 +56,73 @@
             const cai = () => { l.remove(); document.querySelectorAll('.pc-script').forEach(s => s.remove()); };
             ['vendor/anime/anime-5.1.0.min.js', 'js/pecas-cenas.js', 'js/pecas.js'].forEach(f => { const s = document.createElement('script'); s.className = 'pc-script'; s.async = false; s.src = f + v; if (f === 'js/pecas.js') s.onerror = cai; document.body.appendChild(s); });
         }
+        // 4.1.0: oficinas do Ateliê. Código, estilo e textos baixam na primeira vez que o Ateliê abre.
+        function oficinasArmar() {
+            if (typeof oficinasInit === 'function') { oficinasInit(); oficinasVolta(); return; }
+            if (document.getElementById('of-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), ls = document.getElementById('of-lista');
+            if (ls) ls.innerHTML = '<p>Abrindo as oficinas…</p>';
+            const vai = () => { if (document.getElementById('of-js')) return; const t = document.createElement('script'); t.id = 'of-js'; t.src = 'js/oficinas.js' + v; t.onerror = () => { t.remove(); if (ls) ls.innerHTML = '<p>As oficinas não chegaram. <button type="button" class="nv-btn" onclick="oficinasArmar()">Tentar de novo</button></p>'; }; document.body.appendChild(t); };
+            if (document.getElementById('of-css')) { vai(); return; }
+            const l = document.createElement('link'); l.id = 'of-css'; l.rel = 'stylesheet'; l.href = 'css/oficinas.css' + v; l.onload = vai; l.onerror = () => { l.remove(); vai(); }; document.head.appendChild(l);
+        }
+        // 4.2.3: Estante. Estilo, textos e cenas baixam na primeira vez que a aba abre.
+        // 4.7.0: A terra em bloco (Atlas): baixa quando a seção chega perto
+        // abre "A terra em bloco" já no lugar pedido, mesmo se ela ainda não carregou
+        function blocoIr(n) { window.TB_QUER = n; switchTab('mapa'); setTimeout(() => { const t = document.getElementById('tb'); if (t) t.scrollIntoView(); if (window.BLOCOS) BLOCOS.vai(n); }, 250); }
+        function blocosCarregar() {
+            if (typeof blocosInit === 'function') { blocosInit(); return; } if (document.getElementById('tb-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/blocos.css' + v;
+            t.id = 'tb-js'; t.src = 'js/blocos.js' + v; t.onload = () => blocosInit(); t.onerror = () => { t.remove(); const c = document.getElementById('tb-corpo'); if (c) c.innerHTML = '<p>O bloco não chegou. <button type="button" class="nv-btn" onclick="blocosCarregar()">Tentar de novo</button></p>'; };
+            l.onload = l.onerror = () => document.body.appendChild(t); document.head.appendChild(l);
+        }
+        document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('tb'); if (!s) return; if (!('IntersectionObserver' in window)) { blocosCarregar(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); blocosCarregar(); } }, { rootMargin: '500px 0px' }); io.observe(s); });
+        // 4.9.0: Visto do céu (Atlas e Antártida) e aba Antártida
+        function ceuCarregar(fim) {
+            if (window.CEU) { fim(); return; } const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/ceu.css' + v; document.head.appendChild(l);
+            t.src = 'js/ceu.js' + v; t.onload = fim; t.onerror = () => { t.remove(); const c = document.getElementById('vc-corpo'); if (c) c.innerHTML = '<p>As fotos não chegaram. <button type="button" class="nv-btn" onclick="ceuCarregar(ceuInit)">Tentar de novo</button></p>'; }; document.body.appendChild(t);
+        }
+        document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('vc'); if (!s) return; const vai = () => ceuCarregar(() => ceuInit()); if (!('IntersectionObserver' in window)) { vai(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); vai(); } }, { rootMargin: '500px 0px' }); io.observe(s); });
+        function antartidaArmar() {
+            if (typeof antartidaInit === 'function') { antartidaInit(); return; } if (document.getElementById('an-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/antartida.css' + v; t.id = 'an-js'; t.src = 'js/antartida.js' + v; t.onload = () => antartidaInit();
+            t.onerror = () => { t.remove(); const c = document.getElementById('sec-antartida'); if (c) c.innerHTML = '<p>A Antártida não chegou. <button type="button" class="nv-btn" onclick="antartidaArmar()">Tentar de novo</button></p>'; }; l.onload = l.onerror = () => document.body.appendChild(t); document.head.appendChild(l);
+        }
+        function capitalArmar() {
+            if (typeof capitalInit === 'function') { capitalInit(); return; }
+            if (document.getElementById('cap-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), t = document.createElement('script'), vai = () => document.body.appendChild(t);
+            t.id = 'cap-js'; t.src = 'js/capital.js' + v; t.onload = () => capitalInit(); t.onerror = () => { t.remove(); const d = document.querySelector('.cp-mais'); if (d) d.open = true; };
+            if (document.getElementById('cap-css')) { vai(); return; }
+            const l = document.createElement('link'); l.id = 'cap-css'; l.rel = 'stylesheet'; l.href = 'css/capital.css' + v; l.onload = l.onerror = vai; document.head.appendChild(l);
+        }
+        function livrosArmar() {
+            if (typeof livrosInit === 'function') { livrosInit(); return; }
+            if (document.getElementById('lv-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), t = document.createElement('script'), sec = document.getElementById('sec-livros'), falha = () => { document.querySelectorAll('#lv-js, #lv-css').forEach(e => e.remove()); if (sec) sec.innerHTML = '<p>A biblioteca não chegou. <button type="button" class="nv-btn" onclick="livrosArmar()">Tentar de novo</button></p>'; };
+            t.id = 'lv-js'; t.src = 'js/livros.js' + v; t.onload = () => livrosInit(); t.onerror = falha;
+            const l = document.createElement('link'); l.id = 'lv-css'; l.rel = 'stylesheet'; l.href = 'css/livros.css' + v; l.onload = () => document.body.appendChild(t); l.onerror = falha; document.head.appendChild(l);
+        }
+        // 4.5.0: que abas ela abriu por último; só fica neste aparelho e serve para as sugestões da aba Livros
+        function rastroAba(k) { try { let r = JSON.parse(SafeStorage.get('almizan_rastro_v1') || '[]'); if (!Array.isArray(r)) r = []; r = r.filter(x => Array.isArray(x) && x[0] !== k).slice(-13); r.push([k, Date.now()]); SafeStorage.set('almizan_rastro_v1', JSON.stringify(r)); } catch (e) { /* sem armazenamento: sem sugestão */ } }
+        function estanteArmar() {
+            if (typeof estanteInit === 'function' && window.ES_CENAS) { estanteInit(); return; }
+            if (document.getElementById('es-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), sec = document.getElementById('sec-estante');
+            const falha = () => { document.querySelectorAll('.es-script').forEach(s => s.remove()); if (sec) sec.innerHTML = '<p>A estante não chegou. <button type="button" class="nv-btn" onclick="estanteArmar()">Tentar de novo</button></p>'; };
+            const vai = () => ['js/estante-cenas.js', 'js/estante.js'].forEach((f, i) => { const t = document.createElement('script'); t.className = 'es-script'; t.async = false; if (i) { t.id = 'es-js'; t.onload = () => { if (window.ES_CENAS) estanteInit(); }; } t.onerror = falha; t.src = f + v; document.body.appendChild(t); });
+            if (document.getElementById('es-css')) { vai(); return; }
+            const l = document.createElement('link'); l.id = 'es-css'; l.rel = 'stylesheet'; l.href = 'css/estante.css' + v; l.onload = vai; l.onerror = () => { l.remove(); falha(); }; document.head.appendChild(l);
+        }
+        // 4.2.0: zoom contínuo "Da órbita à folha". Baixa ao abrir.
+        function mergulhoAbrir(k) {
+            if (typeof mergulhoInit === 'function') { mergulhoInit(k); return; }
+            if (document.getElementById('mg-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, ''));
+            const vai = () => { const t = document.createElement('script'); t.id = 'mg-js'; t.src = 'js/mergulho.js' + v; t.onload = () => mergulhoInit(k); t.onerror = () => { t.remove(); showToast('O zoom não chegou. Confira a internet e toque de novo.'); }; document.body.appendChild(t); };
+            if (document.getElementById('mg-css')) { vai(); return; }
+            const l = document.createElement('link'); l.id = 'mg-css'; l.rel = 'stylesheet'; l.href = 'css/mergulho.css' + v; l.onload = vai; l.onerror = () => { l.remove(); showToast('O zoom não chegou. Confira a internet e toque de novo.'); }; document.head.appendChild(l);
+        }
         function rcCarregar() {
             if (typeof rcInit === 'function') { rcInit(); return; }
             if (document.getElementById('rc-js')) return;
@@ -116,7 +183,7 @@
             const reduce = document.body.classList.contains('reduce-motion') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
             box.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
             svCarregar();
-            const foca = () => { const b = document.getElementById('sv-b-sup') || document.getElementById('sv-h'); if (b) b.focus({ preventScroll: true }); };
+            const foca = () => { const b = document.getElementById('sv-h'); if (b) b.focus({ preventScroll: true }); };
             if (typeof svInit === 'function') setTimeout(foca, reduce ? 0 : 400);
             else { const t = document.getElementById('sv-js'); if (t) t.addEventListener('load', () => setTimeout(foca, 60), { once: true }); }
         }
@@ -416,8 +483,27 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.0.0';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.9.3';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.9.3', '26/12/2026', 'Na foto da Antártida em setembro, o escuro do meio agora diz, bem discreto, que é a noite polar.'],
+            ['4.9.2', '25/12/2026', 'Limpeza final do código. A aba Livros abre mais leve e sugere leituras também para quem visita a Antártida.'],
+            ['4.9.1', '25/12/2026', 'Revisão final: restaurar um backup agora junta livros, perfis e oficinas em vez de perder; o bloco abre no lugar certo; cada empresa mostra de onde vem a informação; desemprego em Gaza com o número de 2025.'],
+            ['4.9.0', '25/12/2026', 'Aba nova: Antártida. O gelo em 3D, os sete países que dizem ser donos, o degelo e o que isso faz com a água de Gaza. No Atlas, Visto do céu: fotos de satélite da NASA para comparar duas datas, da noite de Gaza ao Mar Morto que encolhe.'],
+            ['4.8.0', '25/12/2026', 'A terra em bloco, refeita: relevo bem mais fino, água com fundo que o corte atravessa e o subsolo de cada lugar tirado de estudos, com um perfil embaixo para tocar em cada camada. Pinça de dois dedos aproxima, aqui e na aba Capital.'],
+            ['4.7.0', '25/12/2026', 'Atlas: A terra em bloco. Oito pedaços de chão recortados em 3D, de Jerusalém ao Nilo, com relevo e foto de satélite de verdade. Gire, corte ao meio, mude a hora do sol e veja a altura de cada linha.'],
+            ['4.6.0', '25/12/2026', 'Capital: as seis maquetes em 3D refeitas, com textura, luz, relevo real e gente de corpo inteiro. Toque num nome da maquete para saber o que é, e use + e − para chegar perto. Livros: o acervo passou de 135 para 200 livros, com capas originais, arquivos para baixar e o caminho para o Kindle.'],
+            ['4.5.1', '25/12/2026', 'Livros: mais nove livros, a maioria de crítica do valor e em português.'],
+            ['4.5.0', '25/12/2026', 'Aba Livros: uma biblioteca de livros livres, com prateleiras, A a Z, busca com sugestões e leitura dentro do site quando dá.'],
+            ['4.4.0', '25/12/2026', 'Aba Capital nova: seis cenas em 3D para mexer, com o fundo do mar e o relevo da Cisjordânia de verdade. Os ensaios e as empresas continuam lá.'],
+            ['4.3.2', '25/12/2026', 'Um "!" no canto de cada função conta para que ela serve e como usar. Na teia do Grimório, dá para ligar duas fichas com um botão.'],
+            ['4.3.1', '25/12/2026', 'Estante: cada livro agora mostra onde está o texto inteiro. Quatro são grátis. Também dá para guardar o seu PDF no aparelho e abrir direto da estante.'],
+            ['4.3.0', '25/12/2026', 'Grimório refeito: capa, nove papéis, letra, marca-texto, tarefas, tabelas, caixas de ideia e de dúvida, oito modelos de ficha, lado a lado, quadro de cartões e teia que liga uma ficha à outra. O que já estava escrito continua igual.'],
+            ['4.3.0', '25/12/2026', 'Ajustes completos: oito perfis prontos, busca, tamanho de cada parte, letra, cores, ouvir, mão e teclado, barra rápida, ordem das abas e perfis seus para guardar ou mandar. Seis temas com cenário e a Terra do zoom em alta definição.'],
+            ['4.2.3', '25/12/2026', 'Aba nova: Estante. Oito textos sobre terra, trabalho e capital na Palestina, em Israel e no Brasil, um de cada vez: pergunta antes de abrir, cena para mexer, ideias com a página, números, palavras, discussão e perguntas para responder de cabeça. Também tem autores lado a lado, roteiros, próximas leituras e arquivos abertos para pesquisar.'],
+            ['4.2.2', '25/12/2026', 'O zoom Da órbita à folha agora conta por que passa por Battir e por que termina numa oliveira: cada parada tem o nome em árabe, os lugares aparecem escritos no satélite e o botão "Por que importa" traz a água, o Muro, a colheita e as fontes. O visual foi refeito, o ramo ficou mais cheio e as fotos perderam as linhas de emenda. O botão de voltar ao topo só aparece quando você rola para cima.'],
+            ['4.2.1', '25/12/2026', 'O relatório de erro agora chega: quem toca em "Contar um erro" e envia manda o print, os últimos 22 cliques e os detalhes para quem cuida do site.'],
+            ['4.2.0', '25/12/2026', 'Da órbita à folha: um zoom contínuo que começa na Terra inteira, passa pelas fotos de satélite de Battir e entra numa folha de oliveira, até o átomo de magnésio da clorofila. A escala no canto mostra o tamanho em cada ponto. Fica na aba Território.'],
+            ['4.1.0', '24/12/2026', 'O Ateliê virou catorze oficinas: letreiro cúfico, pena de junco, tear de Majdal, sadu, bandeja de palha, vidro e barro, azulejo de Jerusalém, mosaico de Jericó, girih, dabke, sabão de Nablus e pintura com terra, além do tatreez e das estrelas. Cada uma mostra a história, as palavras e as fontes, e o que você faz vai para a parede ou vira imagem. Dezesseis ajustes novos, como tema pela hora, luz quente, régua de leitura, árabe maior e abas escondidas. E um botão para contar um erro, com print e os últimos 22 cliques.'],
             ['4.0.0', '24/12/2026', 'A maior atualização até aqui. Ideias em cena: cartões que abrem em tela própria, com um desenho animado por vez e pouco texto, sobre a Resolução 242, as porcentagens de terra, o valor e a máquina, a terra comum das aldeias (mushāʿ), a mesa de Marx, um poço sob cinco governos, um texto árabe de verdade e outras. Leituras com um fio, no Grimório: cinco trilhas com 55 textos abertos, cada um com o motivo de vir naquela hora e três perguntas. A Palestina no tempo foi refeita: 17 fases, de 1878 a hoje, a Nakba mês a mês, os assentamentos ano a ano e uma cortina com fotos aéreas dos anos 1940. Cara nova: a paleta Anil de Majdal, a paleta clara Calcário e oliveira, bordados em ponto de cruz e trocas de aba mais leves. Textos longos viraram caixas que abrem, e listas compridas mostram o começo. Correções: cerca de 70 trechos revistos com fonte, entre eles o que é de Robert Kurz e o que é leitura do site, frases que estavam entre aspas sem ser do autor, os números do Muro, de Gaza e do El Niño, e a transliteração do árabe. Duas abas abertas não apagam mais as anotações e os cartões uma da outra, e o clima só mostra número quando há leitura.'],
             ['3.12.0', '24/12/2026', 'Rotas do capital, no Atlas: um mapa em cinco quadros sobre o gás que não sai de Gaza, o gás vizinho que corre, para quem ele é vendido, o Canal de Suez e o corredor prometido (IMEC), com números, fontes, ressalvas e leituras. O duto de Ashkelon a el-Arish tem um botão para ver o fluxo antes e depois da inversão. No fim, um mapa mudo para testar a memória, com o porquê de cada resposta. Correções: os textos sobre a Zona G, o Porto de Haifa, o IMEC e a exportação de gás foram conferidos e acertados, e os campos Leviatã e Gaza Marine foram para a posição certa no mapa do Atlas. Os mapas também mudaram de base: Gaza, a Cisjordânia, as Áreas A, B e C, Jerusalém Oriental, o Muro, a Partilha de 1947, o Rio Jordão e os gasodutos agora seguem traçados publicados, e o que não tem traçado aberto (Linha Amarela, terras de 1945, dutos da Jordânia) deixou de ser desenhado, com aviso na tela.'],
             ['3.11.1', '24/12/2026', 'Soberania vertical no Atlas: um corte grande da Cisjordânia, do Mediterrâneo ao Rio Jordão, com a serra, a Linha Verde, as falhas do vale e o aquífero, em três camadas: o céu e as frequências, a terra das Áreas A, B e C e a água do Aquífero da Montanha. Toque numa camada para ver o que diz o Acordo Interino de 1995 (Oslo II), o que as fontes documentam (OCHA, ONU-ESCWA e BGR, Banco Mundial), cada número com fonte e data, uma pergunta para pensar e o botão Guardar no grimório. Na terra, dá para comparar a Área A de 1995 com a de 2000. É um esquema com a altura exagerada, não um mapa de fronteiras.'],
@@ -572,7 +658,8 @@
             const h = document.documentElement.scrollHeight - innerHeight;
             const k = h > 0 ? Math.min(1, scrollY / h) : 0;
             if (bar) bar.style.transform = `scaleX(${k})`;
-            if (top) top.classList.toggle('is-on', scrollY > 900);
+            // 4.2.2: aparece só ao rolar para cima, para não cobrir os botões das oficinas no celular
+            const d = scrollY - (motionScrollUi.y || 0); if (top && (Math.abs(d) > 8 || scrollY <= 900)) top.classList.toggle('is-on', scrollY > 900 && d < 0); if (Math.abs(d) > 8) motionScrollUi.y = scrollY;
         }
 
         function motionAfterTab(tabKey) {

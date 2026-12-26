@@ -291,7 +291,7 @@
             const targetSec = document.getElementById('sec-' + tabKey);
             if (targetSec) targetSec.classList.add('active');
 
-            ['hoje', 'mapa', 'territorio', 'capital', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
+            ['hoje', 'mapa', 'territorio', 'capital', 'estante', 'livros', 'filosofia', 'arabe', 'artes', 'cozinha', 'clemesha', 'clima', 'antartida', 'timemachine', 'biblioteca', 'economia'].forEach(k => {
                 const btn = document.getElementById('tabbtn-' + k);
                 if (!btn) return;
                 btn.classList.toggle('is-active', k === tabKey);
@@ -304,11 +304,15 @@
             if (tabKey === 'economia') depoisDaTroca(ecoInit, 20);
             if (tabKey === 'clemesha') depoisDaTroca(clemInit, 20);
             if (tabKey === 'arabe') depoisDaTroca(langInit, 20);
+            if (tabKey === 'estante') depoisDaTroca(estanteArmar, 20);
+            if (tabKey === 'capital') depoisDaTroca(capitalArmar, 20);
+            if (tabKey === 'antartida') depoisDaTroca(antartidaArmar, 20);
+            if (tabKey === 'livros') depoisDaTroca(livrosArmar, 20); else rastroAba(tabKey);
             if (tabKey === 'filosofia') depoisDaTroca(thInit, 20);
             if (tabKey === 'clima') depoisDaTroca(() => { agInit(); setTimeout(agFill, 300); }, 20);
             if (tabKey === 'cozinha') depoisDaTroca(cozinhaAbrir, 20);   // 3.9.0: script e receitas só agora
             if (tabKey === 'artes') depoisDaTroca(artsInit, 20);
-            else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) artsStopAll();
+            else if (typeof artsStopAll === 'function' && typeof ARTS !== 'undefined' && ARTS.inited) { artsStopAll(); if (typeof oficinasPausa === 'function') oficinasPausa(); }
             if (tabKey === 'territorio') depoisDaTroca(histInit, 20);
             else { if (typeof HIST !== 'undefined' && HIST.play) histTogglePlay(); if (typeof HSTORY !== 'undefined' && HSTORY.on) histStoryStop(); }
             if (tabKey === 'mapa') depoisDaTroca(() => { if (typeof svArmar === 'function') svArmar(); if (typeof rcArmar === 'function') rcArmar(); }, 120);   // 3.11.0: soberania vertical
@@ -419,6 +423,13 @@
             preQ: 'almizan_preq_v1',                     // palpites e respostas das perguntas antes do texto
             qzThink: 'almizan_qz_think',                 // pensar antes das opções ligado/desligado
             qzLog: 'almizan_qz_log_v1',                  // acertos e certeza de cada resposta (painel O que você sabe)
+            grimVisual: 'almizan_grimorio_visual_v1',    // 4.3.0: capa, papel e letra do caderno
+            perfis: 'almizan_perfis_v1',                 // 4.3.0: perfis de ajustes guardados
+            estante: 'almizan_estante_v1',               // 4.2.3: o que já foi lido na Estante
+            livros: 'almizan_livros_v1',                 // 4.5.0: quero ler, já li e onde parou em cada livro
+            pecas: 'almizan_pecas_v1',                   // 4.2.3: onde parou em cada Ideia em cena
+            leituras: 'almizan_leituras_v1',             // 4.2.3: onde parou nas trilhas
+            oficinas: 'almizan_oficinas_v1',             // 4.1.0: parede das oficinas do Ateliê
             cozinha: 'almizan_cozinha_v1'                // 3.9.0: caderno da aba Cozinha (já cozinhei, quero fazer, jogos)
         };
 
@@ -628,6 +639,32 @@
                     qzLogSave();
                 }
             }
+            // 4.2.3: a Estante, juntada livro por livro; o que já está neste aparelho vale mais
+            if (str(extras.estante)) {
+                const inc = parse(extras.estante, null), cur = parse(SafeStorage.get(K.estante) || '{}', {}), ob = v => v && typeof v === 'object' && !Array.isArray(v);
+                if (ob(inc) && ob(inc.l)) {
+                    const a = ob(cur) ? cur : {}, l = ob(a.l) ? a.l : {};
+                    Object.keys(inc.l).forEach(id => {
+                        const n = inc.l[id], o = ob(l[id]) ? l[id] : {}; if (!ob(n) || !/^[a-z0-9]{2,30}$/.test(id)) return;
+                        l[id] = { p: o.p || n.p, v: [...new Set([...(Array.isArray(n.v) ? n.v : []), ...(Array.isArray(o.v) ? o.v : [])])], palpite: o.palpite || (typeof n.palpite === 'string' ? n.palpite : ''), r: { ...(ob(n.r) ? n.r : {}), ...(ob(o.r) ? o.r : {}) }, t: { ...(ob(n.t) ? n.t : {}), ...(ob(o.t) ? o.t : {}) } };
+                    });
+                    SafeStorage.set(K.estante, JSON.stringify({ l, d: { ...(ob(inc.d) ? inc.d : {}), ...(ob(a.d) ? a.d : {}) } }));
+                }
+            }
+            // o que só cabe um valor (trilha aberta, aparência do caderno): o deste aparelho fica
+            // o caderno grava a aparência de fábrica sozinho na primeira abertura: isso não conta como escolha
+            const vis = parse(SafeStorage.get(K.grimVisual) || 'null', null), FAB = { papel: 'pautado', capa: 'battir', titulo: 'Caderno de pesquisa', sub: '', letra: 'amiri', tinta: '', enfeite: 'estrela', meta: 0 };
+            if (vis && str(extras.grimVisual) && Object.keys(FAB).every(k => vis[k] === undefined || vis[k] === FAB[k])) { const n = parse(extras.grimVisual, null); if (n && typeof n === 'object' && !Array.isArray(n)) SafeStorage.set(K.grimVisual, JSON.stringify({ ...n, dia: vis.dia })); }
+            ['leituras', 'grimVisual'].forEach(k => { if (str(extras[k]) && !SafeStorage.get(K[k]) && parse(extras[k], null)) SafeStorage.set(K[k], extras[k]); });
+            // 4.9.1: Livros, Ideias em cena, perfis e parede das oficinas são JUNTADOS. Antes, se aqui já houvesse algo, o do arquivo sumia.
+            const ob = v => v && typeof v === 'object' && !Array.isArray(v), li = v => Array.isArray(v) ? v : [];
+            const junta = (k, f) => { if (!str(extras[k])) return; const inc = parse(extras[k], null), cur = parse(SafeStorage.get(K[k]) || 'null', null); if (inc && typeof inc === 'object') SafeStorage.set(K[k], JSON.stringify(cur && typeof cur === 'object' ? f(cur, inc) : inc)); };
+            const semRepetir = a => { const v = new Set(); return a.filter(x => { const c = JSON.stringify(x); return v.has(c) ? false : v.add(c); }); };
+            junta('livros', (c, n) => ({ ...n, ...c, quero: semRepetir([...li(c.quero), ...li(n.quero)]), lidos: semRepetir([...li(c.lidos), ...li(n.lidos)]), onde: { ...(ob(n.onde) ? n.onde : {}), ...(ob(c.onde) ? c.onde : {}) } }));
+            junta('pecas', (c, n) => { const r = { ...n, ...c }; Object.keys(n).forEach(i => { if (typeof n[i] === 'number' && typeof c[i] === 'number') r[i] = Math.max(n[i], c[i]); }); return r; });
+            junta('perfis', (c, n) => [...li(c), ...li(n).filter(x => x && !li(c).some(y => y && y.n === x.n))].slice(0, 20));
+            junta('oficinas', (c, n) => ({ ...n, ...c, w: semRepetir([...li(c.w), ...li(n.w)]).slice(0, 12) }));
+            document.dispatchEvent(new Event('almizan:restaurado'));   // quem guarda cópia na memória relê
             // 3.9.0: caderno da Cozinha, JUNTADO com o daqui (backup antigo sem a chave não mexe em nada)
             if (str(extras.cozinha)) {
                 const inc = parse(extras.cozinha, null);

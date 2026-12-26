@@ -430,7 +430,7 @@
             setBasemap,
             toggleMapLayer,
             narrToggle, cineRender, srsSayToggle,
-            agInit, agScalePick, agCalc, agCalcInd, agNews, agNewsSave, agPreset, agSearch, agCite, agToGrim,
+            agInit, agScalePick,
             qzStart, qzAns, qzNext, qzReveal, qzThink, qzConf, mixStart, numRegOpen, numRegRender, srsGoErr, pqOpen, pqGrade, pqRedo, thPick, thWeb, thToAtlas, thToGrim, nvImgFail,
             histStoryToggle, histStoryStop, histStoryGo, histStoryPause, histCompareToggle, histCmpSetB, histQuizAns,
             nvPane, nvFilter, nvRender, nvToggleManual, nvArchive, nvDelete, nvUndo,

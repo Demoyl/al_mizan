@@ -13,14 +13,18 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.0.0">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.9.3">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=4.0.0">
+    <link rel="stylesheet" href="css/app.css?v=4.9.3">
+    <link rel="stylesheet" href="css/mais.css?v=4.9.3">
+    <link rel="stylesheet" href="css/god.css?v=4.9.3">
+    <link rel="stylesheet" href="css/grimorio-mais.css?v=4.9.3">
+<link rel="stylesheet" href="css/ajuda.css?v=4.9.3">
 </head>
 <body class="min-h-screen flex flex-col anil-theme">
 
@@ -41,12 +45,15 @@
                 <button onclick="switchTab('timemachine')" id="tabbtn-timemachine" class="atlas-tab tab-nav-btn" title="Notícias e arquivo">Notícias</button>
                 <button onclick="switchTab('economia')" id="tabbtn-economia" class="atlas-tab tab-nav-btn">Economia</button>
                 <button onclick="switchTab('capital')" id="tabbtn-capital" class="atlas-tab tab-nav-btn">Capital</button>
+                <button onclick="switchTab('estante')" id="tabbtn-estante" class="atlas-tab tab-nav-btn" title="Oito textos sobre terra e trabalho">Estante</button>
+                <button onclick="switchTab('livros')" id="tabbtn-livros" class="atlas-tab tab-nav-btn" title="Biblioteca de livros livres">Livros</button>
                 <button onclick="switchTab('filosofia')" id="tabbtn-filosofia" class="atlas-tab tab-nav-btn">Pensamento</button>
                 <button onclick="switchTab('arabe')" id="tabbtn-arabe" class="atlas-tab tab-nav-btn" title="Língua árabe">Árabe</button>
                 <button onclick="switchTab('artes')" id="tabbtn-artes" class="atlas-tab tab-nav-btn" title="Cinema, música e ateliê">Artes</button>
                 <button onclick="switchTab('cozinha')" id="tabbtn-cozinha" class="atlas-tab tab-nav-btn" title="Receitas árabes passo a passo">Cozinha</button>
                 <button onclick="switchTab('clemesha')" id="tabbtn-clemesha" class="atlas-tab tab-nav-btn" title="Arlene Clemesha agora">Clemesha</button>
                 <button onclick="switchTab('clima')" id="tabbtn-clima" class="atlas-tab tab-nav-btn">Clima</button>
+                <button onclick="switchTab('antartida')" id="tabbtn-antartida" class="atlas-tab tab-nav-btn" title="O gelo, os donos e o mar que sobe">Antártida</button>
                 <button onclick="switchTab('biblioteca')" id="tabbtn-biblioteca" class="atlas-tab tab-nav-btn">Grimório</button>
             </nav>
             <span id="global-sync-badge" class="sync-note hidden xl:inline" title="Clima, mar, El Niño e notícias se atualizam sozinhos a cada 5 minutos">sincronizando…</span>
@@ -157,6 +164,7 @@
                 <h2 class="hist-h">A Palestina no tempo</h2>
                 <p class="hist-intro">De 1878 a hoje, em 17 momentos. Cada mapa mostra uma coisa só: propriedade da terra, proposta, controle militar ou ocupação. Misturar essas categorias é o erro mais comum nos mapas sobre o tema.</p>
             </div>
+            <button type="button" class="mg-porta" onclick="mergulhoAbrir()"><img src="data/mergulho/porta.webp" alt="" width="720" height="300" loading="lazy"><span><b>Da órbita à folha</b>Um zoom só, da Terra a uma folha de oliveira em Battir, a aldeia dos terraços que o Muro ameaçou.</span></button>
             <div class="hist-grid">
                 <div class="hist-col">
                 <div class="hist-mapwrap">
@@ -398,6 +406,18 @@
                 <p id="rc-status" class="rc-sr" role="status" aria-live="polite"></p>
             </section>
 
+            <!-- 4.7.0: A terra em bloco (js/blocos.js e css/blocos.css baixam quando a seção chega perto da tela) -->
+            <section id="tb" class="tb" aria-labelledby="tb-h">
+                <header><h3 id="tb-h" class="tb-h">A terra em bloco <span lang="ar" dir="rtl">الأرض</span></h3><p class="tb-intro">Um pedaço de chão recortado em quadrado, para girar, cortar e ver o sol passar. Oito lugares da Palestina e em volta.</p></header>
+                <div id="tb-corpo" aria-busy="true"><p role="status">O bloco abre quando você chega aqui.</p></div>
+            </section>
+
+            <!-- 4.9.0: Visto do céu (js/ceu.js e css/ceu.css baixam quando a seção chega perto da tela) -->
+            <section id="vc" class="vc" aria-labelledby="vc-h">
+                <header><h3 id="vc-h" class="vc-h">Visto do céu <span lang="ar" dir="rtl">من السماء</span></h3><p class="vc-intro">Fotos de satélite de verdade, reveladas na hora. Arraste a régua e compare duas datas do mesmo lugar.</p></header>
+                <div id="vc-corpo" aria-busy="true"><p role="status">As fotos abrem quando você chega aqui.</p></div>
+            </section>
+
             <!-- PAINEL RÁPIDO: MONITORAMENTO DE GAZA EM TEMPO REAL (POR SETOR GEOGRÁFICO) -->
             <div class="witch-card p-4 space-y-3">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-purple-800 pb-2">
@@ -419,36 +439,29 @@
         <!-- ================================================================= -->
         <!-- ABA 2: ALQUIMIA DO VALOR, ROBERT KURZ & FRAÇÕES DO CAPITAL        -->
         <!-- ================================================================= -->
-        <section id="sec-capital" class="tab-section space-y-6">
-            <div class="witch-card p-5 space-y-4">
-                <div class="border-b border-purple-800 pb-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-mono-custom text-pixie">CRÍTICA DO VALOR (WERTKRITIK) & GEOGRAFIA ECONÔMICA</span>
-                        <h2 class="text-2xl font-witch font-bold text-white">Crise estrutural do capital, Robert Kurz e economia de guerra</h2>
-                    </div>
-                    <span class="text-xs font-mono-custom px-3 py-1 rounded-full witch-panel text-acid">Clique num cartão para abrir o ensaio</span>
-                </div>
+        <section id="sec-capital" class="tab-section space-y-10">
+            <div id="cap3"></div>
 
-                <!-- 6 Pilares Teóricos -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="capital-pillars-grid"></div>
-            </div>
+            <details class="cp-mais"><summary>Os seis ensaios em cartões</summary><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="capital-pillars-grid"></div></details>
 
             <section class="pc-faixa" data-aba="capital" aria-label="Ideias em cena"></section>
 
-            <!-- Dossiê das Corporações e Bolsa de Valores -->
-            <div class="witch-card p-5 space-y-4">
-                <div class="border-b border-purple-800 pb-2">
-                    <span class="text-xs font-mono-custom text-acid">CAPITAL FINANCEIRO, BIG TECH & COMPLEXO INDUSTRIAL-MILITAR</span>
-                    <h3 class="text-xl font-witch font-bold text-white">Empresas, contratos e fundos gestores</h3>
-                    <p class="text-xs text-gray-300 mt-1">Percentuais fixos de valorização foram removidos: cotações mudam a cada minuto. Use o botão <strong>cotação ao vivo</strong> em cada card.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="corporate-stocks-grid"></div>
+            <!-- Empresas: uma por vez; todas lado a lado na caixa -->
+            <div class="space-y-4">
+                <h3 class="text-2xl font-witch font-bold text-white">Empresas, contratos e quem investe</h3>
+                <p>Quem fornece o quê, com o que é público. O preço da ação muda toda hora: use o botão de cotação.</p>
+                <div id="cp-emp"></div>
+                <details class="cp-mais"><summary>Ver todas juntas</summary><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="corporate-stocks-grid"></div></details>
             </div>
         </section>
 
         <!-- ================================================================= -->
         <!-- ABA 3: FILOSOFIA (IBN SINA, IBN KHALDUN) & LITERATURA ÁRABE       -->
         <!-- ================================================================= -->
+        <section id="sec-estante" class="tab-section"><p>Abrindo a estante…</p></section>
+
+        <section id="sec-livros" class="tab-section"><p>Abrindo a biblioteca…</p></section>
+
         <section id="sec-filosofia" class="tab-section">
             <header class="th-hero">
                 <h1>Pensamento <span lang="ar">فكر</span></h1>
@@ -797,6 +810,8 @@
         <!-- ================================================================= -->
         <!-- ABA 5: TIME MACHINE DE NOTÍCIAS (ANTI-APAGAMENTO) & FEED AO VIVO  -->
         <!-- ================================================================= -->
+        <section id="sec-antartida" class="tab-section"><p>Abrindo o gelo…</p></section>
+
         <section id="sec-timemachine" class="tab-section">
             <header class="nv-head">
                 <div><h2>Notícias e arquivo</h2>
@@ -1020,7 +1035,12 @@
             </div>
 
             <div id="arts-atelie" class="arts-side" hidden>
-                <section>
+                <div id="of-sec">
+                    <div class="arts-sec-h"><div><h2>Oficinas</h2><p>Catorze artes para fazer com a mão. Escolha uma.</p></div></div>
+                    <div id="of-lista"></div>
+                    <div id="of-palco" hidden></div>
+                </div>
+                <section id="of-tatreez">
                     <div class="arts-sec-h"><div><h2>Tatreez, o bordado palestino</h2><p>Ponto cruz sobre linho, em motivos que dizem de que aldeia é o vestido. Escolha a linha e borde ponto a ponto, ligue o espelho para a simetria dos painéis de peito, ou use um motivo. Os motivos daqui são desenhos inspirados nos tradicionais, não cópias de peças.</p></div>
                         <span class="data-badge db-ref">Patrimônio da UNESCO desde 2021</span></div>
                     <div class="tat-wrap">
@@ -1041,7 +1061,7 @@
                         <div><h4>Para ler e bordar</h4><p>Widad Kawar, Threads of Identity (2011); Shelagh Weir, Palestinian Costume (1989); Wafa Ghnaim, Tatreez &amp; Tea (2018), com padrões para iniciantes.</p></div>
                     </div>
                 </section>
-                <section>
+                <section id="of-estrelas">
                     <div class="arts-sec-h"><div><h2>Estrelas geométricas</h2><p>Os padrões de estrelas dos azulejos e das madeiras podem nascer de uma grade simples. Em 1925 Ernest Hankin descreveu o método: de cada lado de um polígono saem duas linhas que se cruzam no ângulo de contato. Mude o ângulo e veja a estrela se abrir; Craig Kaplan formalizou a técnica em 2005.</p></div></div>
                     <div class="geo-wrap">
                         <div><svg id="geo-svg" viewBox="0 0 600 600" role="img" aria-label="Padrão geométrico gerado"></svg><p id="geo-cap"></p></div>
@@ -1056,6 +1076,7 @@
                         </div>
                     </div>
                 </section>
+                <div id="of-parede" hidden></div>
             </div>
             <div id="arts-musica" class="arts-side" hidden>
                 <section>
@@ -1405,7 +1426,7 @@
                 <span class="data-badge db-ref">referência fixa, com data</span>
                 <span class="data-badge db-verify">conferir no original antes de citar</span>
             </div>
-            <button onclick="openJulhaSecretModal()">Feito por Vitor, para Julha</button><span class="ver-foot" id="ver-foot"></span>
+            <button onclick="openJulhaSecretModal()">Feito por Vitor, para Julha</button><button class="pe-erro" onclick="RELATO.abrir()">Contar um erro</button><span class="ver-foot" id="ver-foot"></span>
         </div>
     </footer>
 
@@ -1501,6 +1522,8 @@
                     <div class="pref-row"><div><b>Backup completo</b><small>Grimório e suas versões, arquivo de notícias, cartões de árabe, bordado, lista de filmes e ajustes. Tudo fica só neste navegador: guarde o arquivo no Drive de vez em quando.</small><small id="backup-status"></small><small id="storage-usage"></small><small id="storage-persist"></small></div>
                         <div class="pref-actions"><button class="nv-btn is-main" onclick="exportFullBackup()">Baixar</button><label class="nv-btn" style="cursor:pointer">Restaurar<input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden"></label></div></div>
                     <div class="pref-row"><div><b>Voltar ao padrão</b><small>Só os ajustes; seus estudos ficam.</small></div><button class="nv-btn is-del" onclick="prefReset()">Restaurar ajustes</button></div>
+                    <h4>Algo deu errado?</h4>
+                    <div class="pref-row"><div><b>Contar um erro</b><small>Manda o print, os últimos 22 cliques e o que falhou para quem cuida do site.</small></div><button class="nv-btn is-main" onclick="toggleSettingsModal();setTimeout(RELATO.abrir, 350)">Contar</button></div>
                     <h4>Padrão ALCOA</h4>
                     <div class="pref-row"><div><b>Como o site trata as informações</b><small>Atribuível (toda informação tem autor e link), Legível (sem jargão solto), Contemporâneo (data de publicação e de consulta), Original (fonte primária) e Exato (conferido; cálculos próprios marcados). Os selos "fonte" e "ao vivo" em cada aba seguem esse padrão. Se achar algo sem fonte ou errado, anote no grimório com #corrigir.</small></div></div>
                     <div class="pref-row"><div><b>Números e fontes</b><small id="num-reg-sum">De onde vem cada número do Atlas, da Capital e do treino, com a data da fonte e o dia em que foi conferido.</small></div></div>
@@ -1519,23 +1542,28 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/base.js?v=4.0.0"></script>
-    <script src="data/dados-base.js?v=4.0.0"></script>
-    <script src="js/atlas-mapas.js?v=4.0.0"></script>
-    <script src="js/atlas-dossie-capital.js?v=4.0.0"></script>
-    <script src="js/clima-elnino.js?v=4.0.0"></script>
-    <script src="js/noticias-arquivo.js?v=4.0.0"></script>
-    <script src="js/tarot-grimorio.js?v=4.0.0"></script>
-    <script src="js/navegacao.js?v=4.0.0"></script>
-    <script src="js/cinema-musica.js?v=4.0.0"></script>
-    <script src="js/lingua-arabe.js?v=4.0.0"></script>
-    <script src="js/atelie-rede.js?v=4.0.0"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=4.0.0"></script>
-    <script src="js/perguntas.js?v=4.0.0"></script>
-    <script src="js/pensamento-agua.js?v=4.0.0"></script>
-    <script src="js/estudo-backup.js?v=4.0.0"></script>
-    <script src="js/economia.js?v=4.0.0"></script>
-    <script src="js/hoje.js?v=4.0.0"></script>
-    <script src="js/territorio-tempo-inicio.js?v=4.0.0"></script>
+    <script src="js/relato.js?v=4.9.3"></script>
+    <script src="js/base.js?v=4.9.3"></script>
+    <script src="data/dados-base.js?v=4.9.3"></script>
+    <script src="js/atlas-mapas.js?v=4.9.3"></script>
+    <script src="js/atlas-dossie-capital.js?v=4.9.3"></script>
+    <script src="js/clima-elnino.js?v=4.9.3"></script>
+    <script src="js/noticias-arquivo.js?v=4.9.3"></script>
+    <script src="js/tarot-grimorio.js?v=4.9.3"></script>
+    <script src="js/navegacao.js?v=4.9.3"></script>
+    <script src="js/cinema-musica.js?v=4.9.3"></script>
+    <script src="js/lingua-arabe.js?v=4.9.3"></script>
+    <script src="js/atelie-rede.js?v=4.9.3"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=4.9.3"></script>
+    <script src="js/perguntas.js?v=4.9.3"></script>
+    <script src="js/pensamento-agua.js?v=4.9.3"></script>
+    <script src="js/estudo-backup.js?v=4.9.3"></script>
+    <script src="js/economia.js?v=4.9.3"></script>
+    <script src="js/hoje.js?v=4.9.3"></script>
+    <script src="js/territorio-tempo-inicio.js?v=4.9.3"></script>
+    <script src="js/ajustes-mais.js?v=4.9.3"></script>
+    <script src="js/ajustes-god.js?v=4.9.3"></script>
+    <script src="js/grimorio-mais.js?v=4.9.3"></script>
+<script src="js/ajuda.js?v=4.9.3"></script>
 </body>
 </html>

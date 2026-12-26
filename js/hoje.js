@@ -289,6 +289,7 @@
             if (img.closest && img.closest('.leaflet-container')) { img.style.visibility = 'hidden'; return; }
             const tries = Number(img.dataset.tries || 0) + 1;
             img.dataset.tries = tries;
+            if (img.dataset.proprio !== undefined) return;   // 4.9.0: foto que tem o próprio aviso de erro
             if (!img.getAttribute('onerror') || tries >= 2) { if (img.src !== NO_IMAGE_SVG) img.src = NO_IMAGE_SVG; }
         }, true);
 
