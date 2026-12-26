@@ -67,6 +67,14 @@
             const l = document.createElement('link'); l.id = 'of-css'; l.rel = 'stylesheet'; l.href = 'css/oficinas.css' + v; l.onload = vai; l.onerror = () => { l.remove(); vai(); }; document.head.appendChild(l);
         }
         // 4.2.3: Estante. Estilo, textos e cenas baixam na primeira vez que a aba abre.
+        // 4.7.0: A terra em bloco (Atlas): baixa quando a seção chega perto
+        function blocosCarregar() {
+            if (typeof blocosInit === 'function') { blocosInit(); return; } if (document.getElementById('tb-js')) return;
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/blocos.css' + v;
+            t.id = 'tb-js'; t.src = 'js/blocos.js' + v; t.onload = () => blocosInit(); t.onerror = () => { t.remove(); const c = document.getElementById('tb-corpo'); if (c) c.innerHTML = '<p>O bloco não chegou. <button type="button" class="nv-btn" onclick="blocosCarregar()">Tentar de novo</button></p>'; };
+            l.onload = l.onerror = () => document.body.appendChild(t); document.head.appendChild(l);
+        }
+        document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('tb'); if (!s) return; if (!('IntersectionObserver' in window)) { blocosCarregar(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); blocosCarregar(); } }, { rootMargin: '500px 0px' }); io.observe(s); });
         function capitalArmar() {
             if (typeof capitalInit === 'function') { capitalInit(); return; }
             if (document.getElementById('cap-js')) return;
@@ -462,8 +470,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.6.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.7.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.7.0', '25/12/2026', 'Atlas: A terra em bloco. Oito pedaços de chão recortados em 3D, de Jerusalém ao Nilo, com relevo e foto de satélite de verdade. Gire, corte ao meio, mude a hora do sol e veja a altura de cada linha.'],
             ['4.6.0', '25/12/2026', 'Capital: as seis maquetes em 3D refeitas, com textura, luz, relevo real e gente de corpo inteiro. Toque num nome da maquete para saber o que é, e use + e − para chegar perto. Livros: o acervo passou de 135 para 200 livros, com capas originais, arquivos para baixar e o caminho para o Kindle.'],
             ['4.5.1', '25/12/2026', 'Livros: mais nove livros, a maioria de crítica do valor e em português.'],
             ['4.5.0', '25/12/2026', 'Aba Livros: uma biblioteca de livros livres, com prateleiras, A a Z, busca com sugestões e leitura dentro do site quando dá.'],
