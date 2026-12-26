@@ -83,6 +83,12 @@
             t.src = 'js/ceu.js' + v; t.onload = fim; t.onerror = () => { t.remove(); const c = document.getElementById('vc-corpo'); if (c) c.innerHTML = '<p>As fotos não chegaram. <button type="button" class="nv-btn" onclick="ceuCarregar(ceuInit)">Tentar de novo</button></p>'; }; document.body.appendChild(t);
         }
         document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('vc'); if (!s) return; const vai = () => ceuCarregar(() => ceuInit()); if (!('IntersectionObserver' in window)) { vai(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); vai(); } }, { rootMargin: '500px 0px' }); io.observe(s); });
+        function orbitaCarregar() {
+            const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), pega = u => new Promise((ok, no) => { const t = document.createElement('script'); t.src = u; t.onload = ok; t.onerror = () => { t.remove(); no(); }; document.body.appendChild(t); });
+            l.rel = 'stylesheet'; l.href = 'css/orbita.css' + v; document.head.appendChild(l);
+            pega('vendor/satellite/satellite-7.2.0.min.js').then(() => pega('js/orbita-conta.js' + v)).then(() => pega('js/orbita.js' + v)).then(() => orbitaInit()).catch(() => { const c = document.getElementById('ob-corpo'); if (c) c.innerHTML = '<p>O globo não chegou. <button type="button" class="nv-btn" onclick="orbitaCarregar()">Tentar de novo</button></p>'; });
+        }
+        document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('orb'); if (!s) return; if (!('IntersectionObserver' in window)) { orbitaCarregar(); return; } const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); orbitaCarregar(); } }, { rootMargin: '400px 0px' }); io.observe(s); });
         function antartidaArmar() {
             if (typeof antartidaInit === 'function') { antartidaInit(); return; } if (document.getElementById('an-js')) return;
             const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/antartida.css' + v; t.id = 'an-js'; t.src = 'js/antartida.js' + v; t.onload = () => antartidaInit();
@@ -483,8 +489,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '5.0.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.1.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['5.1.0', '26/12/2026', 'No Atlas, "Quem fotografa Gaza": um globo com os sete satélites de foto aberta, onde estão agora e quando passam. O "Visto do céu" troca sozinho de satélite, porque dois foram aposentados.'],
             ['5.0.0', '26/12/2026', 'Menu em seis grupos. El Niño com os dois índices, o oficial (RONI) e o antigo (ONI), num gráfico de tocar. Esperas com o contorno do que vai chegar. A busca de artigos guarda o último resultado.'],
             ['4.9.3', '26/12/2026', 'Na foto da Antártida em setembro, o escuro do meio agora diz, bem discreto, que é a noite polar.'],
             ['4.9.2', '25/12/2026', 'Limpeza final do código. A aba Livros abre mais leve e sugere leituras também para quem visita a Antártida.'],
