@@ -68,6 +68,8 @@
         }
         // 4.2.3: Estante. Estilo, textos e cenas baixam na primeira vez que a aba abre.
         // 4.7.0: A terra em bloco (Atlas): baixa quando a seção chega perto
+        // abre "A terra em bloco" já no lugar pedido, mesmo se ela ainda não carregou
+        function blocoIr(n) { window.TB_QUER = n; switchTab('mapa'); setTimeout(() => { const t = document.getElementById('tb'); if (t) t.scrollIntoView(); if (window.BLOCOS) BLOCOS.vai(n); }, 250); }
         function blocosCarregar() {
             if (typeof blocosInit === 'function') { blocosInit(); return; } if (document.getElementById('tb-js')) return;
             const v = '?v=' + encodeURIComponent(APP_VERSION.replace(/-.*/, '')), l = document.createElement('link'), t = document.createElement('script'); l.rel = 'stylesheet'; l.href = 'css/blocos.css' + v;
@@ -481,8 +483,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '4.9.0-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '4.9.1-teste';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['4.9.1', '25/12/2026', 'Revisão final: restaurar um backup agora junta livros, perfis e oficinas em vez de perder; o bloco abre no lugar certo; cada empresa mostra de onde vem a informação; números de Gaza atualizados.'],
             ['4.9.0', '25/12/2026', 'Aba nova: Antártida. O gelo em 3D, os sete países que dizem ser donos, o degelo e o que isso faz com a água de Gaza. No Atlas, Visto do céu: fotos de satélite da NASA para comparar duas datas, da noite de Gaza ao Mar Morto que encolhe.'],
             ['4.8.0', '25/12/2026', 'A terra em bloco, refeita: relevo bem mais fino, água com fundo que o corte atravessa e o subsolo de cada lugar tirado de estudos, com um perfil embaixo para tocar em cada camada. Pinça de dois dedos aproxima, aqui e na aba Capital.'],
             ['4.7.0', '25/12/2026', 'Atlas: A terra em bloco. Oito pedaços de chão recortados em 3D, de Jerusalém ao Nilo, com relevo e foto de satélite de verdade. Gire, corte ao meio, mude a hora do sol e veja a altura de cada linha.'],

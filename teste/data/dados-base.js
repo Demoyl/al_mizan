@@ -186,6 +186,7 @@
                 name: "Elbit Systems (ESLT)",
                 sector: "Drones Hermes, Munições, Vigilância de Fronteira",
                 quoteUrl: "https://www.google.com/finance/quote/ESLT:NASDAQ",
+                fontes: [["Elbit, resultado do 3º trimestre, 17/11/2026", "https://finviz.com/news/423726/elbit-systems-reports-third-quarter-2026-results"], ["Calcalist: carteira de US$ 33 bilhões", "https://www.calcalistech.com/ctechnews/article/0328yfoat"]],
                 backlog: "Carteira de pedidos recorde: US$ 33 bi ao fim do 3º tri/2026 (relatório da empresa, nov/2026)",
                 verified: "carteira conferida no relatório de nov/2026",
                 funds: "Investidores institucionais incluem grandes gestoras (BlackRock e outras) — conferir no relatório 13F",
@@ -195,6 +196,7 @@
                 name: "Lockheed Martin (LMT) & RTX / Raytheon",
                 sector: "Caças F-35I Adir, Mísseis Hellfire e Interceptadores",
                 quoteUrl: "https://www.google.com/finance/quote/LMT:NYSE",
+                fontes: [["Serviço de Pesquisa do Congresso dos EUA, ajuda a Israel, 28/5/2025", "https://www.congress.gov/crs_external_products/RL/PDF/RL33222/RL33222.53.pdf"], ["Universidade Brown, Costs of War, out/2025", "https://costsofwar.watson.brown.edu/sites/default/files/2025-10/Hartung_US_Military_Aid_to_Israel_Oct.20.pdf"]],
                 backlog: "Carteiras de centenas de bilhões de dólares — ver relatórios trimestrais de cada empresa",
                 verified: "",
                 funds: "Maiores acionistas: State Street, Vanguard, BlackRock (percentuais variam)",
@@ -202,17 +204,19 @@
             },
             {
                 name: "Palantir Technologies (PLTR)",
-                sector: "Inteligência Artificial Militar & Análise Preditiva",
+                sector: "Análise de dados e inteligência artificial militar",
                 quoteUrl: "https://www.google.com/finance/quote/PLTR:NASDAQ",
+                fontes: [["Bloomberg, 12/1/2024", "https://www.bloomberg.com/news/articles/2024-01-12/palantir-israel-agree-to-strategic-partnership-for-battle-tech"], ["Globes: o que a Palantir faz em Israel", "https://en.globes.co.il/en/article-what-is-palantir-doing-in-israel-1001468876"]],
                 backlog: "Parceria estratégica com o Ministério da Defesa de Israel anunciada em jan/2024",
                 verified: "",
                 funds: "Maiores acionistas: Vanguard, BlackRock, Peter Thiel (percentuais variam)",
-                details: "Fornece plataformas de integração de dados de batalha e algoritmos preditivos para forças armadas ocidentais; anunciou parceria estratégica com Israel em Tel Aviv em janeiro de 2024."
+                details: "Vende programas que juntam e analisam dados para forças armadas. Em janeiro de 2024, em Tel Aviv, anunciou parceria com o Ministério da Defesa de Israel para apoiar missões ligadas à guerra. Não foi dito qual tecnologia seria entregue."
             },
             {
                 name: "Chevron Corporation (CVX)",
                 sector: "Capital Fóssil Offshore (Campos Leviatã e Tamar)",
                 quoteUrl: "https://www.google.com/finance/quote/CVX:NYSE",
+                fontes: [["Al-Monitor, out/2020: Chevron vira operadora", "https://www.al-monitor.com/originals/2020/10/israel-us-egypt-yuval-steinitz-tamar-leviathan-gas-fields.html"], ["S&P Global, 20/7/2020: gás para Egito e Jordânia", "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/072020-chevron-buys-east-med-gas-producer-shale-driller-noble-energy-for-5-billion"]],
                 backlog: "Operadora de Leviatã e Tamar; exportação de gás para Egito e Jordânia",
                 verified: "",
                 funds: "Maiores acionistas: Vanguard, BlackRock, Berkshire Hathaway (percentuais variam)",
@@ -222,6 +226,7 @@
                 name: "Google (Alphabet) & Amazon (AWS)",
                 sector: "Nuvem & IA para o Governo de Israel (Projeto Nimbus)",
                 quoteUrl: "https://www.google.com/finance/quote/GOOGL:NASDAQ",
+                fontes: [["Reuters, 21/4/2021: Israel escolhe Amazon e Google", "https://sports.yahoo.com/israel-picks-amazons-aws-google-123712010.html"], ["Time, abr/2024: contrato do Google com o Ministério da Defesa", "https://time.com/6966102/google-contract-israel-defense-ministry-gaza-war/"], ["The Intercept, 2/12/2024", "https://theintercept.com/2024/12/02/google-project-nimbus-ai-israel/"]],
                 backlog: "Projeto Nimbus: contrato de ~US$ 1,2 bilhão (2021)",
                 verified: "",
                 funds: "Maiores acionistas: Vanguard, BlackRock, Fidelity (percentuais variam)",
@@ -229,12 +234,13 @@
             },
             {
                 name: "Caterpillar Inc. (CAT) & HD Hyundai",
-                sector: "Tratores Blindados D9 (Urbicídio e Demolições)",
+                sector: "Tratores D9 e escavadeiras",
                 quoteUrl: "https://www.google.com/finance/quote/CAT:NYSE",
-                backlog: "Fornecimento via programa FMS do Pentágono",
+                fontes: [["Governo dos EUA (DSCA), venda de D9, 28/2/2025", "https://www.dsca.mil/Press-Media/Major-Arms-Sales/Article-Display/Article/4088243/israel-caterpillar-d9-bulldozers"], ["Human Rights Watch, 20/11/2025: Jenin, Tulkarem e Nur Shams", "https://www.hrw.org/news/2025/11/20/west-bank-israel-emptying-refugee-camps-a-crime-against-humanity"], ["Anistia Internacional, 27/3/2025: máquinas HD Hyundai", "https://www.amnesty.org/en/latest/news/2025/03/south-korea-israel-opt-hd-hyundai-machinery-used-in-west-bank-demolitions/"], ["Times of Israel, 28/2/2025: os D9 e as casas em Gaza", "https://timesofisrael.com/liveblog_entry/us-announces-3-billion-in-pending-arms-sales-to-israel-including-armored-bulldozers/"]],
+                backlog: "Venda de tratores D9 aprovada pelos EUA em 28/2/2025: até US$ 295 milhões, pelo programa FMS, com entregas previstas a partir de 2027",
                 verified: "",
                 funds: "Maiores acionistas: Vanguard, BlackRock, State Street (percentuais variam)",
-                details: "Os tratores Caterpillar D9, blindados em Israel (apelidados de 'Doobi'), são ferramenta central de demolição de casas, olivais e infraestrutura em Gaza, Jenin e Tulkarem."
+                details: "Os tratores Caterpillar D9, blindados em Israel (apelidados de 'Doobi'), foram usados para derrubar casas em Gaza; o exército de Israel diz que eram usadas pelo Hamas. Nos campos de Jenin, Tulkarem e Nur Shams, a Human Rights Watch contou mais de 850 construções destruídas ou muito danificadas em 2025, com moradores relatando tratores do exército, sem citar a marca. A Anistia Internacional identificou máquinas da HD Hyundai em 59 demolições na Cisjordânia entre 2019 e 2025; a empresa nega envolvimento."
             }
         ];
 

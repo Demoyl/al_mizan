@@ -216,7 +216,8 @@
                           <p><strong>Carteira / contratos:</strong> ${c.backlog}</p>
                           <p><a href="${c.quoteUrl}" target="_blank" rel="noopener noreferrer" class="underline text-acid">Ver cotação ao vivo ↗</a></p>
                           <p><strong>Fundos Gestores & Acionistas:</strong> ${c.funds}</p>
-                          <p>${c.details}</p>`;
+                          <p>${c.details}</p>
+                          <p><strong>Fontes:</strong> ${(c.fontes || []).map(s => `<a href="${s[1]}" target="_blank" rel="noopener noreferrer" class="underline text-acid">${s[0]} ↗</a>`).join('; ')}</p>`;
             openDeepDiveModal("FRAÇÕES DO CAPITAL NA GUERRA", c.name, c.sector, body, "");
         }
 
