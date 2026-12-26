@@ -489,9 +489,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '5.4.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.4.1-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
-            ['5.4.0', '26/12/2026', 'Revisão das 16 abas no celular e no computador: acertos no destaque da Clemesha, nas caixinhas de marcar, nos Livros e num nome em árabe da Cozinha.'],
+            ['5.4.1', '26/12/2026', 'Revisão das 16 abas no celular e no computador: acertos no destaque da Clemesha, nas caixinhas de marcar, nos Livros e num nome em árabe da Cozinha.'],
             ['5.3.0', '26/12/2026', 'Em "A terra em bloco", o sol agora é o do lugar, na hora e no dia escolhidos: hoje, 21 de junho ou 21 de dezembro. Em "Da órbita à folha", quadros mostram o tamanho de um ponto da foto de cada satélite.'],
             ['5.2.0', '26/12/2026', 'A "Soberania vertical" virou maquete em 3D: gire, separe o céu, a terra e a água, pinte as Áreas A, B e C e siga as gotas do aquífero. O desenho antigo continua num botão.'],
             ['5.1.0', '26/12/2026', 'No Atlas, "Quem fotografa Gaza": um globo com os sete satélites de foto aberta, onde estão agora e quando passam. O "Visto do céu" troca sozinho de satélite, porque dois foram aposentados.'],

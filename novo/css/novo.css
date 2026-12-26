@@ -49,3 +49,4 @@ body.reduce-motion .osso i { animation: none; }
 /* 5.4: o play do destaque sai de cima do título; caixinhas no tom do tema escuro */
 #clem-lead .clem-play { left: auto; right: 16px; top: 16px; margin: 0; }
 body:not(.light-theme):not(.angelic-theme) input[type=checkbox] { color-scheme: dark; }
+#clem-lead .clem-cover > * { display: none; }
