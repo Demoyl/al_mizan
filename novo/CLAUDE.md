@@ -60,3 +60,6 @@ Rodar antes de publicar: fumaça nas 16 abas, separação da memória e o teste 
 
 ## Satélites aposentados
 Terra parou em 01/12/2026 e Suomi NPP em 02/11/2026. `js/ceu.js` troca para o NOAA-20 nessas datas; à noite usa `VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance`, a mesma medida da antiga.
+
+## Endereços (26/12/2026)
+Raiz: oficial (5.6.0, saído de `novo/`). `classico/`: 4.9.4 guardada; lê os dados do oficial e escreve só na gaveta `classico:`. `teste/`: 4.9.4 congelada. `novo/`: onde se constrói; gaveta `novo:`. Nada passa de `novo/` para a raiz sem o ok do Vitor.

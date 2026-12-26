@@ -509,14 +509,17 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '5.5.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.6.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            // 4º item: por que a versão ganhou destaque (aparece no "?")
+            ['5.6.0', '26/12/2026', 'O site novo virou o oficial. O anterior, 4.9.4, continua guardado num endereço próprio.', 'É a maior mudança desde a 4.0. O menu das 16 abas virou seis grupos. A Soberania vertical é uma maquete em 3D. Um globo mostra quais satélites fotografam Gaza. O sol dos blocos é o do lugar, na hora escolhida. E a primeira tela abre mais rápido.'],
             ['5.5.0', '26/12/2026', 'No topo do Atlas, atalhos que levam direto para cada parte. A primeira tela abre mais cedo e não pula mais.'],
             ['5.4.1', '26/12/2026', 'Revisão das 16 abas no celular e no computador: acertos no destaque da Clemesha, nas caixinhas de marcar, nos Livros e num nome em árabe da Cozinha.'],
             ['5.3.0', '26/12/2026', 'Em "A terra em bloco", o sol agora é o do lugar, na hora e no dia escolhidos: hoje, 21 de junho ou 21 de dezembro. Em "Da órbita à folha", quadros mostram o tamanho de um ponto da foto de cada satélite.'],
             ['5.2.0', '26/12/2026', 'A "Soberania vertical" virou maquete em 3D: gire, separe o céu, a terra e a água, pinte as Áreas A, B e C e siga as gotas do aquífero. O desenho antigo continua num botão.'],
             ['5.1.0', '26/12/2026', 'No Atlas, "Quem fotografa Gaza": um globo com os sete satélites de foto aberta, onde estão agora e quando passam. O "Visto do céu" troca sozinho de satélite, porque dois foram aposentados.'],
             ['5.0.0', '26/12/2026', 'Menu em seis grupos. El Niño com os dois índices, o oficial (RONI) e o antigo (ONI), num gráfico de tocar. Esperas com o contorno do que vai chegar. A busca de artigos guarda o último resultado.'],
+            ['4.9.4', '26/12/2026', 'O "Visto do céu" troca de satélite sozinho nas datas em que os antigos já estavam aposentados. Nos blocos, o botão "Tentar de novo" não some mais.'],
             ['4.9.3', '26/12/2026', 'Na foto da Antártida em setembro, o escuro do meio agora diz, bem discreto, que é a noite polar.'],
             ['4.9.2', '25/12/2026', 'Limpeza final do código. A aba Livros abre mais leve e sugere leituras também para quem visita a Antártida.'],
             ['4.9.1', '25/12/2026', 'Revisão final: restaurar um backup agora junta livros, perfis e oficinas em vez de perder; o bloco abre no lugar certo; cada empresa mostra de onde vem a informação; desemprego em Gaza com o número de 2025.'],
@@ -581,9 +584,12 @@
         ];
         function renderVersionInfo() {
             const box = document.getElementById('ver-card');
+            const D = APP_CHANGELOG.find(x => x[3]), raiz = typeof SITE_BASE === 'string' ? SITE_BASE : '';
+            const destaque = D ? `<div class="ver-dq"><p class="ver-dq-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.600.900-4.800 4.700 1.200 6.700L12 17.700l-5.900 3.200 1.200-6.700L2.500 9.500l6.600-.900z"/></svg><b>${D[0]}</b><span>Versão de destaque</span><button type="button" class="ver-q" aria-expanded="false" aria-controls="ver-pq" aria-label="Por que esta versão tem destaque">?</button></p><p id="ver-pq" hidden>${D[3]}</p><p>${D[2]} <a href="${raiz}classico/">Abrir a 4.9.4</a></p></div>` : '';
             if (box) box.innerHTML = `<h4>Al-Mizan <span>versão ${APP_VERSION}</span></h4>
-                <p>Numeração MAIOR.MENOR.CORREÇÃO: o primeiro número muda quando o site é redesenhado, o segundo quando ganha uma aba ou recurso novo, o terceiro quando algo é só consertado.</p>
-                <details><summary>O que mudou em cada versão</summary><ol>${APP_CHANGELOG.map(([v, d, t]) => `<li><b>${v}</b><span>${t}${d ? ` <em style="color:var(--text-muted);font-style:normal">(${d})</em>` : ''}</span></li>`).join('')}</ol></details>`;
+                <p>Numeração MAIOR.MENOR.CORREÇÃO: o primeiro número muda quando o site é redesenhado, o segundo quando ganha uma aba ou recurso novo, o terceiro quando algo é só consertado.</p>${destaque}
+                <details><summary>O que mudou em cada versão</summary><ol>${APP_CHANGELOG.map(([v, d, t, pq]) => `<li${pq ? ' class="is-dq"' : ''}><b>${v}${pq ? ' ★' : ''}</b><span>${t}${d ? ` <em style="color:var(--text-muted);font-style:normal">(${d})</em>` : ''}</span></li>`).join('')}</ol></details>`;
+            const q = box && box.querySelector('.ver-q'); if (q) q.onclick = () => { const p = document.getElementById('ver-pq'); p.hidden = !p.hidden; q.setAttribute('aria-expanded', String(!p.hidden)); };
             const f = document.getElementById('ver-foot');
             if (f) f.textContent = 'versão ' + APP_VERSION;
         }

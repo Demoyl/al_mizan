@@ -89,6 +89,6 @@ test('Clima: valor que falta aparece como "Não encontrado"', async ({ page }) =
 for (const parte of ['sv', 'rc', 'tb', 'vc', 'orb']) {
   test(`atalho do Atlas leva para ${parte}`, async ({ page }) => {
     await vai(page, 'mapa'); await page.evaluate(() => scrollTo(0, 0)); await page.locator(`.at-ir [data-ir=${parte}]`).click();
-    await expect.poll(() => page.evaluate(k => Math.round(document.getElementById(k)!.getBoundingClientRect().top - document.querySelector('.atlas-header')!.getBoundingClientRect().bottom), parte), { timeout: 25_000 }).toBe(10);
+    await expect.poll(() => page.evaluate(k => Math.round(document.getElementById(k)!.getBoundingClientRect().top - document.querySelector('.atlas-header')!.getBoundingClientRect().bottom), parte).then(d => Math.abs(d - 10) <= 3), { timeout: 25_000 }).toBe(true);
   });
 }

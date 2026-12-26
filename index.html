@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 3.7.0: instalar na tela inicial e usar sem internet (manifest + sw.js) -->
-    <meta name="theme-color" content="#101a3f">
     <link rel="manifest" href="/al_mizan/manifest.webmanifest">
+    <meta name="theme-color" content="#101a3f">
     <link rel="apple-touch-icon" href="/al_mizan/icons/apple-touch-icon.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,24 +13,27 @@
     <title>Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
     
     <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
-    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.9.4">
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=5.6.0">
 
     <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
     
     <!-- Fontes Witchcore & Acid Pixie -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/app.css?v=4.9.4">
-    <link rel="stylesheet" href="css/mais.css?v=4.9.4">
-    <link rel="stylesheet" href="css/god.css?v=4.9.4">
-    <link rel="stylesheet" href="css/grimorio-mais.css?v=4.9.4">
-<link rel="stylesheet" href="css/ajuda.css?v=4.9.4">
+    <link rel="stylesheet" href="css/app.css?v=5.6.0">
+    <link rel="stylesheet" href="css/mais.css?v=5.6.0">
+    <link rel="stylesheet" href="css/god.css?v=5.6.0">
+    <link rel="stylesheet" href="css/grimorio-mais.css?v=5.6.0">
+<link rel="stylesheet" href="css/ajuda.css?v=5.6.0">
+    <link rel="stylesheet" href="css/novo.css?v=5.6.0">
 </head>
 <body class="min-h-screen flex flex-col anil-theme">
 
     <!-- Notificação Silenciosa -->
     <div id="toast-box">Grimório sincronizado!</div>
 
+    <!-- 5.5: guarda o lugar do menu em grupos até ele chegar (js/menu.js) -->
+    <script>try { if (!JSON.parse(localStorage.getItem('almizan_settings_v9') || '{}').menuFila) document.body.classList.add('menu-vem'); } catch (e) {}</script>
     <!-- CABEÇALHO -->
     <header class="atlas-header">
         <div class="max-w-7xl mx-auto px-4 flex items-center gap-5">
@@ -56,7 +59,7 @@
                 <button onclick="switchTab('antartida')" id="tabbtn-antartida" class="atlas-tab tab-nav-btn" title="O gelo, os donos e o mar que sobe">Antártida</button>
                 <button onclick="switchTab('biblioteca')" id="tabbtn-biblioteca" class="atlas-tab tab-nav-btn">Grimório</button>
             </nav>
-            <span id="global-sync-badge" class="sync-note hidden xl:inline" title="Clima, mar, El Niño e notícias se atualizam sozinhos a cada 5 minutos">sincronizando…</span>
+            <span id="global-sync-badge" class="sync-note hidden xl:inline" title="Clima, mar, El Niño e notícias se atualizam sozinhos a cada 5 minutos">ainda sem leitura</span>
             <button onclick="toggleSettingsModal()" class="icon-btn" title="Ajustes, temas e acessibilidade">Ajustes</button>
         </div>
     </header>
@@ -74,7 +77,7 @@
                         <circle cx="150" cy="150" r="146" stroke-width="1.6" pathLength="1" class="astro-draw"/>
                         <circle cx="150" cy="150" r="131" stroke-width="1" pathLength="1" class="astro-draw"/>
                         <circle cx="150" cy="150" r="110" stroke-width="0.7" pathLength="1" class="astro-draw" stroke-opacity="0.7"/>
-                        <g class="astro-fade"><line x1="150.0" y1="19.0" x2="150.0" y2="8.0" stroke-width="1.1"/><line x1="161.4" y1="19.5" x2="161.8" y2="15.5" stroke-width="0.6"/><line x1="172.7" y1="21.0" x2="174.0" y2="14.1" stroke-width="0.6"/><line x1="183.9" y1="23.5" x2="184.9" y2="19.6" stroke-width="0.6"/><line x1="194.8" y1="26.9" x2="197.2" y2="20.3" stroke-width="0.6"/><line x1="205.4" y1="31.3" x2="207.1" y2="27.6" stroke-width="0.6"/><line x1="215.5" y1="36.6" x2="221.0" y2="27.0" stroke-width="1.1"/><line x1="225.1" y1="42.7" x2="227.4" y2="39.4" stroke-width="0.6"/><line x1="234.2" y1="49.6" x2="238.7" y2="44.3" stroke-width="0.6"/><line x1="242.6" y1="57.4" x2="245.5" y2="54.5" stroke-width="0.6"/><line x1="250.4" y1="65.8" x2="255.7" y2="61.3" stroke-width="0.6"/><line x1="257.3" y1="74.9" x2="260.6" y2="72.6" stroke-width="0.6"/><line x1="263.4" y1="84.5" x2="273.0" y2="79.0" stroke-width="1.1"/><line x1="268.7" y1="94.6" x2="272.4" y2="92.9" stroke-width="0.6"/><line x1="273.1" y1="105.2" x2="279.7" y2="102.8" stroke-width="0.6"/><line x1="276.5" y1="116.1" x2="280.4" y2="115.1" stroke-width="0.6"/><line x1="279.0" y1="127.3" x2="285.9" y2="126.0" stroke-width="0.6"/><line x1="280.5" y1="138.6" x2="284.5" y2="138.2" stroke-width="0.6"/><line x1="281.0" y1="150.0" x2="292.0" y2="150.0" stroke-width="1.1"/><line x1="280.5" y1="161.4" x2="284.5" y2="161.8" stroke-width="0.6"/><line x1="279.0" y1="172.7" x2="285.9" y2="174.0" stroke-width="0.6"/><line x1="276.5" y1="183.9" x2="280.4" y2="184.9" stroke-width="0.6"/><line x1="273.1" y1="194.8" x2="279.7" y2="197.2" stroke-width="0.6"/><line x1="268.7" y1="205.4" x2="272.4" y2="207.1" stroke-width="0.6"/><line x1="263.4" y1="215.5" x2="273.0" y2="221.0" stroke-width="1.1"/><line x1="257.3" y1="225.1" x2="260.6" y2="227.4" stroke-width="0.6"/><line x1="250.4" y1="234.2" x2="255.7" y2="238.7" stroke-width="0.6"/><line x1="242.6" y1="242.6" x2="245.5" y2="245.5" stroke-width="0.6"/><line x1="234.2" y1="250.4" x2="238.7" y2="255.7" stroke-width="0.6"/><line x1="225.1" y1="257.3" x2="227.4" y2="260.6" stroke-width="0.6"/><line x1="215.5" y1="263.4" x2="221.0" y2="273.0" stroke-width="1.1"/><line x1="205.4" y1="268.7" x2="207.1" y2="272.4" stroke-width="0.6"/><line x1="194.8" y1="273.1" x2="197.2" y2="279.7" stroke-width="0.6"/><line x1="183.9" y1="276.5" x2="184.9" y2="280.4" stroke-width="0.6"/><line x1="172.7" y1="279.0" x2="174.0" y2="285.9" stroke-width="0.6"/><line x1="161.4" y1="280.5" x2="161.8" y2="284.5" stroke-width="0.6"/><line x1="150.0" y1="281.0" x2="150.0" y2="292.0" stroke-width="1.1"/><line x1="138.6" y1="280.5" x2="138.2" y2="284.5" stroke-width="0.6"/><line x1="127.3" y1="279.0" x2="126.0" y2="285.9" stroke-width="0.6"/><line x1="116.1" y1="276.5" x2="115.1" y2="280.4" stroke-width="0.6"/><line x1="105.2" y1="273.1" x2="102.8" y2="279.7" stroke-width="0.6"/><line x1="94.6" y1="268.7" x2="92.9" y2="272.4" stroke-width="0.6"/><line x1="84.5" y1="263.4" x2="79.0" y2="273.0" stroke-width="1.1"/><line x1="74.9" y1="257.3" x2="72.6" y2="260.6" stroke-width="0.6"/><line x1="65.8" y1="250.4" x2="61.3" y2="255.7" stroke-width="0.6"/><line x1="57.4" y1="242.6" x2="54.5" y2="245.5" stroke-width="0.6"/><line x1="49.6" y1="234.2" x2="44.3" y2="238.7" stroke-width="0.6"/><line x1="42.7" y1="225.1" x2="39.4" y2="227.4" stroke-width="0.6"/><line x1="36.6" y1="215.5" x2="27.0" y2="221.0" stroke-width="1.1"/><line x1="31.3" y1="205.4" x2="27.6" y2="207.1" stroke-width="0.6"/><line x1="26.9" y1="194.8" x2="20.3" y2="197.2" stroke-width="0.6"/><line x1="23.5" y1="183.9" x2="19.6" y2="184.9" stroke-width="0.6"/><line x1="21.0" y1="172.7" x2="14.1" y2="174.0" stroke-width="0.6"/><line x1="19.5" y1="161.4" x2="15.5" y2="161.8" stroke-width="0.6"/><line x1="19.0" y1="150.0" x2="8.0" y2="150.0" stroke-width="1.1"/><line x1="19.5" y1="138.6" x2="15.5" y2="138.2" stroke-width="0.6"/><line x1="21.0" y1="127.3" x2="14.1" y2="126.0" stroke-width="0.6"/><line x1="23.5" y1="116.1" x2="19.6" y2="115.1" stroke-width="0.6"/><line x1="26.9" y1="105.2" x2="20.3" y2="102.8" stroke-width="0.6"/><line x1="31.3" y1="94.6" x2="27.6" y2="92.9" stroke-width="0.6"/><line x1="36.6" y1="84.5" x2="27.0" y2="79.0" stroke-width="1.1"/><line x1="42.7" y1="74.9" x2="39.4" y2="72.6" stroke-width="0.6"/><line x1="49.6" y1="65.8" x2="44.3" y2="61.3" stroke-width="0.6"/><line x1="57.4" y1="57.4" x2="54.5" y2="54.5" stroke-width="0.6"/><line x1="65.8" y1="49.6" x2="61.3" y2="44.3" stroke-width="0.6"/><line x1="74.9" y1="42.7" x2="72.6" y2="39.4" stroke-width="0.6"/><line x1="84.5" y1="36.6" x2="79.0" y2="27.0" stroke-width="1.1"/><line x1="94.6" y1="31.3" x2="92.9" y2="27.6" stroke-width="0.6"/><line x1="105.2" y1="26.9" x2="102.8" y2="20.3" stroke-width="0.6"/><line x1="116.1" y1="23.5" x2="115.1" y2="19.6" stroke-width="0.6"/><line x1="127.3" y1="21.0" x2="126.0" y2="14.1" stroke-width="0.6"/><line x1="138.6" y1="19.5" x2="138.2" y2="15.5" stroke-width="0.6"/><text x="150.0" y="32.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٠</text><text x="210.5" y="48.2" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٠</text><text x="254.8" y="92.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٦٠</text><text x="271.0" y="153.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٩٠</text><text x="254.8" y="213.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٢٠</text><text x="210.5" y="257.8" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٥٠</text><text x="150.0" y="274.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٨٠</text><text x="89.5" y="257.8" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢١٠</text><text x="45.2" y="213.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢٤٠</text><text x="29.0" y="153.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢٧٠</text><text x="45.2" y="92.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٠٠</text><text x="89.5" y="48.2" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٣٠</text></g>
+                        <g class="astro-fade"><line x1="150.0" y1="19.0" x2="150.0" y2="8.0" stroke-width="1.1"/><line x1="161.4" y1="19.5" x2="161.8" y2="15.5" stroke-width="0.6"/><line x1="172.7" y1="21.0" x2="174.0" y2="14.1" stroke-width="0.6"/><line x1="183.9" y1="23.5" x2="184.9" y2="19.6" stroke-width="0.6"/><line x1="194.8" y1="26.9" x2="197.2" y2="20.3" stroke-width="0.6"/><line x1="205.4" y1="31.3" x2="207.1" y2="27.6" stroke-width="0.6"/><line x1="215.5" y1="36.6" x2="221.0" y2="27.0" stroke-width="1.1"/><line x1="225.1" y1="42.7" x2="227.4" y2="39.4" stroke-width="0.6"/><line x1="234.2" y1="49.6" x2="238.7" y2="44.3" stroke-width="0.6"/><line x1="242.6" y1="57.4" x2="245.5" y2="54.5" stroke-width="0.6"/><line x1="250.4" y1="65.8" x2="255.7" y2="61.3" stroke-width="0.6"/><line x1="257.3" y1="74.9" x2="260.6" y2="72.6" stroke-width="0.6"/><line x1="263.4" y1="84.5" x2="273.0" y2="79.0" stroke-width="1.1"/><line x1="268.7" y1="94.6" x2="272.4" y2="92.9" stroke-width="0.6"/><line x1="273.1" y1="105.2" x2="279.7" y2="102.8" stroke-width="0.6"/><line x1="276.5" y1="116.1" x2="280.4" y2="115.1" stroke-width="0.6"/><line x1="279.0" y1="127.3" x2="285.9" y2="126.0" stroke-width="0.6"/><line x1="280.5" y1="138.6" x2="284.5" y2="138.2" stroke-width="0.6"/><line x1="281.0" y1="150.0" x2="292.0" y2="150.0" stroke-width="1.1"/><line x1="280.5" y1="161.4" x2="284.5" y2="161.8" stroke-width="0.6"/><line x1="279.0" y1="172.7" x2="285.9" y2="174.0" stroke-width="0.6"/><line x1="276.5" y1="183.9" x2="280.4" y2="184.9" stroke-width="0.6"/><line x1="273.1" y1="194.8" x2="279.7" y2="197.2" stroke-width="0.6"/><line x1="268.7" y1="205.4" x2="272.4" y2="207.1" stroke-width="0.6"/><line x1="263.4" y1="215.5" x2="273.0" y2="221.0" stroke-width="1.1"/><line x1="257.3" y1="225.1" x2="260.6" y2="227.4" stroke-width="0.6"/><line x1="250.4" y1="234.2" x2="255.7" y2="238.7" stroke-width="0.6"/><line x1="242.6" y1="242.6" x2="245.5" y2="245.5" stroke-width="0.6"/><line x1="234.2" y1="250.4" x2="238.7" y2="255.7" stroke-width="0.6"/><line x1="225.1" y1="257.3" x2="227.4" y2="260.6" stroke-width="0.6"/><line x1="215.5" y1="263.4" x2="221.0" y2="273.0" stroke-width="1.1"/><line x1="205.4" y1="268.7" x2="207.1" y2="272.4" stroke-width="0.6"/><line x1="194.8" y1="273.1" x2="197.2" y2="279.7" stroke-width="0.6"/><line x1="183.9" y1="276.5" x2="184.9" y2="280.4" stroke-width="0.6"/><line x1="172.7" y1="279.0" x2="174.0" y2="285.9" stroke-width="0.6"/><line x1="161.4" y1="280.5" x2="161.8" y2="284.5" stroke-width="0.6"/><line x1="150.0" y1="281.0" x2="150.0" y2="292.0" stroke-width="1.1"/><line x1="138.6" y1="280.5" x2="138.2" y2="284.5" stroke-width="0.6"/><line x1="127.3" y1="279.0" x2="126.0" y2="285.9" stroke-width="0.6"/><line x1="116.1" y1="276.5" x2="115.1" y2="280.4" stroke-width="0.6"/><line x1="105.2" y1="273.1" x2="102.8" y2="279.7" stroke-width="0.6"/><line x1="94.6" y1="268.7" x2="92.9" y2="272.4" stroke-width="0.6"/><line x1="84.5" y1="263.4" x2="79.0" y2="273.0" stroke-width="1.1"/><line x1="74.9" y1="257.3" x2="72.6" y2="260.6" stroke-width="0.6"/><line x1="65.8" y1="250.4" x2="61.3" y2="255.7" stroke-width="0.6"/><line x1="57.4" y1="242.6" x2="54.5" y2="245.5" stroke-width="0.6"/><line x1="49.6" y1="234.2" x2="44.3" y2="238.7" stroke-width="0.6"/><line x1="42.7" y1="225.1" x2="39.4" y2="227.4" stroke-width="0.6"/><line x1="36.6" y1="215.5" x2="27.0" y2="221.0" stroke-width="1.1"/><line x1="31.3" y1="205.4" x2="27.6" y2="207.1" stroke-width="0.6"/><line x1="26.9" y1="194.8" x2="20.3" y2="197.2" stroke-width="0.6"/><line x1="23.5" y1="183.9" x2="19.6" y2="184.9" stroke-width="0.6"/><line x1="21.0" y1="172.7" x2="14.1" y2="174.0" stroke-width="0.6"/><line x1="19.5" y1="161.4" x2="15.5" y2="161.8" stroke-width="0.6"/><line x1="19.0" y1="150.0" x2="8.0" y2="150.0" stroke-width="1.1"/><line x1="19.5" y1="138.6" x2="15.5" y2="138.2" stroke-width="0.6"/><line x1="21.0" y1="127.3" x2="14.1" y2="126.0" stroke-width="0.6"/><line x1="23.5" y1="116.1" x2="19.6" y2="115.1" stroke-width="0.6"/><line x1="26.9" y1="105.2" x2="20.3" y2="102.8" stroke-width="0.6"/><line x1="31.3" y1="94.6" x2="27.6" y2="92.9" stroke-width="0.6"/><line x1="36.6" y1="84.5" x2="27.0" y2="79.0" stroke-width="1.1"/><line x1="42.7" y1="74.9" x2="39.4" y2="72.6" stroke-width="0.6"/><line x1="49.6" y1="65.8" x2="44.3" y2="61.3" stroke-width="0.6"/><line x1="57.4" y1="57.4" x2="54.5" y2="54.5" stroke-width="0.6"/><line x1="65.8" y1="49.6" x2="61.3" y2="44.3" stroke-width="0.6"/><line x1="74.9" y1="42.7" x2="72.6" y2="39.4" stroke-width="0.6"/><line x1="84.5" y1="36.6" x2="79.0" y2="27.0" stroke-width="1.1"/><line x1="94.6" y1="31.3" x2="92.9" y2="27.6" stroke-width="0.6"/><line x1="105.2" y1="26.9" x2="102.8" y2="20.3" stroke-width="0.6"/><line x1="116.1" y1="23.5" x2="115.1" y2="19.6" stroke-width="0.6"/><line x1="127.3" y1="21.0" x2="126.0" y2="14.1" stroke-width="0.6"/><line x1="138.6" y1="19.5" x2="138.2" y2="15.5" stroke-width="0.6"/><text lang="ar" x="150.0" y="32.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٠</text><text lang="ar" x="210.5" y="48.2" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٠</text><text lang="ar" x="254.8" y="92.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٦٠</text><text lang="ar" x="271.0" y="153.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٩٠</text><text lang="ar" x="254.8" y="213.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٢٠</text><text lang="ar" x="210.5" y="257.8" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٥٠</text><text lang="ar" x="150.0" y="274.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٨٠</text><text lang="ar" x="89.5" y="257.8" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢١٠</text><text lang="ar" x="45.2" y="213.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢٤٠</text><text lang="ar" x="29.0" y="153.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢٧٠</text><text lang="ar" x="45.2" y="92.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٠٠</text><text lang="ar" x="89.5" y="48.2" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٣٠</text></g>
                         <g class="astro-fade" stroke-opacity="0.55" stroke-width="0.6">
                             <circle cx="150" cy="150" r="62"/>
                             <circle cx="150" cy="150" r="38" stroke-dasharray="2 3"/>
@@ -102,6 +105,8 @@
                 </svg>
                 <div>
                     <p class="hoje-date" id="hoje-date"></p>
+                    <!-- 5.5: a data entra já no primeiro desenho; js/hoje.js escreve a mesma frase depois -->
+                    <script>(function () { function moonPhase(d) { const syn = 29.530588853; const ref = Date.UTC(2000, 0, 6, 18, 14); let age = ((d.getTime() - ref) / 86400000) % syn; if (age < 0) age += syn; const names = [[1.85, 'lua nova'], [5.54, 'lua crescente'], [9.23, 'quarto crescente'], [12.92, 'crescente gibosa'], [16.61, 'lua cheia'], [20.3, 'minguante gibosa'], [23.99, 'quarto minguante'], [27.68, 'lua minguante'], [31, 'lua nova']]; return names.find(n => age < n[0])[1]; } var d = new Date(); document.getElementById('hoje-date').textContent = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + moonPhase(d); })();</script>
                     <h1 class="hoje-title">Al-Mizan</h1>
                     <p class="hoje-ar" lang="ar" dir="rtl" style="text-align:left;">الميزان والكيمياء</p>
                     <p class="hoje-sub">Atlas de estudos de Julha: a geografia da Palestina, a crítica do valor e o pensamento árabe, com notícias, clima e dados que se atualizam sozinhos.</p>
@@ -116,18 +121,18 @@
                 <button class="hoje-stat" onclick="switchTab('timemachine')"><div class="hoje-stat-v" id="hoje-stat-news">—</div><div class="hoje-stat-l" id="hoje-stat-news-l">notícias novas</div></button>
                 <button class="hoje-stat" onclick="switchTab('clima')"><div class="hoje-stat-v" id="hoje-stat-temp">—</div><div class="hoje-stat-l" id="hoje-stat-temp-l">Gaza agora</div></button>
                 <button class="hoje-stat" onclick="switchTab('clima')"><div class="hoje-stat-v" id="hoje-stat-sea">—</div><div class="hoje-stat-l">mar de Gaza</div></button>
-                <button class="hoje-stat" onclick="switchTab('clima')"><div class="hoje-stat-v" id="hoje-stat-enso">—</div><div class="hoje-stat-l" id="hoje-stat-enso-l">El Niño (índice ONI)</div></button>
+                <button class="hoje-stat" onclick="switchTab('clima')"><div class="hoje-stat-v" id="hoje-stat-enso">—</div><div class="hoje-stat-l" id="hoje-stat-enso-l">El Niño</div></button>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 <div class="lg:col-span-7">
                     <h2 class="hoje-h2">Últimas notícias <button onclick="switchTab('timemachine')">Ver todas e arquivar</button></h2>
-                    <ol class="hoje-news" id="hoje-news"><li class="hoje-muted">Buscando nas fontes…</li></ol>
+                    <ol class="hoje-news" id="hoje-news"><li><div class="osso" role="status"><span class="so-leitor">Buscando notícias nas fontes</span><i></i><i></i><i></i><i></i><i></i><i></i></div></li></ol>
                 </div>
                 <div class="lg:col-span-5 space-y-10">
                     <div>
                         <h2 class="hoje-h2">Revisar agora</h2>
-                        <div id="hoje-srs" class="hoje-srs"><p class="hoje-muted">Contando os cartões…</p></div>
+                        <div id="hoje-srs" class="hoje-srs"><div class="osso" role="status"><span class="so-leitor">Contando os cartões</span><i></i><i></i></div></div>
                     </div>
                     <div>
                         <h2 class="hoje-h2">Treino misturado</h2>
@@ -214,6 +219,8 @@
         </section>
 
         <section id="sec-mapa" class="tab-section space-y-4">
+            <!-- 5.5: atalhos para as partes do Atlas (atlasIr, em navegacao.js) -->
+            <nav class="at-ir" aria-label="Partes do Atlas"><button type="button" data-ir="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v3M16 9v3M11 15v3"/></svg><span><b>Céu, terra e água</b><small>maquete 3D</small></span></button><button type="button" data-ir="rc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg><span><b>Rotas do capital</b><small>cinco quadros</small></span></button><button type="button" data-ir="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span><b>A terra em bloco</b><small>relevo 3D</small></span></button><button type="button" data-ir="vc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M9 12H6m2-2-2 2 2 2M15 12h3m-2-2 2 2-2 2"/></svg><span><b>Visto do céu</b><small>antes e depois</small></span></button><button type="button" data-ir="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M4.5 17.5C2 14 7 8 12.500 5.500S21 4 20.500 6.500"/><circle cx="20" cy="6" r="1.600"/></svg><span><b>Quem fotografa Gaza</b><small>satélites agora</small></span></button></nav>
             
             <!-- Barra de Controles de Câmera e Satélite -->
             <div class="witch-card p-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
@@ -418,6 +425,12 @@
                 <div id="vc-corpo" aria-busy="true"><p role="status">As fotos abrem quando você chega aqui.</p></div>
             </section>
 
+            <!-- 5.1.0: Quem fotografa Gaza (js/orbita.js, js/orbita-conta.js e css/orbita.css baixam quando a seção chega perto) -->
+            <section id="orb" class="ob" aria-labelledby="ob-h">
+                <header><h3 id="ob-h" class="ob-h">Quem fotografa Gaza <span lang="ar" dir="rtl">مَن يُصوّر غزّة</span></h3><p class="ob-intro">Sete satélites fazem as fotos que todo mundo pode baixar. Veja onde cada um está agora e quando passa sobre Gaza.</p></header>
+                <div id="ob-corpo" aria-busy="true"><div class="osso" role="status"><span class="so-leitor">O globo abre quando você chega aqui</span><i></i><i></i><i class="alto"></i></div></div>
+            </section>
+
             <!-- PAINEL RÁPIDO: MONITORAMENTO DE GAZA EM TEMPO REAL (POR SETOR GEOGRÁFICO) -->
             <div class="witch-card p-4 space-y-3">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-purple-800 pb-2">
@@ -458,7 +471,7 @@
         <!-- ================================================================= -->
         <!-- ABA 3: FILOSOFIA (IBN SINA, IBN KHALDUN) & LITERATURA ÁRABE       -->
         <!-- ================================================================= -->
-        <section id="sec-estante" class="tab-section"><p>Abrindo a estante…</p></section>
+        <section id="sec-estante" class="tab-section"><div class="osso" role="status"><span class="so-leitor">Abrindo a estante</span><i></i><i></i><i class="alto"></i><i class="alto"></i></div></section>
 
         <section id="sec-livros" class="tab-section"><p>Abrindo a biblioteca…</p></section>
 
@@ -537,7 +550,7 @@
                         <h2 class="text-2xl font-witch font-bold text-white">Clima do Levante: ilhas de calor em Gaza e relevo</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span id="nasa-live-date-badge" class="witch-panel px-2.5 py-1.5 text-xs font-mono-custom text-gold border border-yellow-500">Passagem Orbital NASA: Calculando...</span>
+                        <span id="nasa-live-date-badge" class="witch-panel px-2.5 py-1.5 text-xs font-mono-custom text-gold border border-yellow-500">Mapa de calor: Open-Meteo</span>
                         <button onclick="fetchLiveLevanteWeather()" class="btn-acid px-3 py-1.5 rounded-lg text-xs font-mono-custom">Atualizar temperaturas</button>
                         <button onclick="toggleThermalSatelliteLayer()" id="btn-toggle-nasa-layer" class="btn-pixie px-3 py-1.5 rounded-lg text-xs font-mono-custom">Ligar mapa de calor ao vivo</button>
                     </div>
@@ -720,16 +733,16 @@
                 <!-- v9: Indicadores reais do ENSO -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div class="witch-panel p-3 border-l-4 border-red-500 space-y-1">
-                        <div class="text-xs font-mono-custom text-purple-300">1. ÍNDICE ONI (NIÑO 3.4)</div>
+                        <div class="text-xs font-mono-custom text-purple-300">1. ÍNDICE <span class="en-nome">RONI</span></div>
                         <div id="enso-oni" class="text-xl font-witch font-bold text-acid">…</div>
                         <span id="enso-oni-badge" class="data-badge db-ref">NOAA/CPC</span>
-                        <details class="hx-cx"><summary><span>O que é</span></summary><div class="text-xs text-gray-300">média de 3 meses da anomalia da temperatura do mar na região Niño 3.4 (Pacífico central). De +0,5 °C para cima é sinal de El Niño; de −0,5 °C para baixo, de La Niña. Foi o índice oficial da NOAA até janeiro de 2026. Desde fevereiro ela usa o RONI, que desconta o aquecimento médio dos trópicos: no trimestre JAS 2026, o ONI marcava +2,16 e o RONI, +1,69.</div></details>
+                        <details class="hx-cx"><summary><span>O que é</span></summary><div class="text-xs text-gray-300">os dois índices usam a média de 3 meses da anomalia da temperatura do mar na região Niño 3.4 (Pacífico central). De +0,5 °C para cima é sinal de El Niño; de −0,5 °C para baixo, de La Niña. O ONI foi o índice oficial da NOAA até janeiro de 2026. Desde fevereiro ela usa o RONI, que desconta o aquecimento médio dos trópicos: no trimestre JAS 2026, o ONI marcava +2,16 e o RONI, +1,69.</div></details>
                     </div>
                     <div class="witch-panel p-3 border-l-4 border-yellow-400 space-y-1">
                         <div class="text-xs font-mono-custom text-purple-300">2. FASE ATUAL</div>
                         <div id="enso-phase" class="text-xl font-witch font-bold text-gold">…</div>
-                        <span class="data-badge db-real">calculada a partir do ONI</span>
-                        <details class="hx-cx"><summary><span>Escala usual</span></summary><div class="text-xs text-gray-300">+0,5 fraco · +1,0 moderado · +1,5 forte · +2,0 muito forte. Um episódio só entra no registro histórico com o limiar mantido por 5 trimestres seguidos. Pelo RONI, a força pode cair um degrau.</div></details>
+                        <span class="data-badge db-real">calculada pelo <span class="en-nome">RONI</span></span>
+                        <details class="hx-cx"><summary><span>Escala usual</span></summary><div class="text-xs text-gray-300">+0,5 fraco · +1,0 moderado · +1,5 forte · +2,0 muito forte. Um episódio só entra no registro histórico com o limiar mantido por 5 trimestres seguidos. Pelos dois índices, a força pode sair diferente.</div></details>
                     </div>
                     <div class="witch-panel p-3 border-l-4 border-pink-500 space-y-1">
                         <div class="text-xs font-mono-custom text-purple-300">3. Mar no Pacífico agora (Equador, 140° Oeste)</div>
@@ -747,13 +760,14 @@
                     </div>
                 </div>
 
-                <!-- Gráfico real do ONI -->
-                <div class="witch-panel p-3 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-custom">
-                        <span class="text-acid font-bold">ÍNDICE ONI — ÚLTIMOS 24 TRIMESTRES MÓVEIS (°C)</span>
-                        <span class="text-purple-300"><span class="eco-legend-chip" style="background:#ef4444"></span>El Niño (≥ +0,5) <span class="eco-legend-chip" style="background:#38bdf8"></span>La Niña (≤ −0,5) <span class="eco-legend-chip" style="background:#a1a1aa"></span>neutro — fonte: <a class="underline" href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php" target="_blank" rel="noopener noreferrer">NOAA/CPC ↗</a></span>
-                    </div>
-                    <canvas id="elnino-chart-canvas" width="760" height="190" class="w-full rounded bg-black bg-opacity-40"></canvas>
+                <!-- El Niño: RONI e ONI, 24 trimestres -->
+                <div class="witch-panel p-4 space-y-2" id="en-graf">
+                    <div class="en-cab"><h4>Dois anos do Pacífico, de três em três meses</h4>
+                        <div class="en-op" role="group" aria-label="Qual índice mostrar"><button type="button" data-en="roni" aria-pressed="true">RONI</button><button type="button" data-en="oni" aria-pressed="false">ONI</button></div></div>
+                    <p class="en-le" id="en-le" aria-live="polite"></p>
+                    <svg id="en-svg" tabindex="0" role="img"></svg>
+                    <div class="en-leg"><span><i style="background:#e0705c"></i>El Niño, de +0,5 para cima</span><span><i style="background:#5aa9d6"></i>La Niña, de −0,5 para baixo</span><span><i style="background:#8b93a3"></i>neutro</span><span><i class="tr"></i>o outro índice</span></div>
+                    <details class="hx-cx"><summary><span>De onde vem</span></summary><div class="text-xs text-gray-300"><p id="en-fonte"></p><p>RONI é o oficial desde fevereiro de 2026: tira a média de aquecimento dos trópicos, para mostrar só o que é do El Niño. <a class="underline" href="https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt" target="_blank" rel="noopener noreferrer">Arquivo do RONI ↗</a> <a class="underline" href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt" target="_blank" rel="noopener noreferrer">Arquivo do ONI ↗</a> <a class="underline" href="https://weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf" target="_blank" rel="noopener noreferrer">Aviso da troca ↗</a></p></div></details>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
@@ -917,7 +931,7 @@
                     <div>
                         <input id="lang-work-in" dir="rtl" lang="ar" autocomplete="off" spellcheck="false" oninput="langWork(this.value)" aria-label="Palavra em árabe">
                         <div class="lang-presets">
-                            <button onclick="langWorkSet('فِلَسْطِين')">فلسطين</button><button onclick="langWorkSet('القُدْس')">القدس</button><button onclick="langWorkSet('صُمُود')">صمود</button><button onclick="langWorkSet('زَيْتُون')">زيتون</button><button onclick="langWorkSet('حُرِّيَّة')">حرية</button><button onclick="langWorkSet('ذَاكِرَة')">ذاكرة</button><button onclick="langWorkSet('نَقْد القِيمَة')">نقد القيمة</button>
+                            <button lang="ar" dir="rtl" onclick="langWorkSet('فِلَسْطِين')">فلسطين</button><button lang="ar" dir="rtl" onclick="langWorkSet('القُدْس')">القدس</button><button lang="ar" dir="rtl" onclick="langWorkSet('صُمُود')">صمود</button><button lang="ar" dir="rtl" onclick="langWorkSet('زَيْتُون')">زيتون</button><button lang="ar" dir="rtl" onclick="langWorkSet('حُرِّيَّة')">حرية</button><button lang="ar" dir="rtl" onclick="langWorkSet('ذَاكِرَة')">ذاكرة</button><button lang="ar" dir="rtl" onclick="langWorkSet('نَقْد القِيمَة')">نقد القيمة</button>
                         </div>
                         <div id="lang-kbd" aria-label="Teclado árabe"></div>
                     </div>
@@ -1164,7 +1178,7 @@
                     <p class="clem-role">Historiadora, professora de História Árabe Contemporânea da USP. Entrevistas, vídeos, artigos e citações dela na imprensa, com busca nova a cada 15 minutos.</p>
                     <div id="clem-sources" aria-label="Fontes consultadas"></div>
                 </div>
-                <div id="clem-lead"><div class="clem-lead-txt"><span class="clem-lead-k">Carregando…</span></div></div>
+                <div id="clem-lead"><div class="clem-lead-txt"><div class="osso" role="status"><span class="so-leitor">Buscando o que há de novo</span><i></i><i></i><i></i></div></div></div>
             </header>
             <div class="clem-grid">
                 <div>
@@ -1542,28 +1556,29 @@
     <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
     <!-- ================================================================= -->
     <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
-    <script src="js/relato.js?v=4.9.4"></script>
-    <script src="js/base.js?v=4.9.4"></script>
-    <script src="data/dados-base.js?v=4.9.4"></script>
-    <script src="js/atlas-mapas.js?v=4.9.4"></script>
-    <script src="js/atlas-dossie-capital.js?v=4.9.4"></script>
-    <script src="js/clima-elnino.js?v=4.9.4"></script>
-    <script src="js/noticias-arquivo.js?v=4.9.4"></script>
-    <script src="js/tarot-grimorio.js?v=4.9.4"></script>
-    <script src="js/navegacao.js?v=4.9.4"></script>
-    <script src="js/cinema-musica.js?v=4.9.4"></script>
-    <script src="js/lingua-arabe.js?v=4.9.4"></script>
-    <script src="js/atelie-rede.js?v=4.9.4"></script>
-    <script src="js/territorio-noticias-ajustes.js?v=4.9.4"></script>
-    <script src="js/perguntas.js?v=4.9.4"></script>
-    <script src="js/pensamento-agua.js?v=4.9.4"></script>
-    <script src="js/estudo-backup.js?v=4.9.4"></script>
-    <script src="js/economia.js?v=4.9.4"></script>
-    <script src="js/hoje.js?v=4.9.4"></script>
-    <script src="js/territorio-tempo-inicio.js?v=4.9.4"></script>
-    <script src="js/ajustes-mais.js?v=4.9.4"></script>
-    <script src="js/ajustes-god.js?v=4.9.4"></script>
-    <script src="js/grimorio-mais.js?v=4.9.4"></script>
-<script src="js/ajuda.js?v=4.9.4"></script>
+    <script src="js/relato.js?v=5.6.0"></script>
+    <script src="js/base.js?v=5.6.0"></script>
+    <script src="data/dados-base.js?v=5.6.0"></script>
+    <script src="js/atlas-mapas.js?v=5.6.0"></script>
+    <script src="js/atlas-dossie-capital.js?v=5.6.0"></script>
+    <script src="js/clima-elnino.js?v=5.6.0"></script>
+    <script src="js/noticias-arquivo.js?v=5.6.0"></script>
+    <script src="js/tarot-grimorio.js?v=5.6.0"></script>
+    <script src="js/navegacao.js?v=5.6.0"></script>
+    <script src="js/menu.js?v=5.6.0"></script>
+    <script src="js/cinema-musica.js?v=5.6.0"></script>
+    <script src="js/lingua-arabe.js?v=5.6.0"></script>
+    <script src="js/atelie-rede.js?v=5.6.0"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=5.6.0"></script>
+    <script src="js/perguntas.js?v=5.6.0"></script>
+    <script src="js/pensamento-agua.js?v=5.6.0"></script>
+    <script src="js/estudo-backup.js?v=5.6.0"></script>
+    <script src="js/economia.js?v=5.6.0"></script>
+    <script src="js/hoje.js?v=5.6.0"></script>
+    <script src="js/territorio-tempo-inicio.js?v=5.6.0"></script>
+    <script src="js/ajustes-mais.js?v=5.6.0"></script>
+    <script src="js/ajustes-god.js?v=5.6.0"></script>
+    <script src="js/grimorio-mais.js?v=5.6.0"></script>
+<script src="js/ajuda.js?v=5.6.0"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
         const LIB_SITE = 'https://demoyl.github.io/al_mizan/';
         // 3.8.2: a página de teste (/teste/) usa as bibliotecas da raiz (../vendor/), sem cópia duplicada.
         // Na raiz isto vale '' e nada muda, então o mesmo arquivo serve nas duas páginas.
-        const SITE_BASE = /\/teste\/[^/]*$/.test(location.pathname) ? '../' : '';
+        const SITE_BASE = /\/(?:teste|novo|classico)\/[^/]*$/.test(location.pathname) ? '../' : '';
         const LIBS = {
             leaflet: {
                 test: () => typeof window.L !== 'undefined' && typeof window.L.map === 'function',
@@ -85,7 +85,7 @@
             navigator.serviceWorker.register('/al_mizan/sw.js', { scope: '/al_mizan/', updateViaCache: 'none' }).catch(() => {});
         }
         async function pwaOfflineText() {
-            if (SITE_BASE) return 'Esta é a página de teste: aqui o modo sem internet fica desligado de propósito. Ele funciona no site principal.';   // 3.8.2: B07
+            if (SITE_BASE) return 'Este é o site novo, em construção: aqui o modo sem internet fica desligado de propósito. Ele funciona no site principal.';   // 3.8.2: B07
             if (!('serviceWorker' in navigator) || !('caches' in window)) return 'Este navegador não guarda o site para usar sem internet.';
             try {
                 const keys = await caches.keys();

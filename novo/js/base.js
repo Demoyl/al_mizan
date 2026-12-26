@@ -7,7 +7,7 @@
         const LIB_SITE = 'https://demoyl.github.io/al_mizan/';
         // 3.8.2: a página de teste (/teste/) usa as bibliotecas da raiz (../vendor/), sem cópia duplicada.
         // Na raiz isto vale '' e nada muda, então o mesmo arquivo serve nas duas páginas.
-        const SITE_BASE = /\/(?:teste|novo)\/[^/]*$/.test(location.pathname) ? '../' : '';
+        const SITE_BASE = /\/(?:teste|novo|classico)\/[^/]*$/.test(location.pathname) ? '../' : '';
         const LIBS = {
             leaflet: {
                 test: () => typeof window.L !== 'undefined' && typeof window.L.map === 'function',

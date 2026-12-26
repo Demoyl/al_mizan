@@ -283,12 +283,25 @@
             const container = document.getElementById('live-papers-container');
             if (!input || !container) return;
             const query = input.value.trim() || "Ibn Sina Arabic philosophy";
-            container.innerHTML = `<div class="text-xs font-mono-custom text-acid p-3">Consultando CrossRef para "${esc(query)}"...</div>`;
+            container.innerHTML = `<div class="osso p-3" role="status"><span class="so-leitor">Buscando artigos sobre ${esc(query)}</span><i></i><i></i><i></i><i></i></div>`;
+            const corta = new AbortController(), relogio = setTimeout(() => corta.abort(), 15000);
             try {
-                const res = await fetch(`https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=6&sort=relevance&select=title,author,published,URL,DOI,container-title,volume,issue,page,publisher,type`);
+                const res = await fetch(`https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=6&sort=relevance&select=title,author,published,URL,DOI,container-title,volume,issue,page,publisher,type`, { signal: corta.signal });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 const items = (data.message && data.message.items) || [];
-                if (!items.length) throw new Error("Sem resultados");
+                if (!items.length) { container.innerHTML = `<div class="witch-panel p-3">Nenhum artigo com "${esc(query)}". Tente menos palavras, ou em inglês.</div>`; return; }
+                crossrefMostra(container, items, query, 0);
+                SafeStorage.set('almizan_crossref_ult_v1', JSON.stringify({ q: query, em: Date.now(), items }));
+            } catch (err) {
+                const m = /HTTP (\d+)/.exec(err.message || ''), motivo = navigator.onLine === false ? 'Sem internet agora.' : err.name === 'AbortError' ? 'A Crossref demorou demais.' : m && m[1] === '429' ? 'A Crossref pediu para esperar um pouco (erro 429).' : m ? `A Crossref respondeu com erro ${m[1]}.` : 'A Crossref não respondeu.';
+                let g = null; try { g = JSON.parse(SafeStorage.get('almizan_crossref_ult_v1') || 'null'); } catch (e) {}
+                const ok = g && Array.isArray(g.items) && g.items.length;
+                if (ok) crossrefMostra(container, g.items, g.q, g.em); else container.innerHTML = '';
+                container.insertAdjacentHTML('afterbegin', `<div class="witch-panel p-3" role="alert">${motivo}${ok ? ` Abaixo, a sua última busca que deu certo: "${esc(g.q)}".` : ''} <button type="button" class="nv-btn" onclick="fetchLiveAcademicPapers()">Tentar de novo</button></div>`);
+            } finally { clearTimeout(relogio); }
+        }
+        function crossrefMostra(container, items, q, em) {
                 lastCrossRefCitations = [];
                 container.innerHTML = items.map((item, idx) => {
                     const ref = crossrefToABNT(item);
@@ -306,10 +319,7 @@
                                 <button onclick="citeCrossRefByIndex(${idx})" class="witch-card px-2.5 py-1 rounded text-xs font-mono-custom text-acid border border-green-400">+ Referência ABNT no Grimório</button>
                             </div>
                         </div>`;
-                }).join('');
-            } catch (err) {
-                container.innerHTML = `<div class="witch-panel p-3 text-xs text-gray-300">Não foi possível consultar a CrossRef agora (sem conexão ou sem resultados). Tente outro termo.</div>`;
-            }
+                }).join('') + `<p class="text-xs text-gray-300">Crossref, ${em ? 'busca guardada de ' + fmtStamp(em) : 'consultada em ' + fmtStamp(Date.now())}.</p>`;
         }
 
         function citeCrossRefByIndex(idx) {
