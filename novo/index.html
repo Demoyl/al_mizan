@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <script src="js/separa.js?v=4.9.3"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 3.7.0: instalar na tela inicial e usar sem internet (manifest + sw.js) -->
+    <meta name="theme-color" content="#101a3f">
+    <link rel="apple-touch-icon" href="/al_mizan/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Al-Mizan">
+    <title>Novo | Al-Mizan — Atlas de Estudos — Grimório Geográfico, Valor & Falsafa Árabe</title>
+    
+    <!-- Tailwind 2.2.19 só com as classes que o site usa (3.7.0). Antes vinham 2,9 MB da CDN; para gerar de novo, ver o README. -->
+    <link rel="stylesheet" id="tw-css" href="css/tailwind.css?v=4.9.3">
+
+    <!-- Leaflet (mapas) e Chart.js (gráficos) não carregam mais aqui: libLoad() busca cada um só quando uma aba precisa (3.7.0) -->
+    
+    <!-- Fontes Witchcore & Acid Pixie -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/app.css?v=4.9.3">
+    <link rel="stylesheet" href="css/mais.css?v=4.9.3">
+    <link rel="stylesheet" href="css/god.css?v=4.9.3">
+    <link rel="stylesheet" href="css/grimorio-mais.css?v=4.9.3">
+<link rel="stylesheet" href="css/ajuda.css?v=4.9.3">
+</head>
+<body class="min-h-screen flex flex-col anil-theme">
+
+    <!-- Notificação Silenciosa -->
+    <div id="toast-box">Grimório sincronizado!</div>
+
+    <!-- CABEÇALHO -->
+    <header class="atlas-header">
+        <div class="max-w-7xl mx-auto px-4 flex items-center gap-5">
+            <button onclick="switchTab('hoje')" class="atlas-logo" title="Página inicial">
+                <span class="logo-word logo-title" style="font-family:'Amiri',serif;">Al-Mizan</span>
+                <span class="logo-ar" lang="ar" dir="rtl">الميزان</span>
+            </button>
+            <nav class="nav-scroll flex-1 flex items-center gap-0.5 overflow-x-auto" aria-label="Seções">
+                <button onclick="switchTab('hoje')" id="tabbtn-hoje" class="atlas-tab tab-nav-btn is-active" aria-current="page">Hoje</button>
+                <button onclick="switchTab('mapa')" id="tabbtn-mapa" class="atlas-tab tab-nav-btn">Atlas</button>
+                <button onclick="switchTab('territorio')" id="tabbtn-territorio" class="atlas-tab tab-nav-btn" title="A Palestina no tempo">Território</button>
+                <button onclick="switchTab('timemachine')" id="tabbtn-timemachine" class="atlas-tab tab-nav-btn" title="Notícias e arquivo">Notícias</button>
+                <button onclick="switchTab('economia')" id="tabbtn-economia" class="atlas-tab tab-nav-btn">Economia</button>
+                <button onclick="switchTab('capital')" id="tabbtn-capital" class="atlas-tab tab-nav-btn">Capital</button>
+                <button onclick="switchTab('estante')" id="tabbtn-estante" class="atlas-tab tab-nav-btn" title="Oito textos sobre terra e trabalho">Estante</button>
+                <button onclick="switchTab('livros')" id="tabbtn-livros" class="atlas-tab tab-nav-btn" title="Biblioteca de livros livres">Livros</button>
+                <button onclick="switchTab('filosofia')" id="tabbtn-filosofia" class="atlas-tab tab-nav-btn">Pensamento</button>
+                <button onclick="switchTab('arabe')" id="tabbtn-arabe" class="atlas-tab tab-nav-btn" title="Língua árabe">Árabe</button>
+                <button onclick="switchTab('artes')" id="tabbtn-artes" class="atlas-tab tab-nav-btn" title="Cinema, música e ateliê">Artes</button>
+                <button onclick="switchTab('cozinha')" id="tabbtn-cozinha" class="atlas-tab tab-nav-btn" title="Receitas árabes passo a passo">Cozinha</button>
+                <button onclick="switchTab('clemesha')" id="tabbtn-clemesha" class="atlas-tab tab-nav-btn" title="Arlene Clemesha agora">Clemesha</button>
+                <button onclick="switchTab('clima')" id="tabbtn-clima" class="atlas-tab tab-nav-btn">Clima</button>
+                <button onclick="switchTab('antartida')" id="tabbtn-antartida" class="atlas-tab tab-nav-btn" title="O gelo, os donos e o mar que sobe">Antártida</button>
+                <button onclick="switchTab('biblioteca')" id="tabbtn-biblioteca" class="atlas-tab tab-nav-btn">Grimório</button>
+            </nav>
+            <span id="global-sync-badge" class="sync-note hidden xl:inline" title="Clima, mar, El Niño e notícias se atualizam sozinhos a cada 5 minutos">sincronizando…</span>
+            <button onclick="toggleSettingsModal()" class="icon-btn" title="Ajustes, temas e acessibilidade">Ajustes</button>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 space-y-6">
+
+        <!-- ================================================================= -->
+        <!-- HOJE                                                               -->
+        <!-- ================================================================= -->
+        <section id="sec-hoje" class="tab-section active">
+            <div class="hoje-hero">
+                <svg class="astrolabe" viewBox="0 0 300 300" role="img" aria-label="Astrolábio dourado girando lentamente">
+                    <g fill="none" stroke="currentColor">
+                        <circle cx="150" cy="150" r="146" stroke-width="1.6" pathLength="1" class="astro-draw"/>
+                        <circle cx="150" cy="150" r="131" stroke-width="1" pathLength="1" class="astro-draw"/>
+                        <circle cx="150" cy="150" r="110" stroke-width="0.7" pathLength="1" class="astro-draw" stroke-opacity="0.7"/>
+                        <g class="astro-fade"><line x1="150.0" y1="19.0" x2="150.0" y2="8.0" stroke-width="1.1"/><line x1="161.4" y1="19.5" x2="161.8" y2="15.5" stroke-width="0.6"/><line x1="172.7" y1="21.0" x2="174.0" y2="14.1" stroke-width="0.6"/><line x1="183.9" y1="23.5" x2="184.9" y2="19.6" stroke-width="0.6"/><line x1="194.8" y1="26.9" x2="197.2" y2="20.3" stroke-width="0.6"/><line x1="205.4" y1="31.3" x2="207.1" y2="27.6" stroke-width="0.6"/><line x1="215.5" y1="36.6" x2="221.0" y2="27.0" stroke-width="1.1"/><line x1="225.1" y1="42.7" x2="227.4" y2="39.4" stroke-width="0.6"/><line x1="234.2" y1="49.6" x2="238.7" y2="44.3" stroke-width="0.6"/><line x1="242.6" y1="57.4" x2="245.5" y2="54.5" stroke-width="0.6"/><line x1="250.4" y1="65.8" x2="255.7" y2="61.3" stroke-width="0.6"/><line x1="257.3" y1="74.9" x2="260.6" y2="72.6" stroke-width="0.6"/><line x1="263.4" y1="84.5" x2="273.0" y2="79.0" stroke-width="1.1"/><line x1="268.7" y1="94.6" x2="272.4" y2="92.9" stroke-width="0.6"/><line x1="273.1" y1="105.2" x2="279.7" y2="102.8" stroke-width="0.6"/><line x1="276.5" y1="116.1" x2="280.4" y2="115.1" stroke-width="0.6"/><line x1="279.0" y1="127.3" x2="285.9" y2="126.0" stroke-width="0.6"/><line x1="280.5" y1="138.6" x2="284.5" y2="138.2" stroke-width="0.6"/><line x1="281.0" y1="150.0" x2="292.0" y2="150.0" stroke-width="1.1"/><line x1="280.5" y1="161.4" x2="284.5" y2="161.8" stroke-width="0.6"/><line x1="279.0" y1="172.7" x2="285.9" y2="174.0" stroke-width="0.6"/><line x1="276.5" y1="183.9" x2="280.4" y2="184.9" stroke-width="0.6"/><line x1="273.1" y1="194.8" x2="279.7" y2="197.2" stroke-width="0.6"/><line x1="268.7" y1="205.4" x2="272.4" y2="207.1" stroke-width="0.6"/><line x1="263.4" y1="215.5" x2="273.0" y2="221.0" stroke-width="1.1"/><line x1="257.3" y1="225.1" x2="260.6" y2="227.4" stroke-width="0.6"/><line x1="250.4" y1="234.2" x2="255.7" y2="238.7" stroke-width="0.6"/><line x1="242.6" y1="242.6" x2="245.5" y2="245.5" stroke-width="0.6"/><line x1="234.2" y1="250.4" x2="238.7" y2="255.7" stroke-width="0.6"/><line x1="225.1" y1="257.3" x2="227.4" y2="260.6" stroke-width="0.6"/><line x1="215.5" y1="263.4" x2="221.0" y2="273.0" stroke-width="1.1"/><line x1="205.4" y1="268.7" x2="207.1" y2="272.4" stroke-width="0.6"/><line x1="194.8" y1="273.1" x2="197.2" y2="279.7" stroke-width="0.6"/><line x1="183.9" y1="276.5" x2="184.9" y2="280.4" stroke-width="0.6"/><line x1="172.7" y1="279.0" x2="174.0" y2="285.9" stroke-width="0.6"/><line x1="161.4" y1="280.5" x2="161.8" y2="284.5" stroke-width="0.6"/><line x1="150.0" y1="281.0" x2="150.0" y2="292.0" stroke-width="1.1"/><line x1="138.6" y1="280.5" x2="138.2" y2="284.5" stroke-width="0.6"/><line x1="127.3" y1="279.0" x2="126.0" y2="285.9" stroke-width="0.6"/><line x1="116.1" y1="276.5" x2="115.1" y2="280.4" stroke-width="0.6"/><line x1="105.2" y1="273.1" x2="102.8" y2="279.7" stroke-width="0.6"/><line x1="94.6" y1="268.7" x2="92.9" y2="272.4" stroke-width="0.6"/><line x1="84.5" y1="263.4" x2="79.0" y2="273.0" stroke-width="1.1"/><line x1="74.9" y1="257.3" x2="72.6" y2="260.6" stroke-width="0.6"/><line x1="65.8" y1="250.4" x2="61.3" y2="255.7" stroke-width="0.6"/><line x1="57.4" y1="242.6" x2="54.5" y2="245.5" stroke-width="0.6"/><line x1="49.6" y1="234.2" x2="44.3" y2="238.7" stroke-width="0.6"/><line x1="42.7" y1="225.1" x2="39.4" y2="227.4" stroke-width="0.6"/><line x1="36.6" y1="215.5" x2="27.0" y2="221.0" stroke-width="1.1"/><line x1="31.3" y1="205.4" x2="27.6" y2="207.1" stroke-width="0.6"/><line x1="26.9" y1="194.8" x2="20.3" y2="197.2" stroke-width="0.6"/><line x1="23.5" y1="183.9" x2="19.6" y2="184.9" stroke-width="0.6"/><line x1="21.0" y1="172.7" x2="14.1" y2="174.0" stroke-width="0.6"/><line x1="19.5" y1="161.4" x2="15.5" y2="161.8" stroke-width="0.6"/><line x1="19.0" y1="150.0" x2="8.0" y2="150.0" stroke-width="1.1"/><line x1="19.5" y1="138.6" x2="15.5" y2="138.2" stroke-width="0.6"/><line x1="21.0" y1="127.3" x2="14.1" y2="126.0" stroke-width="0.6"/><line x1="23.5" y1="116.1" x2="19.6" y2="115.1" stroke-width="0.6"/><line x1="26.9" y1="105.2" x2="20.3" y2="102.8" stroke-width="0.6"/><line x1="31.3" y1="94.6" x2="27.6" y2="92.9" stroke-width="0.6"/><line x1="36.6" y1="84.5" x2="27.0" y2="79.0" stroke-width="1.1"/><line x1="42.7" y1="74.9" x2="39.4" y2="72.6" stroke-width="0.6"/><line x1="49.6" y1="65.8" x2="44.3" y2="61.3" stroke-width="0.6"/><line x1="57.4" y1="57.4" x2="54.5" y2="54.5" stroke-width="0.6"/><line x1="65.8" y1="49.6" x2="61.3" y2="44.3" stroke-width="0.6"/><line x1="74.9" y1="42.7" x2="72.6" y2="39.4" stroke-width="0.6"/><line x1="84.5" y1="36.6" x2="79.0" y2="27.0" stroke-width="1.1"/><line x1="94.6" y1="31.3" x2="92.9" y2="27.6" stroke-width="0.6"/><line x1="105.2" y1="26.9" x2="102.8" y2="20.3" stroke-width="0.6"/><line x1="116.1" y1="23.5" x2="115.1" y2="19.6" stroke-width="0.6"/><line x1="127.3" y1="21.0" x2="126.0" y2="14.1" stroke-width="0.6"/><line x1="138.6" y1="19.5" x2="138.2" y2="15.5" stroke-width="0.6"/><text x="150.0" y="32.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٠</text><text x="210.5" y="48.2" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٠</text><text x="254.8" y="92.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٦٠</text><text x="271.0" y="153.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٩٠</text><text x="254.8" y="213.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٢٠</text><text x="210.5" y="257.8" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٥٠</text><text x="150.0" y="274.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">١٨٠</text><text x="89.5" y="257.8" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢١٠</text><text x="45.2" y="213.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢٤٠</text><text x="29.0" y="153.0" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٢٧٠</text><text x="45.2" y="92.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٠٠</text><text x="89.5" y="48.2" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="Amiri, serif">٣٣٠</text></g>
+                        <g class="astro-fade" stroke-opacity="0.55" stroke-width="0.6">
+                            <circle cx="150" cy="150" r="62"/>
+                            <circle cx="150" cy="150" r="38" stroke-dasharray="2 3"/>
+                            <circle cx="150" cy="150" r="104" stroke-dasharray="2 3"/>
+                            <circle cx="150" cy="176" r="70"/>
+                            <circle cx="150" cy="190" r="52"/>
+                            <circle cx="150" cy="201" r="36"/>
+                            <line x1="150" y1="44" x2="150" y2="256"/>
+                            <line x1="44" y1="150" x2="256" y2="150"/>
+                        </g>
+                        <g class="astro-rete">
+                            <circle cx="150" cy="128" r="76" stroke-width="2" pathLength="1" class="astro-draw"/>
+                            <circle cx="150" cy="128" r="70" stroke-width="0.6"/>
+                            <circle cx="150" cy="150" r="100" stroke-width="1.2" pathLength="1" class="astro-draw"/>
+                            <g class="astro-fade"><path d="M173.5,55.9 Q177.8,64.4 186.3,60.1 L184.6,43.5 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M234.0,101.5 Q230.9,110.5 239.9,113.7 L247.1,102.7 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M238.6,189.5 Q229.5,192.3 232.3,201.4 L250.7,203.5 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M170.2,244.9 Q162.5,239.1 156.8,246.8 L164.8,255.0 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M101.5,234.0 Q99.7,224.6 90.3,226.4 L87.4,242.9 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M55.1,170.2 Q60.9,162.5 53.2,156.8 L42.1,165.2 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M66.9,100.0 Q76.3,98.4 74.6,89.0 L57.4,85.2 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M107.5,62.8 Q116.3,66.6 120.0,57.7 L109.9,50.8 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/><path d="M150.0,74.0 Q160.0,54.5 187.5,57.3" stroke-width="0.7"/><path d="M203.7,96.3 Q224.6,89.6 242.1,110.9" stroke-width="0.7"/><path d="M226.0,150.0 Q245.5,160.0 242.7,187.5" stroke-width="0.7"/><path d="M203.7,203.7 Q210.4,224.6 189.1,242.1" stroke-width="0.7"/><path d="M150.0,226.0 Q140.0,245.5 112.5,242.7" stroke-width="0.7"/><path d="M96.3,203.7 Q75.4,210.4 57.9,189.1" stroke-width="0.7"/><path d="M74.0,150.0 Q54.5,140.0 57.3,112.5" stroke-width="0.7"/><path d="M96.3,96.3 Q89.6,75.4 110.9,57.9" stroke-width="0.7"/></g>
+                        </g>
+                        <g class="astro-alidade astro-fade">
+                            <line x1="150" y1="6" x2="150" y2="294" stroke-width="2.6"/>
+                            <rect x="146" y="22" width="8" height="14" fill="currentColor" stroke="none"/>
+                            <rect x="146" y="264" width="8" height="14" fill="currentColor" stroke="none"/>
+                        </g>
+                        <circle cx="150" cy="150" r="6.5" fill="currentColor" stroke="none"/>
+                        <circle cx="150" cy="150" r="2.4" fill="#101a3f" stroke="none"/>
+                    </g>
+                </svg>
+                <div>
+                    <p class="hoje-date" id="hoje-date"></p>
+                    <h1 class="hoje-title">Al-Mizan</h1>
+                    <p class="hoje-ar" lang="ar" dir="rtl" style="text-align:left;">الميزان والكيمياء</p>
+                    <p class="hoje-sub">Atlas de estudos de Julha: a geografia da Palestina, a crítica do valor e o pensamento árabe, com notícias, clima e dados que se atualizam sozinhos.</p>
+                    <div class="flex flex-wrap items-center gap-5 mt-4">
+                        <button class="hist-play" onclick="switchTab('territorio')">Ver a Palestina no tempo</button>
+                        <button class="hoje-dedic" style="margin-top:0" onclick="openJulhaSecretModal()">Uma dedicatória de Vitor</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hoje-strip">
+                <button class="hoje-stat" onclick="switchTab('timemachine')"><div class="hoje-stat-v" id="hoje-stat-news">—</div><div class="hoje-stat-l" id="hoje-stat-news-l">notícias novas</div></button>
+                <button class="hoje-stat" onclick="switchTab('clima')"><div class="hoje-stat-v" id="hoje-stat-temp">—</div><div class="hoje-stat-l" id="hoje-stat-temp-l">Gaza agora</div></button>
+                <button class="hoje-stat" onclick="switchTab('clima')"><div class="hoje-stat-v" id="hoje-stat-sea">—</div><div class="hoje-stat-l">mar de Gaza</div></button>
+                <button class="hoje-stat" onclick="switchTab('clima')"><div class="hoje-stat-v" id="hoje-stat-enso">—</div><div class="hoje-stat-l" id="hoje-stat-enso-l">El Niño (índice ONI)</div></button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-7">
+                    <h2 class="hoje-h2">Últimas notícias <button onclick="switchTab('timemachine')">Ver todas e arquivar</button></h2>
+                    <ol class="hoje-news" id="hoje-news"><li class="hoje-muted">Buscando nas fontes…</li></ol>
+                </div>
+                <div class="lg:col-span-5 space-y-10">
+                    <div>
+                        <h2 class="hoje-h2">Revisar agora</h2>
+                        <div id="hoje-srs" class="hoje-srs"><p class="hoje-muted">Contando os cartões…</p></div>
+                    </div>
+                    <div>
+                        <h2 class="hoje-h2">Treino misturado</h2>
+                        <p class="hoje-muted mix-intro">Dez perguntas que misturam coisas parecidas: pensadores, autores da crítica do valor, as Áreas A, B e C e as regiões. Separar uma da outra fixa mais do que estudar cada uma em bloco.</p>
+                        <div id="mix-quiz" class="qz-box mix-box"><button class="hist-play" onclick="mixStart()">Treinar agora</button></div>
+                    </div>
+                    <div>
+                        <h2 class="hoje-h2">O que você sabe de verdade</h2>
+                        <div id="hoje-saber" class="hoje-saber"><p class="hoje-muted">Contando suas respostas…</p></div>
+                    </div>
+                    <div>
+                        <h2 class="hoje-h2">Verbete do dia <button onclick="loadVerbeteDoDia(1)">Outro verbete</button></h2>
+                        <div id="hoje-verbete" class="hoje-muted">Abrindo a Wikipédia…</div>
+                    </div>
+                    <div>
+                        <h2 class="hoje-h2">Neste dia</h2>
+                        <ul class="otd" id="hoje-otd"><li class="hoje-muted" style="display:block">Consultando a Wikipédia…</li></ul>
+                    </div>
+                    <div>
+                        <h2 class="hoje-h2">Continuar no grimório <button onclick="switchTab('biblioteca')">Abrir</button></h2>
+                        <p class="hoje-muted" id="hoje-grimoire"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ================================================================= -->
+        <!-- ABA 1: ORÁCULO CARTOGRÁFICO (MAPA INTERATIVO + DOSSIÊ + GAZA LIVE)-->
+        <!-- ================================================================= -->
+        <section id="sec-territorio" class="tab-section">
+            <div class="hist-head">
+                <h2 class="hist-h">A Palestina no tempo</h2>
+                <p class="hist-intro">De 1878 a hoje, em 17 momentos. Cada mapa mostra uma coisa só: propriedade da terra, proposta, controle militar ou ocupação. Misturar essas categorias é o erro mais comum nos mapas sobre o tema.</p>
+            </div>
+            <button type="button" class="mg-porta" onclick="mergulhoAbrir()"><img src="data/mergulho/porta.webp" alt="" width="720" height="300" loading="lazy"><span><b>Da órbita à folha</b>Um zoom só, da Terra a uma folha de oliveira em Battir, a aldeia dos terraços que o Muro ameaçou.</span></button>
+            <div class="hist-grid">
+                <div class="hist-col">
+                <div class="hist-mapwrap">
+                    <div id="hist-map" aria-label="Mapa histórico da Palestina"></div>
+                    <div class="hist-base-switch" role="group" aria-label="Fundo do mapa">
+                        <button class="hist-base-btn is-active" data-base="sat" onclick="histSetBase('sat')">Satélite</button>
+                        <button class="hist-base-btn" data-base="osm" onclick="histSetBase('osm')">Mapa</button>
+                    </div>
+                    <div class="hist-badge"><span class="data-badge db-ref">contornos de bases abertas (B’Tselem, Mapping the Nakba); números das fontes citadas</span></div>
+                </div>
+            <div id="tp-lugares" hidden></div>
+            <div class="hist-timeline">
+                <div class="hist-tools">
+                    <button id="hist-play" class="hist-play" onclick="histTogglePlay()">Reproduzir</button>
+                    <button id="hist-story-btn" class="hist-tool" onclick="histStoryToggle()">Contar a história</button>
+                    <button id="hist-cmp-btn" class="hist-tool" onclick="histCompareToggle()">Comparar duas fases</button>
+                    <button id="tp-foto" class="hist-tool" onclick="if (typeof tempoFotos === 'function') tempoFotos()">Antes e hoje: fotos dos anos 1940</button>
+                </div>
+                <div class="hist-passo"><button type="button" id="hist-ant" aria-label="Fase anterior" onclick="histShowEra(HIST.era - 1)">‹</button>
+                <div class="hist-track">
+                    <div class="hist-line"></div>
+                    <div class="hist-progress" id="hist-progress"></div>
+                    <div class="hist-stops" id="hist-stops" role="tablist" aria-label="Fases do território"></div>
+                </div><button type="button" id="hist-seg" aria-label="Próxima fase" onclick="histShowEra(HIST.era + 1)">›</button></div>
+            </div>
+            <div id="tp" hidden></div>
+                </div>
+                <aside id="hist-panel" class="hist-panel" aria-live="polite">
+                    <div class="hist-year pq-keep" id="hist-year"></div>
+                    <p class="hx-tipo pq-keep" id="hist-tipo"></p>
+                    <h3 class="hist-title pq-keep" id="hist-title"></h3>
+                    <div class="hist-stat"><div class="hist-stat-v" id="hist-stat-v">—</div><div class="hist-stat-l" id="hist-stat-l"></div></div>
+                    <p class="hist-desc" id="hist-desc"></p>
+                    <div id="hist-extra"></div>
+                    <ul class="hist-legend" id="hist-legend"></ul>
+                    <details class="hx-cx"><summary>Fontes e limites</summary><div><p class="hist-src" id="hist-src"></p></div></details>
+                    <div class="pq-end" id="hist-pq-end"></div>
+                    <details class="hx-cx"><summary>Teste rápido</summary><div id="hist-quiz"></div></details>
+                    <div class="hist-actions">
+                        <button onclick="histOpenEraWiki()">Ler mais sobre esta fase</button>
+                        <button onclick="histEraToGrimoire()">Guardar no grimório</button>
+                        <button id="hist-vil-btn" onclick="histToggleVillages()">Ocultar aldeias despovoadas</button>
+                    </div>
+                </aside>
+            </div>
+            <section class="pc-faixa" data-aba="territorio" aria-label="Ideias em cena"></section>
+        </section>
+
+        <section id="sec-mapa" class="tab-section space-y-4">
+            
+            <!-- Barra de Controles de Câmera e Satélite -->
+            <div class="witch-card p-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-mono-custom text-purple-300 mr-1">CÂMERA RÁPIDA:</span>
+                    <button onclick="flyToZone('levante')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom hover:border-green-400">Levante (Geral)</button>
+                    <button onclick="flyToZone('gaza')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-pixie hover:border-pink-400">Faixa de Gaza & Corredores</button>
+                    <button onclick="flyToZone('cisjordania')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-acid hover:border-green-400">Cisjordânia (Área C & Água)</button>
+                    <button onclick="flyToZone('literatura')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-gold hover:border-yellow-400">Geografia Literária (Darwish/Kanafani)</button>
+                    <button onclick="flyToZone('gas')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-blue-300 hover:border-blue-400">Gás Offshore (Gaza Marine)</button>
+                    <button onclick="flyToZone('elnino')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-red-300 hover:border-red-400">Visão Global El Niño (ENSO)</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-mono-custom text-purple-300 mr-1">FUNDO DO MAPA:</span>
+                    <button onclick="setBasemap('satelite')" id="bm-satelite" class="btn-acid px-2.5 py-1 rounded text-xs font-mono-custom">Satélite HD + Nomes</button>
+                    <button onclick="setBasemap('escuro')" id="bm-escuro" class="witch-panel px-2.5 py-1 rounded text-xs font-mono-custom">Luzes à noite (NASA)</button>
+                    <button onclick="setBasemap('relevo')" id="bm-relevo" class="witch-panel px-2.5 py-1 rounded text-xs font-mono-custom">Relevo & Topografia</button>
+                    <button onclick="setBasemap('politico')" id="bm-politico" class="witch-panel px-2.5 py-1 rounded text-xs font-mono-custom">Mapa Político (Português/Latim)</button>
+                    <button onclick="setBasemap('termico')" id="bm-termico" class="witch-panel px-2.5 py-1 rounded text-xs font-mono-custom text-red-300 border-red-500">Temperatura ao vivo</button>
+                </div>
+            </div>
+
+            <!-- Grid Principal: Mapa (7 Colunas) + Dossiê com Pop-ups (5 Colunas) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                
+                <!-- Coluna do Mapa -->
+                <div class="lg:col-span-7 witch-card p-3 flex flex-col justify-between space-y-3 mapa-col">
+                    <!-- Filtros de Camadas e Régua -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-custom">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="text-witch font-bold">CAMADAS:</span>
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggleMapLayer('fronteiras', this.checked)"> Fronteiras & Corredores</label>
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggleMapLayer('agua', this.checked)"> Águas Subterrâneas</label>
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggleMapLayer('gas', this.checked)"> Capital & Gás</label>
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggleMapLayer('poesia', this.checked)"> Cidades Poéticas</label>
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggleMapLayer('termico', this.checked)"> Aura Térmica</label>
+                            <label class="nk-layer-lbl cursor-pointer"><input type="checkbox" id="nk-toggle" aria-controls="nk-panel" onchange="nakbaCamada(this.checked)"> <span class="nk-dot" aria-hidden="true"></span> Aldeias despovoadas (Nakba)</label>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="toggleMeasureTool()" id="measure-btn" class="witch-panel px-2.5 py-1 rounded border border-purple-500 text-acid">Medir distância</button>
+                            <button onclick="syncTacticalBordersAndZones(true)" class="witch-panel px-2.5 py-1 rounded border border-pink-500 text-pixie" title="Localização de checkpoints com descrição fixa. Não existe feed público com o status em tempo real; para a situação atual veja a OCHA.">Mostrar checkpoints</button>
+                            <span id="tactical-sync-badge" class="data-badge db-ref">Checkpoints: localização e descrição fixas</span>
+                            <span id="coord-display" class="witch-panel px-2 py-1 text-gold">Lat 31.50° N, lon 34.80° E</span>
+                        </div>
+                    </div>
+
+                    <!-- Contêiner Real do Mapa -->
+                    <div class="relative">
+                        <div id="real-map"></div>
+                        <!-- Legenda Flutuante -->
+                        <div id="atlas-legend" class="absolute bottom-3 left-3 z-20 witch-card bg-opacity-95 p-2.5 text-xs font-mono-custom space-y-1">
+                            <div class="font-bold text-acid mb-1">LEGENDA CARTOGRÁFICA</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-1 bg-pink-500 inline-block"></span> Zonas de Cerco & Corredores Militares</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-1 bg-green-400 inline-block"></span> Cisjordânia & Territórios Ocupados (1967)</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-1 bg-blue-400 inline-block"></span> Aquíferos Subterrâneos & Bacia do Jordão</div>
+                            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"></span> Geografia Literária Árabe & Memória</div>
+                            <div id="nk-legend" class="nk-leg" hidden><span class="nk-dot" aria-hidden="true"></span> Aldeias despovoadas (Wikidata)</div>
+                        </div>
+                    </div>
+
+                    <!-- 3.10.0: Contra-cartografia da Nakba (a lista só é baixada quando a camada é ligada) -->
+                    <section id="nk-panel" class="nk-panel" hidden aria-labelledby="nk-title">
+                        <div class="nk-head">
+                            <h3 id="nk-title" class="nk-title">Aldeias despovoadas na Nakba <span lang="ar" dir="rtl">القرى المهجّرة</span></h3>
+                            <p id="nk-count" class="nk-count" role="status" aria-live="polite"></p>
+                        </div>
+                        <div id="nk-state" class="nk-state" role="status" aria-live="polite" hidden></div>
+                        <div class="nk-tools">
+                            <div class="nk-search">
+                                <label for="nk-q" class="nk-lbl">Buscar aldeia</label>
+                                <input id="nk-q" type="search" disabled autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Em árabe, inglês ou português" aria-controls="nk-res" aria-describedby="nk-q-live" oninput="nakbaBuscar(this.value)" onkeydown="nakbaBuscaTecla(event)">
+                                <span id="nk-q-live" class="nk-sr" aria-live="polite"></span>
+                                <ul id="nk-res" class="nk-res" hidden aria-label="Aldeias encontradas" onkeydown="nakbaListaTecla(event)"></ul>
+                            </div>
+                            <div>
+                                <label for="nk-sub" class="nk-lbl">Subdistrito (Mandato Britânico)</label>
+                                <select id="nk-sub" onchange="nakbaFiltro(this.value)" disabled><option value="">Todos os subdistritos</option></select>
+                            </div>
+                        </div>
+                        <div class="nk-row">
+                            <label class="nk-sw"><input type="checkbox" id="nk-labels" onchange="nakbaRotulos(this.checked)"> Nomes em árabe</label>
+                            <button type="button" id="nk-about-btn" class="nk-btn" aria-expanded="false" aria-controls="nk-about" onclick="nakbaSobre()">Sobre esta camada</button>
+                            <p id="nk-labels-hint" class="nk-hint" aria-live="polite"></p>
+                        </div>
+                        <div id="nk-about" class="nk-about" hidden></div>
+                    </section>
+
+                    <!-- Seletor Rápido de Regiões do Dossiê -->
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <span class="text-xs font-mono-custom text-purple-300">INSPECIONAR DOSSIÊ:</span>
+                        <button onclick="selectRegionDossier('cisjordania')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-acid">Cisjordânia & Área C</button>
+                        <button onclick="selectRegionDossier('gaza')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-pixie">Faixa de Gaza</button>
+                        <button onclick="selectRegionDossier('jerusalem')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-gold">Jerusalém (Al-Quds)</button>
+                        <button onclick="selectRegionDossier('gas_mar')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-blue-300">Gaza Marine & Leviatã</button>
+                        <button onclick="selectRegionDossier('birwa')" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-purple-300">Al-Birwa & Haifa (Darwish/Kanafani)</button>
+                    </div>
+                </div>
+
+                <!-- Coluna do Dossiê Interativo -->
+                <div class="lg:col-span-5 witch-card p-4 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-purple-800 pb-2">
+                            <span class="text-xs font-mono-custom px-2 py-0.5 rounded bg-purple-900 text-acid">DOSSIÊ: GEOGRAFIA, CAPITAL & CULTURA</span>
+                            <span id="dossier-arabic" lang="ar" dir="rtl" class="ar text-base text-gold">الضفة الغربية | جبال نابلس والخليل</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <h2 id="dossier-title" class="text-xl font-witch font-bold text-white">Cisjordânia (West Bank) & Área C</h2>
+                            <button onclick="speakCurrentDossier()" class="witch-panel px-2 py-1 text-xs font-mono-custom text-acid border border-green-400" title="Ouvir leitura em voz alta (Acessibilidade)">Ouvir</button>
+                        </div>
+                        <div id="dossier-wiki" class="dossier-wiki no-img"></div>
+                        <p id="dossier-subtitle" class="text-xs font-serif-custom italic text-purple-300">Cordilheira Calcária, Acumulação por Espoliação e a Poética do Sumud</p>
+
+                        <!-- Métricas -->
+                        <div class="grid grid-cols-3 gap-2 my-3">
+                            <div class="witch-panel p-2">
+                                <div class="text-xs text-purple-300 font-mono-custom">ESCALA / ÁREA</div>
+                                <div id="dossier-area" class="text-xs font-bold text-white mt-0.5">5.655 km² (60% Área C)</div>
+                            </div>
+                            <div class="witch-panel p-2">
+                                <div class="text-xs text-purple-300 font-mono-custom">VALOR / CAPITAL</div>
+                                <div id="dossier-capital-metric" class="text-xs font-bold text-acid mt-0.5">US$ 3,4 bi/ano retidos</div>
+                            </div>
+                            <div class="witch-panel p-2">
+                                <div class="text-xs text-purple-300 font-mono-custom">RELEVO / CLIMA</div>
+                                <div id="dossier-elev" class="text-xs font-bold text-blue-300 mt-0.5">+1.022 m a -440 m</div>
+                            </div>
+                        </div>
+                        <p id="dossier-src" class="num-src-line"></p>
+                        <button type="button" id="sv-atalho" class="sv-atalho" onclick="svIr()">Ver o corte vertical: céu, terra e água</button>
+                        <button type="button" id="rc-atalho" class="sv-atalho" onclick="rcIr()" hidden>Ver as rotas: gás, canal e corredor</button>
+
+                        <!-- 3 Cards Interativos que abrem Pop-up com a História Completa -->
+                        <div class="space-y-2.5">
+                            <!-- Card 1 -->
+                            <div onclick="openRegionStoryModal(1)" class="witch-panel p-3 cursor-pointer hover:border-blue-400 transition-all">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono-custom font-bold text-blue-300">1. GEOGRAFIA FÍSICA, HIDROPOLÍTICA & ESPAÇO</span>
+                                    <span class="text-xs font-mono-custom px-2 py-0.5 rounded bg-blue-900 bg-opacity-40 text-blue-200">Abrir história completa ↗</span>
+                                </div>
+                                <p id="dossier-geo" class="text-xs text-gray-200 mt-1.5 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div onclick="openRegionStoryModal(2)" class="witch-panel p-3 cursor-pointer hover:border-pink-400 transition-all">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono-custom font-bold text-pixie">2. CRISE DO CAPITAL, VALOR & ECONOMIA POLÍTICA</span>
+                                    <span class="text-xs font-mono-custom px-2 py-0.5 rounded bg-pink-900 text-pink-200">Abrir história completa ↗</span>
+                                </div>
+                                <p id="dossier-econ" class="text-xs text-gray-200 mt-1.5 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div onclick="openRegionStoryModal(3)" class="witch-panel p-3 cursor-pointer hover:border-yellow-400 transition-all">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono-custom font-bold text-gold">3. HISTÓRIA, FILOSOFIA & LITERATURA ÁRABE</span>
+                                    <span class="text-xs font-mono-custom px-2 py-0.5 rounded bg-yellow-900 bg-opacity-40 text-yellow-200">Abrir história completa ↗</span>
+                                </div>
+                                <p id="dossier-cult" class="text-xs text-gray-200 mt-1.5 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé do Dossiê -->
+                    <div class="flex items-center justify-between pt-2 border-t border-purple-800">
+                        <span class="text-xs font-mono-custom text-purple-300">Clique em qualquer card (1, 2 ou 3) para ler a história completa</span>
+                        <button onclick="saveCurrentDossierToGrimoire()" class="btn-acid px-3 py-1.5 rounded-lg text-xs font-mono-custom">Guardar no grimório</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.11.0: Soberania vertical da Cisjordânia (o código, js/soberania.js, só baixa quando a seção chega perto da tela) -->
+            <section id="sv" class="sv" aria-labelledby="sv-h" aria-describedby="sv-aviso">
+                <header class="sv-head">
+                    <h3 id="sv-h" class="sv-h">Soberania vertical da Cisjordânia <span lang="ar" dir="rtl">السيادة العمودية</span></h3>
+                    <p class="sv-intro">Oslo II não dividiu só o chão. Este corte separa três camadas de controle: o céu e as frequências, a terra das Áreas A, B e C e a água no subsolo. Toque numa camada para ver o que diz o acordo, o que as fontes documentam e de onde vem cada número. A ideia de ler a ocupação em altura é do arquiteto Eyal Weizman, em <i>Hollow Land</i> (2007).</p>
+                    <p id="sv-aviso" class="sv-aviso"><span class="sv-aviso-marca" aria-hidden="true"></span>Esquema didático, com a altura exagerada; não é mapa de fronteiras.</p>
+                </header>
+                <div id="sv-corpo" class="sv-corpo" aria-busy="true">
+                    <p class="sv-estado" role="status">Preparando o corte…</p>
+                </div>
+                <p id="sv-status" class="sv-sr" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- 3.12.0: Rotas do capital (js/rotas.js e css/rotas.css baixam quando a seção chega perto da tela) -->
+            <section id="rc" class="rc" aria-labelledby="rc-h">
+                <h3 id="rc-h" class="rc-h">Rotas do capital <span lang="ar" dir="rtl">طرق رأس المال</span></h3>
+                <p class="rc-intro">Cinco quadros sobre o que circula no Mediterrâneo Oriental, o que ficou parado e o que ainda é promessa. No fim, um mapa sem nomes para você testar o que ficou.</p>
+                <div id="rc-corpo" class="rc-corpo" aria-busy="true"><p class="rc-estado" role="status">Preparando o mapa…</p></div>
+                <p id="rc-status" class="rc-sr" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- 4.7.0: A terra em bloco (js/blocos.js e css/blocos.css baixam quando a seção chega perto da tela) -->
+            <section id="tb" class="tb" aria-labelledby="tb-h">
+                <header><h3 id="tb-h" class="tb-h">A terra em bloco <span lang="ar" dir="rtl">الأرض</span></h3><p class="tb-intro">Um pedaço de chão recortado em quadrado, para girar, cortar e ver o sol passar. Oito lugares da Palestina e em volta.</p></header>
+                <div id="tb-corpo" aria-busy="true"><p role="status">O bloco abre quando você chega aqui.</p></div>
+            </section>
+
+            <!-- 4.9.0: Visto do céu (js/ceu.js e css/ceu.css baixam quando a seção chega perto da tela) -->
+            <section id="vc" class="vc" aria-labelledby="vc-h">
+                <header><h3 id="vc-h" class="vc-h">Visto do céu <span lang="ar" dir="rtl">من السماء</span></h3><p class="vc-intro">Fotos de satélite de verdade, reveladas na hora. Arraste a régua e compare duas datas do mesmo lugar.</p></header>
+                <div id="vc-corpo" aria-busy="true"><p role="status">As fotos abrem quando você chega aqui.</p></div>
+            </section>
+
+            <!-- PAINEL RÁPIDO: MONITORAMENTO DE GAZA EM TEMPO REAL (POR SETOR GEOGRÁFICO) -->
+            <div class="witch-card p-4 space-y-3">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-purple-800 pb-2">
+                    <div>
+                        <span class="text-xs font-mono-custom text-gold">SETORES DA FAIXA DE GAZA — FICHA GEOGRÁFICA DE REFERÊNCIA</span>
+                        <h3 class="text-lg font-witch font-bold text-white">Setores da Faixa de Gaza, do norte a Rafah</h3>
+                        <p class="text-xs text-gray-300 mt-1"><span class="data-badge db-ref">descrição fixa (situação até out/2025)</span> A situação muda todo dia e não existe feed público "ao vivo" por setor. O que há de mais atual está nas <button type="button" class="underline text-acid" onclick="switchTab('timemachine')">notícias</button>, que se atualizam sozinhas, e nos boletins da <a href="https://www.ochaopt.org/" target="_blank" rel="noopener noreferrer" class="underline text-acid">OCHA oPt ↗</a>.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchTab('timemachine')" class="btn-pixie px-3 py-1 rounded text-xs font-mono-custom">Notícias ao vivo ↗</button>
+                        <button onclick="switchTab('clima')" class="btn-acid px-3 py-1 rounded text-xs font-mono-custom">Ver Gaza no mapa de calor ↗</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5" id="gaza-live-sectors-grid"></div>
+            </div>
+            <section class="pc-faixa" data-aba="mapa" aria-label="Ideias em cena"></section>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ABA 2: ALQUIMIA DO VALOR, ROBERT KURZ & FRAÇÕES DO CAPITAL        -->
+        <!-- ================================================================= -->
+        <section id="sec-capital" class="tab-section space-y-10">
+            <div id="cap3"></div>
+
+            <details class="cp-mais"><summary>Os seis ensaios em cartões</summary><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="capital-pillars-grid"></div></details>
+
+            <section class="pc-faixa" data-aba="capital" aria-label="Ideias em cena"></section>
+
+            <!-- Empresas: uma por vez; todas lado a lado na caixa -->
+            <div class="space-y-4">
+                <h3 class="text-2xl font-witch font-bold text-white">Empresas, contratos e quem investe</h3>
+                <p>Quem fornece o quê, com o que é público. O preço da ação muda toda hora: use o botão de cotação.</p>
+                <div id="cp-emp"></div>
+                <details class="cp-mais"><summary>Ver todas juntas</summary><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="corporate-stocks-grid"></div></details>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ABA 3: FILOSOFIA (IBN SINA, IBN KHALDUN) & LITERATURA ÁRABE       -->
+        <!-- ================================================================= -->
+        <section id="sec-estante" class="tab-section"><p>Abrindo a estante…</p></section>
+
+        <section id="sec-livros" class="tab-section"><p>Abrindo a biblioteca…</p></section>
+
+        <section id="sec-filosofia" class="tab-section">
+            <header class="th-hero">
+                <h1>Pensamento <span lang="ar">فكر</span></h1>
+                <p>Mil anos de pensamento em árabe: da falsafa de Bagdá e Bukhara à ciência da sociedade de Ibn Khaldun, e daí à crítica e à poesia palestinas do século XX. Explore a linha do tempo, veja quem conversa com quem, vire os cartões de conceitos e teste o que aprendeu.</p>
+            </header>
+            <section class="th-sec" id="th-tempo">
+                <header><h2>Mil anos numa linha</h2><p>Cada barra é uma vida. Em dourado, a filosofia clássica; em verde-água, a literatura e a crítica palestinas. Toque num nome para abrir a ficha.</p></header>
+                <div id="th-line"></div>
+                <div id="th-panel" aria-live="polite"></div>
+            </section>
+            <section class="th-sec">
+                <header><h2>Quem conversa com quem</h2><p>As linhas mostram leituras, críticas, amizades e trabalho em comum. Toque num círculo para acender as ligações e ler o que as une.</p></header>
+                <div class="th-web-wrap">
+                    <svg id="th-web" viewBox="0 0 960 340" role="group" aria-label="Rede de ligações entre pensadores e escritores"></svg>
+                    <div id="th-web-cap"><b>Escolha um nome</b><p>Comece por Darwish: ele tem ligação com Kanafani, Habibi e Said.</p></div>
+                </div>
+            </section>
+            <section class="th-sec">
+                <header><h2>Conceitos-chave</h2><p>Oito palavras para ler esses autores. Toque no cartão para virar.</p></header>
+                <div id="th-concepts"></div>
+            </section>
+            <section class="pc-faixa" data-aba="pensamento" aria-label="Ideias em cena"></section>
+            <section class="th-sec">
+                <header><h2>Desafio: quem pensou isso?</h2><p>Oito perguntas sorteadas a cada rodada. Depois de responder, aparece a explicação e o botão para a próxima.</p></header>
+                <div id="th-game" class="qz-box"></div>
+            </section>
+            <section class="th-sec witch-card p-5">
+                <header><h2>Estudos completos</h2><p>Os textos longos de cada autor, com as obras e a fonte para ir além.</p></header>
+                <div class="th-filters">
+                    <button onclick="filterThinkers('all')" class="nv-btn">Todos</button>
+                    <button onclick="filterThinkers('falsafa')" class="nv-btn">Falsafa e história</button>
+                    <button onclick="filterThinkers('literatura')" class="nv-btn">Literatura e crítica</button>
+                </div>
+                <!-- Nota Metodológica sobre Ibn Sina e Ibn Khaldun -->
+                <details class="witch-panel p-4 border-l-4 border-yellow-400 space-y-1 atlas-details">
+                    <summary class="text-sm font-bold text-gold cursor-pointer">Nota metodológica: contra o anacronismo e a ontologização do trabalho</summary>
+                    <p class="text-xs text-gray-200 leading-relaxed">
+                        1. <strong>O apogeu da Falsafa racionalista árabe (Séculos IX–XI):</strong> Com <strong>Ibn Sina (Avicena, 980–1037)</strong> e <strong>Al-Farabi</strong>, a filosofia árabe-persa desenvolveu sistemas ontológicos, lógicos e médicos autônomos de alcance universal. <strong>Ibn Khaldun (1332–1406)</strong> escreve três séculos depois, quando a filosofia de Ibn Sina já tinha sido discutida, criticada e em parte absorvida pela teologia.<br>
+                        2. <strong>Cuidado metodológico com o "Salto Temporal" (Século XIV → Século XVIII/XIX):</strong> Na leitura da <em>Muqaddimah</em> de Ibn Khaldun, não se deve cometer <strong>anacronismo histórico</strong> nem <strong>ontologizar o trabalho</strong>. Quando Ibn Khaldun analisa os ofícios artesanais urbanos (<em>Sina'a</em>) e os ganhos de subsistência (<em>Kasb</em> / <em>Ma'ash</em>), ele descreve uma sociedade mercantil-tributária pré-capitalista — na leitura do site, <strong>não existiam as categorias modernas de "capital", "lucro capitalista" ou "valor-trabalho"</strong> (que só emergem historicamente com a modernidade capitalista nos séculos XVIII–XIX e são criticadas por Marx). Há quem discorde e veja nele uma teoria do valor-trabalho: o debate está na ficha.
+                    </p>
+                </details>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="thinkers-grid"></div>
+            </section>
+
+            <!-- Motor de Descoberta Viva (CrossRef) -->
+            <div class="witch-card p-5 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-purple-800 pb-3">
+                    <div>
+                        <span class="text-xs font-mono-custom text-acid">ATUALIZAÇÃO VIVA (CONECTADO À BASE ACADÊMICA GLOBAL CROSSREF)</span>
+                        <h3 class="text-xl font-witch font-bold text-white">Artigos, teses e estudos novos</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <input id="live-discovery-input" type="text" value="Ibn Sina Avicenna philosophy" class="witch-panel px-3 py-1.5 text-xs font-mono-custom text-white focus:outline-none" placeholder="Buscar filósofo, poeta ou tema...">
+                        <button onclick="fetchLiveAcademicPapers()" class="btn-acid px-3 py-1.5 rounded-lg text-xs font-mono-custom">Buscar artigos</button>
+                        <button onclick="randomDiscoverySearch()" class="btn-pixie px-3 py-1.5 rounded-lg text-xs font-mono-custom">Sortear tema</button>
+                    </div>
+                </div>
+                <div id="live-papers-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ABA 4: MAPA TÉRMICO GEOGRÁFICO REAL + CORTE TOPOGRÁFICO & EL NIÑO -->
+        <!-- ================================================================= -->
+        <section id="sec-clima" class="tab-section space-y-6">
+            
+            <!-- MÓDULO 1: MAPA TÉRMICO GEOGRÁFICO EM TEMPO REAL & EXPLICAÇÃO DIDÁTICA -->
+            <div class="witch-card p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-purple-800 pb-3">
+                    <div>
+                        <span class="text-xs font-mono-custom text-red-400">CARTOGRAFIA CLIMÁTICA AO VIVO & ECOLOGIA POLÍTICA (OPEN-METEO / NASA GIBS)</span>
+                        <h2 class="text-2xl font-witch font-bold text-white">Clima do Levante: ilhas de calor em Gaza e relevo</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="nasa-live-date-badge" class="witch-panel px-2.5 py-1.5 text-xs font-mono-custom text-gold border border-yellow-500">Passagem Orbital NASA: Calculando...</span>
+                        <button onclick="fetchLiveLevanteWeather()" class="btn-acid px-3 py-1.5 rounded-lg text-xs font-mono-custom">Atualizar temperaturas</button>
+                        <button onclick="toggleThermalSatelliteLayer()" id="btn-toggle-nasa-layer" class="btn-pixie px-3 py-1.5 rounded-lg text-xs font-mono-custom">Ligar mapa de calor ao vivo</button>
+                    </div>
+                </div>
+
+                <!-- Guia Rápido: Como entender os dados climáticos -->
+                <details class="witch-panel p-3.5 text-xs text-gray-200 atlas-details">
+                    <summary class="font-bold text-acid cursor-pointer text-sm">Como ler este monitoramento térmico</summary>
+                    <div class="space-y-1.5 pt-2">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                        <div>
+                            <strong class="text-white">1. Temperatura do Ar vs. Superfície (Solo):</strong> A temperatura do ar é medida a 2 metros de altura. Já a <em>Temperatura do Solo/Superfície</em> mede o calor direto na terra, no asfalto e nos escombros (que esquentam muito mais sob o sol e esfriam rápido à noite).
+                        </div>
+                        <div>
+                            <strong class="text-white">2. Ilha de Calor Urbana em Gaza:</strong> Com a demolição de edifícios e a perda da maior parte das árvores e lavouras em Gaza, o concreto exposto e as lonas de plástico das tendas em Al-Mawasi criam microclimas extremos para os deslocados.
+                        </div>
+                        <div>
+                            <strong class="text-white">3. Por que a Radiação Solar fica 0 W/m² à noite?</strong> Os números vêm de modelos meteorológicos (Open-Meteo) para a hora atual na Palestina; não são leituras de um termômetro em Gaza. Durante a noite no Oriente Médio, a radiação solar é <code>0 W/m²</code>; durante o dia ela sobe para <code>500 a 900 W/m²</code>.
+                        </div>
+                    </div>
+                    </div>
+                </details>
+
+                <!-- 5 Estações Meteorológicas Ao Vivo (Clicáveis para mover o Mapa Térmico) -->
+                <div class="space-y-1">
+                    <div class="text-xs font-mono-custom text-purple-300">CLIQUE EM QUALQUER REGIÃO ABAIXO PARA INSPECIONAR AS ZONAS TÉRMICAS NO MAPA:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="weather-stations-grid"></div>
+                </div>
+
+                <!-- Mapa Térmico Geográfico Real + Painel Explicativo do Setor Selecionado -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    
+                    <!-- Mapa Satélite Térmico com Zonas Geográficas Claras -->
+                    <div class="lg:col-span-8 witch-panel p-3 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-custom">
+                            <span class="text-acid font-bold">MAPA SATÉLITE COM ZONAS DE TEMPERATURA REAIS (CLIQUE NOS CÍRCULOS)</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="changeThermalCameraTarget(0)" class="witch-card px-2 py-1 text-pixie hover:border-pink-400">Zoom Gaza</button>
+                                <button onclick="changeThermalCameraTarget(1)" class="witch-card px-2 py-1 text-acid hover:border-green-400">Zoom Cisjordânia</button>
+                                <button onclick="changeThermalCameraTarget(2)" class="witch-card px-2 py-1 text-gold hover:border-yellow-400">Zoom Mar Morto</button>
+                                <button onclick="resetThermalMapOverview()" class="witch-card px-2 py-1 text-blue-300 hover:border-blue-400">Ver Tudo</button>
+                            </div>
+                        </div>
+
+                        <!-- Contêiner do Mapa Térmico Dedicado -->
+                        <div id="thermal-sector-map" style="width: 100%; height: 360px; border-radius: 0.65rem; background: #090411; z-index: 10;"></div>
+
+                        <!-- Régua de Cores Térmicas Autoexplicativa -->
+                        <div class="witch-card p-2.5 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs font-mono-custom text-gray-300">
+                                <span>ESCALA DE CORES DAS ZONAS TÉRMICAS NO MAPA:</span>
+                                <span id="thermal-time-indicator" class="text-gold">Horário Local na Palestina</span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-1 text-center font-mono-custom" style="font-size: 10px;">
+                                <div class="rounded py-1 font-bold text-white" style="background:#1d4ed8;">&lt;15°C<br>Montanha / Noite</div>
+                                <div class="rounded py-1 font-bold text-gray-900" style="background:#38bdf8;">15°C a 20°C<br>Brisa Marítima</div>
+                                <div class="rounded py-1 font-bold text-gray-900" style="background:#a3e635;">20°C a 25°C<br>Clima Ameno</div>
+                                <div class="rounded py-1 font-bold text-gray-900" style="background:#f59e0b;">25°C a 30°C<br>Ilha de Calor</div>
+                                <div class="rounded py-1 font-bold text-white" style="background:#b91c1c;">&gt;30°C<br>Fossa / Deserto</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnóstico Climático e Ambiental do Ponto Selecionado -->
+                    <div class="lg:col-span-4 flex flex-col justify-between space-y-3">
+                        <div class="witch-panel p-4 space-y-3 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between border-b border-purple-800 pb-2">
+                                    <span class="text-xs font-mono-custom text-pixie">BOLETIM DO PONTO SELECIONADO</span>
+                                    <span id="thermal-live-badge" class="data-badge db-ref">carregando</span>
+                                    <span id="thermal-elevation-badge" class="text-xs font-mono-custom px-2 py-0.5 rounded bg-purple-900 text-acid">Altitude: +15m</span>
+                                </div>
+                                <h4 id="thermal-station-title" class="text-xl font-witch font-bold text-white">Cidade de Gaza & Costa</h4>
+                                <p id="thermal-station-sub" class="text-xs font-mono-custom text-gold">Planície Costeira / Aquífero Salinizado</p>
+
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                    <div class="witch-card p-2.5">
+                                        <div class="text-xs text-purple-300 font-mono-custom">TEMP. DO AR (2m)</div>
+                                        <div id="th-metric-temp" class="text-xl font-bold text-acid">—</div>
+                                        <div class="text-gray-400" style="font-size:10px;">Estimada por modelo, a 2 m do chão</div>
+                                    </div>
+                                    <div class="witch-card p-2.5">
+                                        <div class="text-xs text-purple-300 font-mono-custom">TEMP. SOLO / SUP.</div>
+                                        <div id="th-metric-surface" class="text-xl font-bold text-red-400">—</div>
+                                        <div class="text-gray-400" style="font-size:10px;">Estimativa do modelo para o solo</div>
+                                    </div>
+                                    <div class="witch-card p-2.5">
+                                        <div class="text-xs text-purple-300 font-mono-custom">LUZ SOLAR AGORA</div>
+                                        <div id="th-metric-rad" class="text-sm font-bold text-gold">—</div>
+                                        <div class="text-gray-400" style="font-size:10px;">Radiação de onda curta</div>
+                                    </div>
+                                    <div class="witch-card p-2.5">
+                                        <div class="text-xs text-purple-300 font-mono-custom">UMIDADE & VENTO</div>
+                                        <div id="th-metric-hum" class="text-sm font-bold text-blue-300">—</div>
+                                        <div class="text-gray-400" style="font-size:10px;">Brisa costeira</div>
+                                    </div>
+                                </div>
+
+                                <div class="witch-card p-3 space-y-1 border-l-2 border-pink-500">
+                                    <div class="text-xs font-mono-custom font-bold text-pixie">O QUE ACONTECE NESTA ZONA:</div>
+                                    <p id="thermal-station-desc" class="text-xs text-gray-200 leading-relaxed">
+                                        A destruição de áreas verdes e o adensamento de escombros elevam a retenção térmica superficial (Ilha de Calor Urbana) durante o dia, enquanto as tendas costeiras sofrem com alta umidade e intrusão salina no lençol freático.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-purple-800">
+                                <button onclick="saveCurrentClimateToGrimoire()" class="btn-acid w-full py-2 rounded-lg text-xs font-mono-custom">Guardar boletim no grimório</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CORTE TOPOGRÁFICO E TÉRMICO LESTE-OESTE (DIAGRAMA VISUAL AUTOEXPLICATIVO) -->
+                <div class="witch-panel p-4 space-y-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-purple-800 pb-2">
+                        <div>
+                            <span class="text-xs font-mono-custom text-gold">CORTE GEOGRÁFICO EXPLICATIVO (OESTE → LESTE: POR QUE A TEMPERATURA MUDA TANTO EM 70 KM?)</span>
+                            <h3 class="text-base font-witch font-bold text-white">Perfil do relevo e do clima: do Mediterrâneo (Gaza) à fossa do Mar Morto (Jericó)</h3>
+                        </div>
+                        <span class="text-xs font-mono-custom text-acid">Gradiente Térmico Vertical (~0,65°C a cada 100m)</span>
+                    </div>
+
+                    <!-- Diagrama SVG Claro e Didático -->
+                    <div class="w-full overflow-x-auto">
+                        <svg viewBox="0 0 900 220" class="w-full h-auto rounded bg-black bg-opacity-40 border border-purple-900">
+                            <!-- Linha do Nível do Mar (0m) -->
+                            <line x1="0" y1="135" x2="900" y2="135" stroke="#38bdf8" stroke-width="1" stroke-dasharray="5,5" />
+                            <text x="12" y="130" fill="#38bdf8" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">Nível do mar (0 m)</text>
+
+                            <!-- Mar Mediterrâneo -->
+                            <path d="M 0 135 L 150 135 L 150 195 L 0 195 Z" fill="rgba(2, 132, 199, 0.45)" />
+                            <text x="14" y="160" fill="#bae6fd" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12" font-weight="bold">Mar Mediterrâneo</text>
+                            <text x="14" y="176" fill="#7dd3fc" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">Fronteira marítima e gás</text>
+
+                            <!-- Terreno: Gaza -> Montanhas da Cisjordânia -> Fossa do Jordão/Mar Morto -->
+                            <path d="M 150 135 L 260 122 L 480 38 L 580 50 L 730 185 L 900 185 L 900 215 L 150 215 Z" fill="rgba(163, 230, 53, 0.15)" stroke="#a3e635" stroke-width="2.5" />
+
+                            <!-- Aquífero Costeiro (Gaza) -->
+                            <ellipse cx="215" cy="152" rx="45" ry="12" fill="rgba(239, 68, 68, 0.35)" stroke="#f472b6" stroke-width="1.5" />
+                            <text x="165" y="204" fill="#f472b6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">Aquífero Costeiro (~97% impróprio)</text>
+
+                            <!-- Aquífero da Montanha (Cisjordânia) -->
+                            <ellipse cx="495" cy="115" rx="85" ry="22" fill="rgba(56, 189, 248, 0.3)" stroke="#38bdf8" stroke-width="1.5" />
+                            <text x="495" y="119" text-anchor="middle" fill="#bae6fd" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="bold">Aquífero calcário da Montanha</text>
+
+                            <!-- Marcador 1: Faixa de Gaza -->
+                            <circle cx="205" cy="126" r="6" fill="#f472b6" />
+                            <text x="160" y="80" fill="#ffffff" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12" font-weight="bold">1. Faixa de Gaza (0 a +40 m)</text>
+                            <text x="160" y="95" fill="#f472b6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">Ilha de calor e umidade alta</text>
+
+                            <!-- Marcador 2: Ramallah / Jerusalém / Hebron -->
+                            <circle cx="485" cy="40" r="6" fill="#a3e635" />
+                            <text x="395" y="18" fill="#ffffff" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12" font-weight="bold">2. Cisjordânia: Ramallah e Hebron (+880 a +1.020 m)</text>
+                            <text x="420" y="31" fill="#a3e635" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">Ar mais frio no alto e captação de chuva</text>
+
+                            <!-- Marcador 3: Jericó & Mar Morto -->
+                            <circle cx="755" cy="182" r="6" fill="#ef4444" />
+                            <text x="650" y="68" fill="#ffffff" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12" font-weight="bold">3. Jericó e Mar Morto (−258 a −440 m)</text>
+                            <text x="650" y="84" fill="#fca5a5" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">Ponto mais baixo da Terra: o ar desce,</text>
+                            <text x="650" y="98" fill="#fca5a5" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">se comprime e esquenta (6 a 10 °C a mais)</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÓDULO 2: MONITORAMENTO ISOLADO DO EL NIÑO (ENSO - PACÍFICO EQUATORIAL) -->
+            <div class="witch-card p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-purple-800 pb-3">
+                    <div>
+                        <span class="text-xs font-mono-custom text-gold">MONITORAMENTO OCEANOGRÁFICO ISOLADO — OSCILAÇÃO SUL / EL NIÑO (ENSO)</span>
+                        <h3 class="text-xl font-witch font-bold text-white">El Niño (ENSO): índice oficial e o mar de Gaza</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="fetchIsolatedElNinoData()" class="btn-acid px-3 py-1 rounded text-xs font-mono-custom">Atualizar índice e mar</button>
+                        <button onclick="switchTab('mapa'); flyToZone('elnino');" class="witch-panel px-3 py-1 rounded text-xs font-mono-custom text-red-300 border border-red-400">Ver a região Niño 3.4 no mapa</button>
+                    </div>
+                </div>
+
+                <!-- v9: Indicadores reais do ENSO -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="witch-panel p-3 border-l-4 border-red-500 space-y-1">
+                        <div class="text-xs font-mono-custom text-purple-300">1. ÍNDICE ONI (NIÑO 3.4)</div>
+                        <div id="enso-oni" class="text-xl font-witch font-bold text-acid">…</div>
+                        <span id="enso-oni-badge" class="data-badge db-ref">NOAA/CPC</span>
+                        <details class="hx-cx"><summary><span>O que é</span></summary><div class="text-xs text-gray-300">média de 3 meses da anomalia da temperatura do mar na região Niño 3.4 (Pacífico central). De +0,5 °C para cima é sinal de El Niño; de −0,5 °C para baixo, de La Niña. Foi o índice oficial da NOAA até janeiro de 2026. Desde fevereiro ela usa o RONI, que desconta o aquecimento médio dos trópicos: no trimestre JAS 2026, o ONI marcava +2,16 e o RONI, +1,69.</div></details>
+                    </div>
+                    <div class="witch-panel p-3 border-l-4 border-yellow-400 space-y-1">
+                        <div class="text-xs font-mono-custom text-purple-300">2. FASE ATUAL</div>
+                        <div id="enso-phase" class="text-xl font-witch font-bold text-gold">…</div>
+                        <span class="data-badge db-real">calculada a partir do ONI</span>
+                        <details class="hx-cx"><summary><span>Escala usual</span></summary><div class="text-xs text-gray-300">+0,5 fraco · +1,0 moderado · +1,5 forte · +2,0 muito forte. Um episódio só entra no registro histórico com o limiar mantido por 5 trimestres seguidos. Pelo RONI, a força pode cair um degrau.</div></details>
+                    </div>
+                    <div class="witch-panel p-3 border-l-4 border-pink-500 space-y-1">
+                        <div class="text-xs font-mono-custom text-purple-300">3. Mar no Pacífico agora (Equador, 140° Oeste)</div>
+                        <div id="enso-nino34-temp" class="text-xl font-witch font-bold text-pixie">…</div>
+                        <span id="enso-pac-badge" class="data-badge db-real">Open-Meteo Marine (ao vivo)</span>
+                        <div id="enso-pac-anom" class="text-xs font-mono-custom text-purple-200"></div>
+                        <details class="hx-cx"><summary><span>Atenção</span></summary><div class="text-xs text-gray-300">é a temperatura atual de um único ponto dentro da região Niño 3.4. Serve de termômetro rápido, mas não substitui o índice oficial.</div></details>
+                    </div>
+                    <div class="witch-panel p-3 border-l-4 border-blue-400 space-y-1">
+                        <div class="text-xs font-mono-custom text-purple-300">4. MAR DE GAZA AGORA</div>
+                        <div id="enso-levante-anom" class="text-xl font-witch font-bold text-blue-300">…</div>
+                        <span id="enso-gaza-badge" class="data-badge db-real">Open-Meteo Marine (ao vivo)</span>
+                        <div id="enso-gaza-anom" class="text-xs font-mono-custom text-purple-200"></div>
+                        <details class="hx-cx"><summary><span>Atenção</span></summary><div class="text-xs text-gray-300">temperatura atual da superfície do mar na costa de Gaza. A anomalia (quanto está acima ou abaixo do normal) vem da análise diária de satélite da NOAA (OISST v2.1), em relação à média de 1971 a 2000. Para ver o mapa, use a <a class="underline" href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php" target="_blank" rel="noopener noreferrer">NOAA Coral Reef Watch ↗</a>.</div></details>
+                    </div>
+                </div>
+
+                <!-- Gráfico real do ONI -->
+                <div class="witch-panel p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-custom">
+                        <span class="text-acid font-bold">ÍNDICE ONI — ÚLTIMOS 24 TRIMESTRES MÓVEIS (°C)</span>
+                        <span class="text-purple-300"><span class="eco-legend-chip" style="background:#ef4444"></span>El Niño (≥ +0,5) <span class="eco-legend-chip" style="background:#38bdf8"></span>La Niña (≤ −0,5) <span class="eco-legend-chip" style="background:#a1a1aa"></span>neutro — fonte: <a class="underline" href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php" target="_blank" rel="noopener noreferrer">NOAA/CPC ↗</a></span>
+                    </div>
+                    <canvas id="elnino-chart-canvas" width="760" height="190" class="w-full rounded bg-black bg-opacity-40"></canvas>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                    <div class="witch-panel p-4 space-y-2">
+                        <details class="hx-cx"><summary><span class="text-sm font-mono-custom font-bold text-red-300">El Niño e o Mediterrâneo Oriental: o que se sabe</span></summary><div><p class="text-xs text-gray-200 leading-relaxed">O El Niño reorganiza a circulação atmosférica tropical (célula de Walker) e tem efeitos fortes no Pacífico, na América do Sul e na Ásia. No Mediterrâneo Oriental, porém, a ligação é <strong>fraca e muda de um evento para outro</strong>: não existe regra do tipo "El Niño = mais calor ou mais chuva em Gaza". O que é bem documentado é o <strong>aquecimento de longo prazo do Mediterrâneo</strong>, mais rápido que a média dos oceanos, com ondas de calor marinhas mais frequentes.</p>
+                        <span class="data-badge db-verify">síntese — para citar, use a literatura (ex.: IPCC AR6, Cross-Chapter Paper 4: Mediterrâneo)</span></div></details>
+                    </div>
+                    <div class="witch-panel p-4 space-y-2">
+                        <details class="hx-cx"><summary><span class="text-sm font-mono-custom font-bold text-blue-300">Falha Metabólica (John Bellamy Foster) & Colapso do Aquífero Costeiro</span></summary><div><p class="text-xs text-gray-200 leading-relaxed">Já antes de 2023, a ONU estimava que cerca de 96–97% da água do Aquífero Costeiro de Gaza era imprópria para consumo humano, por superextração, intrusão de água do mar e infiltração de esgoto. A destruição de dessalinizadoras, poços e redes de esgoto e a falta de combustível desde 2023 agravaram o quadro — o que se pode ler como uma ruptura metabólica aguda entre sociedade e natureza sob economia de guerra.</p>
+                        <span class="data-badge db-ref">dado da ONU anterior a 2023</span></div></details>
+                    </div>
+                </div>
+            </div>
+
+            <section id="ag-mini" class="ag-mini" aria-labelledby="ag-mini-h">
+                <header class="agm-head">
+                    <div>
+                        <h2 id="ag-mini-h">Água e IA, em resumo <span lang="ar">الماء</span></h2>
+                        <p>Em janeiro de 2026 a ONU disse que o mundo passou da crise para a "falência hídrica": perdas de água que já não voltam. E a inteligência artificial, quanto pesa nisso?</p>
+                        <div data-src="unnews"></div>
+                        <div class="ag-answer"><b>Resposta curta.</b> No total do planeta, pouco: a agricultura usa a maior parte da água doce, e a IA fica abaixo de 0,2% mesmo nas projeções altas para 2027. Mas os data centers se concentram em lugares que já têm pouca água, e ali o impacto é real. As duas coisas são verdade ao mesmo tempo.</div>
+                    </div>
+                    <div class="ag-tank" aria-hidden="true">
+                        <div class="ag-level"><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w2" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="#2a7fb8"/></svg><svg viewBox="0 0 800 400" preserveAspectRatio="none" class="w1" aria-hidden="true"><path d="M0 60 Q100 20 200 60 T400 60 T600 60 T800 60 V400 H0 Z" fill="rgba(108,202,240,.85)"/></svg></div>
+                        <div class="ag-tank-label"><b>−7%</b><small>de água renovável por pessoa no mundo em uma década (FAO, 2025)</small></div>
+                    </div>
+                </header>
+                <div class="ag-stats agm-stats">
+                    <div class="ag-stat" data-src="aquastat"><span class="ag-count" data-to="69" data-suf="%">0%</span><p>das retiradas de água doce do mundo vão para a agricultura. As casas ficam com 12%.</p></div>
+                    <div class="ag-stat" data-src="li" data-srcx="dividido pelo total da FAO: cálculo nosso"><span class="ag-count" data-to="0.17" data-dec="2" data-suf="%">0%</span><p>é o peso da IA projetado para 2027 (até 6,6 bilhões de m³) sobre toda a água retirada no mundo.</p></div>
+                    <div class="ag-stat" data-src="lbnl"><span class="ag-count" data-to="12" data-suf="×">0</span><p>A água das usinas que geram a energia dos data centers é cerca de 12 vezes a do resfriamento direto (EUA, 2023).</p></div>
+                    <div class="ag-stat" data-src="wef"><span class="ag-count-static">¼</span><p>dos data centers do mundo está em lugares com escassez de água em pelo menos um mês do ano.</p></div>
+                </div>
+                <div class="agm-block">
+                    <h3>A régua das escalas</h3>
+                    <p class="lang-muted">Da gota de uma pergunta à água do planeta. A régua é logarítmica: cada degrau multiplica por 100. Toque nos pontos para ver o número e a fonte.</p>
+                    <div id="ag-scale" role="group" aria-label="Régua das escalas de uso de água"></div>
+                    <div id="ag-scale-info" aria-live="polite"></div>
+                </div>
+                <div class="agm-block">
+                    <h3>Enquanto isso, em Gaza</h3>
+                    <div class="ag-gaza" id="ag-gaza">
+                        <div class="ag-can is-gaza"><div class="ag-jar"><i style="--h:2.4%"></i></div><b>3 a 5 L</b><span>por pessoa por dia em Gaza, para tudo (agosto de 2025, Oxfam)</span></div>
+                        <div class="ag-can"><div class="ag-jar"><i style="--h:9.1%"></i></div><b>15 L</b><span>mínimo de emergência da ONU para beber, cozinhar e se lavar</span></div>
+                        <div class="ag-can"><div class="ag-jar"><i style="--h:100%"></i></div><b>165 L</b><span>uso doméstico médio por pessoa por dia em Israel</span></div>
+                        <p class="ag-scalehint">Os três galões estão na mesma escala.</p>
+                    </div>
+                    <div data-src="reuters"></div>
+                </div>
+                <details class="agm-src"><summary>Fontes deste bloco, conferidas em 10/12/2026</summary><ol id="ag-sources"></ol></details>
+            </section>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ABA 5: TIME MACHINE DE NOTÍCIAS (ANTI-APAGAMENTO) & FEED AO VIVO  -->
+        <!-- ================================================================= -->
+        <section id="sec-antartida" class="tab-section"><p>Abrindo o gelo…</p></section>
+
+        <section id="sec-timemachine" class="tab-section">
+            <header class="nv-head">
+                <div><h2>Notícias e arquivo</h2>
+                    <p>As notícias chegam sozinhas de várias fontes. O que importa você guarda no seu arquivo, que fica neste aparelho com o texto, a foto e a data, mesmo se a matéria sair do ar.</p></div>
+                <div class="nv-switch" role="tablist" aria-label="Notícias ou arquivo" data-pane="live">
+                    <button role="tab" data-nv="live" class="is-on" aria-selected="true" onclick="nvPane('live')">Ao vivo<span id="nv-live-n"></span></button>
+                    <button role="tab" data-nv="vault" aria-selected="false" onclick="nvPane('vault')">Meu arquivo<span id="vault-counter-badge"></span></button>
+                </div>
+            </header>
+
+            <div id="nv-live" class="nv-pane">
+                <div class="nv-bar">
+                    <div id="news-live-status" class="nv-status" role="status" aria-live="polite">conectando às fontes…</div>
+                    <div id="news-health" class="nv-health" hidden></div>
+                    <div class="nv-actions">
+                        <button class="nv-btn is-main" onclick="fetchLiveNewsFeed()">Atualizar</button>
+                        <button class="nv-btn" id="notify-btn" onclick="requestNewsNotifications()">Avisar novidades</button>
+                        <label class="nv-check"><input type="checkbox" id="auto-freeze-toggle" checked onchange="toggleAutoFreeze(this.checked)"> Guardar sozinho as matérias sobre a Palestina</label>
+                    </div>
+                </div>
+                <div class="nv-chips" id="news-source-buttons">
+                        <button onclick="fetchLiveNewsFeed('all')" data-src="all" class="news-src-btn">Todas</button>
+                        <button onclick="fetchLiveNewsFeed('palestine')" data-src="palestine" class="news-src-btn">Al Jazeera</button>
+                        <button onclick="fetchLiveNewsFeed('mag972')" data-src="mag972" class="news-src-btn">+972 Magazine</button>
+                        <button onclick="fetchLiveNewsFeed('mee')" data-src="mee" class="news-src-btn">Middle East Eye</button>
+                        <button onclick="fetchLiveNewsFeed('un')" data-src="un" class="news-src-btn">ReliefWeb (ONU)</button>
+                        <button onclick="fetchLiveNewsFeed('lemonde')" data-src="lemonde" class="news-src-btn">Le Monde Diplo Brasil</button>
+                        <button onclick="fetchLiveNewsFeed('gdelt')" data-src="gdelt" class="news-src-btn" title="O GDELT indexa a imprensa mundial a cada ~15 minutos">Radar GDELT (mundo)</button>
+                    </div>
+                <div id="live-news-list" aria-live="polite"></div>
+            </div>
+
+            <div id="nv-vault" class="nv-pane" hidden>
+                <div class="nv-bar">
+                    <input id="tm-search-filter" type="search" oninput="nvRender()" placeholder="Buscar no arquivo: Gaza, água, ONU, Kurz…" aria-label="Buscar no arquivo">
+                    <select id="nv-sort" onchange="nvRender()" aria-label="Ordenar"><option value="new">Mais recentes</option><option value="old">Mais antigas</option><option value="source">Por fonte</option></select>
+                </div>
+                <div class="nv-bar">
+                    <div class="nv-seg"><button data-nvf="all" class="is-on" onclick="nvFilter('all')">Tudo</button><button data-nvf="mine" onclick="nvFilter('mine')">Guardadas por mim</button><button data-nvf="auto" onclick="nvFilter('auto')">Automáticas</button><button data-nvf="week" onclick="nvFilter('week')">Últimos 7 dias</button></div>
+                    <div class="nv-tools">
+                        <button class="nv-btn" onclick="nvToggleManual()">Guardar matéria à mão</button>
+                        <details class="nv-more"><summary>Exportar e backup</summary><div>
+                            <button class="nv-btn" onclick="exportFullOfflineHTMLArchive()">Arquivo completo com fotos (.html)</button>
+                            <button class="nv-btn" onclick="exportTimeMachineJSON()">Só o arquivo (.json)</button>
+                            <button class="nv-btn" onclick="exportTimeMachineTXT()">Texto (.txt)</button>
+                            <button class="nv-btn" onclick="exportFullBackup()">Backup completo do site</button>
+                            <label class="nv-btn" style="cursor:pointer">Restaurar backup<input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden"></label>
+                            <button class="nv-btn" onclick="captureFullSiteStateSnapshot()">Registrar o estado do site agora</button>
+                            <button class="nv-btn is-del" onclick="cleanIrrelevantVaultItems()">Limpar automáticas fora do tema</button>
+                        </div></details>
+                    </div>
+                </div>
+                <div id="manual-archive-box" class="nv-manual hidden">
+                    <div class="nv-two"><input id="tm-input-title" type="text" placeholder="Título da matéria"><input id="tm-input-source" type="text" placeholder="Fonte ou link (URL)"></div>
+                    <textarea id="tm-input-body" rows="4" placeholder="Cole aqui o texto da matéria para guardar uma cópia"></textarea>
+                    <div class="nv-tools"><button class="nv-btn is-main" onclick="addManualTimeMachineEntry()">Guardar no arquivo</button><button class="nv-btn" onclick="openWaybackMachineCheck()">Procurar o link no Wayback Machine</button></div>
+                </div>
+                <div id="nv-vault-stats"></div>
+                <div id="timemachine-vault-list"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <section id="sec-arabe" class="tab-section">
+            <header class="lang-hero">
+                <div class="lang-hero-txt">
+                    <h1>Língua árabe <span lang="ar">اللغة العربية</span></h1>
+                    <p>As 28 letras e suas formas (seis delas só têm duas), as raízes que ligam pátria a colônia e valor a resistência, os nomes de lugar da Palestina e seis estilos de caligrafia. Tudo se clica e se ouve, quando o aparelho tem voz em árabe.</p>
+                    <nav class="lang-jump" aria-label="Partes da aba">
+                        <a href="#lang-alfabeto">Alfabeto</a><a href="#lang-oficina">Oficina de palavras</a><a href="#lang-raizes">Raízes</a><a href="#lang-lugares">Nomes de lugar</a><a href="#lang-caligrafia">Caligrafia</a><a href="#lang-numeros">Números</a><a href="#lang-cartoes">Cartões</a>
+                    </nav>
+                    <div id="lang-voice" class="lang-voice"></div>
+                </div>
+                <button class="lang-hero-art" onclick="langHeroDraw(true)" aria-label="Desenhar outra palavra">
+                    <svg viewBox="0 0 600 290" aria-hidden="true"><text id="lang-hero-word" x="300" y="200" text-anchor="middle" lang="ar">حرف</text></svg>
+                    <span id="lang-hero-cap" class="lang-hero-cap"></span>
+                    <small>toque para desenhar outra palavra</small>
+                </button>
+            </header>
+
+            <section class="pc-faixa" data-aba="lingua" aria-label="Ideias em cena"></section>
+            <section id="lang-alfabeto" class="lang-sec" data-wm="ا ب ت">
+                <div class="lang-h"><div><h2>O alfabeto vivo <span lang="ar">الحروف</span></h2><p>Lê-se da direita para a esquerda. Cada letra muda de forma conforme o lugar na palavra: sozinha, no começo, no meio ou no fim. Clique numa letra e veja as formas se transformarem.</p></div>
+                    <div class="lang-seg"><button data-abc-order="hijai" class="is-on" onclick="langOrder('hijai')">Ordem do dicionário</button><button data-abc-order="familias" onclick="langOrder('familias')">Por famílias de traço</button></div></div>
+                <div class="lang-seg"><button data-abc-hl="nc" onclick="langHighlight('nc')">Letras que não se ligam</button><button data-abc-hl="sun" onclick="langHighlight('sun')">Letras solares</button></div>
+                <p id="lang-hl-note" class="lang-muted"></p>
+                <div class="lang-abc-wrap">
+                    <div id="lang-abc" class="lang-abc"></div>
+                    <div>
+                        <div id="lang-letter"></div>
+                        <div class="lang-trace-box">
+                            <canvas id="lang-trace" width="300" height="300" aria-label="Quadro para treinar o traço da letra"></canvas>
+                            <div><h4>Treine o traço</h4><p id="lang-trace-res"></p>
+                                <div class="ll-actions"><button class="lang-btn" onclick="traceCheck()">Conferir</button><button class="lang-btn" onclick="traceReset()">Apagar</button></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lang-oficina" class="lang-sec" data-wm="كلمة">
+                <div class="lang-h"><div><h2>Oficina de palavras <span lang="ar">ورشة الكلمات</span></h2><p>Escreva ou cole uma palavra e veja como ela se monta: cada letra com a forma que assume ali, o nome e o som. A soma abjad dá o valor numérico da palavra, como nos cronogramas da poesia árabe.</p></div></div>
+                <div class="lang-work">
+                    <div>
+                        <input id="lang-work-in" dir="rtl" lang="ar" autocomplete="off" spellcheck="false" oninput="langWork(this.value)" aria-label="Palavra em árabe">
+                        <div class="lang-presets">
+                            <button onclick="langWorkSet('فِلَسْطِين')">فلسطين</button><button onclick="langWorkSet('القُدْس')">القدس</button><button onclick="langWorkSet('صُمُود')">صمود</button><button onclick="langWorkSet('زَيْتُون')">زيتون</button><button onclick="langWorkSet('حُرِّيَّة')">حرية</button><button onclick="langWorkSet('ذَاكِرَة')">ذاكرة</button><button onclick="langWorkSet('نَقْد القِيمَة')">نقد القيمة</button>
+                        </div>
+                        <div id="lang-kbd" aria-label="Teclado árabe"></div>
+                    </div>
+                    <div id="lang-work-out" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <section id="lang-raizes" class="lang-sec" data-wm="جذر">
+                <div class="lang-h"><div><h2>Raízes <span lang="ar">الجذور</span></h2><p>Quase toda palavra árabe nasce de uma raiz de três consoantes, encaixada num molde de vogais. As letras da raiz aparecem em dourado. Algumas famílias dizem muito sobre a Palestina e sobre a crítica do valor.</p></div></div>
+                <div id="lang-roots"></div>
+                <div id="lang-root-panel"></div>
+            </section>
+
+            <section id="lang-lugares" class="lang-sec" data-wm="مكان">
+                <div class="lang-h"><div><h2>Ler o mapa em árabe <span lang="ar">أسماء الأماكن</span></h2><p>Bayt, ʿayn, khirbet, tell: os nomes de lugar da Palestina guardam camadas de cananeu, aramaico, grego e árabe. Aprenda as peças e leia os nomes; cada um tem um botão para abrir no Atlas.</p></div></div>
+                <div class="lang-topo">
+                    <div><div id="lang-topo-parts"></div><h3 class="qz-title">Desafio: leia o mapa</h3><div id="lang-quiz" class="qz-box"></div></div>
+                    <div id="lang-topo-places"></div>
+                </div>
+            </section>
+
+            <section id="lang-caligrafia" class="lang-sec" data-wm="خط">
+                <div class="lang-h"><div><h2>Caligrafia <span lang="ar">الخط</span></h2><p>A mesma palavra em seis estilos, do kufi anguloso ao nastaʿlīq que desce em diagonal. Escreva o que quiser e baixe como imagem.</p></div>
+                    <input id="lang-calli-in" dir="rtl" lang="ar" value="فلسطين" oninput="langCalli(this.value)" aria-label="Texto para a caligrafia"></div>
+                <div id="lang-calli"></div>
+            </section>
+
+            <section id="lang-numeros" class="lang-sec" data-wm="١٢٣">
+                <div class="lang-h"><div><h2>Números <span lang="ar">الأرقام</span></h2><p>No Levante e no Egito se usam os algarismos árabes orientais. Os que usamos no Brasil chegaram à Europa pelo Magreb e pela Espanha.</p></div></div>
+                <div class="lang-num">
+                    <div id="lang-num-tab"></div>
+                    <div>
+                        <input class="lang-num-in" inputmode="numeric" value="1948" oninput="langNum(this.value)" aria-label="Número para converter">
+                        <div id="lang-num-out"></div>
+                        <p class="lang-fact">Ṣifr, "vazio", deu origem a duas palavras nossas: zero (pelo latim zephirum) e cifra.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lang-cartoes" class="lang-sec" data-wm="ذاكرة">
+                <div class="lang-h"><div><h2>Cartões de memória <span lang="ar">بطاقات</span></h2><p>Um jeito de decorar que gasta pouco tempo: cada cartão volta no dia certo para você não esquecer, mais cedo o que é difícil e mais tarde o que já sabe. Cada rodada tem até 12 cartões. O progresso fica salvo neste aparelho e entra no backup dos Ajustes.</p></div>
+                    <div class="lang-seg"><button data-srs-deck="letras" class="is-on" onclick="srsDeck('letras')">Letras</button><button data-srs-deck="palavras" onclick="srsDeck('palavras')">Palavras</button><button data-srs-deck="fichas" onclick="srsDeck('fichas')" title="Cartões feitos no grimório com Pergunta :: Resposta">Fichas</button><button data-srs-deck="erros" onclick="srsDeck('erros')" title="Perguntas que você errou nos desafios e antes dos textos">Erros</button></div></div>
+                <div id="srs-tags" class="srs-tags" hidden></div>
+                <ol class="srs-how">
+                    <li><b>Olhe e tente lembrar</b><span>o nome e o som da letra, o sentido da palavra ou a resposta da ficha.</span></li>
+                    <li><b>Vire o cartão</b><span>tocando nele. A resposta aparece e a pronúncia toca.</span></li>
+                    <li><b>Diga como foi</b><span>Cada botão já mostra quando o cartão volta. Errou: volta logo. Foi fácil: demora bem mais.</span></li>
+                </ol>
+                <div class="srs-wrap">
+                    <div>
+                        <div id="srs-prog" class="srs-prog"></div>
+                        <div id="srs-card" onclick="srsFlip()" role="button" tabindex="0" onkeydown="srsKey(event)" aria-label="Cartão: toque para virar. Depois de virar, as teclas 1 a 4 respondem."></div>
+                        <div id="srs-rate" class="srs-rate">
+                            <button class="srs-btn r1" onclick="srsRate(1)"><b>Errei</b><small id="srs-r1"></small></button>
+                            <button class="srs-btn r2" onclick="srsRate(2)"><b>Difícil</b><small id="srs-r2"></small></button>
+                            <button class="srs-btn r3" onclick="srsRate(3)"><b>Bom</b><small id="srs-r3"></small></button>
+                            <button class="srs-btn r4" onclick="srsRate(4)"><b>Fácil</b><small id="srs-r4"></small></button>
+                        </div>
+                        <p class="srs-wait">Os botões de resposta aparecem depois que você vira o cartão.</p>
+                        <p id="srs-flash" class="srs-flash" aria-live="polite"></p>
+                        <div class="srs-tools"><button class="lang-btn" onclick="srsSay()">▶ Ouvir</button><label class="nv-check"><input type="checkbox" checked onchange="srsSayToggle(this.checked)"> Tocar o som ao virar</label><button class="lang-btn" onclick="srsReset()">Recomeçar do zero</button></div>
+                    </div>
+                    <div id="srs-boxes"></div>
+                </div>
+            </section>
+        </section>
+
+        <section id="sec-artes" class="tab-section space-y-10">
+            <header class="arts-hero">
+                <div>
+                    <h1>Cinema, música e ateliê <span lang="ar">سينما وموسيقى وتطريز</span></h1>
+                    <p>Cem anos de cinema palestino, o cinema árabe país por país, a música das escalas com quartos de tom ao hip-hop de Gaza e Nazaré, e um ateliê para bordar tatreez e desenhar estrelas geométricas. Clique, ouça e guarde no grimório o que quiser estudar.</p>
+                </div>
+                <div class="arts-switch" role="tablist" aria-label="Escolher cinema, música ou ateliê" data-side="cinema">
+                    <span class="arts-switch-pill" aria-hidden="true"></span>
+                    <button role="tab" data-side="cinema" class="is-on" aria-selected="true" onclick="artsSide('cinema')">Cinema</button>
+                    <button role="tab" data-side="musica" aria-selected="false" onclick="artsSide('musica')">Música</button>
+                    <button role="tab" data-side="atelie" aria-selected="false" onclick="artsSide('atelie')">Ateliê</button>
+                </div>
+            </header>
+
+            <div id="arts-cinema" class="arts-side">
+                <section class="cmed">
+                    <div class="arts-sec-h"><div><h2>Em cartaz: Palestina no Cinemamed 2026</h2><p>O Palestine Film Institute levou ao festival Cinemamed, em Bruxelas, quatro documentários em andamento de cineastas mulheres que vivem e trabalham em Gaza, com mentoria de Michel Khleifi e apresentação em 1º de dezembro. O festival exibiu ainda seis filmes palestinos e da região. Toque num cartaz para abrir a página do filme.</p></div>
+                        <div class="lang-seg"><button data-cmed="todos" class="is-on" onclick="cineRender('todos')">Todos</button><button data-cmed="gaza" onclick="cineRender('gaza')">Feitos em Gaza</button><button data-cmed="fest" onclick="cineRender('fest')">No festival</button></div></div>
+                    <div id="cmed-grid" class="cmed-grid"></div>
+                    <p class="cmed-note">Também na programação: Abu Levant in Town, festa do instituto com Rashid Abdelhamid, um dos fundadores do Palestine Film Institute e programador do Pavilhão da Palestina em Cannes desde 2018.</p>
+                    <a class="ag-src" href="https://www.palestinefilminstitute.org/en/cinemamed-2026" target="_blank" rel="noopener noreferrer"><b>Palestine Film Institute e Cinemamed</b> · páginas de cada filme · conferido em 10/12/2026</a>
+                </section>
+                <section>
+                    <div class="arts-sec-h"><div><h2>Cem anos de cinema palestino</h2><p>Sete tempos, da primeira imagem filmada em 1935 ao cinema feito sob bombardeio. Escolha um período.</p></div></div>
+                    <div id="arts-eras" class="arts-eras"></div>
+                    <div id="arts-era-panel"></div>
+                </section>
+                <section>
+                    <div class="arts-sec-h"><div><h2>O cinema árabe, país por país</h2><p>Cada cinema nacional nasceu de uma história diferente: indústria, guerra de independência, guerra civil, censura.</p></div></div>
+                    <div id="arts-countries" class="arts-countries"></div>
+                    <div id="arts-country-panel"></div>
+                </section>
+                <section>
+                    <div class="arts-sec-h"><div><h2>Filmes para ver e estudar</h2><p>41 filmes com sinopse e uma nota para a geografia. Os cartazes vêm da página de cada filme na Wikipédia; quando não há imagem lá, aparece um cartaz tipográfico. Os prêmios estão marcados com ★.</p></div>
+                        <span class="data-badge db-ref">conferido em fontes até dez/2026</span></div>
+                    <div id="arts-today"></div>
+                    <div class="arts-tools">
+                        <input type="search" placeholder="Buscar filme, diretor ou país" oninput="artsSearch(this.value)" aria-label="Buscar filme">
+                        <button class="arts-filter is-on" data-f="todos" onclick="artsSetFilter('todos')">Todos</button>
+                        <button class="arts-filter" data-f="palestina" onclick="artsSetFilter('palestina')">Palestina</button>
+                        <button class="arts-filter" data-f="arabe" onclick="artsSetFilter('arabe')">Mundo árabe</button>
+                        <button class="arts-filter" data-f="doc" onclick="artsSetFilter('doc')">Documentários</button>
+                        <button class="arts-filter" data-f="curta" onclick="artsSetFilter('curta')">Curtas</button>
+                        <button class="arts-filter" data-f="lista" onclick="artsSetFilter('lista')">Minha lista (<span id="arts-wl-count">0</span>)</button>
+                    </div>
+                    <div id="arts-films"></div>
+                </section>
+            </div>
+
+            <div id="arts-atelie" class="arts-side" hidden>
+                <div id="of-sec">
+                    <div class="arts-sec-h"><div><h2>Oficinas</h2><p>Catorze artes para fazer com a mão. Escolha uma.</p></div></div>
+                    <div id="of-lista"></div>
+                    <div id="of-palco" hidden></div>
+                </div>
+                <section id="of-tatreez">
+                    <div class="arts-sec-h"><div><h2>Tatreez, o bordado palestino</h2><p>Ponto cruz sobre linho, em motivos que dizem de que aldeia é o vestido. Escolha a linha e borde ponto a ponto, ligue o espelho para a simetria dos painéis de peito, ou use um motivo. Os motivos daqui são desenhos inspirados nos tradicionais, não cópias de peças.</p></div>
+                        <span class="data-badge db-ref">Patrimônio da UNESCO desde 2021</span></div>
+                    <div class="tat-wrap">
+                        <div class="tat-cloth"><canvas id="tat-cv" aria-label="Tecido para bordar em ponto cruz"></canvas></div>
+                        <div class="tat-side">
+                            <div class="tat-group"><h4>Linha</h4><div id="tat-pal"></div></div>
+                            <div class="tat-group"><h4>Ferramenta</h4><div class="lang-seg">
+                                <button data-tool="pen" class="is-on" onclick="tatTool('pen')">Agulha</button><button data-tool="erase" onclick="tatTool('erase')">Desfazer pontos</button><button onclick="tatUndo()">Voltar</button><button onclick="tatClear()">Limpar</button></div></div>
+                            <div class="tat-group"><h4>Espelho</h4><div class="lang-seg">
+                                <button data-mirror="none" onclick="tatSetMirror('none')">Sem</button><button data-mirror="v" onclick="tatSetMirror('v')">Dois lados</button><button data-mirror="quad" onclick="tatSetMirror('quad')">Quatro cantos</button><button data-mirror="oito" onclick="tatSetMirror('oito')">Oito eixos</button></div></div>
+                            <div class="tat-group"><h4>Motivos</h4><div id="tat-motifs"></div><p id="tat-motif-info">Escolha um motivo e clique no tecido, ou borde ponto a ponto. O espelho repete cada ponto em simetria, como nos painéis de peito.</p></div>
+                            <div class="arts-row"><button class="arts-play" onclick="tatAuto()">Bordar um painel</button><button class="arts-toggle" onclick="tatPng()">Baixar imagem</button></div>
+                        </div>
+                    </div>
+                    <div class="tat-notes">
+                        <div><h4>O que é</h4><p>Tatreez vem da raiz ṭ-r-z, "bordar, ornar". Passado de mãe para filha, o bordado cobria o peito (qabba), as laterais e a barra do thawb. Em 2021 a UNESCO o inscreveu como patrimônio imaterial da humanidade.</p></div>
+                        <div><h4>Um mapa nos vestidos</h4><p>Motivos e cores identificavam a região: ciprestes associados a Hebron, flores de laranjeira a Jaffa, o bordado em cordão dourado (couching) aos vestidos de Belém. Depois de 1948, nos campos, os estilos se misturaram e o vestido virou bandeira.</p></div>
+                        <div><h4>Para ler e bordar</h4><p>Widad Kawar, Threads of Identity (2011); Shelagh Weir, Palestinian Costume (1989); Wafa Ghnaim, Tatreez &amp; Tea (2018), com padrões para iniciantes.</p></div>
+                    </div>
+                </section>
+                <section id="of-estrelas">
+                    <div class="arts-sec-h"><div><h2>Estrelas geométricas</h2><p>Os padrões de estrelas dos azulejos e das madeiras podem nascer de uma grade simples. Em 1925 Ernest Hankin descreveu o método: de cada lado de um polígono saem duas linhas que se cruzam no ângulo de contato. Mude o ângulo e veja a estrela se abrir; Craig Kaplan formalizou a técnica em 2005.</p></div></div>
+                    <div class="geo-wrap">
+                        <div><svg id="geo-svg" viewBox="0 0 600 600" role="img" aria-label="Padrão geométrico gerado"></svg><p id="geo-cap"></p></div>
+                        <div class="geo-ctl">
+                            <div class="lang-seg"><button data-geo-t="quadrado" onclick="geoSet('tiling','quadrado')">Quadrados</button><button data-geo-t="hexagono" onclick="geoSet('tiling','hexagono')">Hexágonos</button><button data-geo-t="triangulo" onclick="geoSet('tiling','triangulo')">Triângulos</button><button data-geo-t="octogono" onclick="geoSet('tiling','octogono')">Octógonos</button></div>
+                            <label><span>Ângulo de contato</span><input id="geo-ang" type="range" min="15" max="85" value="67" oninput="geoSet('ang', this.value)"><span id="geo-ang-l">67°</span></label>
+                            <label><span>Abertura</span><input id="geo-delta" type="range" min="0" max="0.45" step="0.01" value="0" oninput="geoSet('delta', this.value)"><span id="geo-del-l">0%</span></label>
+                            <label><span>Tamanho</span><input id="geo-scale" type="range" min="50" max="200" value="120" oninput="geoSet('scale', this.value)"><span></span></label>
+                            <div class="lang-seg"><button data-geo-p="0" onclick="geoSet('pal',0)">Ouro e anil</button><button data-geo-p="1" onclick="geoSet('pal',1)">Azulejo</button><button data-geo-p="2" onclick="geoSet('pal',2)">Granada</button><button onclick="geoSet('grid')">Mostrar a grade</button></div>
+                            <div class="arts-row"><button class="arts-play" onclick="geoRandom()">Sortear um padrão</button><button class="arts-toggle" onclick="geoDraw(true)">Desenhar de novo</button><button class="arts-toggle" onclick="geoSvgDownload()">Baixar SVG</button></div>
+                            <p class="lang-muted">Dica: hexágonos com ângulo perto de 60° dão estrelas de seis pontas; octógonos e quadrados com ângulo entre 60° e 70° dão as estrelas de oito pontas dos zellige marroquinos.</p>
+                        </div>
+                    </div>
+                </section>
+                <div id="of-parede" hidden></div>
+            </div>
+            <div id="arts-musica" class="arts-side" hidden>
+                <section>
+                    <div class="arts-sec-h"><div><h2>Laboratório de maqam</h2><p>O maqam é o sistema de escalas da música árabe. Alguns intervalos ficam entre as teclas do piano: são os quartos de tom (círculos tracejados). Escolha um maqam, toque a escala ou clique em cada nota.</p></div></div>
+                    <div class="arts-lab">
+                        <div>
+                            <div id="maqam-list"></div>
+                            <div id="maqam-ladder"></div>
+                            <div class="arts-row">
+                                <button id="maqam-play" class="arts-play" onclick="artsPlayScale()">Tocar a escala</button>
+                                <button id="maqam-drone" class="arts-toggle" onclick="artsDrone()">Bordão na tônica</button>
+                            </div>
+                        </div>
+                        <div id="maqam-info"></div>
+                    </div>
+                </section>
+                <section>
+                    <div class="arts-sec-h"><div><h2>Ritmos (īqāʿ)</h2><p>Dum é a batida grave no centro da darbuka; tak, a aguda na borda. Escolha um ritmo, toque e clique nos quadrados para criar o seu.</p></div></div>
+                    <div class="arts-lab" style="grid-template-columns:1fr">
+                        <div>
+                            <div id="iqa-presets"></div>
+                            <div id="iqa-steps"></div>
+                            <p id="iqa-desc"></p>
+                            <div class="arts-row">
+                                <button id="iqa-play" class="arts-play" onclick="artsIqaToggle()">Tocar</button>
+                                <label class="arts-film-meta" style="display:flex;gap:8px;align-items:center">Andamento <input type="range" min="60" max="180" value="100" oninput="artsBpm(this.value)"> <span id="iqa-bpm-l">100 bpm</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <div class="arts-sec-h"><div><h2>Instrumentos</h2><p>O conjunto clássico (takht) e o som das aldeias. Clique para ouvir uma frase curta, sintetizada no próprio navegador.</p></div></div>
+                    <div id="arts-instr"></div>
+                </section>
+                <section>
+                    <div class="arts-sec-h"><div><h2>Vozes da música árabe e palestina</h2><p>Do tarab do Cairo à dabke das aldeias e ao rap de Lydd e Ramallah.</p></div>
+                        <span class="data-badge db-ref">conferido em fontes até dez/2026</span></div>
+                    <div class="arts-tools">
+                        <button class="arts-gfilter is-on" data-g="todos" onclick="artsSetGenre('todos')">Todas</button>
+                        <button class="arts-gfilter" data-g="tarab" onclick="artsSetGenre('tarab')">Tarab clássico</button>
+                        <button class="arts-gfilter" data-g="palestina" onclick="artsSetGenre('palestina')">Palestina: canção e resistência</button>
+                        <button class="arts-gfilter" data-g="hiphop" onclick="artsSetGenre('hiphop')">Hip-hop e eletrônica</button>
+                        <button class="arts-gfilter" data-g="folclore" onclick="artsSetGenre('folclore')">Formas populares</button>
+                    </div>
+                    <div id="arts-artists"></div>
+                </section>
+                <section>
+                    <div class="arts-sec-h"><div><h2>Palavras para ouvir melhor</h2><p>Termos que aparecem em todo texto sobre música árabe. Clique para abrir.</p></div></div>
+                    <div id="arts-gloss"></div>
+                </section>
+            </div>
+
+            <section>
+                <div class="arts-sec-h"><div><h2>No radar agora</h2><p>Notícias dos últimos 30 dias sobre cinema e música palestinos, em português e inglês.</p></div>
+                    <div style="display:flex;gap:10px;align-items:center"><span id="arts-news-status" class="arts-film-meta"></span><button class="grim-btn" onclick="artsNews(true)">Atualizar</button></div></div>
+                <div id="arts-news"></div>
+            </section>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- COZINHA (3.9.0): o código (js/cozinha.js) e as receitas (cozinha/) -->
+        <!-- só são baixados quando a aba abre, por cozinhaAbrir()              -->
+        <!-- ================================================================= -->
+        <section id="sec-cozinha" class="tab-section" aria-labelledby="coz-h1">
+            <header class="coz-hero">
+                <div>
+                    <h1 id="coz-h1">Cozinha <span lang="ar" dir="rtl">المطبخ</span></h1>
+                    <p>Receitas árabes passo a passo, com a história de cada prato, as palavras da cozinha e o lugar de onde ele vem. Escolha um prato, ajuste as porções e cozinhe com a tela acesa.</p>
+                </div>
+                <button type="button" id="coz-novas" class="coz-novas" data-coz="novas" aria-pressed="false" hidden></button>
+            </header>
+            <nav class="coz-nav" aria-label="Partes da cozinha">
+                <button type="button" data-coz="view" data-v="grade" class="is-on" aria-pressed="true">Receitas</button>
+                <button type="button" data-coz="view" data-v="jogos" aria-pressed="false">Jogos</button>
+                <button type="button" data-coz="view" data-v="caderno" aria-pressed="false">Meu caderno</button>
+            </nav>
+            <p id="coz-status" class="coz-sr" role="status" aria-live="polite"></p>
+            <div id="coz-main" aria-busy="true"><div class="coz-state is-busy" role="status"><span class="coz-spin" aria-hidden="true"></span><h2>Abrindo a cozinha…</h2></div></div>
+        </section>
+
+        <section id="sec-clemesha" class="tab-section space-y-10">
+            <header class="clem-hero">
+                <div class="clem-hero-txt">
+                    <h1>Arlene Clemesha <small>o que ela está falando agora</small></h1>
+                    <p class="clem-role">Historiadora, professora de História Árabe Contemporânea da USP. Entrevistas, vídeos, artigos e citações dela na imprensa, com busca nova a cada 15 minutos.</p>
+                    <div id="clem-sources" aria-label="Fontes consultadas"></div>
+                </div>
+                <div id="clem-lead"><div class="clem-lead-txt"><span class="clem-lead-k">Carregando…</span></div></div>
+            </header>
+            <div class="clem-grid">
+                <div>
+                    <div class="clem-bar">
+                        <h2>Linha do tempo</h2>
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                            <span id="clem-status">Ainda não buscado.</span>
+                            <button class="grim-btn" onclick="clemFetch()">Atualizar agora</button>
+                        </div>
+                    </div>
+                    <div id="clem-filter-chip" hidden></div>
+                    <div id="clem-feed"></div>
+                </div>
+                <aside class="clem-side">
+                    <div>
+                        <h3>Do que ela está falando</h3>
+                        <div id="clem-themes"></div>
+                        <p class="clem-note" style="margin-top:8px">Temas contados nos títulos dos últimos 60 dias. Clique para filtrar.</p>
+                    </div>
+                    <div>
+                        <h3>Acompanhar em outros lugares</h3>
+                        <nav class="clem-links">
+                            <a href="https://www.youtube.com/results?search_query=%22Arlene+Clemesha%22&sp=CAI%253D" target="_blank" rel="noopener noreferrer">Vídeos mais recentes <small>YouTube</small></a>
+                            <a href="https://news.google.com/search?q=%22Arlene%20Clemesha%22&hl=pt-BR&gl=BR&ceid=BR%3Apt-419" target="_blank" rel="noopener noreferrer">Todas as notícias <small>Google Notícias</small></a>
+                            <a href="https://scholar.google.com/scholar?q=%22Arlene+Clemesha%22&scisbd=1" target="_blank" rel="noopener noreferrer">Artigos acadêmicos recentes <small>Google Acadêmico</small></a>
+                            <a href="https://buscatextual.cnpq.br/buscatextual/busca.do?metodo=apresentar" target="_blank" rel="noopener noreferrer">Currículo Lattes <small>CNPq</small></a>
+                        </nav>
+                    </div>
+                    <p class="clem-note">Fontes ao vivo: Google Notícias e Bing Notícias (português e inglês), vídeos do YouTube por front-ends abertos (Piped e Invidious) e GDELT (imprensa mundial, 3 meses). As bolinhas no topo mostram quais responderam agora. Redes sociais dela não entram, porque não há acesso aberto. Itens de referência fixa foram conferidos à mão.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="sec-biblioteca" class="tab-section space-y-10">
+
+            <header class="grim-hero">
+                <div>
+                    <h1>Grimório <span class="ar" lang="ar">الدفتر</span></h1>
+                    <p>O caderno de fichamentos da pesquisa. Tudo o que você envia das outras abas (dossiês, fases do mapa, raios-x da economia, verbetes) chega aqui como uma ficha nova.</p>
+                </div>
+                <nav class="grim-jump" aria-label="Partes do grimório">
+                    <button onclick="document.getElementById('grim-book').scrollIntoView({behavior:'smooth'})">Caderno</button>
+                    <button onclick="document.getElementById('lt-sec').scrollIntoView({behavior:'smooth'})">Leituras</button>
+                    <button onclick="document.getElementById('grim-shelf').scrollIntoView({behavior:'smooth'})">Biblioteca</button>
+                    <button onclick="document.getElementById('grim-oracle').scrollIntoView({behavior:'smooth'})">Oráculo de revisão</button>
+                </nav>
+            </header>
+
+            <!-- Caderno -->
+            <div id="grim-book" data-mode="write">
+                <aside class="grim-side" aria-label="Sumário do caderno">
+                    <input id="grim-search" class="grim-search" type="search" placeholder="Buscar no caderno" oninput="grimSearch(this.value)" aria-label="Buscar no caderno">
+                    <h4>Sumário <small id="grimoire-save-status">salvo neste navegador</small></h4>
+                    <ul id="grim-outline"></ul>
+                    <h4>Temas</h4>
+                    <div id="grim-tags"></div>
+                </aside>
+
+                <div class="grim-main">
+                    <div class="grim-bar">
+                        <button class="grim-btn grim-toc-toggle" onclick="document.getElementById('grim-book').classList.toggle('toc-open')">Sumário e busca</button>
+                        <div class="grim-seg" role="group" aria-label="Modo do caderno">
+                            <button class="grim-mode-btn is-on" data-mode="write" aria-pressed="true" onclick="grimSetMode('write')">Escrever</button>
+                            <button class="grim-mode-btn" data-mode="read" aria-pressed="false" onclick="grimSetMode('read')">Ler</button>
+                        </div>
+                        <div class="grim-tools grim-write-only" role="toolbar" aria-label="Inserir no caderno">
+                            <button class="grim-primary" onclick="grimInsert('ficha')" title="Abre uma ficha nova com campos de obra, ideia, trecho e leitura">Nova ficha</button>
+                            <button onclick="grimInsert('titulo')" title="Transforma a linha em título de ficha">Título</button>
+                            <button onclick="grimInsert('lista')" title="Lista com marcadores">Lista</button>
+                            <button onclick="grimInsert('citacao')" title="Trecho citado">Citação</button>
+                            <button onclick="grimInsert('destaque')" title="Negrito (Ctrl+B)">Destaque</button>
+                            <button onclick="grimInsert('data')">Data</button>
+                        </div>
+                        <div class="grim-bar-right">
+                            <button class="grim-btn" onclick="grimFont(-1)" aria-label="Diminuir letra">A−</button>
+                            <button class="grim-btn" onclick="grimFont(1)" aria-label="Aumentar letra">A+</button>
+                            <button class="grim-btn grim-pop-btn" onclick="grimToggleMenu('grim-versions')">Versões</button>
+                            <button class="grim-btn grim-pop-btn" onclick="grimToggleMenu('grim-export')">Exportar</button>
+                            <button class="grim-btn" id="grim-focus-btn" onclick="grimToggleFocus()">Tela cheia</button>
+                            <div class="grim-pop" id="grim-export" hidden>
+                                <button onclick="grimExport('print')">Imprimir ou salvar em PDF<small>Versão diagramada para leitura</small></button>
+                                <button onclick="grimExport('md')">Baixar em Markdown (.md)<small>Abre bem no Obsidian e no Notion</small></button>
+                                <button onclick="grimExport('txt')">Baixar em texto (.txt)</button>
+                                <button onclick="grimExport('copy')">Copiar o caderno inteiro</button>
+                                <button onclick="grimExport('backup')">Backup completo do site<small>Caderno, cofre, citações e ajustes</small></button>
+                            </div>
+                            <div class="grim-pop" id="grim-versions" hidden>
+                                <ul id="grim-versions-list"></ul>
+                                <button onclick="grimSnapshot(true); grimRenderVersions()">Guardar versão agora<small>Atalho: Ctrl+S</small></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="grim-filter-chip" hidden></div>
+                    <div id="grim-page">
+                        <textarea id="grimoire-notes" oninput="grimAfterEdit()" spellcheck="true" lang="pt-BR" aria-label="Caderno de fichamentos" placeholder="Comece uma ficha com === Título === numa linha própria."></textarea>
+                        <div id="grim-read" aria-live="polite"></div>
+                        <div class="grim-foot">
+                            <span id="grim-stats"></span>
+                            <span class="grim-write-only"><kbd>=== título ===</kbd> abre uma ficha, <kbd>•</kbd> continua a lista, <kbd>#tema</kbd> marca o assunto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biblioteca -->
+            <!-- 4.0.0: trilhas de leitura -->
+            <section id="lt-sec" aria-labelledby="lt-tit">
+                <header class="lt-h"><h2 id="lt-tit">Leituras com um fio</h2><p>Cinco trilhas, 55 textos abertos. Cada texto responde ao anterior. Os resumos são nossos, para decidir se vale ler.</p></header>
+                <div id="lt" aria-live="polite"></div>
+            </section>
+
+            <div id="grim-shelf" class="space-y-4">
+                <div class="grim-shelf-head">
+                    <div>
+                        <h2>Biblioteca</h2>
+                        <p>Obras de referência com contexto, trechos e referência pronta em ABNT e APA. Busque qualquer outro livro para gerar a referência.</p>
+                    </div>
+                    <div class="grim-field">
+                        <input id="citation-filter-input" type="search" oninput="renderCitationsLibrary()" placeholder="Filtrar por autor ou obra" aria-label="Filtrar biblioteca">
+                        <input id="openlib-search-input" type="search" placeholder="Outro livro (ex.: Orientalism Said)" aria-label="Buscar livro na OpenLibrary" onkeydown="if(event.key==='Enter')searchOpenLibraryCitation()">
+                        <button onclick="searchOpenLibraryCitation()" class="grim-btn">Gerar referência</button>
+                    </div>
+                </div>
+                <div id="citations-library-list"></div>
+            </div>
+
+            <!-- Oráculo -->
+            <div id="grim-oracle" class="space-y-4">
+                <div class="grim-shelf-head">
+                    <div>
+                        <h2>Oráculo de revisão</h2>
+                        <p>Dez arcanos, quatro perguntas cada. Leia a pergunta, responda de cabeça e vire a carta para conferir.</p>
+                    </div>
+                    <div class="grim-field" style="align-items:center">
+                        <span id="tarot-pool-badge" class="grim-hint">Rodada 1 de 4</span>
+                        <button onclick="shuffleTarotQuestions()" class="grim-btn">Sortear novas perguntas</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3" id="tarot-cards-grid"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ABA 7: ECONOMIA POLÍTICA EM LINHA DO TEMPO (ISRAEL × PALESTINA)    -->
+        <!-- ================================================================= -->
+        <section id="sec-economia" class="tab-section space-y-6">
+
+            <!-- BLOCO 1: Linha do tempo sincronizada -->
+            <div class="witch-card p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-purple-800 pb-3">
+                    <div>
+                        <span class="text-xs font-mono-custom text-pixie">ECONOMIA POLÍTICA EM LINHA DO TEMPO — ISRAEL × PALESTINA</span>
+                        <h2 class="text-2xl font-witch font-bold text-white">Inflação, Guerra e Trabalho (1948 – hoje)</h2>
+                        <p class="text-xs text-gray-300 mt-1 max-w-3xl">Os três gráficos usam o mesmo eixo de anos. <strong>Passe o mouse</strong> (ou arraste o seletor de ano) para ver o <strong>raio-x do ano</strong> ao lado. As <span class="text-red-300">faixas vermelhas</span> são guerras e levantes: <strong>clique numa faixa</strong> para abrir o dossiê do conflito.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono-custom">
+                        <span class="text-purple-300">PERÍODO:</span>
+                        <button onclick="ecoSetRange(1948, 2026)" data-range="1948-2026" class="eco-range-btn witch-panel px-2.5 py-1">Tudo</button>
+                        <button onclick="ecoSetRange(1960, 1993)" data-range="1960-1993" class="eco-range-btn witch-panel px-2.5 py-1">1960–1993</button>
+                        <button onclick="ecoSetRange(1993, 2026)" data-range="1993-2026" class="eco-range-btn witch-panel px-2.5 py-1">Oslo → hoje</button>
+                        <button onclick="ecoSetRange(2000, 2026)" data-range="2000-2026" class="eco-range-btn witch-panel px-2.5 py-1">2000 → hoje</button>
+                        <button onclick="ecoToggleLog()" id="eco-log-btn" class="witch-panel px-2.5 py-1 text-gold border border-yellow-500">Escala: log</button>
+                        <button onclick="ecoShowDataTable()" class="witch-panel px-2.5 py-1 text-acid border border-green-400">Ver dados em tabela</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono-custom">
+                    <span id="eco-data-badge" class="data-badge db-ref">séries do Banco Mundial conferidas em dez/2026 — tentando atualizar…</span>
+                    <label class="flex items-center gap-2 text-purple-300">ANO:
+                        <input id="eco-year-slider" type="range" min="1948" max="2025" value="2023" oninput="setEcoYear(parseInt(this.value, 10))" class="w-56">
+                        <span id="eco-year-label" class="text-acid font-bold">2023</span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="witch-panel p-3 space-y-1">
+                            <div class="text-xs font-mono-custom font-bold text-acid">INFLAÇÃO ANUAL AO CONSUMIDOR (%)</div>
+                            <div class="eco-chart-box" style="height: 270px;"><canvas id="eco-chart-infl"></canvas></div>
+                            <p class="text-gray-300" style="font-size:11px;">Fonte: Banco Mundial (FP.CPI.TOTL.ZG). A série palestina (Cisjordânia e Gaza) só existe a partir de 1997. Na escala log, anos de deflação (≤ 0%) aparecem como lacuna — troque para "linear" para vê-los.</p>
+                        </div>
+                        <div class="witch-panel p-3 space-y-1">
+                            <div class="text-xs font-mono-custom font-bold text-acid">GASTO MILITAR DE ISRAEL (% DO PIB)</div>
+                            <div class="eco-chart-box" style="height: 200px;"><canvas id="eco-chart-mil"></canvas></div>
+                            <p class="text-gray-300" style="font-size:11px;">Fonte: Banco Mundial, a partir de dados do SIPRI (MS.MIL.XPND.GD.ZS). Não inclui toda a ajuda militar dos EUA como gasto doméstico.</p>
+                        </div>
+                        <div class="witch-panel p-3 space-y-1">
+                            <div class="text-xs font-mono-custom font-bold text-acid">TRABALHO NÃO CIDADÃO EM ISRAEL (MILHARES DE PESSOAS)</div>
+                            <div class="eco-chart-box" style="height: 220px;"><canvas id="eco-chart-labor"></canvas></div>
+                            <p class="text-gray-300" style="font-size:11px;">Pontos de fontes diferentes (PCBS, Banco de Israel, CBS, autoridade de imigração) — passe o mouse para ver a fonte de cada um. A linha tracejada só liga pontos conhecidos (não é interpolação); intervalos de mais de 6 anos sem dado ficam em branco. Algumas contagens são de <em>permissões</em>, outras de <em>total estimado</em> (indicado no ponto).</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4">
+                        <div id="eco-xray" class="witch-panel p-4 space-y-3 border border-green-400"></div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="pc-faixa" data-aba="economia" aria-label="Ideias em cena"></section>
+            <!-- BLOCO 2: Composição da força de trabalho -->
+            <div class="witch-card p-5 space-y-4">
+                <div class="border-b border-purple-800 pb-3">
+                    <span class="text-xs font-mono-custom text-gold">MÃO DE OBRA OCUPADA EM ISRAEL POR GRUPO — TABELA DE PESQUISA A CADA 5 ANOS</span>
+                    <h3 class="text-xl font-witch font-bold text-white">Quem trabalha em Israel? Judeus por origem, árabes, palestinos e estrangeiros</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-5 space-y-3">
+                        <details class="hx-cx"><summary><span class="text-gold">Como o Estado israelense classifica, e por que isso importa</span></summary><div class="space-y-2 text-xs text-gray-200 leading-relaxed"><p>O órgão oficial de estatística (CBS) não usa "asquenazita" ou "mizrahi". Ele separa por <strong>grupo populacional</strong> (judeus, árabes, outros) e classifica os judeus por <strong>continente</strong>: Ásia-África (Iraque, Marrocos, Iêmen, Irã, Etiópia…) ou Europa-América (inclui a ex-URSS).</p>
+                            <p>Nas tabelas de trabalho costuma valer o continente de <strong>nascimento</strong>; nas de população, para quem nasceu em Israel, o continente de nascimento <strong>do pai</strong>. Na terceira geração todo mundo vira "Israel" — <strong>a divisão étnica some da estatística sem sumir da sociedade</strong>. Isso é, em si, um ponto analítico.</p>
+                            <p>Palestinos dos territórios e estrangeiros não entram na pesquisa de força de trabalho israelense: vêm de outras fontes (PCBS, Banco de Israel, autoridade de imigração).</p>
+                            <p class="text-gray-300">Contexto (população judaica, 2011, por origem): Ásia-África 26,8% · Europa-América 32,8% · segunda geração israelense 40,4% — <a class="underline text-acid" href="https://www.ilo.org/media/36176/download" target="_blank" rel="noopener noreferrer">S. Neuman, OIT ↗</a></p></div></details>
+                        <div class="witch-panel p-3 space-y-1">
+                            <div class="text-xs font-mono-custom font-bold text-acid">COMPOSIÇÃO NOS ANOS COMPLETOS (MILHARES)</div>
+                            <div class="eco-chart-box" id="eco-comp-box" style="height: 200px;"><canvas id="eco-chart-comp"></canvas></div>
+                            <p class="text-gray-300" style="font-size:11px;">Só aparecem os anos em que os quatro grupos de cidadãos estão preenchidos (senão a comparação engana). Preencha mais linhas na tabela e o gráfico cresce sozinho.</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-custom">
+                            <span class="text-purple-300">Clique em qualquer célula para preencher ou corrigir (valor em milhares + fonte). = preenchido por você.</span>
+                            <span class="data-badge db-real">células prontas = conferidas em fonte</span>
+                        </div>
+                        <div class="overflow-auto rounded-lg border border-purple-800" style="max-height: 460px;" tabindex="0" role="region" aria-label="Tabela do trabalho, rolável">
+                            <table class="eco-table" id="eco-labor-table"></table>
+                        </div>
+                        <p class="text-gray-300" style="font-size:11px;">Onde buscar os anos vazios: <a class="underline text-acid" href="https://www.cbs.gov.il/en/" target="_blank" rel="noopener noreferrer">CBS ↗</a> (pesquise "Statistical Abstract of Israel" + ano, capítulo "Labour", tabela de ocupados por grupo populacional e continente de nascimento) e os <a class="underline text-acid" href="https://www.boi.org.il/en/" target="_blank" rel="noopener noreferrer">relatórios anuais do Banco de Israel ↗</a>. Os dados preenchidos entram no Backup Completo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCO 3: Fases e atividades econômicas -->
+            <div class="witch-card p-5 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-purple-800 pb-3">
+                    <div>
+                        <span class="text-xs font-mono-custom text-acid">FASES DA ECONOMIA ISRAELENSE E SEU REFLEXO NA ECONOMIA PALESTINA</span>
+                        <h3 class="text-xl font-witch font-bold text-white">Principais atividades econômicas ao longo do tempo</h3>
+                    </div>
+                    <span class="data-badge db-ref">síntese de referência — números com fonte entre parênteses</span>
+                </div>
+                <div class="overflow-auto rounded-lg border border-purple-800" tabindex="0" role="region" aria-label="Tabela das fases, rolável">
+                    <table class="eco-table" id="eco-phase-table"></table>
+                </div>
+                <div class="witch-panel p-3 space-y-1">
+                    <div class="text-xs font-mono-custom font-bold text-acid">ISRAEL: PARTICIPAÇÃO NO PIB POR SETOR (%)</div>
+                    <div class="eco-chart-box" style="height: 220px;"><canvas id="eco-chart-sect"></canvas></div>
+                    <p class="text-gray-300" style="font-size:11px;">Fonte: Banco Mundial (valor adicionado por setor, % do PIB) — série disponível a partir de 1995. A soma não chega a 100% porque o restante são impostos líquidos sobre produtos. Para fases anteriores, use a tabela acima.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="atlas-footer">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <span>Como ler os dados:</span>
+                <span class="data-badge db-real">ao vivo (API) ou conferido em fonte</span>
+                <span class="data-badge db-ref">referência fixa, com data</span>
+                <span class="data-badge db-verify">conferir no original antes de citar</span>
+            </div>
+            <button onclick="openJulhaSecretModal()">Feito por Vitor, para Julha</button><button class="pe-erro" onclick="RELATO.abrir()">Contar um erro</button><span class="ver-foot" id="ver-foot"></span>
+        </div>
+    </footer>
+
+    <!-- ================================================================= -->
+    <!-- MODAL UNIVERSAL DE HISTÓRIA COMPLETA / EXCERTO PROFUNDO           -->
+    <!-- ================================================================= -->
+    <div id="deep-dive-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(9, 4, 17, 0.85); backdrop-filter: blur(6px);">
+        <div class="witch-card max-w-3xl w-full max-h-screen overflow-y-auto p-6 space-y-4 border-2 border-purple-500">
+            <div class="flex items-start justify-between border-b border-purple-800 pb-3">
+                <div>
+                    <span id="modal-category" class="text-xs font-mono-custom text-acid">DOSSIÊ EXPANDIDO</span>
+                    <h3 id="modal-title" class="text-xl md:text-2xl font-witch font-bold text-white mt-1">Título do Dossiê</h3>
+                    <p id="modal-subtitle" class="text-xs font-serif-custom italic text-purple-300"></p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="speakModalText()" class="witch-panel px-2.5 py-1 text-xs font-mono-custom text-acid border border-green-400" title="Ler estudo em voz alta">Ler</button>
+                    <button onclick="closeDeepDiveModal()" class="witch-panel px-3 py-1 text-xs font-mono-custom text-pixie border border-pink-500">Fechar [ESC]</button>
+                </div>
+            </div>
+
+            <div id="modal-body" class="text-sm text-gray-200 space-y-3 leading-relaxed"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-purple-800">
+                <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixie px-3 py-1.5 rounded-lg text-xs font-mono-custom hidden">Visitar Obra / Texto Completo ↗</a>
+                <div class="flex gap-2">
+                    <button onclick="sendModalContentToGrimoire()" class="btn-acid px-3 py-1.5 rounded-lg text-xs font-mono-custom">Enviar para o Grimório</button>
+                    <button onclick="closeDeepDiveModal()" class="witch-panel px-3 py-1.5 rounded-lg text-xs font-mono-custom">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MODAL EXPANDIDO DE CONFIGURAÇÕES E ACESSIBILIDADE                 -->
+    <!-- ================================================================= -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Ajustes" onclick="if(event.target===this)toggleSettingsModal()">
+        <div class="pref-box">
+            <div class="pref-top"><div><h3>Ajustes</h3><p>Tudo muda na hora e fica salvo neste aparelho.</p></div><button class="pref-x" onclick="toggleSettingsModal()" aria-label="Fechar ajustes">×</button></div>
+            <nav class="pref-nav" aria-label="Seções dos ajustes">
+                <button data-pref-sec="aparencia" class="is-on" onclick="prefSection('aparencia')">Aparência</button>
+                <button data-pref-sec="leitura" onclick="prefSection('leitura')">Leitura</button>
+                <button data-pref-sec="movimento" onclick="prefSection('movimento')">Movimento</button>
+                <button data-pref-sec="estudo" onclick="prefSection('estudo')">Estudo e mapas</button>
+                <button data-pref-sec="acesso" onclick="prefSection('acesso')">Acessibilidade</button>
+                <button data-pref-sec="dados" onclick="prefSection('dados')">Dados e versão</button>
+            </nav>
+            <div class="pref-main">
+                <section id="pref-aparencia" class="pref-sec">
+                    <h4>Tema</h4><div id="pref-themes"></div>
+                    <h4>Cor de destaque</h4><div id="pref-accents"></div>
+                    <div class="pref-row"><div><b>Estrelas no fundo</b><small>O desenho geométrico discreto atrás das páginas.</small></div><label class="pref-sw"><input type="checkbox" id="pref-pattern" aria-label="Estrelas no fundo" onchange="prefSet('pattern', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Aba ao abrir o site</b><small>Qual página aparece primeiro.</small></div><select id="pref-start" aria-label="Aba ao abrir o site" onchange="prefSet('startTab', this.value)"></select></div>
+                    <select id="theme-select-control" hidden aria-hidden="true"><option value="default"></option><option value="oliveira"></option><option value="tatreez"></option><option value="mediterraneo"></option><option value="roma"></option><option value="areia"></option><option value="witch"></option><option value="druid"></option><option value="gothic"></option><option value="angelic"></option><option value="demonic"></option><option value="light"></option><option value="high-contrast"></option><option value="oled"></option><option value="noite"></option><option value="calcario"></option><option value="amber"></option></select>
+                </section>
+                <section id="pref-leitura" class="pref-sec" hidden>
+                    <h4>Texto</h4>
+                    <div class="pref-row"><div><b>Tamanho da letra</b></div><div><input type="range" id="pref-font" min="13" max="22" step="1" oninput="prefSet('fontScale', +this.value)"><output id="pref-font-l"></output></div></div>
+                    <div class="pref-row"><div><b>Espaço entre linhas</b></div><div><input type="range" id="pref-line" min="1.3" max="2.1" step="0.05" oninput="prefSet('lineSpacing', +this.value)"><output id="pref-line-l"></output></div></div>
+                    <div class="pref-row"><div><b>Espaço entre letras</b></div><div><input type="range" id="pref-letter" min="0" max="2" step="0.1" oninput="prefSet('letterSpacing', +this.value)"><output id="pref-letter-l"></output></div></div>
+                    <div class="pref-row"><div><b>Fonte de leitura fácil</b><small>Troca as letras decorativas por uma fonte limpa, boa para dislexia e cansaço.</small></div><label class="pref-sw"><input type="checkbox" id="acc-font-toggle" onchange="prefSet('accessibleFont', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Fonte do árabe</b><small>Vale para todo o árabe do site.</small></div><select id="pref-arfont" onchange="prefSet('arFont', this.value)"><option value="Amiri">Amiri (naskh clássico)</option><option value="IBM Plex Sans Arabic">IBM Plex (moderna, sem serifa)</option><option value="Reem Kufi">Reem Kufi (kufi)</option><option value="El Messiri">El Messiri (moderna)</option><option value="Aref Ruqaa">Aref Ruqaa (ruqʿa)</option></select></div>
+                </section>
+                <section id="pref-movimento" class="pref-sec" hidden>
+                    <h4>Animações</h4>
+                    <div class="pref-row"><div><b>Desligar animações</b><small>Tira entradas, transições, a abertura e o fundo vivo.</small></div><label class="pref-sw"><input type="checkbox" id="reduce-motion-toggle" onchange="prefSet('reduceMotion', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Velocidade das animações</b><small>Abaixo de 1 fica mais lento e suave; acima, mais rápido.</small></div><div><input type="range" id="pref-speed" min="0.5" max="2" step="0.25" oninput="prefSet('animSpeed', +this.value)"><output id="pref-speed-l"></output></div></div>
+                    <div class="pref-row"><div><b>Fundo vivo</b><small>Manchas de luz que se movem devagar atrás de tudo.</small></div><label class="pref-sw"><input type="checkbox" id="pref-ambient" onchange="prefSet('ambient', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Cartões que inclinam</b><small>No computador, alguns cartões acompanham o mouse.</small></div><label class="pref-sw"><input type="checkbox" id="pref-tilt" onchange="prefSet('tilt', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Ondinha ao tocar nos botões</b></div><label class="pref-sw"><input type="checkbox" id="pref-ripple" onchange="prefSet('ripple', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Abertura animada</b><small>A estrela e o nome <span lang="ar">الميزان</span>, uma vez a cada visita.</small></div><label class="pref-sw"><input type="checkbox" id="pref-intro" onchange="prefSet('intro', this.checked)"><span></span></label></div>
+                </section>
+                <section id="pref-estudo" class="pref-sec" hidden>
+                    <h4>Língua árabe</h4>
+                    <div class="pref-row"><div><b>Voz</b><small>Vale só para o texto digitado na oficina: as letras e palavras do site usam gravações próprias.</small></div><select id="pref-arvoice" onchange="prefSet('arVoice', this.value)"><option value="auto">Do aparelho, se houver</option><option value="online">Sempre a voz online</option></select></div>
+                    <div class="pref-row"><div><b>Velocidade da fala</b></div><div><input type="range" id="pref-arrate" min="0.5" max="1.2" step="0.05" oninput="prefSet('arRate', +this.value)"><output id="pref-arrate-l"></output></div></div>
+                    <div class="pref-row"><div><b>Mostrar transliteração</b><small>Desligue para treinar a leitura só pelas letras.</small></div><label class="pref-sw"><input type="checkbox" id="pref-translit" onchange="prefSet('translit', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Meta de lembrança dos cartões</b><small>Quanto dos cartões você quer lembrar na hora da revisão. Mais alto faz os cartões voltarem mais cedo, com mais revisões por dia; 90% é o equilíbrio recomendado.</small></div><div><input type="range" id="pref-srsret" min="0.8" max="0.97" step="0.01" oninput="prefSet('srsRetention', +this.value)"><output id="pref-srsret-l"></output></div></div>
+                    <h4>Mapas</h4>
+                    <div class="pref-row"><div><b>Fundo do Território no tempo</b></div><select id="pref-histbase" onchange="prefSet('histBase', this.value)"><option value="sat">Satélite</option><option value="osm">Mapa de ruas</option></select></div>
+                    <div class="pref-row"><div><b>Rótulos em português no Atlas</b><small>Etiquetas traduzidas sobre Gaza e a Cisjordânia.</small></div><label class="pref-sw"><input type="checkbox" id="pref-labels" onchange="toggleMapLayer('rotulosPt', this.checked)"><span></span></label></div>
+                    <h4>Leitor de voz</h4>
+                    <div class="pref-row"><div><b>Ler o dossiê aberto em voz alta</b><small>Usa a voz em português do aparelho.</small></div><div class="pref-actions"><button class="nv-btn" onclick="speakCurrentDossier()">Ouvir</button><button class="nv-btn" onclick="stopSpeech()">Parar</button></div></div>
+                </section>
+                <section id="pref-acesso" class="pref-sec" hidden>
+                    <h4>Acessibilidade</h4>
+                    <div class="pref-row"><div><b>Filtro de cores</b><small>Ajuda quem confunde vermelho e verde ou azul e amarelo.</small></div><select id="cb-select" onchange="prefSet('colorblind', this.value)"><option value="none">Nenhum</option><option value="cb-protanopia">Protanopia</option><option value="cb-deuteranopia">Deuteranopia</option><option value="cb-tritanopia">Tritanopia</option></select></div>
+                    <div class="pref-row"><div><b>Sublinhar todos os links</b></div><label class="pref-sw"><input type="checkbox" id="pref-underline" onchange="prefSet('underline', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Contorno forte no foco</b><small>Para quem navega pelo teclado.</small></div><label class="pref-sw"><input type="checkbox" id="pref-focus" onchange="prefSet('focusStrong', this.checked)"><span></span></label></div>
+                    <div class="pref-row"><div><b>Botões maiores</b><small>Alvos de toque com pelo menos 44 pixels.</small></div><label class="pref-sw"><input type="checkbox" id="pref-bigtouch" onchange="prefSet('bigTouch', this.checked)"><span></span></label></div>
+                </section>
+                <section id="pref-dados" class="pref-sec" hidden>
+                    <h4>Backup</h4>
+                    <div class="pref-row"><div><b>Backup completo</b><small>Grimório e suas versões, arquivo de notícias, cartões de árabe, bordado, lista de filmes e ajustes. Tudo fica só neste navegador: guarde o arquivo no Drive de vez em quando.</small><small id="backup-status"></small><small id="storage-usage"></small><small id="storage-persist"></small></div>
+                        <div class="pref-actions"><button class="nv-btn is-main" onclick="exportFullBackup()">Baixar</button><label class="nv-btn" style="cursor:pointer">Restaurar<input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden"></label></div></div>
+                    <div class="pref-row"><div><b>Voltar ao padrão</b><small>Só os ajustes; seus estudos ficam.</small></div><button class="nv-btn is-del" onclick="prefReset()">Restaurar ajustes</button></div>
+                    <h4>Algo deu errado?</h4>
+                    <div class="pref-row"><div><b>Contar um erro</b><small>Manda o print, os últimos 22 cliques e o que falhou para quem cuida do site.</small></div><button class="nv-btn is-main" onclick="toggleSettingsModal();setTimeout(RELATO.abrir, 350)">Contar</button></div>
+                    <h4>Padrão ALCOA</h4>
+                    <div class="pref-row"><div><b>Como o site trata as informações</b><small>Atribuível (toda informação tem autor e link), Legível (sem jargão solto), Contemporâneo (data de publicação e de consulta), Original (fonte primária) e Exato (conferido; cálculos próprios marcados). Os selos "fonte" e "ao vivo" em cada aba seguem esse padrão. Se achar algo sem fonte ou errado, anote no grimório com #corrigir.</small></div></div>
+                    <div class="pref-row"><div><b>Números e fontes</b><small id="num-reg-sum">De onde vem cada número do Atlas, da Capital e do treino, com a data da fonte e o dia em que foi conferido.</small></div></div>
+                    <details class="num-reg" id="num-reg" ontoggle="if(this.open) numRegRender()"><summary>Ver a lista</summary><div id="num-reg-body"></div></details>
+                    <h4>No celular</h4>
+                    <div class="pref-row"><div><b>Instalar na tela inicial</b><small id="pwa-hint">Abre como um aplicativo, com ícone próprio.</small></div><button class="nv-btn is-main" id="pwa-btn" onclick="pwaInstall()" hidden>Instalar</button></div>
+                    <div class="pref-row"><div><b>Usar sem internet</b><small id="pwa-off">Conferindo…</small></div></div>
+                    <h4>Versão</h4>
+                    <div class="ver-card" id="ver-card"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MOTOR JAVASCRIPT COMPLETO E BLINDADO                              -->
+    <!-- ================================================================= -->
+    <!-- O código do site fica em js/ e os dados grandes em data/ (3.8.0). A ordem das partes importa. -->
+    <script src="js/relato.js?v=4.9.3"></script>
+    <script src="js/base.js?v=4.9.3"></script>
+    <script src="data/dados-base.js?v=4.9.3"></script>
+    <script src="js/atlas-mapas.js?v=4.9.3"></script>
+    <script src="js/atlas-dossie-capital.js?v=4.9.3"></script>
+    <script src="js/clima-elnino.js?v=4.9.3"></script>
+    <script src="js/noticias-arquivo.js?v=4.9.3"></script>
+    <script src="js/tarot-grimorio.js?v=4.9.3"></script>
+    <script src="js/navegacao.js?v=4.9.3"></script>
+    <script src="js/cinema-musica.js?v=4.9.3"></script>
+    <script src="js/lingua-arabe.js?v=4.9.3"></script>
+    <script src="js/atelie-rede.js?v=4.9.3"></script>
+    <script src="js/territorio-noticias-ajustes.js?v=4.9.3"></script>
+    <script src="js/perguntas.js?v=4.9.3"></script>
+    <script src="js/pensamento-agua.js?v=4.9.3"></script>
+    <script src="js/estudo-backup.js?v=4.9.3"></script>
+    <script src="js/economia.js?v=4.9.3"></script>
+    <script src="js/hoje.js?v=4.9.3"></script>
+    <script src="js/territorio-tempo-inicio.js?v=4.9.3"></script>
+    <script src="js/ajustes-mais.js?v=4.9.3"></script>
+    <script src="js/ajustes-god.js?v=4.9.3"></script>
+    <script src="js/grimorio-mais.js?v=4.9.3"></script>
+<script src="js/ajuda.js?v=4.9.3"></script>
+</body>
+</html>

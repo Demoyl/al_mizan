@@ -1,0 +1,56 @@
+/* Al-Mizan 4.0.0: filme mês a mês, ano a ano e cortina de fotos do mapa "A Palestina no tempo" */
+.hist-col, .hist-col > * { min-width: 0; } @media (max-width: 1020px) { .hist-grid { grid-template-columns: minmax(0, 1fr) !important; } } .hist-col .hist-timeline { flex-direction: column; align-items: stretch; gap: 14px; margin-top: 14px; } .hist-col .hist-tools { display: flex; flex-wrap: wrap; gap: 8px; } .hist-col .hist-track { flex: none; width: 100%; box-sizing: border-box; overflow-x: auto; padding-top: 6px; } .hist-col .hist-line, .hist-col .hist-progress { top: 16px; }
+#tp { margin-top: 18px; padding: 16px 18px 12px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); }
+#tp[hidden], #tp-lugares[hidden] { display: none; }
+.tp-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.tp-play { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--gold-alchemy); color: var(--on-gold, #101a3f); font-size: 15px; font-weight: 700; display: grid; place-items: center; }
+.tp-num { line-height: 1.15; }
+.tp-n { font: 700 2.5rem/1 'Amiri', serif; color: var(--text-main); font-variant-numeric: tabular-nums lining-nums; }
+.tp-un { color: var(--text-body, var(--text-main)); font-size: .95rem; } .tp-un b { color: var(--gold-alchemy); white-space: nowrap; }
+.tp-m { display: block; color: var(--text-muted); font-size: .85rem; margin-top: 2px; }
+.tp-h { margin-left: auto; font: 700 1.25rem/1.2 'Amiri', serif; color: var(--text-main); }
+.tp-graf { position: relative; height: 92px; margin-top: 12px; }
+#tp-g { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#tp-g rect { fill: var(--text-muted); opacity: .38; transition: opacity .25s; } #tp-g .tp-fundo { fill: transparent; opacity: 1; }
+#tp-g rect.is-ja { fill: var(--pixie-pink); opacity: .85; } #tp-g rect.is-aqui { fill: var(--gold-alchemy); opacity: 1; }
+#tp-r { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: ew-resize; touch-action: pan-y; }
+#tp-r::-webkit-slider-runnable-track { height: 92px; background: none; } #tp-r::-moz-range-track { height: 92px; background: none; }
+#tp-r::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 92px; border: 0; background: linear-gradient(90deg, transparent 11px, var(--gold-alchemy) 11px 13px, transparent 13px); }
+#tp-r::-moz-range-thumb { width: 24px; height: 92px; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent 11px, var(--gold-alchemy) 11px 13px, transparent 13px); }
+#tp-r:focus-visible { outline: 2px solid var(--gold-alchemy); outline-offset: 4px; border-radius: 6px; }
+.tp-eixo { position: relative; height: 20px; margin: 4px 0 0; font-size: .74rem; color: var(--text-muted); } .tp-eixo span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .tp-eixo span:first-child { transform: none; margin-left: -8px; }
+.tp-ev { margin: 10px 0 0; min-height: 3.1em; color: var(--text-body, var(--text-main)); line-height: 1.55; font-size: .98rem; } .tp-ev b { color: var(--gold-alchemy); }
+.tp-nota { margin-top: 6px; font-size: .84rem; color: var(--text-muted); } .tp-nota summary { cursor: pointer; padding: 5px 0; } .tp-nota p { line-height: 1.55; max-width: 80ch; }
+#tp-lugares { margin-top: 14px; } .tp-lug { display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-lug button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-main); font-size: .9rem; } .tp-lug button[aria-pressed="true"] { background: var(--gold-alchemy); color: var(--on-gold, #101a3f); font-weight: 600; }
+.tp-lt { margin-top: 10px; color: var(--text-body, var(--text-main)); line-height: 1.5; } .tp-lt b { font: 700 1.2rem 'Amiri', serif; color: var(--text-main); margin-right: 6px; } .tp-ln { color: var(--text-muted); font-size: .82rem; margin-top: 4px; }
+#tp-pega { position: absolute; top: 0; bottom: 0; width: 44px; margin-left: -22px; z-index: 620; cursor: ew-resize; touch-action: none; display: grid; place-items: center; }
+#tp-pega::before { content: ''; position: absolute; top: 0; bottom: 0; left: 21px; width: 2px; background: #f4c24f; }
+#tp-pega span { position: relative; background: #f4c24f; color: #101a3f; font-weight: 700; border-radius: 999px; padding: 9px 11px; line-height: 1; }
+#tp-pega .tp-et { position: absolute; bottom: 44px; font: 600 12px 'IBM Plex Sans Arabic', sans-serif; font-style: normal; color: #fff; background: rgba(11,18,38,.82); padding: 4px 9px; border-radius: 6px; white-space: nowrap; } .tp-et.is-e { right: 30px; } .tp-et.is-d { left: 30px; }
+.hist-mapwrap.is-foto #hist-map .hist-sat { filter: none; } .hist-mapwrap.is-foto .leaflet-overlay-pane, .hist-mapwrap.is-foto .hist-badge, .hist-mapwrap.is-foto .hist-base-switch { opacity: 0; pointer-events: none; }
+#hist-map .leaflet-overlay-pane { transition: opacity .3s; }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) .tp-ald.is-novo, body:not(.reduce-motion) .tp-ass.is-novo { animation: tpNovo .7s ease-out; }
+  body:not(.reduce-motion) .tp-ev.is-in { animation: tpEv .35s ease-out; }
+}
+@keyframes tpNovo { from { stroke: #ff4f73; stroke-width: 16; stroke-opacity: .9; } }
+@keyframes tpEv { from { opacity: 0; transform: translateY(5px); } }
+@media (max-width: 640px) { #tp { padding: 14px 12px 10px; } .tp-top { flex-wrap: wrap; } .tp-num { flex: 1; min-width: 0; } .tp-h { order: -1; width: 100%; margin: 0; } .tp-n { font-size: 2.1rem; } }
+/* 4.0.0: 17 fases na linha do tempo */
+.hist-col .hist-track { overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, transparent, #000 22px calc(100% - 22px), transparent); }
+.hist-col .hist-stops { min-width: 1500px; } .hist-col .hist-stop { width: 88px; min-height: 64px; scroll-snap-align: center; } .hist-col .hist-yr { white-space: nowrap; font-size: 1.1rem; } .hist-col .hist-nm { white-space: nowrap; }
+.hist-col .hist-line, .hist-col .hist-progress { left: 44px; right: auto; width: 1412px; } .hist-col .hist-progress { transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.hist-year { overflow-wrap: anywhere; } .hist-year.is-faixa { font-size: 3.3rem; line-height: 1; }
+.hx-tipo { display: inline-block; margin: 6px 0 0; padding: 3px 10px; border-radius: 999px; font-size: .82rem; color: var(--text-main); border: 1px solid var(--gold-alchemy); }
+.hx-bar { margin: 16px 0 0; } .hx-bar small { font-size: .82rem; color: var(--text-muted); } .hx-b { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 6px 0; } .hx-b i { flex-basis: 0; min-width: 2px; }
+.hx-bar ul { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .86rem; color: var(--text-body, var(--text-main)); } .hx-bar li i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.hx-pal { background: #3fd6c4; } .hx-isr { background: #9db2ff; } .hx-gold { background: #f4c24f; } .hx-mut { background: #a7a08c; }
+.hx-perg { margin: 16px 0 0; font: 700 1.22rem/1.35 'Amiri', serif; color: var(--gold-alchemy); }
+.hx-ponte { margin: 10px 0 0; font-size: .92rem; line-height: 1.6; color: var(--text-body, var(--text-main)); } .hx-ponte b { color: var(--text-main); }
+.hist-src a { display: inline-block; margin: 6px 10px 0 0; text-decoration: underline; color: var(--text-main); }
+@media (prefers-reduced-motion: reduce) { .hist-col .hist-progress { transition: none; } } body.reduce-motion .hist-col .hist-progress { transition: none; }
+.hx-cx > #hist-quiz { margin: 0; padding: 0 0 16px; background: none; border: 0; border-radius: 0; } #hist-quiz .hq-h { display: none; } .hq-b button { min-height: 44px; }
+body.light-theme .pq-h, body.angelic-theme .pq-h { color: var(--gold-ink); } body.light-theme .hq-r.is-ok { color: #0b5a50 !important; } body.light-theme .hq-r.is-bad { color: #a3243a !important; }
+.hist-label.is-mar { transform: translate(calc(-100% - 6px), -50%); }
+.hx-cx .hx-bar { margin-top: 0; } .hx-cx .hx-ponte { margin: 0; } #hist-extra { margin-top: 16px; }
