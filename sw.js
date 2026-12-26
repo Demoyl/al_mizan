@@ -3,7 +3,7 @@
 // usa a última cópia guardada. Bibliotecas, ícones e áudios ficam guardados neste aparelho.
 // Ao publicar uma versão nova, troque VERSION abaixo junto com APP_VERSION do index.html.
 // Para desligar o modo offline de vez: publique um sw.js que só chama self.registration.unregister().
-const VERSION = '4.9.3';
+const VERSION = '4.9.4';
 const SITE = '/al_mizan/';
 const CORE_CACHE = 'almizan-core-' + VERSION;   // página e bibliotecas desta versão
 const AUDIO_CACHE = 'almizan-audio-v1';          // áudios têm nome único por conteúdo, então valem entre versões
