@@ -528,8 +528,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '5.7.1-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.8.0-novo';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['5.8.0', '30/12/2026', 'Busca do site inteiro na barra do topo. Escreva do seu jeito, como "quem foi Darwish" ou "receita com berinjela", e ela mostra pessoas, lugares, livros, receitas, palavras árabes, números com fonte e as suas anotações. Aceita erro de digitação e nome em árabe, e funciona sem internet.'],
             ['5.7.1', '30/12/2026', 'A temperatura de Gaza mostra a hora de Gaza. A primeira abertura depois de uma versão nova não trava mais, e os áudios para usar sem internet baixam até o fim. A aba da Clemesha e as notícias não ficam em branco quando uma fonte demora.'],
             ['5.7.0', '26/12/2026', 'Nova peça no Atlas: "O céu do fellah", o ano do camponês palestino registrado em 1913, sobre o céu de Gaza de cada noite.'],
             // 4º item: por que a versão ganhou destaque (aparece no "?")

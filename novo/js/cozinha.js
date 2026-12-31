@@ -1252,6 +1252,7 @@
     }
 
     window.cozInit = init;
+    window.cozVer = id => { if (C.idx) abrirFicha(id); };   // 5.8: a busca do site abre a receita direto
     // depois de restaurar um backup: o caderno pode ter mudado
     window.cozAfterRestore = function () { if (C.inited && C.idx && (C.view === 'caderno' || C.view === 'grade')) render(); };
     // para testes e para o Hoje no futuro: só leitura

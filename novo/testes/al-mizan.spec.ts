@@ -86,6 +86,33 @@ test('Clima: valor que falta aparece como "Não encontrado"', async ({ page }) =
   await expect(page.locator('#en-le')).toContainText('Não encontrado');
 });
 
+// ---------- 5.8.0: busca do site ----------
+test('Busca: entende a frase, a grafia e o erro de digitação', async ({ page }) => {
+  await page.evaluate(() => (window as any).BUSCA.baixa());
+  const topo = (q: string) => page.evaluate(x => { const r = (window as any).BUSCA.procura(x).R[0]; return r ? r.o.c + '|' + r.o.t : ''; }, q);
+  for (const [q, certo] of [['quem foi Darwich', 'pessoa|Mahmoud Darwish'], ['kanafany', 'pessoa|Ghassan Kanafani'], ['receita com beringela', 'coz|Maqluba'], ['receita de grao de bico sem carne', 'coz|Hummus'], ['casa em árabe', 'arabe|bayt: casa'], ['دير ياسين', 'lugar|Deir Yassin'], ['onde fica Hebron', 'lugar|Hebron'], ['qual a área da Cisjordânia', 'num|Área: Cisjordânia'], ['nakba', 'tempo|Guerra de 1948 / Nakba'], ['sabao de nablus', 'arte|Sabão de Nablus'], ['receitas', 'parte|Cozinha']])
+    expect(await topo(q), q).toContain(certo);
+  expect(await topo('zzzxqw')).toBe('');
+});
+
+test('Busca: abre pela barra e pelo teclado, filtra, leva ao lugar e não manda nada para fora', async ({ page }) => {
+  const fora: string[] = []; page.on('request', r => { if (!r.url().includes('127.0.0.1') && /darwish/i.test(r.url())) fora.push(r.url()); });
+  await page.locator('.bu-campo').click(); await expect(page.locator('#bu-q')).toBeFocused();
+  await page.evaluate(() => (window as any).BUSCA.baixa()); await page.fill('#bu-q', 'darwish');
+  await expect(page.locator('#bu-o0')).toContainText('Mahmoud Darwish'); await expect(page.locator('#bu-q')).toHaveAttribute('aria-activedescendant', 'bu-o0');
+  await page.locator('.bu-chips [data-c="livro"]').click(); await expect(page.locator('#bu-res [role=group]')).toHaveCount(1);
+  await page.locator('.bu-chips [data-c=""]').click(); expect(fora).toEqual([]);
+  await page.locator('#bu-q').press('Enter'); await expect(page.locator('#bu')).toBeHidden(); await expect(page.locator('#sec-filosofia')).toBeVisible(); await expect(page.locator('#th-panel h3')).toContainText('Darwish');
+  await page.keyboard.press('Control+k'); await expect(page.locator('#bu')).toBeVisible(); await page.fill('#bu-q', '<img src=x onerror=alert(1)>'); await expect(page.locator('#bu img')).toHaveCount(0);
+  await page.keyboard.press('Escape'); await expect(page.locator('#bu')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('Busca: acha o que ela escreveu no grimório', async ({ page }) => {
+  await vai(page, 'biblioteca'); await page.locator('#grimoire-notes').fill('=== Ideia sobre pedreiras ===\nA marmoraria de Hebron e o calcário.');
+  await page.evaluate(() => (window as any).BUSCA.abre('marmoraria')); await expect(page.locator('#bu-o0')).toContainText('Ideia sobre pedreiras');
+});
+
 // ---------- 5.7.1 ----------
 test('Gaza agora: hora de Gaza, e uma estação que falha não derruba as outras', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-30T16:26:00Z'));   // 13:26 no Brasil, 18:26 em Gaza
