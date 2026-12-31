@@ -1,8 +1,8 @@
 # Al-Mizan NOVO: contexto do projeto
-Atualizado em 26/12/2026. Base: versão 4.9.3 do site oficial.
+Atualizado em 30/12/2026. Começou como cópia da 4.9.3; virou o oficial na 5.6.0.
 
 ## Regras que não mudam
-- Só se mexe em `novo/`. O oficial (raiz) e `teste/` estão congelados na 4.9.3 até o dono liberar.
+- Só se mexe em `novo/`. O oficial (raiz) só muda com o ok do Vitor. `classico/` e `teste/` estão congelados na 4.9.4.
 - Regressão zero: nada da lista abaixo some. Nada é reescrito do zero.
 - ALCOA: todo número tem fonte e data na tela. O que não se achou é escrito "Não encontrado". Nada inventado.
 - Texto curto, palavras simples. O resto fica em caixas que abrem. Peça nova diz o que tem a ver com a Palestina.
@@ -12,7 +12,7 @@ Atualizado em 26/12/2026. Base: versão 4.9.3 do site oficial.
 ## O que é
 Site estático, sem build: `index.html`, `css/`, `js/` (scripts clássicos, funções globais), `data/`, `vendor/`. Bibliotecas comuns em `../vendor/`.
 - `js/separa.js` é o PRIMEIRO script: dá memória própria ao novo (marca `novo:` em localStorage, sessionStorage e IndexedDB; teto de 2 milhões de letras). Tirar só se o novo virar oficial.
-- Versão: `APP_VERSION` e lista de novidades em `js/navegacao.js`; `?v=` no `index.html`. Função nova ganha entrada em `js/ajuda.js`.
+- Versão: `APP_VERSION` e lista de novidades em `js/navegacao.js`; `?v=` no `index.html`. Ao passar para a raiz, trocar também `VERSION` no `sw.js` e a versão no `README.md`. Função nova ganha entrada em `js/ajuda.js`.
 - Carregamento sob demanda: `capitalArmar`, `antartidaArmar`, `blocosCarregar`, `ceuCarregar` em `js/navegacao.js`; `libLoad` em `js/base.js`.
 - Conteúdo de fora passa por `esc()` e `safeUrl()`.
 
@@ -61,5 +61,5 @@ Rodar antes de publicar: fumaça nas 16 abas, separação da memória e o teste 
 ## Satélites aposentados
 Terra parou em 01/12/2026 e Suomi NPP em 02/11/2026. `js/ceu.js` troca para o NOAA-20 nessas datas; à noite usa `VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance`, a mesma medida da antiga.
 
-## Endereços (26/12/2026)
-Raiz: oficial (5.6.0, saído de `novo/`). `classico/`: 4.9.4 guardada; lê os dados do oficial e escreve só na gaveta `classico:`. `teste/`: 4.9.4 congelada. `novo/`: onde se constrói; gaveta `novo:`. Nada passa de `novo/` para a raiz sem o ok do Vitor.
+## Endereços (30/12/2026)
+Raiz: oficial (5.7.0, saído de `novo/`). `classico/`: 4.9.4 guardada; lê os dados do oficial e escreve só na gaveta `classico:`. `teste/`: 4.9.4 congelada. `novo/`: onde se constrói; gaveta `novo:`. Nada passa de `novo/` para a raiz sem o ok do Vitor.
