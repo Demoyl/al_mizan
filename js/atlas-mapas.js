@@ -246,7 +246,7 @@
             const pLat = [], pLon = [];
             lats.forEach(la => lons.forEach(lo => { pLat.push(la); pLon.push(((lo + 540) % 360) - 180); }));
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${pLat.join(',')}&longitude=${pLon.join(',')}&hourly=temperature_2m&past_hours=12&forecast_hours=25&timezone=Asia%2FJerusalem`;
-            const r = await fetch(url);
+            const r = await fetchPrazo(url, 20000);
             if (r.status === 429) throw new Error('limite');
             if (!r.ok) throw new Error('HTTP ' + r.status);
             const j = await r.json();
@@ -256,14 +256,17 @@
                 const v = arr[ri * lons.length + ci]?.hourly?.temperature_2m?.[h];
                 return v == null ? NaN : v;
             })));
-            if (!HEAT.times) {
+            // 5.7.1: a janela de horas anda; grade nova traz horas novas, e "agora" acompanha
+            if (!HEAT.times || times[0] > HEAT.times[0]) {
+                const antes = HEAT.times && HEAT.times[HEAT.idx];
                 HEAT.times = times;
                 const nowLocal = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jerusalem' }).slice(0, 13).replace(' ', 'T');
                 const i = times.findIndex(t => t.slice(0, 13) === nowLocal);
                 HEAT.nowIdx = i < 0 ? Math.min(12, times.length - 1) : i;
-                if (!HEAT.touched) HEAT.idx = HEAT.nowIdx;
+                const mesma = HEAT.touched && antes ? times.indexOf(antes) : -1;
+                HEAT.idx = mesma >= 0 ? mesma : HEAT.nowIdx;
             }
-            const F = { g, lats, lons, T };
+            const F = { g, lats, lons, T, t0: times[0] };
             HEAT.cache.set(key, { at: Date.now(), F });
             if (HEAT.cache.size > 30) HEAT.cache.delete(HEAT.cache.keys().next().value);
             return F;
@@ -293,7 +296,7 @@
             const fr = (lat - F.g.b.s) / F.g.step, fc = (lon - F.g.b.w) / F.g.step;
             if (fr < 0 || fc < 0 || fr > F.lats.length - 1 || fc > F.lons.length - 1) return NaN;
             const r0 = Math.floor(fr), c0 = Math.floor(fc), r1 = Math.min(r0 + 1, F.lats.length - 1), c1 = Math.min(c0 + 1, F.lons.length - 1);
-            const dr = fr - r0, dc = fc - c0, G = F.T[h];
+            const dr = fr - r0, dc = fc - c0, G = F.T[h + Math.round((Date.parse(HEAT.times[0] + ':00Z') - Date.parse(F.t0 + ':00Z')) / 36e5)];
             if (!G) return NaN;
             const a = G[r0][c0], b = G[r0][c1], c = G[r1][c0], e = G[r1][c1];
             return a * (1 - dr) * (1 - dc) + b * (1 - dr) * dc + c * dr * (1 - dc) + e * dr * dc;
@@ -501,7 +504,7 @@
         setInterval(() => {
             const act = [...HEAT.inst.values()].filter(i => i.active);
             if (!act.length) return;
-            HEAT.cache.clear(); HEAT.fine = null; HEAT.times = null;
+            HEAT.cache.clear(); HEAT.fine = null;
             act.forEach(i => heatUpdateView(i, true));
         }, 60 * 60 * 1000);
 
@@ -603,7 +606,7 @@
             const html = `<div class="mapx-pop"><b>${esc(p.name)}</b>${p.ar ? ` <span lang="ar">${esc(p.ar)}</span>` : ''}
                 <div class="mapx-pop-k">${esc(p.kind || '')}</div>
                 ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-                <div class="mapx-pop-k">${p.lat.toFixed(3)}° N, ${p.lng.toFixed(3)}° E${p.elev != null ? `, ${Math.round(p.elev)} m de altitude` : ''}</div>
+                <div class="mapx-pop-k">${Math.abs(p.lat).toFixed(3)}° ${p.lat < 0 ? 'S' : 'N'}, ${Math.abs(p.lng).toFixed(3)}° ${p.lng < 0 ? 'O' : 'L'}${p.elev != null ? `, ${Math.round(p.elev)} m de altitude` : ''}</div>
                 <div class="mapx-pop-t">Temperatura agora: <span>buscando…</span></div>
                 <div class="mapx-pop-a">
                     ${p.dossier && typeof map !== 'undefined' && mapObj === map ? `<button onclick="selectRegionDossier('${p.dossier}')">Abrir dossiê</button>` : ''}

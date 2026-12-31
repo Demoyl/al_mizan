@@ -135,7 +135,9 @@
 
         function isRelevantToPalestineStudies(title, desc) {
             const text = ((title || '') + ' ' + (desc || '')).toLowerCase();
-            return STRICT_PALESTINE_KEYWORDS.some(k => text.includes(k));
+            // 5.7.1: palavra curta só vale inteira ou no começo ("relevante" não é Levante, "rocha" não é OCHA)
+            const solta = ' ' + clemNorm(text) + ' ';
+            return STRICT_PALESTINE_KEYWORDS.some(k => ['ocha', 'icj', 'icc', 'oslo', 'levante'].includes(k) ? solta.includes(' ' + k + ' ') : ['arab', 'árabe'].includes(k) ? solta.includes(' arab') : text.includes(k));
         }
 
         const INITIAL_CLEAN_VAULT = [
@@ -438,7 +440,7 @@
                 <h2 style="color:#a3e635;">2. Reportagens Salvas (${timeMachineVault.length})</h2>
                 ${blocks.join('')}
             </body></html>`;
-            downloadBlob(docHtml, 'text/html;charset=utf-8', `cofre_completo_${new Date().toISOString().slice(0, 10)}.html`);
+            downloadBlob(docHtml, 'text/html;charset=utf-8', `cofre_completo_${localYMD()}.html`);
             showToast("Cofre completo baixado em .HTML!");
         }
 
@@ -463,16 +465,7 @@
                 try {
                     const imported = JSON.parse(e.target.result);
                     if (Array.isArray(imported)) {
-                        const existingTitles = new Set(timeMachineVault.map(v => v.title));
-                        let added = 0;
-                        imported.forEach(item => {
-                            if (item.title && !existingTitles.has(item.title)) {
-                                timeMachineVault.push(item);
-                                existingTitles.add(item.title);
-                                added++;
-                            }
-                        });
-                        renderNewsAndTimeMachine();
+                        const added = mergeVaultItems(imported);   // 5.7.1: mesma conferência do backup completo
                         showToast(`${added} reportagens restauradas do seu disco!`);
                     }
                 } catch (err) {
@@ -540,7 +533,7 @@
             const hash = "SHA-" + Math.random().toString(16).substring(2, 8).toUpperCase();
             const snap = buildCurrentSiteSnapshotMeta();
             const nowStr = new Date().toLocaleString('pt-BR');
-            const isUrl = source.startsWith('http');
+            const isUrl = safeUrl(source) !== '#' && (() => { try { return !!new URL(source).hostname; } catch (e) { return false; } })();
             const webPrint = getLiveWebsiteScreenshotUrl(isUrl ? source : '');
 
             timeMachineVault.unshift({
@@ -617,6 +610,7 @@
         let newsLoading = false;
 
         function fmtNewsDate(ts) {
+            if (!ts) return 'sem data';
             return new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
         }
 
@@ -650,9 +644,9 @@
         }
         function newsParseTs(raw) {
             const s = String(raw || '').trim();
-            if (!s) return Date.now();
-            if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s)) return Date.parse(s.replace(' ', 'T') + 'Z') || Date.now();
-            return Date.parse(s) || Date.now();
+            if (!s) return 0;   // 5.7.1: sem data na fonte fica "sem data", em vez de parecer de agora
+            if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s)) return Date.parse(s.replace(' ', 'T') + 'Z') || 0;
+            return Date.parse(s) || 0;
         }
 
         async function fetchRssSource(key) {
@@ -693,7 +687,7 @@
             const data = await res.json();
             return (data.articles || []).map(a => {
                 const m = String(a.seendate || '').match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
-                const ts = m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : Date.now();
+                const ts = m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : 0;
                 return {
                     title: a.title,
                     source: `GDELT · ${a.domain || ''}`,
@@ -812,8 +806,10 @@
 
         async function fetchLiveNewsFeed(channel, silent = false) {
             if (channel) currentNewsChannel = channel;
+            const vez = fetchLiveNewsFeed.vez = (fetchLiveNewsFeed.vez || 0) + 1;   // 5.7.1: resposta atrasada de outra fonte não troca a lista
             highlightNewsSourceButton();
             newsLoading = true;
+            if (!liveNewsItems.length) { const last = newsLoadLast(); if (last) { liveNewsItems = last.items.map(n => ({ ...n, isNew: false })); newsStale = { at: last.at, from: 'saved' }; renderNewsAndTimeMachine(); renderHoje(); } }
             setNewsStatus('buscando nas fontes…');
             const keys = currentNewsChannel === 'all' ? Object.keys(NEWS_SOURCES) : (NEWS_SOURCES[currentNewsChannel] ? [currentNewsChannel] : []);
             const tasks = keys.map(k => fetchRssSource(k).catch(() => []));
@@ -824,6 +820,7 @@
             const asked = keys.concat(currentNewsChannel === 'all' || currentNewsChannel === 'gdelt' ? ['gdelt'] : []);
             Object.keys(NEWS_HEALTH).forEach(k => { if (!asked.includes(k)) delete NEWS_HEALTH[k]; });
             const results = (await Promise.all(tasks)).flat().filter(n => n.title);
+            if (vez !== fetchLiveNewsFeed.vez) return;
             newsLoading = false;
             nextNewsUpdateAt = Date.now() + NEWS_INTERVAL_MS;
             renderNewsHealth();

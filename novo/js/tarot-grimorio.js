@@ -618,7 +618,7 @@
             }).join('\n');
         }
         function grimExport(kind) {
-            const stamp = new Date().toISOString().slice(0, 10);
+            const stamp = localYMD();
             if (kind === 'txt') grimDownload(grimText(), `grimorio-${stamp}.txt`, 'text/plain;charset=utf-8');
             if (kind === 'md') grimDownload(grimToMarkdown(grimText()), `grimorio-${stamp}.md`, 'text/markdown;charset=utf-8');
             if (kind === 'copy') grimClip(grimText(), 'Caderno inteiro copiado.');

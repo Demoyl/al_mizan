@@ -19,7 +19,7 @@
                     liveStationsData = liveStationsData.map((s, i) => {
                         const r = c.st[i];
                         if (!r || typeof r.temp !== 'number') return s;
-                        return { ...s, temp: r.temp, surface: (typeof r.surface === 'number') ? r.surface : null, rad: typeof r.rad === 'number' ? r.rad : s.rad, hum: typeof r.hum === 'number' ? r.hum : s.hum, wind: typeof r.wind === 'number' ? r.wind : s.wind, cached: true, fetchedAt: fmtStamp ? fmtStamp(c.at) : '' };
+                        return { ...s, temp: r.temp, surface: (typeof r.surface === 'number') ? r.surface : null, rad: typeof r.rad === 'number' ? r.rad : s.rad, hum: typeof r.hum === 'number' ? r.hum : s.hum, wind: typeof r.wind === 'number' ? r.wind : s.wind, cached: true, fetchedAt: stampGaza(c.at) };
                     });
                 }
             } catch (e) {}
@@ -27,8 +27,8 @@
         // 4.0.0: número só com leitura de verdade (ao vivo ou guardada); sem ela, a tela diz "sem leitura"
         const wxOk = s => !!(s && (s.live || s.cached)), wxT = s => (wxOk(s) ? `${s.temp}°C` : 'sem leitura');
         function weatherBadgeText(s, short) {
-            if (s.live) return `Open-Meteo ${s.fetchedAt}`;
-            if (s.cached) return short ? `última leitura ${s.fetchedAt}` : `última leitura real (Open-Meteo, ${s.fetchedAt})`;
+            if (s.live) return `Open-Meteo, ${s.fetchedAt} em Gaza`;
+            if (s.cached) return short ? `última leitura ${s.fetchedAt} em Gaza` : `última leitura real (Open-Meteo, ${s.fetchedAt} em Gaza)`;
             return short ? 'sem leitura' : 'sem leitura (sem conexão)';
         }
         let currentThermalTargetIdx = 0;
@@ -148,22 +148,24 @@
         }
 
         async function fetchLiveLevanteWeather() {
-            const grid = document.getElementById('weather-stations-grid');
+            renderWeatherGrid();   // 5.7.1: o que já se tem aparece antes da rede
+            let leu = false;
             try {
                 const updated = await Promise.all(liveStationsData.map(async s => {
                     const url = `https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,surface_temperature,shortwave_radiation`;
-                    const r = await fetch(url);
-                    const j = await r.json();
-                    const cur = j.current || {};
+                    // 5.7.1: uma estação que falha não derruba as outras, e a leitura anterior dela fica com a hora anterior
+                    let cur;
+                    try { const r = await fetchPrazo(url, 12000); if (!r.ok) return s; cur = (await r.json()).current; } catch (e) { return s; }
+                    if (!cur || typeof cur.temperature_2m !== 'number') return s;
+                    leu = true;
                     const t2m = cur.temperature_2m !== undefined ? cur.temperature_2m : s.temp;
                     const rad = cur.shortwave_radiation !== undefined ? cur.shortwave_radiation : s.rad;
                     const tSurf = (cur.surface_temperature !== undefined && cur.surface_temperature !== null) ? cur.surface_temperature : null;
-                    const isLive = cur.temperature_2m !== undefined;
                     return {
                         ...s,
-                        live: isLive || s.live,
-                        cached: isLive ? false : s.cached,
-                        fetchedAt: isLive ? hhmm() : s.fetchedAt,
+                        live: true,
+                        cached: false,
+                        fetchedAt: hhmmGaza(),
                         temp: t2m,
                         surface: tSurf,
                         rad: rad,
@@ -172,7 +174,7 @@
                     };
                 }));
                 liveStationsData = updated;
-                if (updated.some(s => s.live)) {
+                if (leu) {
                     SafeStorage.set('almizan_last_weather_v1', JSON.stringify({ at: Date.now(), st: updated.map(s => s.live ? { temp: s.temp, surface: s.surface, rad: s.rad, hum: s.hum, wind: s.wind } : null) }));
                 }
 
@@ -181,10 +183,15 @@
                     const g0 = liveStationsData[0];
                     gazaBadge.textContent = g0.live ? `Gaza agora: ${g0.temp}°C (${g0.fetchedAt})` : g0.cached ? `Gaza: ${g0.temp}°C na última leitura (${g0.fetchedAt})` : 'Gaza: sem conexão';
                 }
-                markGlobalSync();
+                if (leu) markGlobalSync();
             } catch (e) {}
             renderHoje();
-
+            renderWeatherGrid();
+            updateThermalSidebarMetrics();
+            renderThermalMapZones();
+        }
+        function renderWeatherGrid() {
+            const grid = document.getElementById('weather-stations-grid');
             if (grid) {
                 grid.innerHTML = liveStationsData.map((s, idx) => {
                     const col = wxOk(s) ? getTempHexColor(s.temp) : '#94a3b8';
@@ -204,8 +211,6 @@
                     `;
                 }).join('');
             }
-            updateThermalSidebarMetrics();
-            renderThermalMapZones();
         }
 
         function changeThermalCameraTarget(idx) {
@@ -253,7 +258,7 @@
             if (!s) return;
             if (!wxOk(s)) { showToast('Ainda não há leitura para guardar. Conecte à internet e tente de novo.'); return; }
             const notes = document.getElementById('grimoire-notes');
-            notes.value += `\n\n--- BOLETIM CLIMÁTICO & TERMOGRÁFICO: ${s.name.toUpperCase()} ---\n• Temperatura do Ar (2m): ${s.temp}°C | Temperatura do Solo/Superfície: ${fmtT(s.surface)}\n• Umidade: ${s.hum}% | Vento: ${s.wind} km/h | Radiação Solar: ${s.rad} W/m²\n• Diagnóstico Geográfico: ${s.desc}\n• Fonte: modelo Open-Meteo, ${s.live ? 'consultado às ' + s.fetchedAt + ' de ' + new Date().toLocaleDateString('pt-BR') : 'última leitura guardada (' + s.fetchedAt + ')'}\n`;
+            notes.value += `\n\n--- BOLETIM CLIMÁTICO & TERMOGRÁFICO: ${s.name.toUpperCase()} ---\n• Temperatura do Ar (2m): ${s.temp}°C | Temperatura do Solo/Superfície: ${fmtT(s.surface)}\n• Umidade: ${s.hum}% | Vento: ${s.wind} km/h | Radiação Solar: ${s.rad} W/m²\n• Diagnóstico Geográfico: ${s.desc}\n• Fonte: modelo Open-Meteo, ${s.live ? 'consultado às ' + s.fetchedAt + ' (hora de Gaza)' : 'última leitura guardada (' + s.fetchedAt + ', hora de Gaza)'}\n`;
             saveGrimoireNotes();
             showToast(`Boletim climático de "${s.name}" salvo no Grimório!`);
         }
@@ -354,7 +359,8 @@
         async function tryFetchLiveONI() {
             const res = await fetchOfficialText('https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt', t => !!parseOniText(t));
             if (!res) return; // sem rede ou bloqueado: mantém a série conferida (ou a última baixada), com a data
-            ONI_SERIES = parseOniText(res.text);
+            const n = parseOniText(res.text); if (ensoOrdem(n[23]) < ensoOrdem(ONI_SERIES[ONI_SERIES.length - 1])) return;   // 5.7.1: retransmissor com cópia velha não vale
+            ONI_SERIES = n;
             oniIsLive = true;
             oniRelayed = res.relayed;
             SafeStorage.set('almizan_oni_cache_v1', JSON.stringify({ at: Date.now(), series: ONI_SERIES }));
@@ -389,7 +395,7 @@
 
         async function fetchMarineSST(lat, lon) {
             try {
-                const r = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=sea_surface_temperature`);
+                const r = await fetchPrazo(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=sea_surface_temperature`);
                 const j = await r.json();
                 const v = j.current && j.current.sea_surface_temperature;
                 return (typeof v === 'number') ? v : null;

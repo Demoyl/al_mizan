@@ -86,6 +86,38 @@ test('Clima: valor que falta aparece como "Não encontrado"', async ({ page }) =
   await expect(page.locator('#en-le')).toContainText('Não encontrado');
 });
 
+// ---------- 5.7.1 ----------
+test('Gaza agora: hora de Gaza, e uma estação que falha não derruba as outras', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-30T16:26:00Z'));   // 13:26 no Brasil, 18:26 em Gaza
+  await page.route('https://api.open-meteo.com/**', r => r.request().url().includes('latitude=32.82') ? r.fulfill({ status: 429, json: { error: true }, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ json: { current: { temperature_2m: 17.3, relative_humidity_2m: 60, wind_speed_10m: 5, surface_temperature: 16, shortwave_radiation: 0 } }, headers: { 'access-control-allow-origin': '*' } }));
+  await page.evaluate(() => (window as any).fetchLiveLevanteWeather());
+  await expect(page.locator('#hoje-stat-temp-l')).toContainText('18:26'); await expect(page.locator('#hoje-stat-temp')).toContainText('17,3');
+  expect(await page.evaluate('liveStationsData.map(s => s.live)')).toEqual([true, true, true, false, true]);
+});
+
+test('Clemesha: referências aparecem enquanto as fontes não respondem, e os temas acertam a palavra', async ({ page }) => {
+  await page.route(/allorigins|corsproxy|codetabs|rss2json|gdelt|piped|invidious|nadeko|yewtu/, () => { /* não responde */ });
+  await page.evaluate('CLEM.items = []; CLEM.loading = false; void clemFetch()');
+  await vai(page, 'clemesha'); await expect(page.locator('#clem-feed article')).toHaveCount(4, { timeout: 4000 });
+  const t = (s: string) => page.evaluate(x => (window as any).eval('clemThemesOf')({ title: x }), s);
+  expect(await t('Desfazendo mitos sobre o Irã')).toEqual(['Irã']); expect(await t('A primeira aula do monumento')).toEqual([]); expect(await t('ONU vota sobre Gaza')).toEqual(['Gaza', 'Direito internacional']);
+  expect(await page.evaluate('clemRel(0)')).toBe('sem data');
+});
+
+test('Notícias: filtro do tema e resposta atrasada de outra fonte', async ({ page }) => {
+  const rel = (s: string) => page.evaluate(x => (window as any).eval('isRelevantToPalestineStudies')(x, ''), s);
+  expect(await rel('Um debate relevante sobre a Rocha')).toBe(false); expect(await rel('OCHA: cinema árabe')).toBe(true); expect(await rel('Arabs in Gaza')).toBe(true);
+  const f = await page.evaluate(`(async () => { const o = fetchRssSource; const um = (t, ms) => new Promise(r => setTimeout(() => r([{ title: t, url: 'https://x.org/' + t, ts: Date.now(), source: t, summary: '', fullContent: '', coords: [31, 34] }]), ms));
+    fetchRssSource = k => k === 'mee' ? um('lenta', 600) : um('rapida', 50); const a = fetchLiveNewsFeed('mee', true); await fetchLiveNewsFeed('un', true); await a; fetchRssSource = o; return liveNewsItems.map(n => n.title); })()`);
+  expect(f).toEqual(['rapida']);
+});
+
+test('Mapa de calor: grade nova com outra hora inicial continua na hora certa', async ({ page }) => {
+  const v = await page.evaluate(`(() => { const h = n => Array.from({ length: 5 }, (_, i) => '2026-12-30T' + String(n + i).padStart(2, '0') + ':00'); const F = { g: { b: { s: 0, n: 1, w: 0, e: 1 }, step: 1 }, lats: [0, 1], lons: [0, 1], T: [10, 11, 12, 13, 14].map(x => [[x, x], [x, x]]), t0: h(10)[0] };
+    const antes = HEAT.times; HEAT.times = h(12); const r = [heatFieldAt(F, .5, .5, 0), heatFieldAt(F, .5, .5, 2), heatFieldAt(F, .5, .5, 3)]; HEAT.times = antes; return r.map(String); })()`);
+  expect(v).toEqual(['12', '14', 'NaN']);
+});
+
 for (const parte of ['sv', 'rc', 'tb', 'vc', 'orb', 'cf']) {
   test(`atalho do Atlas leva para ${parte}`, async ({ page }) => {
     await vai(page, 'mapa'); await page.evaluate(() => scrollTo(0, 0)); await page.locator(`.at-ir [data-ir=${parte}]`).click();

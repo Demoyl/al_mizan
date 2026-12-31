@@ -1,9 +1,9 @@
 // Al-Mizan: modo offline (desde a 3.7.0; partes do site em css/, js/ e data/ desde a 3.8.0).
 // A página abre sempre pela internet quando há conexão (nunca fica presa numa versão velha) e, sem internet,
 // usa a última cópia guardada. Bibliotecas, ícones e áudios ficam guardados neste aparelho.
-// Ao publicar uma versão nova, troque VERSION abaixo junto com APP_VERSION do index.html.
+// Ao publicar uma versão nova, troque VERSION abaixo junto com APP_VERSION em js/navegacao.js.
 // Para desligar o modo offline de vez: publique um sw.js que só chama self.registration.unregister().
-const VERSION = '5.7.0';
+const VERSION = '5.7.1';
 const SITE = '/al_mizan/';
 const CORE_CACHE = 'almizan-core-' + VERSION;   // página e bibliotecas desta versão
 const AUDIO_CACHE = 'almizan-audio-v1';          // áudios têm nome único por conteúdo, então valem entre versões
@@ -21,15 +21,22 @@ self.addEventListener('activate', e => {
         const keep = [CORE_CACHE, AUDIO_CACHE, EXTRA_CACHE];
         for (const k of await caches.keys()) if (k.startsWith('almizan-') && !keep.includes(k)) await caches.delete(k);
         await self.clients.claim();
-        // áudios: baixa os que faltam, um de cada vez, sem atrapalhar se algum falhar
-        const cm = await caches.open(CORE_CACHE);
-        for (const p of MAIS) { try { if (!(await cm.match(SITE + p))) { const r = await fetch(SITE + p); if (r.ok) await cm.put(SITE + p, r); } } catch (err) {} }
-        const c = await caches.open(AUDIO_CACHE);
-        for (const p of AUDIO) {
-            const url = SITE + p;
-            try { if (!(await c.match(url))) { const r = await fetch(url); if (r.ok) await c.put(url, r); } } catch (err) {}
-        }
     })());
+});
+
+// 5.7.1: imagens e áudios baixam a pedido da página, e não mais dentro do "activate": enquanto ele não termina,
+// o navegador segura todos os pedidos do site, e a abertura ficava parada até o último áudio chegar.
+let guardando = null;
+async function guardaResto() {
+    const falta = async (c, lista) => { const tem = new Set((await c.keys()).map(r => new URL(r.url).pathname)); return lista.map(p => SITE + p).filter(u => !tem.has(u)); };
+    const baixa = async (c, lista) => { for (const u of await falta(c, lista)) { try { const r = await fetch(u); if (r.ok) await c.put(u, r); } catch (err) { if (!self.navigator.onLine) return; } } };
+    await baixa(await caches.open(CORE_CACHE), MAIS);
+    await baixa(await caches.open(AUDIO_CACHE), AUDIO);
+}
+self.addEventListener('message', e => {
+    if (!e.data || e.data.almizan !== 'guardar') return;
+    guardando = guardando || guardaResto().catch(() => {}).then(() => { guardando = null; });
+    e.waitUntil(guardando);
 });
 
 const sameSite = u => u.origin === self.location.origin && u.pathname.startsWith(SITE);

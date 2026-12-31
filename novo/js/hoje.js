@@ -27,7 +27,7 @@
 
         const wikiCache = {};
         async function wikiFetchSummary(lang, title) {
-            const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
+            const r = await fetchPrazo(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
             if (!r.ok) return null;
             const j = await r.json();
             if (!j || j.type === 'disambiguation' || !j.extract) return null;
@@ -40,7 +40,7 @@
             try { j = await wikiFetchSummary(lang, query); } catch (e) { j = null; }
             if (!j) {
                 try {
-                    const sr = await fetch(`https://${lang}.wikipedia.org/w/rest.php/v1/search/title?q=${encodeURIComponent(query)}&limit=1`).then(r => r.json());
+                    const sr = await fetchPrazo(`https://${lang}.wikipedia.org/w/rest.php/v1/search/title?q=${encodeURIComponent(query)}&limit=1`).then(r => r.json());
                     const t = sr && sr.pages && sr.pages[0] && sr.pages[0].key;
                     if (t) j = await wikiFetchSummary(lang, t);
                 } catch (e) { j = null; }
@@ -48,14 +48,14 @@
             // busca no texto (quando o título exato não existe)
             if (!j) {
                 try {
-                    const sr = await fetch(`https://${lang}.wikipedia.org/w/rest.php/v1/search/page?q=${encodeURIComponent(query)}&limit=1`).then(r => r.json());
+                    const sr = await fetchPrazo(`https://${lang}.wikipedia.org/w/rest.php/v1/search/page?q=${encodeURIComponent(query)}&limit=1`).then(r => r.json());
                     const t = sr && sr.pages && sr.pages[0] && sr.pages[0].key;
                     if (t) j = await wikiFetchSummary(lang, t);
                 } catch (e) { j = null; }
             }
             if (!j && lang === 'pt') return wikiSummary(query, 'en');
             const out = j ? { title: j.title, extract: j.extract, url: j.content_urls && j.content_urls.desktop ? j.content_urls.desktop.page : `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(j.title)}`, img: j.thumbnail ? j.thumbnail.source : null, lang } : null;
-            wikiCache[key] = out;
+            if (out) wikiCache[key] = out;   // 5.7.1: falha não fica guardada; com a internet de volta, tenta de novo
             return out;
         }
         function wikiHtml(w, showImg) {
@@ -129,7 +129,8 @@
             }
             const g = liveStationsData && liveStationsData[0];
             const tEl = document.getElementById('hoje-stat-temp');
-            if (tEl && g && g.live) { animateCount(tEl, Number(g.temp), 1, '°'); const l = document.getElementById('hoje-stat-temp-l'); if (l) l.textContent = `Gaza agora, ${g.fetchedAt}`; }
+            if (tEl && g && g.live) { animateCount(tEl, Number(g.temp), 1, '°'); const l = document.getElementById('hoje-stat-temp-l'); if (l) l.textContent = `Gaza agora, ${g.fetchedAt} na hora de lá`; }
+            else if (tEl && g && g.cached) { animateCount(tEl, Number(g.temp), 1, '°'); const l = document.getElementById('hoje-stat-temp-l'); if (l) l.textContent = `Gaza, última leitura: ${g.fetchedAt} na hora de lá`; }
             const sEl = document.getElementById('hoje-stat-sea');
             if (sEl && lastSea.gaza !== null) animateCount(sEl, Number(lastSea.gaza), 1, '°');
             const eEl = document.getElementById('hoje-stat-enso');
@@ -137,7 +138,7 @@
                 const c = classifyEnso(ensoSerie());
                 animateCount(eEl, c.last, 1, '', c.last > 0 ? '+' : '');
                 const l = document.getElementById('hoje-stat-enso-l');
-                if (l) l.textContent = c.label.charAt(0).toUpperCase() + c.label.slice(1) + ` (${ensoIdx().toUpperCase()}, ${ensoSerie()[23][0]})`;
+                if (l) l.textContent = c.label.charAt(0).toUpperCase() + c.label.slice(1) + ` (${ensoIdx().toUpperCase()}, ${ensoSerie()[ensoSerie().length - 1][0]})`;
             }
 
             const list = document.getElementById('hoje-news');
@@ -151,7 +152,7 @@
                 // 3.8.2: B04 — sem conexão, avisar que não são notícias de agora (a aba Notícias já avisava, o Hoje não)
                 const st = (typeof newsStale !== 'undefined') ? newsStale : null;
                 if (st && st.from === 'ref') list.insertAdjacentHTML('afterbegin', '<li class="hoje-muted hn-stale" role="note">Sem conexão: mostrando matérias de referência, que não são de hoje.</li>');
-                else if (st && st.from === 'saved' && st.at) list.insertAdjacentHTML('afterbegin', `<li class="hoje-muted hn-stale" role="note">Sem conexão: estas são as últimas notícias recebidas, em ${esc(new Date(st.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}.</li>`);
+                else if (st && st.from === 'saved' && st.at) list.insertAdjacentHTML('afterbegin', `<li class="hoje-muted hn-stale" role="note">${newsLoading ? 'Buscando as de agora. Enquanto isso,' : 'Sem conexão:'} estas são as últimas notícias recebidas, em ${esc(new Date(st.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}.</li>`);
             }
 
             const gEl = document.getElementById('hoje-grimoire');
@@ -202,10 +203,10 @@
             const d = new Date();
             const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
             try {
-                const r = await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/pt/onthisday/events/${mm}/${dd}`);
+                const r = await fetchPrazo(`https://api.wikimedia.org/feed/v1/wikipedia/pt/onthisday/events/${mm}/${dd}`);
                 const j = await r.json();
                 const evs = (j.events || []);
-                const theme = /palestin|israel|gaza|cisjord|jerusal|árabe|arab|líban|egit|síria|jordân|iraqu|irã|otoman|isl[aã]|intifada|oriente médio|beirute|cairo|damasco|bagd|suez|sionis/i;
+                const theme = /palestin|israel|gaza|cisjord|jerusal|árabe|arab|líban|egit|síria|jordân|iraqu|(?:^|[^a-zà-ÿ])irã(?![a-zà-ÿ])|otoman|isl[aã]|intifada|oriente médio|beirute|cairo|damasco|bagd|suez|sionis/i;
                 const hits = evs.filter(e => theme.test(e.text));
                 const chosen = (hits.length ? hits : evs).slice(0, 4);
                 if (!chosen.length) throw new Error('vazio');

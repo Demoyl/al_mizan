@@ -83,6 +83,8 @@
             // raiz (e vice-versa). O teste roda sempre pela rede; o modo offline se testa na raiz (.claude/qa/sw_https.py).
             if (SITE_BASE) return;
             navigator.serviceWorker.register('/al_mizan/sw.js', { scope: '/al_mizan/', updateViaCache: 'none' }).catch(() => {});
+            // 5.7.1: imagens e áudios baixam por este pedido, depois que o site abriu. Se parar no meio, continua na próxima visita.
+            navigator.serviceWorker.ready.then(r => setTimeout(() => { if (r.active && !appSettings.poupaDados) r.active.postMessage({ almizan: 'guardar' }); }, 5000)).catch(() => {});
         }
         async function pwaOfflineText() {
             if (SITE_BASE) return 'Este é o site novo, em construção: aqui o modo sem internet fica desligado de propósito. Ele funciona no site principal.';   // 3.8.2: B07
@@ -91,7 +93,7 @@
                 const keys = await caches.keys();
                 if (!keys.some(k => k.startsWith('almizan-core-'))) return 'Ainda não guardado. Abra o site com internet e espere um minuto.';
                 const n = keys.includes('almizan-audio-v1') ? (await (await caches.open('almizan-audio-v1')).keys()).length : 0;
-                return 'Guardado neste aparelho: a página, os mapas e gráficos (sem as imagens de satélite) e ' + n + (n === 1 ? ' áudio' : ' áudios') + '. Notícias, clima e El Niño mostram a última leitura.';
+                return 'Guardado neste aparelho: a página, os mapas e gráficos (sem as imagens de satélite) e ' + n + (n === 1 ? ' áudio' : ' áudios') + '. Os áudios chegam aos poucos, com o site aberto. Notícias, clima e El Niño mostram a última leitura.';
             } catch (e) { return 'Não deu para conferir agora.'; }
         }
         function pwaRender() {
@@ -257,6 +259,12 @@
         }
         function fmtT(v) { return (v === null || v === undefined || v === '') ? 'n/d' : `${v}°C`; }
         function hhmm(d) { return (d || new Date()).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+        // 5.7.1: hora de Gaza (a do aparelho pode ser a do Brasil). Usada nas leituras do tempo de lá.
+        const GAZA_HORA = (() => { try { return new Intl.DateTimeFormat('pt-BR', { timeZone: 'Asia/Gaza', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Intl.DateTimeFormat('pt-BR', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit' }); } })();
+        function hhmmGaza(d) { return GAZA_HORA.format(d || new Date()); }
+        function stampGaza(ms) { return `${new Date(ms).toLocaleDateString('pt-BR', { timeZone: GAZA_HORA.resolvedOptions().timeZone })} ${hhmmGaza(new Date(ms))}`; }
+        // pedido com prazo: servidor que não responde não deixa a tela esperando para sempre
+        function fetchPrazo(url, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 10000); return fetch(url, { signal: c.signal }).finally(() => clearTimeout(t)); }
         const NO_IMAGE_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22336e"/><stop offset="1" stop-color="#0d1530"/></linearGradient><radialGradient id="r" cx=".82" cy=".18" r=".6"><stop offset="0" stop-color="#e0a526" stop-opacity=".35"/><stop offset="1" stop-color="#e0a526" stop-opacity="0"/></radialGradient></defs><rect width="400" height="260" fill="url(#g)"/><rect width="400" height="260" fill="url(#r)"/><text x="24" y="222" fill="#f3ecdc" fill-opacity=".9" font-family="Georgia, serif" font-size="26" font-weight="bold">Al-Mizan</text><text x="24" y="244" fill="#b8b19c" font-family="sans-serif" font-size="13">foto não disponível</text></svg>').replace(/'/g, '%27');
         const DATA_ASOF = 'dez/2026';
         function markGlobalSync() {

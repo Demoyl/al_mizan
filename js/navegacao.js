@@ -250,13 +250,13 @@
                 { title: 'Desfazendo mitos sobre o Irã (Programa 20 Minutos)', source: 'YouTube (Opera Mundi)', ts: Date.parse('2025-07-03T12:00:00Z'), approx: true, url: 'https://www.youtube.com/watch?v=wfZWELfSQzk', kind: 'Entrevista' },
                 { title: 'Crescente apoio à Palestina isola Israel do mundo', source: 'Brasil de Fato Entrevista', ts: Date.parse('2024-06-19T12:00:00Z'), approx: true, url: 'https://www.youtube.com/watch?v=T-I_KuO827E', kind: 'Entrevista' }
             ],
-            themes: [
+            themes: [   // 5.7.1: conferidos no texto sem acento e em minúsculas, para "primeira" não virar Irã
                 ['Gaza', /gaza|rafah|khan y|jabalia/i], ['Cisjordânia', /cisjord|west bank|colonos|settler|jenin|nablus/i],
-                ['Genocídio', /genoc/i], ['Cessar-fogo', /cessar|ceasefire|trégua|truce/i], ['Irã', /ir[ãa]\b|iran|teer/i],
-                ['Líbano', /l[ií]bano|lebanon|hezbol/i], ['Síria', /s[ií]ria|syria|damasc/i], ['Iêmen', /i[êe]men|yemen|houthi/i],
-                ['Direito internacional', /onu|un\b|icj|cij|haia|hague|tribunal|direito internacional/i],
-                ['Sionismo', /sionis|zionis/i], ['Brasil', /brasil|brazil|lula|itamaraty/i], ['Mundo árabe', /[áa]rabe|arab|isl[ãa]|islam/i],
-                ['Narrativa palestina', /narrativ|voz|voice|mem[óo]ria|nakba/i]
+                ['Genocídio', /genoc/i], ['Cessar-fogo', /cessar|ceasefire|tregua|\btruce/], ['Irã', /\bira\b|\biran|\bteera\b|tehran/],
+                ['Líbano', /\blibano|\blibanes|lebanon|lebanese|hezbol/], ['Síria', /\bsiri[ao]|syria|damasc/], ['Iêmen', /\biemen|yemen|houthi/],
+                ['Direito internacional', /\bonu\b|\bun\b|\bicj\b|\bcij\b|\bhaia\b|\bhague\b|tribunal|direito internacional|international law/],
+                ['Sionismo', /sionis|zionis/i], ['Brasil', /brasil|brazil|\blula\b|itamaraty/], ['Mundo árabe', /\barab|\bisla\b|\bislam/],
+                ['Narrativa palestina', /narrativ|\bvoz|\bvoice|memoria|nakba/]
             ]
         };
 
@@ -265,6 +265,7 @@
         function clemId(it) { return clemNorm(it.title).split(' ').slice(0, 5).join(' '); }
 
         function clemRel(ts) {
+            if (!ts) return 'sem data';
             const d = (Date.now() - ts) / 1000;
             if (d < 3600) return `há ${Math.max(1, Math.round(d / 60))} min`;
             if (d < 86400) return `há ${Math.round(d / 3600)} h`;
@@ -323,13 +324,13 @@
                 const m = String(i.title || '').match(/^(.*)\s+-\s+([^-]+)$/);
                 const title = m ? m[1].trim() : i.title;
                 const source = i.source || (m ? m[2].trim() : 'Google Notícias');
-                return { title, source, ts: Date.parse(i.pubDate) || Date.parse(String(i.pubDate || '').replace(' ', 'T') + 'Z') || Date.now(), url: i.link, kind: clemKind(title + ' ' + source), live: true, via: 'Google', img: i.img };
+                return { title, source, ts: Date.parse(i.pubDate) || Date.parse(String(i.pubDate || '').replace(' ', 'T') + 'Z') || 0, url: i.link, kind: clemKind(title + ' ' + source), live: true, via: 'Google', img: i.img };
             });
         }
 
         async function clemBing(lang) {
             const items = await clemRss(`https://www.bing.com/news/search?q=%22Arlene+Clemesha%22&format=rss&setlang=${lang === 'en' ? 'en-US' : 'pt-BR'}`);
-            return items.map(i => ({ title: i.title, source: i.source || 'Bing Notícias', ts: Date.parse(i.pubDate) || Date.now(), url: clemUnwrap(i.link), kind: clemKind(i.title), live: true, via: 'Bing', img: i.img, desc: i.desc && i.desc.length > 40 ? i.desc.slice(0, 260) + (i.desc.length > 260 ? '…' : '') : '' }));
+            return items.map(i => ({ title: i.title, source: i.source || 'Bing Notícias', ts: Date.parse(i.pubDate) || 0, url: clemUnwrap(i.link), kind: clemKind(i.title), live: true, via: 'Bing', img: i.img, desc: i.desc && i.desc.length > 40 ? i.desc.slice(0, 260) + (i.desc.length > 260 ? '…' : '') : '' }));
         }
 
         // Vídeos: instâncias abertas do Piped e do Invidious (front-ends livres do YouTube), a primeira que responder
@@ -347,8 +348,8 @@
                     const j = await r.json();
                     const arr = kind === 'piped' ? (j.items || []) : (Array.isArray(j) ? j : []);
                     const vids = arr.map(v => kind === 'piped'
-                        ? { id: String(v.url || '').split('v=')[1], title: v.title, author: v.uploaderName, ts: v.uploaded > 0 ? v.uploaded : Date.now() - 86400000 * 365, desc: v.shortDescription || '' }
-                        : { id: v.videoId, title: v.title, author: v.author, ts: (v.published || 0) * 1000 || Date.now() - 86400000 * 365, desc: v.description || '' })
+                        ? { id: String(v.url || '').split('v=')[1], title: v.title, author: v.uploaderName, ts: v.uploaded > 0 ? v.uploaded : 0, desc: v.shortDescription || '' }
+                        : { id: v.videoId, title: v.title, author: v.author, ts: (v.published || 0) * 1000, desc: v.description || '' })
                         .filter(v => v.id && /clemesha/i.test(v.title + ' ' + v.desc + ' ' + v.author));
                     if (!vids.length) continue;
                     return vids.slice(0, 12).map(v => ({ title: v.title, source: `YouTube, ${v.author || 'canal'}`, ts: v.ts, url: `https://www.youtube.com/watch?v=${v.id}`, kind: 'Vídeo', live: true, via: 'YouTube', img: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` }));
@@ -363,7 +364,7 @@
             const j = await r.json();
             return (j.articles || []).map(a => {
                 const m = String(a.seendate || '').match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
-                return { title: a.title, source: a.domain || 'GDELT', ts: m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : Date.now(), url: a.url, kind: 'Notícia', live: true, via: 'GDELT', img: a.socialimage || '' };
+                return { title: a.title, source: a.domain || 'GDELT', ts: m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : 0, url: a.url, kind: 'Notícia', live: true, via: 'GDELT', img: a.socialimage || '' };
             });
         }
 
@@ -372,7 +373,16 @@
             CLEM.loading = true;
             if (!silent) clemStatus('Buscando o que saiu sobre ela agora…');
             const srcs = [['Google', () => clemGoogle('pt')], ['Google', () => clemGoogle('en')], ['Bing', () => clemBing('pt')], ['Bing', () => clemBing('en')], ['YouTube', clemYoutube], ['GDELT', clemGdelt]];
-            const res = await Promise.allSettled(srcs.map(([, f]) => f()));
+            // 5.7.1: as referências aparecem já, e quem respondeu em 8 segundos não espera pelas fontes lentas
+            if (!CLEM.items.length) { CLEM.items = CLEM.seeds.map(s => ({ ...s, seed: true })).sort((a, b) => b.ts - a.ts); clemRender(); }
+            const res = srcs.map(() => ({ status: 'pending' }));
+            const tudo = Promise.all(srcs.map(([, f], k) => f().then(value => { res[k] = { status: 'fulfilled', value }; }, () => { res[k] = { status: 'rejected' }; })));
+            const cedo = await Promise.race([tudo.then(() => false), new Promise(r => setTimeout(() => r(true), 8000))]);
+            if (cedo && res.some(r => r.status === 'fulfilled' && r.value.length)) { try { clemJunta(srcs, res, false); } catch (e) { console.warn('Clemesha:', e); } }
+            await tudo;
+            try { clemJunta(srcs, res, true); } finally { CLEM.loading = false; }
+        }
+        function clemJunta(srcs, res, fim) {
             const live = res.filter(r => r.status === 'fulfilled').flatMap(r => r.value)
                 .filter(i => i && i.title && i.url && (i.via === 'Google' || i.via === 'GDELT' || /clemesha/i.test(i.title + ' ' + (i.desc || '') + ' ' + i.source)));
             const ok = {};
@@ -386,12 +396,14 @@
             const firstVisit = !SafeStorage.get(CLEM.seenKey);
             CLEM.items.forEach(it => { it.isNew = !firstVisit && !it.seed && !old.has(clemId(it)); });
             CLEM.newCount = CLEM.items.filter(i => i.isNew).length;
-            if (firstVisit) SafeStorage.set(CLEM.seenKey, JSON.stringify(CLEM.items.map(clemId)));
-            CLEM.loaded = true; CLEM.loading = false; CLEM.lastFetch = Date.now();
+            if (firstVisit && fim) SafeStorage.set(CLEM.seenKey, JSON.stringify(CLEM.items.map(clemId)));
+            if (fim) { CLEM.loaded = true; CLEM.lastFetch = Date.now(); }
             clemBadge();
-            clemRender();
+            const agora = CLEM.items.map(i => i.url + (i.isNew ? '+' : '')).join('|');
+            if (agora !== CLEM.naTela) { CLEM.naTela = agora; clemRender(); }
             const n = CLEM.items.filter(i => !i.seed).length;
-            clemStatus(`${n ? n + ' itens ao vivo' : 'Nenhum item ao vivo agora; mostrando as referências fixas'}. Atualizado às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`);
+            if (fim && document.getElementById('sec-clemesha')?.classList.contains('active') && !document.hidden) setTimeout(clemMarkSeen, 4000);   // quem está lendo a aba já viu
+            clemStatus(!fim ? `${n} itens ao vivo. Ainda esperando as outras fontes…` : `${n ? n + ' itens ao vivo' : 'Nenhum item ao vivo agora; mostrando as referências fixas'}. Atualizado às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`);
             const sc = document.getElementById('clem-sources');
             if (sc) sc.innerHTML = Object.entries(ok).map(([nm, v]) => `<span class="clem-src ${v ? 'is-ok' : 'is-off'}" title="${v ? 'respondeu com resultados' : 'sem resposta ou sem resultados agora'}">${nm}</span>`).join('');
         }
@@ -406,7 +418,7 @@
             else if (s) s.remove();
         }
 
-        function clemThemesOf(it) { return CLEM.themes.filter(([, re]) => re.test(it.title + ' ' + (it.desc || ''))).map(([n]) => n); }
+        function clemThemesOf(it) { return CLEM.themes.filter(([, re]) => re.test(clemNorm(it.title + ' ' + (it.desc || '')))).map(([n]) => n); }
 
         function clemYtId(u) { const m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; }
         function clemImg(it) {
@@ -497,7 +509,7 @@
             const it = CLEM.items[i];
             const notes = document.getElementById('grimoire-notes');
             if (!it || !notes) return;
-            notes.value += `\n\n=== Arlene Clemesha: ${it.title} ===\n• Veículo: ${it.source}\n• Data: ${new Date(it.ts).toLocaleDateString('pt-BR')}${it.approx ? ' (aproximada)' : ''}\n• Tipo: ${it.kind}\n${it.desc ? '• Resumo: ' + it.desc + '\n' : ''}• Link: ${it.url}\n• Minha leitura: \n#clemesha ${clemThemesOf(it).map(t => '#' + clemNorm(t).replace(/ /g, '-')).join(' ')}\n`;
+            notes.value += `\n\n=== Arlene Clemesha: ${it.title} ===\n• Veículo: ${it.source}\n• Data: ${it.ts ? new Date(it.ts).toLocaleDateString('pt-BR') : 'sem data'}${it.approx ? ' (aproximada)' : ''}\n• Tipo: ${it.kind}\n${it.desc ? '• Resumo: ' + it.desc + '\n' : ''}• Link: ${it.url}\n• Minha leitura: \n#clemesha ${clemThemesOf(it).map(t => '#' + clemNorm(t).replace(/ /g, '-')).join(' ')}\n`;
             saveGrimoireNotes();
             showToast('Guardado no grimório.');
         }
@@ -516,8 +528,9 @@
         // ===== versão do site (MAIOR.MENOR.CORREÇÃO) =====
         // MAIOR muda quando o site é redesenhado; MENOR quando ganha uma aba ou recurso novo;
         // CORREÇÃO quando só conserta ou ajusta o que já existia.
-        const APP_VERSION = '5.7.0';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
+        const APP_VERSION = '5.7.1';   // 3.8.2: ao publicar, trocar também VERSION no sw.js da raiz (e tirar o -teste)
         const APP_CHANGELOG = [
+            ['5.7.1', '30/12/2026', 'A temperatura de Gaza mostra a hora de Gaza. A primeira abertura depois de uma versão nova não trava mais, e os áudios para usar sem internet baixam até o fim. A aba da Clemesha e as notícias não ficam em branco quando uma fonte demora.'],
             ['5.7.0', '26/12/2026', 'Nova peça no Atlas: "O céu do fellah", o ano do camponês palestino registrado em 1913, sobre o céu de Gaza de cada noite.'],
             // 4º item: por que a versão ganhou destaque (aparece no "?")
             ['5.6.0', '26/12/2026', 'O site novo virou o oficial. O anterior, 4.9.4, continua guardado num endereço próprio.', 'É a maior mudança desde a 4.0. O menu das 16 abas virou seis grupos. A Soberania vertical é uma maquete em 3D. Um globo mostra quais satélites fotografam Gaza. O sol dos blocos é o do lugar, na hora escolhida. E a primeira tela abre mais rápido.'],

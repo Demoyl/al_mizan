@@ -20,7 +20,7 @@
         ['estudo', 'vibra', 'Vibrar ao responder', 'Só em celular que permite.', 'sw'],
         ['estudo', 'pausa', 'Lembrete de pausa', 'Conta só o tempo com o site na tela.', 'sel', [['', 'Não'], ['20', 'A cada 20 min'], ['30', 'A cada 30 min'], ['45', 'A cada 45 min']]],
         ['estudo', 'telaAcesa', 'Manter a tela acesa', 'Boa para ler ou cozinhar. Gasta mais bateria.', 'sw'],
-        ['dados', 'poupaDados', 'Economizar internet', 'Não busca sozinho as fotos das notícias e os cartazes dos filmes.', 'sw']
+        ['dados', 'poupaDados', 'Economizar internet', 'Não busca sozinho as fotos das notícias e os cartazes dos filmes, nem baixa os áudios para usar sem internet.', 'sw']
     ];
     const linha = ([, k, t, d, tipo, o]) => `<div class="pref-row"><div><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>${tipo === 'sw' ? `<label class="pref-sw"><input type="checkbox" data-mais="${k}" aria-label="${t}"><span></span></label>` : tipo === 'sel' ? `<select data-mais="${k}" aria-label="${t}">${o.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>` : `<div><input type="range" data-mais="${k}" min="${o[0]}" max="${o[1]}" step="${o[2]}" aria-label="${t}"><output></output></div>`}</div>`;
     const CABECA = { aparencia: 'Luz e cor', leitura: 'Conforto', estudo: 'Ritmo', dados: 'Internet' };
