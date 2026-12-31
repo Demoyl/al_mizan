@@ -4,12 +4,12 @@ Atlas de estudos de geografia da Palestina, crítica do valor, pensamento árabe
 
 Feito por Vitor, para Julha.
 
-- Versão atual: 5.7.1 (30/12/2026). O que mudou em cada versão aparece no site, em Ajustes → Dados e versão.
+- Versão atual: 5.9.0 (31/12/2026). O que mudou em cada versão aparece no site, em Ajustes → Dados e versão.
 - Versão de destaque: 5.6.0, quando o site novo virou o oficial.
 
 | Endereço | Pasta | Versão | Para que serve |
 |---|---|---|---|
-| https://demoyl.github.io/al_mizan/ | raiz | 5.7.1 | site oficial |
+| https://demoyl.github.io/al_mizan/ | raiz | 5.9.0 | site oficial |
 | https://demoyl.github.io/al_mizan/novo/ | `novo/` | 5.9.0-novo | prévia, onde se constrói a próxima versão; tem memória separada |
 | https://demoyl.github.io/al_mizan/classico/ | `classico/` | 4.9.4-guardada | o site anterior, guardado |
 | https://demoyl.github.io/al_mizan/teste/ | `teste/` | 4.9.4-teste | página de teste antiga, congelada |
