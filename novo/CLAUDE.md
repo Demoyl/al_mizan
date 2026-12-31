@@ -35,7 +35,7 @@ Site estático, sem build: `index.html`, `css/`, `js/` (scripts clássicos, fun�
 | Clima | `clima` | temperaturas, mapa térmico, corte, El Niño, falha metabólica, água e IA |
 | Antártida | `antartida` | gelo, donos, degelo, comparação de fotos |
 | Grimório | `biblioteca` | notas, versões, teia, aparência, backup |
-Também: Ajustes, busca do site na barra do topo (`js/busca.js`: peça nova entra em `fontes()`, sinônimo em `SIN`; nada do que se escreve sai do aparelho), ajuda "!", relato de erro, avisos de método de cada quadro.
+Também: Ajustes, busca do site na barra do topo (`js/busca.js`: peça nova entra em `fontes()`, sinônimo em `SIN`; `responde()` monta a resposta só com frases que já estão no site, com a origem, e diz quando não há; nada do que se escreve sai do aparelho, salvo ao tocar em "Wikipédia"), ajuda "!", relato de erro, avisos de método de cada quadro.
 
 ## Unidades e referenciais
 - SI. Distância em km, altura em m (km na órbita). Ângulo em graus na tela e em radianos na conta. Data dd/mm/aaaa.
@@ -62,4 +62,4 @@ Rodar antes de publicar: fumaça nas 16 abas, separação da memória e o teste 
 Terra parou em 01/12/2026 e Suomi NPP em 02/11/2026. `js/ceu.js` troca para o NOAA-20 nessas datas; à noite usa `VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance`, a mesma medida da antiga.
 
 ## Endereços (30/12/2026)
-Raiz: oficial (5.7.1, saído de `novo/`). `classico/`: 4.9.4 guardada; lê os dados do oficial e escreve só na gaveta `classico:`. `teste/`: 4.9.4 congelada. `novo/`: 5.8.0-novo, onde se constrói; gaveta `novo:`. Ao passar a 5.8.0 para a raiz, pôr `js/busca.js` e `css/busca.css` na lista CORE do `sw.js`. Nada passa de `novo/` para a raiz sem o ok do Vitor.
+Raiz: oficial (5.7.1, saído de `novo/`). `classico/`: 4.9.4 guardada; lê os dados do oficial e escreve só na gaveta `classico:`. `teste/`: 4.9.4 congelada. `novo/`: 5.9.0-novo, onde se constrói; gaveta `novo:`. Ao passar a 5.9.0 para a raiz, pôr `js/busca.js` e `css/busca.css` na lista CORE do `sw.js`. Nada passa de `novo/` para a raiz sem o ok do Vitor.

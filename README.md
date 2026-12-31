@@ -10,7 +10,7 @@ Feito por Vitor, para Julha.
 | Endereço | Pasta | Versão | Para que serve |
 |---|---|---|---|
 | https://demoyl.github.io/al_mizan/ | raiz | 5.7.1 | site oficial |
-| https://demoyl.github.io/al_mizan/novo/ | `novo/` | 5.8.0-novo | prévia, onde se constrói a próxima versão; tem memória separada |
+| https://demoyl.github.io/al_mizan/novo/ | `novo/` | 5.9.0-novo | prévia, onde se constrói a próxima versão; tem memória separada |
 | https://demoyl.github.io/al_mizan/classico/ | `classico/` | 4.9.4-guardada | o site anterior, guardado |
 | https://demoyl.github.io/al_mizan/teste/ | `teste/` | 4.9.4-teste | página de teste antiga, congelada |
 

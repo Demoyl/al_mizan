@@ -108,6 +108,19 @@ test('Busca: abre pela barra e pelo teclado, filtra, leva ao lugar e não manda 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('Busca: responde ali mesmo, com a origem, e diz quando o site não sabe', async ({ page }) => {
+  await page.evaluate(() => (window as any).BUSCA.baixa());
+  const r = (q: string) => page.evaluate(x => { const a = (window as any).BUSCA.responde(x); return a && [a.t, a.nada, a.nota, a.v, a.tx, ...(a.itens || []).map((i: any) => i.r + ' ' + i.tx + ' ' + i.de)].filter(Boolean).join(' | '); }, q);
+  for (const [q, certo] of [['quem foi Darwish', 'O poeta nacional palestino'], ['o que é a Nakba', 'mais de 700 mil palestinos'], ['como se diz água em árabe', '“água” em árabe: māʾ'], ['casa em árabe', 'ou dār'], ['qual a área da Cisjordânia', '5.655 km²'], ['população de Gaza', '2,1 milhões'], ['filmes do Elia Suleiman', 'O site tem 4 filmes para “Elia Suleiman”'], ['musakhan', 'serve 4 pessoas'], ['lenin', 'Não achei “lenin” escrito assim'], ['quem foi lenin', 'O site não explica “lenin”'], ['quem foi arafat', 'O site não explica “arafat”'], ['hamas', 'não tem uma página só sobre isto'], ['quantos habitantes tem Hebron', 'não tem esse número'], ['como se diz cachorro em árabe', 'não ensina a dizer “cachorro”'], ['zzzxqw', 'O site não tem nada sobre “zzzxqw”']])
+    expect(await r(q), q).toContain(certo);
+  const fora: string[] = []; page.on('request', q => { if (q.url().includes('wikipedia.org') && q.url().includes('gsrsearch')) fora.push(q.url()); });
+  await page.route('https://pt.wikipedia.org/w/api.php**', q => q.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { query: { pages: { 1: { title: 'Albert <b>Einstein</b>', extract: 'Foi um físico. <img src=x onerror=alert(1)>', fullurl: 'https://pt.wikipedia.org/wiki/Albert_Einstein' } } } } }));
+  await page.evaluate(() => (window as any).BUSCA.abre('quem foi einstein')); await expect(page.locator('.bu-ra')).toContainText('O site não tem nada sobre “einstein”'); expect(fora).toEqual([]);
+  await page.locator('.bu-ra [data-wk]').click(); await expect(page.locator('.bu-wk')).toContainText('Foi um físico.'); await expect(page.locator('.bu-wk img, .bu-wk b')).toHaveCount(0); expect(fora.length).toBe(1);
+  await page.fill('#bu-q', 'gaza'); await expect(page.locator('.bu-ra h2')).toContainText('Faixa de Gaza'); await expect(page.locator('.bu-wk')).toBeEmpty(); await expect(page.locator('.bu-ra')).toContainText('365 km²');
+  await page.locator('.bu-ra li button').last().click(); await expect(page.locator('#bu')).toBeHidden();
+});
+
 test('Busca: acha o que ela escreveu no grimório', async ({ page }) => {
   await vai(page, 'biblioteca'); await page.locator('#grimoire-notes').fill('=== Ideia sobre pedreiras ===\nA marmoraria de Hebron e o calcário.');
   await page.evaluate(() => (window as any).BUSCA.abre('marmoraria')); await expect(page.locator('#bu-o0')).toContainText('Ideia sobre pedreiras');
